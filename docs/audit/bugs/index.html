@@ -1,0 +1,242 @@
+<title>Баги каталога ARTRAID</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: отчёт для заказчика
+   IDEA баг-трекер в виде колоды слайдов: снимок экрана с красной обводкой + карточка тикета
+   PICTURE сам скриншот проблемы, крупно, в рамке устройства
+   COLOUR белый фон, чернила #1b1f2b, бренд-синий #486CF0, красный #E5484D для критичного
+   TYPE Inter Tight (как на сайте заказчика) + Inter
+   LAYOUT ноутбук: скрин слева, тикет справа; телефон: скрин, потом тикет */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131b);--ink:light-dark(#1b1f2b,#e9ecf5);--mut:light-dark(#5d6478,#9aa2b8);--line:light-dark(#e3e6ef,#262b39);--panel:light-dark(#f4f6fb,#171b26);--blue:light-dark(#486CF0,#7d98ff);--red:light-dark(#E5484D,#ff6b6f);--org:light-dark(#d97706,#f5a524);--gry:light-dark(#8a90a2,#7a8197);--frame:light-dark(#1b1f2b,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.top h1{font-size:clamp(32px,5vw,52px);max-width:16ch}
+.top p{max-width:62ch;margin:14px 0 0;opacity:.92}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:28px}
+.kpi{background:rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(28px,4vw,40px)/1 "Inter Tight",sans-serif}
+.kpi span{font-size:14px;opacity:.9}
+.devs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.devs span{background:#fff;color:#1b1f2b;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:500}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:6px 24px;margin-top:20px;padding:0;list-style:none}
+.toc a{display:flex;gap:10px;align-items:baseline;color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--blue)}
+.toc i{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums;width:2.2em;flex:none}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;transform:translateY(1px)}
+.s3{background:var(--red)}.s2{background:var(--org)}.s1{background:var(--gry)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav b{font-family:"Inter Tight";font-size:17px;margin-right:auto}
+.nav button{font:500 15px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.nav button:hover{border-color:var(--blue)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.slide{border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.grid.desk{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.shots{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;background:var(--panel);border-radius:18px;padding:clamp(14px,2.5vw,28px)}
+.ph{width:min(100%,280px);display:flex;flex-direction:column;gap:8px}
+.ph a{display:block;border:6px solid var(--frame);border-radius:28px;overflow:hidden;background:#fff}
+.ph.tall a{max-height:620px;overflow:auto}
+.dk{width:100%;display:flex;flex-direction:column;gap:8px}
+.dk a{display:block;border:6px solid var(--frame);border-top-width:18px;border-radius:12px;overflow:hidden;background:#fff}
+.shots img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--mut);text-align:center}
+.no{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.no b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sev{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.slide h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.where{font-size:14px;color:var(--mut);margin-bottom:16px}
+.dv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.dv div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.3}
+.dv div.y{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:color-mix(in srgb,var(--red) 8%,transparent)}
+.dv div.n{color:var(--mut)}
+.dv b{display:block;font-size:13px}
+.blk{margin-top:16px}
+.blk h3{font-size:17px;margin-bottom:6px}
+.blk p,.blk li{margin:0 0 6px}
+.blk ul{margin:0;padding-left:20px}
+.fix{background:color-mix(in srgb,var(--blue) 8%,var(--bg));border-left:3px solid var(--blue);padding:12px 16px;border-radius:0 12px 12px 0}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child{white-space:nowrap}
+.meth{font-size:15px;color:var(--mut)}
+.meth p{max-width:80ch}
+@media(min-width:861px){.grid>div:last-child{position:sticky;top:84px}}
+@media(max-width:860px){.grid,.grid.desk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dv{grid-template-columns:repeat(2,minmax(0,1fr))}.nav .legend{display:none}table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>Баги каталога и карточек товаров</h1>
+    <p>Аудит npotpz.ru от 01.12.2026. Каталог, категория и пять сложных товаров: самое длинное название, заголовок-перечень комплекта, размеры, широкий диапазон цен, хит продаж. На каждом слайде: где проблема, на каких экранах, как исправить.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="devs"><span>iPhone 13 mini · 375×812</span><span>iPhone 17 Pro · 402×874</span><span>Десктоп 1366×768</span><span>Десктоп 1920×1080</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Навигация по слайдам">
+  <div class="wrap">
+    <b id="pos">Содержание</b>
+    <span class="legend"><span><span class="dot s3"></span> мешает покупке</span><span><span class="dot s2"></span> путает</span><span><span class="dot s1"></span> косметика</span></span>
+    <button id="prev" type="button">← Назад</button>
+    <button id="next" type="button">Вперёд →</button>
+  </div>
+</nav>
+
+<section class="band" id="toc-sec"><div class="wrap"><h2 style="font-size:28px">Содержание</h2><ol class="toc" id="toc"></ol></div></section>
+
+<main id="slides"></main>
+
+<section class="band sec slide" id="noshot">
+  <div class="wrap">
+    <h2>Проблемы без скриншотов</h2>
+    <p class="lead">Их не видно на одном экране: это структура, данные и поведение. Нашлись автоматической проверкой всех 113 страниц каталога и товаров.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>№</th><th>Проблема</th><th>Экраны</th><th>Как исправить</th></tr></thead><tbody id="nsrows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band meth">
+  <div class="wrap">
+    <h2 style="font-size:24px;color:var(--ink);margin-bottom:10px">Как проверяли</h2>
+    <p>Браузер Chromium с профилями устройств: iPhone 13 mini (вьюпорт 375×629), iPhone 17 Pro (402×681), десктопы 1366×768 и 1920×1080. Скрипт пролистывал страницы, замерял положение заголовка, цены, кнопок, высоту карточек и плавающих элементов, затем проблемные места снимались с красной обводкой. Слайды 1 и 16 сняты на iPhone 13 (390×844), там помечено отдельно. Обводка нарисована поверх сайта для отчёта, на сайте её нет.</p>
+  </div>
+</section>
+
+<script>
+{
+const D=['mini','p17','d1366','d1920'];
+const DN={mini:'13 mini',p17:'17 Pro',d1366:'1366',d1920:'1920'};
+const SEV={3:'Мешает покупке',2:'Путает и замедляет',1:'Косметика'};
+const B=[
+{t:'Чат сам открывается и закрывает покупку',sev:3,where:'Карточка товара · все товары',
+ shots:[['chat-univ','Универсальная повязка'],['chat-matras','Матрас: закрыт выбор размера']],ph:1,
+ dv:{mini:'вероятно',p17:'вероятно',d1366:'не видели',d1920:'не видели'},y:['mini','p17'],
+ p:'Панель «Помощник доктора» выезжает снизу и занимает около 45 % экрана. Остаётся при прокрутке, закрывает цену, размеры и «Добавить в корзину». Чтобы купить, нужно сначала найти крестик.',
+ fix:['Не открывать чат автоматически на мобильном.','Проактивное сообщение показывать маленькой подсказкой у аватара на 5 секунд.','Открывать панель только по тапу, закрытие запоминать на всю сессию.'],
+ note:'Снято на iPhone 13 (390×844) утром 01.12. Днём не воспроизвелось: похоже, зависит от правил виджета (время, онлайн операторов). Проверить настройки виджета.'},
+{t:'Cookie-баннер закрывает треть экрана',sev:2,where:'Все страницы · первый визит',
+ shots:[['cookie-mini','iPhone 13 mini: 39 % экрана'],['cookie-1366','1366: поверх фильтров']],
+ dv:{mini:'39 % экрана',p17:'33 %',d1366:'8 %, поверх фильтров',d1920:'4 %'},y:['mini','p17','d1366'],
+ p:'Девять строк юридического текста и большая кнопка. На мобильном это первое, что видит человек, пришедший из рекламы или поиска.',
+ fix:['Одна строка: «Мы используем cookie. Подробнее» и кнопка «Ок».','Высота на мобильном до 64 px, на десктопе узкая полоса внизу слева, не поверх контента.']},
+{t:'Товары начинаются только на втором экране',sev:3,where:'Каталог и категории',
+ shots:[['fold-mini','iPhone 13 mini: красная линия = конец экрана'],['fold-1366','1366: на первом экране ни одного товара']],tall:1,
+ dv:{mini:'1-й товар на 1 113 px',p17:'на 1 026 px',d1366:'на 978 px',d1920:'видна только верхушка'},y:['mini','p17','d1366','d1920'],
+ p:'Над товарами: заголовок в три строки, SEO-абзац, три выпадающих списка, переключатель и схема человека. На 1366 первый экран заканчивается до первой карточки.',
+ fix:['Заголовок в одну строку, SEO-текст перенести под список товаров.','Схему человека оставить, но сделать компактной: строка иконок «Голова · Тело · Руки · Ноги · Сон», полная схема по кнопке.','Выпадающие списки убрать в кнопку «Фильтры».']},
+{t:'Одна карточка товара выше экрана',sev:3,where:'Каталог и категории',
+ shots:[['card-mini','iPhone 13 mini'],['card-p17','iPhone 17 Pro']],ph:1,
+ dv:{mini:'677 px при экране 629',p17:'707 px при экране 681',d1366:'нет, 4 в ряд',d1920:'нет, 4 в ряд'},y:['mini','p17'],
+ p:'Карточка в одну колонку с фото почти на весь экран. Нельзя сравнить даже два товара, цена и кнопка уходят за край. 62 товара — это 70 экранов прокрутки.',
+ fix:['Две карточки в ряд или горизонтальная карточка: фото 1:1 слева, название, цена и кнопка справа.','Бейджи «Гарантия» и «Служит 5 лет» одной строкой мелкими иконками или убрать в карточку товара.']},
+{t:'Плашка «334 отзыва» перекрывает контент',sev:2,where:'Все страницы каталога и товаров',
+ shots:[['bar-mini','iPhone 13 mini: закрывает «Добавить в корзину»'],['bar-1366','1366: закрывает кнопки «Купить»']],
+ dv:{mini:'68 px, 11 % экрана',p17:'68 px, 10 %',d1366:'68 px, 9 %',d1920:'68 px, 6 %'},y:['mini','p17','d1366','d1920'],
+ p:'Липкая синяя плашка внизу всегда поверх страницы. Под ней пропадают кнопки и цены, а главное действие на ней не покупка, а переход к отзывам.',
+ fix:['Убрать липкую плашку отзывов. Ссылку «4,9 · 334 отзыва» поставить у рейтинга и в шапке каталога.','На её месте в карточке товара: липкий бар «цена · В корзину · позвонить». В каталоге: «Фильтры · Позвонить».']},
+{t:'Аватар чата закрывает кнопки',sev:2,where:'Каталог и карточка товара',
+ shots:[['avatar-mini','Карточка: «Добавить в корзину»'],['avatar-cat-mini','Каталог: кнопка «Купить»']],ph:1,
+ dv:{mini:'да',p17:'да',d1366:'нет, справа от контента',d1920:'нет'},y:['mini','p17'],
+ p:'Круглый аватар 70 px висит над правым краем и наезжает на кнопки, цены и текст. На мобильном правый край — это место, куда попадает большой палец.',
+ fix:['Уменьшить до 48 px и поставить над липким баром, с отступом от кнопок.','Прятать при прокрутке вниз, показывать при прокрутке вверх.']},
+{t:'Вкладки фильтра разной высоты текста',sev:1,where:'Каталог',
+ shots:[['tabs-mini','iPhone 13 mini']],ph:1,
+ dv:{mini:'да',p17:'да',d1366:'нет',d1920:'нет'},y:['mini','p17'],
+ p:'«По частям тела» в одну строку, «По заболеваниям» в две. Сегменты выглядят разными, переключатель читается хуже.',
+ fix:['Короткие подписи: «По телу» и «По болезням», или 14 px.','Сегменты одинаковой ширины и высоты.']},
+{t:'Название товара на семь строк',sev:2,where:'Карточка товара с длинным названием',
+ shots:[['h1long-mini','iPhone 13 mini']],ph:1,
+ dv:{mini:'7 строк',p17:'6 строк',d1366:'3 строки',d1920:'3 строки'},y:['mini','p17'],
+ p:'«Медицинское изделие: подушка для реабилитации и лечения, двенадцатимодульная, 40 см х 50 см (10 шт) (в комплекте защитный чехол)». Цена и кнопка уезжают вниз, человеку непонятно, что это.',
+ fix:['Короткое понятное название: «Набор подушек 40×50, 10 шт».','Подзаголовком мелко: «Медицинское изделие · 12 модулей · с чехлом». Полное регистрационное наименование — в «Характеристиках» и «Документах».']},
+{t:'Заголовок отзывов повторяет название крупно',sev:1,where:'Карточка товара · блок отзывов',
+ shots:[['h1rev-mini','iPhone 13 mini: 9 строк'],['h1rev-1920','1920']],
+ dv:{mini:'9 строк',p17:'8 строк',d1366:'2 строки',d1920:'2 строки'},y:['mini','p17','d1366','d1920'],
+ p:'«Отзывы о товаре» и дальше полное название синим, крупнее, чем сам H1 товара. На мобильном это целый экран текста.',
+ fix:['Заголовок «Отзывы · 112» и рейтинг рядом, без повторения названия.']},
+{t:'Заголовок — это перечень комплекта',sev:3,where:'Маска для сна, повязка S1, универсальная повязка',
+ shots:[['kith1-mini','Заголовок товара'],['kith1-crumb-mini','Хлебные крошки']],ph:1,
+ dv:{mini:'да',p17:'да',d1366:'да',d1920:'да'},y:['mini','p17','d1366','d1920'],
+ p:'Вместо названия: «— Медицинское изделие: подушка для реабилитации и лечения (1 шт). — Чехол «Маска» (1 шт).» Человек искал маску для сна, а видит «подушку». Это то, о чём говорили на созвоне: медицинская формулировка выглядит как чужой товар.',
+ fix:['H1: «Маска для сна с микросферами».','Состав комплекта отдельным блоком «В комплекте» под ценой.']},
+{t:'Служебная категория в хлебных крошках',sev:1,where:'Карточки медицинских подушек',
+ shots:[['crumb-1366','1366: «Для страницы Мягкие модули»'],['gallery-mini','iPhone 13 mini']],
+ dv:{mini:'да',p17:'да',d1366:'да',d1920:'да'},y:['mini','p17','d1366','d1920'],
+ p:'В пути «Главная › Каталог › Для страницы Мягкие модули ›». Это техническое имя категории из админки.',
+ fix:['Переименовать категорию или назначить товарам основную категорию «Медицинские изделия».','На мобильном вместо цепочки крошек одна ссылка «← Медицинские изделия».']},
+{t:'В каталоге одинаковые обрезанные названия',sev:3,where:'Каталог · медицинские подушки',
+ shots:[['names-1366','1366: четыре «Медицинское изделие: подушка…»']],dk:1,
+ dv:{mini:'да',p17:'да',d1366:'да',d1920:'да'},y:['mini','p17','d1366','d1920'],
+ p:'Название обрезается на третьей строке, а отличие (размер, число модулей) стоит в конце. Четыре карточки подряд читаются одинаково, различаются только цены.',
+ fix:['Сначала отличие: «Подушка 50×70 · одномодульная».','Пометку «Медицинское изделие» вынести в отдельный бейдж.']},
+{t:'Разнобой фотографий в карточках',sev:2,where:'Каталог',
+ shots:[['imgs-1366','1366: баннер с текстом, предмет на фоне, предмет без фона']],dk:1,
+ dv:{mini:'да',p17:'да',d1366:'да',d1920:'да'},y:['mini','p17','d1366','d1920'],
+ p:'Одни карточки — рекламные баннеры с мелким текстом, другие — голый предмет. Сетка выглядит пёстрой, а текст на баннерах в листинге не читается.',
+ fix:['Стандарт фото для листинга: изделие на человеке или предмет на едином светлом фоне, без текста.','Инфографику оставить в галерее карточки товара.']},
+{t:'Первый экран карточки — только галерея',sev:3,where:'Карточка товара',
+ shots:[['gallery-mini','iPhone 13 mini'],['gallery-p17','iPhone 17 Pro']],ph:1,
+ dv:{mini:'название на 779 px, кнопка на 1 102',p17:'на 814 и 1 137 px',d1366:'нет, всё на первом экране',d1920:'нет'},y:['mini','p17'],
+ p:'Шапка, крошки на три строки и большое фото. Название, цена и кнопка начинаются только на втором экране.',
+ fix:['Галерея 4:3, листается пальцем, точки-индикаторы.','Сразу под ней название, цена, размер и «В корзину» в пределах первого экрана.']},
+{t:'Текст 9 px в шапке',sev:1,where:'Все страницы',
+ shots:[['cap-mini','iPhone 13 mini: «Производитель изделий с микросферами»']],ph:1,
+ dv:{mini:'9 px',p17:'9 px',d1366:'8,9 px',d1920:'8,9 px'},y:['mini','p17','d1366','d1920'],
+ p:'Подпись под логотипом меньше минимально читаемого размера (12 px).',
+ fix:['Убрать на мобильном или сделать 12 px.']},
+{t:'Не грузятся обложки видеоотзывов',sev:2,where:'Карточка товара · отзывы · 60+ товаров',
+ shots:[['video-1366','1366: вместо обложки текст из alt']],dk:1,
+ dv:{mini:'проверить',p17:'проверить',d1366:'проверить',d1920:'проверить'},y:[],
+ p:'Обложки подгружаются со стороннего сервиса vumbnail.com. В среде аудита он был недоступен, поэтому видно битую картинку и подпись.',
+ fix:['Проверить с телефона.','Хранить обложки на своём сервере и показывать запасную обложку, если картинки нет.'],
+ note:'Нужна проверка: проблема может быть только в среде аудита.'}
+];
+const NS=[
+['Нет кнопки покупки или звонка при прокрутке','Все','После «Добавить в корзину» на мобильном 9 000+ px до подвала без кнопок.','Липкий бар внизу: цена, «В корзину», иконка звонка.'],
+['Каталог бесконечный','13 mini: 71 экран · 17 Pro: 68 · 1366: 14 · 1920: 11','62 товара одной лентой, без «Показать ещё», без сортировки и без пагинации.','12 товаров и «Показать ещё», сортировка «Популярные · Дешевле · Дороже».'],
+['Дубли одного изделия','Все','17 карточек называются «Медицинское изделие: подушка для реабилитации и лечения…». Пары «бытовая / медицинская» у подушек 32×32, 40×50, 50×70, маски, повязки S1, сидушки.','Одна карточка изделия, переключатель «Бытовое · Медицинское изделие». Нужно решение Михаила.'],
+['8 подушек есть на сайте, но не в каталоге','Все','Двенадцатимодульные 40×50, многомодульные 75×23 и Ø21, одномодульные 17×22, 40×60, Ø40, Ø50 открываются по ссылке и есть в sitemap.','Уточнить: скрыты намеренно или потерялись при переезде.'],
+['Детских товаров нет','Все','В каталоге и sitemap не нашли ни одного детского товара, хотя на созвоне их упоминали.','Сверить ассортимент со старым сайтом.'],
+['«Купить» в каталоге не покупает','Все','Кнопка ведёт на карточку товара. Человек ждёт добавления в корзину.','Переименовать в «Подробнее» или добавлять в корзину сразу, если нет размеров.'],
+['Счётчик не совпадает с выдачей','Все','«Показано товаров: 62», в разметке 65 ссылок на товары.','Проверить логику подсчёта.'],
+['Разделы повторяются','Все','Два заголовка «Заказ, доставка и гарантия», «Частые вопросы о товаре» и отдельно «Частые вопросы».','Оставить по одному блоку.'],
+['Страница товара очень длинная','13 mini и 17 Pro: 17–19 экранов','Из них около 7 500 px — отзывы.','Показывать 3 отзыва и кнопку «Все отзывы».'],
+['Адрес не совпадает с названием','Все','/kapsula-180h200-sm-artraid/ называется «Капсула 180*240 см».','Исправить название или адрес с 301-редиректом.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=B.length+NS.length;const c3=B.filter(b=>b.sev===3).length;
+document.getElementById('kpis').innerHTML=[[total,'проблем всего'],[c3,'мешают покупке'],[B.length,'со скриншотами'],['4','размера экрана']].map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('toc').innerHTML=B.map((b,i)=>`<li><a href="#bug-${i+1}"><i>${i+1}</i><span class="dot s${b.sev}"></span><span>${esc(b.t)}</span></a></li>`).join('')+`<li><a href="#noshot"><i>${B.length+1}+</i><span class="dot s2"></span><span>Проблемы без скриншотов · ${NS.length}</span></a></li>`;
+const shot=(b,[f,c])=>{const isD=f.includes('1366')||f.includes('1920');const cls=isD?'dk':'ph'+(b.tall?' tall':'');return `<figure class="${cls}" style="margin:0"><a href="img/${f}.jpg" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></a><figcaption class="cap">${esc(c)}</figcaption></figure>`};
+document.getElementById('slides').innerHTML=B.map((b,i)=>{const desk=b.dk||b.shots.some(s=>/1366|1920/.test(s[0]));
+ return `<section class="band slide" id="bug-${i+1}"><div class="wrap grid${desk?' desk':''}">
+ <div class="shots">${b.shots.map(s=>shot(b,s)).join('')}</div>
+ <div><div class="no"><b>${i+1} / ${B.length}</b><span class="sev"><span class="dot s${b.sev}"></span>${SEV[b.sev]}</span></div>
+ <h2>${esc(b.t)}</h2><div class="where">${esc(b.where)}</div>
+ <div class="dv">${D.map(d=>`<div class="${b.y.includes(d)?'y':'n'}"><b>${DN[d]}</b>${esc(b.dv[d])}</div>`).join('')}</div>
+ <div class="blk"><h3>Проблема</h3><p>${esc(b.p)}</p></div>
+ <div class="blk fix"><h3>Как исправить</h3><ul>${b.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+ ${b.note?`<p class="note">${esc(b.note)}</p>`:''}</div></div></section>`}).join('');
+document.getElementById('nsrows').innerHTML=NS.map((r,i)=>`<tr><td data-l="№">${B.length+i+1}</td><td data-l="Проблема"><b>${esc(r[0])}</b><br>${esc(r[2])}</td><td data-l="Экраны">${esc(r[1])}</td><td data-l="Как исправить">${esc(r[3])}</td></tr>`).join('');
+const secs=[...document.querySelectorAll('.slide')];const pos=document.getElementById('pos');
+const cur=()=>{let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)k=i});return k};
+const go=d=>{const k=Math.max(0,Math.min(secs.length-1,cur()+d));secs[k].scrollIntoView({behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+const upd=()=>{const k=cur();pos.textContent=k<0?'Содержание':k<B.length?`Баг ${k+1} из ${B.length}`:'Без скриншотов'};
+addEventListener('scroll',upd,{passive:true});upd();
+}
+</script>
