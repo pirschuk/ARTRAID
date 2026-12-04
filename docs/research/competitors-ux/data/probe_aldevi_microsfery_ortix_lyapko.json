@@ -1,0 +1,572 @@
+{
+ "aldevi": {
+  "name": "ALDEVI",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://aldevi.ru/catalog/izdeliya_s_mikrosferami/",
+    "title": "Изделия из микросфер в интернет-магазине ALDEVI",
+    "pageH": 8641,
+    "vh": 629,
+    "h1": "Изделия с микросферами",
+    "h1Top": 125,
+    "firstPrice": 656,
+    "buyTop": 1172,
+    "buyTxt": "В корзину",
+    "telCount": 2,
+    "telTop": 559,
+    "fixed": [],
+    "smallTextPct": 53,
+    "smallTapPct": 40,
+    "taps": 47,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 17
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 76,
+     "w": 375,
+     "tel": false,
+     "txt": "Выбрать язык​"
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://aldevi.ru/catalog/izdeliya_s_mikrosferami/",
+    "title": "Изделия из микросфер в интернет-магазине ALDEVI",
+    "pageH": 6902,
+    "vh": 768,
+    "h1": "Изделия с микросферами",
+    "h1Top": 285,
+    "firstPrice": 60,
+    "buyTop": 680,
+    "buyTxt": "Заказать звонок",
+    "telCount": 4,
+    "telTop": -951,
+    "fixed": [],
+    "smallTextPct": 35,
+    "smallTapPct": 78,
+    "taps": 129,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 17
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 87,
+     "w": 1366,
+     "tel": true,
+     "txt": "8 (800) 222-00-71 Бесплатная доставка по России от 1000 рублей 8 (800)"
+    }
+   ]
+  }
+ },
+ "microsfery": {
+  "name": "Microsfery.ru (Светлодар)",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://microsfery.ru/svetlodar",
+    "title": "Изделия Светлодар с микросферами | Микросферы.ру",
+    "pageH": 31800,
+    "vh": 629,
+    "h1": "ИЗДЕЛИЯ СВЕТЛОДАР С МИКРОСФЕРАМИ",
+    "h1Top": 289,
+    "firstPrice": null,
+    "buyTop": 1475,
+    "buyTxt": "Заказать",
+    "telCount": 2,
+    "telTop": 37,
+    "fixed": [
+     {
+      "tag": "NAV",
+      "cls": "ms-shop-bottom",
+      "top": 566,
+      "h": 63,
+      "w": 375,
+      "tel": false,
+      "txt": "Главная Каталог Корзина Избранное Войти"
+     },
+     {
+      "tag": "DIV",
+      "cls": "t657 t657_rectangle",
+      "top": 428,
+      "h": 138,
+      "w": 375,
+      "tel": false,
+      "txt": "Мы используем cookies, чтобы пользоваться сайтом было удобно"
+     }
+    ],
+    "smallTextPct": 40,
+    "smallTapPct": 24,
+    "taps": 25,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": [
+    {
+     "top": 566,
+     "h": 63,
+     "w": 375,
+     "tel": false,
+     "txt": "Главная Каталог Корзина Избранное Войти"
+    },
+    {
+     "top": 428,
+     "h": 138,
+     "w": 375,
+     "tel": false,
+     "txt": "Мы используем cookies, чтобы пользоваться сайтом было удобно. ХОРОШО"
+    }
+   ]
+  },
+  "m_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://microsfery.ru/svetlodar/tproduct/721797201732-poyas-shirokii-s-mikrosferami-nasipnoi-s",
+    "title": "Широкий пояс с микросферами: Комфорт и Здоровье Спины и Суставов",
+    "pageH": 6083,
+    "vh": 629,
+    "h1": "Пояс широкий с микросферами Насыпной Светлодар",
+    "h1Top": 741,
+    "firstPrice": null,
+    "buyTop": 1125,
+    "buyTxt": "Заказать",
+    "telCount": 2,
+    "telTop": 37,
+    "fixed": [
+     {
+      "tag": "NAV",
+      "cls": "ms-shop-bottom",
+      "top": 566,
+      "h": 63,
+      "w": 375,
+      "tel": false,
+      "txt": "Главная Каталог Корзина Избранное Войти"
+     }
+    ],
+    "smallTextPct": 17,
+    "smallTapPct": 35,
+    "taps": 23,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": [
+    {
+     "top": 566,
+     "h": 63,
+     "w": 375,
+     "tel": false,
+     "txt": "Главная Каталог Корзина Избранное Войти"
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://microsfery.ru/svetlodar",
+    "title": "Изделия Светлодар с микросферами | Микросферы.ру",
+    "pageH": 7823,
+    "vh": 768,
+    "h1": "ИЗДЕЛИЯ СВЕТЛОДАР С МИКРОСФЕРАМИ",
+    "h1Top": 338,
+    "firstPrice": null,
+    "buyTop": 1284,
+    "buyTxt": "Заказать",
+    "telCount": 1,
+    "telTop": 7654,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "t396__artboard rendered",
+      "top": -343,
+      "h": 345,
+      "w": 1366,
+      "tel": false,
+      "txt": "Для тела Для рук Для ног Для головы Матрасы Коврики Одеяла Д"
+     },
+     {
+      "tag": "DIV",
+      "cls": "ms-shop-bar",
+      "top": 0,
+      "h": 73,
+      "w": 1366,
+      "tel": true,
+      "txt": "Микросферы .ру Каталог Покупателям Контакты Найти Мои заказы"
+     }
+    ],
+    "smallTextPct": 36,
+    "smallTapPct": 48,
+    "taps": 84,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 73,
+     "w": 1366,
+     "tel": true,
+     "txt": "Микросферы .ру Каталог Покупателям Контакты Найти Мои заказы Избранное"
+    }
+   ]
+  },
+  "d_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://microsfery.ru/svetlodar/tproduct/721797201732-poyas-shirokii-s-mikrosferami-nasipnoi-s",
+    "title": "Широкий пояс с микросферами: Комфорт и Здоровье Спины и Суставов",
+    "pageH": 4042,
+    "vh": 768,
+    "h1": "Пояс широкий с микросферами Насыпной Светлодар",
+    "h1Top": 226,
+    "firstPrice": null,
+    "buyTop": 612,
+    "buyTxt": "Заказать",
+    "telCount": 1,
+    "telTop": 3755,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "t396__artboard rendered",
+      "top": -343,
+      "h": 345,
+      "w": 1366,
+      "tel": false,
+      "txt": "Для тела Для рук Для ног Для головы Матрасы Коврики Одеяла Д"
+     },
+     {
+      "tag": "DIV",
+      "cls": "ms-shop-bar",
+      "top": 0,
+      "h": 73,
+      "w": 1366,
+      "tel": true,
+      "txt": "Микросферы .ру Каталог Покупателям Контакты Найти Мои заказы"
+     }
+    ],
+    "smallTextPct": 13,
+    "smallTapPct": 66,
+    "taps": 38,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 73,
+     "w": 1366,
+     "tel": true,
+     "txt": "Микросферы .ру Каталог Покупателям Контакты Найти Мои заказы Избранное"
+    }
+   ]
+  }
+ },
+ "ortix": {
+  "name": "Ортикс",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://www.ortix.ru/catalog/sogrevayushhie-bandazhi/",
+    "title": "Согревающие бандажи купить в Екатеринбурге по доступной цене в интернет-магазине Ортикс",
+    "pageH": 7155,
+    "vh": 629,
+    "h1": "Согревающие бандажи",
+    "h1Top": 263,
+    "firstPrice": null,
+    "buyTop": 950,
+    "buyTxt": "Купить",
+    "telCount": 4,
+    "telTop": 114,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "ortix-panel",
+      "top": 576,
+      "h": 53,
+      "w": 375,
+      "tel": false,
+      "txt": "Каталог Адреса салонов Позвонить Чат"
+     },
+     {
+      "tag": "DIV",
+      "cls": "lh_animated fadeInUp",
+      "top": 466,
+      "h": 164,
+      "w": 375,
+      "tel": false,
+      "txt": "Используем куки и рекомендательные технологии. Оставаясь с н"
+     }
+    ],
+    "smallTextPct": 15,
+    "smallTapPct": 69,
+    "taps": 35,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 13
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 40,
+     "w": 375,
+     "tel": false,
+     "txt": "0"
+    },
+    {
+     "top": 40,
+     "h": 55,
+     "w": 359,
+     "tel": false,
+     "txt": "По популярности"
+    },
+    {
+     "top": 576,
+     "h": 53,
+     "w": 375,
+     "tel": false,
+     "txt": "Каталог Адреса салонов Позвонить Чат"
+    },
+    {
+     "top": 466,
+     "h": 164,
+     "w": 375,
+     "tel": false,
+     "txt": "Используем куки и рекомендательные технологии. Оставаясь с нами, вы со"
+    }
+   ]
+  },
+  "m_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://www.ortix.ru/product/bandazh-protivoradikulitnyj-ekoten-iz-sobachej-shersti-artprr-02/",
+    "title": "Бандаж противорадикулитный Экотен согревающий ПРР-02 купить в интернет-магазине Ortix",
+    "pageH": 4743,
+    "vh": 629,
+    "h1": "Бандаж противорадикулитный Экотен согревающий ПРР-02",
+    "h1Top": 263,
+    "firstPrice": null,
+    "buyTop": 947,
+    "buyTxt": "В корзину",
+    "telCount": 4,
+    "telTop": 114,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "ortix-panel",
+      "top": 576,
+      "h": 53,
+      "w": 375,
+      "tel": false,
+      "txt": "Каталог Адреса салонов Позвонить Чат"
+     },
+     {
+      "tag": "DIV",
+      "cls": "wikiflow-widget position-attached widget",
+      "top": 385,
+      "h": 188,
+      "w": 210,
+      "tel": false,
+      "txt": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "lh_animated fadeInUp",
+      "top": 466,
+      "h": 164,
+      "w": 375,
+      "tel": false,
+      "txt": "Используем куки и рекомендательные технологии. Оставаясь с н"
+     }
+    ],
+    "smallTextPct": 71,
+    "smallTapPct": 100,
+    "taps": 31,
+    "oneClick": true,
+    "callback": false,
+    "fsBody": 13
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 40,
+     "w": 375,
+     "tel": false,
+     "txt": "0"
+    },
+    {
+     "top": 576,
+     "h": 53,
+     "w": 375,
+     "tel": false,
+     "txt": "Каталог Адреса салонов Позвонить Чат"
+    },
+    {
+     "top": 466,
+     "h": 164,
+     "w": 375,
+     "tel": false,
+     "txt": "Используем куки и рекомендательные технологии. Оставаясь с нами, вы со"
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://www.ortix.ru/catalog/sogrevayushhie-bandazhi/",
+    "title": "Согревающие бандажи купить в Екатеринбурге по доступной цене в интернет-магазине Ортикс",
+    "pageH": 5452,
+    "vh": 768,
+    "h1": "Согревающие бандажи",
+    "h1Top": 268,
+    "firstPrice": null,
+    "buyTop": 906,
+    "buyTxt": "Купить",
+    "telCount": 4,
+    "telTop": 88,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "lh_animated fadeInUp",
+      "top": 712,
+      "h": 56,
+      "w": 1366,
+      "tel": false,
+      "txt": "Используем куки и рекомендательные технологии. Оставаясь с н"
+     }
+    ],
+    "smallTextPct": 3,
+    "smallTapPct": 81,
+    "taps": 80,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 13
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 64,
+     "w": 1366,
+     "tel": false,
+     "txt": "Каталог товаров Например, Плечевой бандаж 0"
+    },
+    {
+     "top": 712,
+     "h": 56,
+     "w": 1366,
+     "tel": false,
+     "txt": "Используем куки и рекомендательные технологии. Оставаясь с нами, вы со"
+    }
+   ]
+  },
+  "d_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://www.ortix.ru/product/bandazh-protivoradikulitnyj-ekoten-iz-sobachej-shersti-artprr-02/",
+    "title": "Бандаж противорадикулитный Экотен согревающий ПРР-02 купить в интернет-магазине Ortix",
+    "pageH": 3973,
+    "vh": 768,
+    "h1": "Бандаж противорадикулитный Экотен согревающий ПРР-02",
+    "h1Top": 268,
+    "firstPrice": 917,
+    "buyTop": 473,
+    "buyTxt": "В корзину",
+    "telCount": 4,
+    "telTop": 88,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "lh_animated fadeInUp",
+      "top": 712,
+      "h": 56,
+      "w": 1366,
+      "tel": false,
+      "txt": "Используем куки и рекомендательные технологии. Оставаясь с н"
+     }
+    ],
+    "smallTextPct": 6,
+    "smallTapPct": 95,
+    "taps": 41,
+    "oneClick": true,
+    "callback": false,
+    "fsBody": 13
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 64,
+     "w": 1366,
+     "tel": false,
+     "txt": "Каталог товаров Например, Плечевой бандаж 0"
+    },
+    {
+     "top": 712,
+     "h": 56,
+     "w": 1366,
+     "tel": false,
+     "txt": "Используем куки и рекомендательные технологии. Оставаясь с нами, вы со"
+    }
+   ]
+  }
+ },
+ "lyapko": {
+  "name": "Ляпко",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://lyapko.ru/catalog/",
+    "title": "403 Forbidden",
+    "pageH": 1643,
+    "vh": 1644,
+    "h1": "Forbidden",
+    "h1Top": 8,
+    "firstPrice": null,
+    "buyTop": null,
+    "buyTxt": null,
+    "telCount": 0,
+    "telTop": null,
+    "fixed": [],
+    "smallTextPct": 0,
+    "smallTapPct": null,
+    "taps": 0,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": []
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://lyapko.ru/catalog/",
+    "title": "403 Forbidden",
+    "pageH": 768,
+    "vh": 768,
+    "h1": "Forbidden",
+    "h1Top": 8,
+    "firstPrice": null,
+    "buyTop": null,
+    "buyTxt": null,
+    "telCount": 0,
+    "telTop": null,
+    "fixed": [],
+    "smallTextPct": 0,
+    "smallTapPct": null,
+    "taps": 0,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": []
+  }
+ }
+}

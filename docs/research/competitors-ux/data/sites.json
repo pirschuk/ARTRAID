@@ -1,0 +1,81 @@
+[
+ {
+  "id": "npotpz",
+  "name": "ARTRAID (текущий)",
+  "catalog": "https://npotpz.ru/catalog/",
+  "product": "https://npotpz.ru/product/artraid-universalnaja-9-variantov-primenenija/"
+ },
+ {
+  "id": "alsariya",
+  "name": "Альсария (магазин)",
+  "catalog": "https://alsariya.com/product-category/podyshki/",
+  "pick": "/product/"
+ },
+ {
+  "id": "alsaria",
+  "name": "Альсария (сравнение)",
+  "catalog": "https://alsaria.ru/"
+ },
+ {
+  "id": "asoniya",
+  "name": "Асония",
+  "catalog": "https://asoniya.ru/catalog/produktsiya-asoniya/",
+  "product": "https://asoniya.ru/catalog/new/podushka-50-na-70/"
+ },
+ {
+  "id": "aldevi",
+  "name": "ALDEVI",
+  "catalog": "https://aldevi.ru/catalog/izdeliya_s_mikrosferami/",
+  "pick": "/catalog/izdeliya_s_mikrosferami/[^/]+/",
+  "product": "https://aldevi.ru/catalog/detail/maska-dlya-sna-s-mikrosferami-aldevi/"
+ },
+ {
+  "id": "microsfery",
+  "name": "Microsfery.ru (Светлодар)",
+  "catalog": "https://microsfery.ru/svetlodar",
+  "pick": "/svetlodar/|/product|/tovar"
+ },
+ {
+  "id": "ortix",
+  "name": "Ортикс",
+  "catalog": "https://www.ortix.ru/catalog/sogrevayushhie-bandazhi/",
+  "product": "https://www.ortix.ru/product/bandazh-protivoradikulitnyj-ekoten-iz-sobachej-shersti-artprr-02/"
+ },
+ {
+  "id": "lyapko",
+  "name": "Ляпко",
+  "catalog": "https://lyapko.ru/catalog/",
+  "pick": "/catalog/[^/]+/[^/]+"
+ },
+ {
+  "id": "apteka",
+  "name": "Apteka.ru",
+  "catalog": "https://apteka.ru/search/?q=%D0%B0%D0%BB%D0%BC%D0%B0%D0%B3",
+  "pick": "/product/",
+  "product": "https://apteka.ru/product/almag-plyus-apparat-magnitoterapevticheskij-68d27391f8e717c79e7c70b9/"
+ },
+ {
+  "id": "elamed",
+  "name": "Еламед (Алмаг)",
+  "catalog": "https://shop.elamed.com/catalog/",
+  "pick": "/catalog/[^/]+/[^/]+"
+ },
+ {
+  "id": "askona",
+  "name": "Askona (подушки)",
+  "catalog": "https://www.askona.ru/podushki/",
+  "pick": "/podushki/[^/?]+\\.htm|/podushki/[^/?]+/$"
+ },
+ {
+  "id": "ormatek",
+  "name": "Орматек (подушки)",
+  "catalog": "https://ormatek.com/catalog/podushki/",
+  "pick": "/catalog/podushki/[^/]+/?$"
+ },
+ {
+  "id": "dobrota",
+  "name": "Доброта",
+  "catalog": "https://dobrota.ru/catalog/",
+  "pick": "/catalog/[^/]+/[^/]+"
+ }
+]

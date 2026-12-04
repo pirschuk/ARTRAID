@@ -1,0 +1,206 @@
+<title>Путь к покупке у конкурентов</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: разбор для команды и заказчика
+   IDEA пошаговый маршрут покупателя 55+: каталог → карточка → решение → заказ/звонок
+   PICTURE матрица оценок «сайт × шаг пути» точками
+   COLOUR белый фон, чернила #23262f, синий бренда #486CF0, зелёный «хорошо», красный «плохо»
+   TYPE Inter Tight
+   LAYOUT заголовок-вывод, справа три цифры; ниже матрица во всю ширину; затем шаги, сайты, Mobbin */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#23262f,#e9ebf2);--mut:light-dark(#5d6270,#a3a8b6);--line:light-dark(#e3e6ef,#2c303b);--panel:light-dark(#f5f7fc,#1b1e26);--brand:light-dark(#486CF0,#7d96ff);--good:light-dark(#1f8a4c,#4cc283);--mid:light-dark(#d59b00,#f0bd3a);--bad:light-dark(#d64545,#ff7a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--brand)}
+.lead{font-size:18px;color:var(--ink)}
+.mut{color:var(--mut)}
+.top{display:grid;gap:28px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{border-top:3px solid var(--brand);padding-top:8px}
+.kpi b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.02em}
+.kpi span{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table.m{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+.m th,.m td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.m th:first-child,.m td:first-child{text-align:left;white-space:nowrap}
+.m thead th{font-weight:600;color:var(--mut);vertical-align:bottom;line-height:1.25}
+.m tr.us td{background:color-mix(in srgb,var(--brand) 8%,transparent);font-weight:600}
+.d{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+.d2{background:var(--good)}.d1{background:var(--mid)}.d0{background:var(--bad)}.dn{border:2px dashed var(--line)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.step{padding:16px 16px 18px 0;border-right:1px solid var(--line);margin-right:16px}
+.step:last-child{border-right:0}
+.step .n{font-size:40px;font-weight:700;color:var(--brand);line-height:1}
+.step h3{margin-top:6px}
+.step ul{padding-left:18px;margin:6px 0 0;font-size:15px}
+.step li{margin-bottom:4px}
+.site{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
+.site-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.site-h .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--mut)}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+.shots img{display:block;height:360px;width:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.shots figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.gb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}
+.gb h4{margin:0 0 6px;font-size:15px;display:flex;gap:6px;align-items:center}
+.gb ul{margin:0;padding-left:18px;font-size:15px}
+.gb li{margin-bottom:5px}
+.g h4{color:var(--good)}.b h4{color:var(--bad)}.t h4{color:var(--brand)}
+.mb{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.mb figure{margin:0}
+.mb img{width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px;display:block}
+.mb figcaption{font-size:14px;margin-top:6px}
+.req{columns:2 340px;column-gap:32px;padding-left:20px}
+.req li{break-inside:avoid;margin-bottom:8px}
+.panel{background:var(--panel);border-radius:14px;padding:18px 20px}
+.cta{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px;margin-top:6px}
+@media(max-width:900px){.top{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line);margin-right:0}.gb{grid-template-columns:1fr}.shots img{height:300px}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:26px}}
+</style>
+
+<section class="band"><div class="in top">
+ <div>
+  <h1>Ни один конкурент не держит звонок рядом с покупкой на всём пути</h1>
+  <p class="lead">Разобрали каталог и карточку товара у 8 сайтов на iPhone 13 mini и десктопе 1366 px, с поправкой на покупателей 55+. Сильные решения есть по частям: липкая панель «Позвонить / Заказать» у alsaria.ru, нижний таб-бар со звонком у Ортикса, рейтинг и сводка отзывов у ALDEVI и Apteka.ru. Собранные вместе, они и есть план для ARTRAID.</p>
+  <p class="mut">Снято 04.12.2026. Яндекс Маркет взят из прошлого скриншота: сейчас он закрыт капчей. Орматек, Askona и Еламед не открылись из среды.</p>
+ </div>
+ <div class="kpis">
+  <div class="kpi"><b>1 из 8</b><span>показывает товары на первом экране каталога</span></div>
+  <div class="kpi"><b>2 из 8</b><span>держат кнопку звонка при прокрутке</span></div>
+  <div class="kpi"><b>0 из 8</b><span>ставят «оплата при получении» рядом с кнопкой</span></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Как сайты проходят путь к покупке на телефоне</h2>
+ <p class="mut">Оценка по первым двум экранам iPhone 13 mini и замерам в браузере: размер текста, кнопок, позиция цены и кнопки покупки.</p>
+ <div class="scroll"><table class="m" id="matrix"></table></div>
+ <div class="legend"><span><i class="d d2"></i> хорошо</span><span><i class="d d1"></i> частично</span><span><i class="d d0"></i> плохо</span><span><i class="d dn"></i> нет такого шага</span></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+ <h2>Где путь рвётся и что работает у лучших</h2>
+ <p>Пять шагов от входа в каталог до заказа. Под каждым — что мешает 55+ и чей приём стоит взять.</p>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Разбор по сайтам</h2>
+ <p class="mut">Слева мобильные экраны, справа десктоп. Листайте скриншоты вбок.</p>
+ <div id="sites"></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+ <h2>Референсы с Mobbin</h2>
+ <p>Не из нашей ниши, но решают те же задачи: звонок без поиска, понятный выбор, доверие у кнопки.</p>
+ <div class="mb" id="mobbin"></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Требования к новому каталогу и карточке</h2>
+ <ol class="req">
+  <li><b>Товары на первом экране каталога.</b> Заголовок в одну строку, SEO-текст вниз, схема тела компактная или сворачивается.</li>
+  <li><b>Звонок всегда в один тап.</b> Липкая шапка с номером или нижняя панель «Позвонить / Перезвоните мне», как у alsaria.ru и Ортикса.</li>
+  <li><b>Заявка на звонок — короткая.</b> Одно поле телефона, выбор времени, отдельная галочка согласия. Звонок менеджера после заявки — основной путь продаж.</li>
+  <li><b>Карточка в каталоге:</b> фото, короткое название, цена, рейтинг с числом отзывов, кнопка. Без комплектации в названии.</li>
+  <li><b>Цена и кнопка на первом экране карточки,</b> название над фото или сразу под ним.</li>
+  <li><b>Липкая панель покупки</b> появляется, когда основная кнопка ушла с экрана: цена, «В корзину», ☎.</li>
+  <li><b>Строка доверия у кнопки:</b> оплата при получении, возврат в течение года, гарантия, доставка. Сейчас этого нет ни у кого.</li>
+  <li><b>Текст от 16–17 px, кнопки от 48 px.</b> У конкурентов 15–70% текста мельче 14 px, а 40–100% кнопок меньше 44 px.</li>
+  <li><b>Не больше одного плавающего элемента.</b> Cookie в одну строку, чат только по нажатию. У ALDEVI на экране одновременно четыре плавающие кнопки.</li>
+  <li><b>Одна карточка на изделие.</b> Бытовая и медицинская версии — переключатель внутри, с разными текстами и документами.</li>
+ </ol>
+ <div class="panel" style="margin-top:18px"><h3>6 вариантов нового дизайна</h3><p>Кликабельные прототипы каталога и карточки на Bootstrap 5, мобильный и десктоп. Каждый решает эти проблемы по-своему: от «звонок рядом» до подбора вопросами.</p><a class="cta" href="https://claude.ai/artifact/FxRFRVvUoiTXujSBQp4NPc" target="_blank" rel="noopener" id="protoLink">Открыть прототипы</a></div>
+</div></section>
+
+<script>
+{
+const R = [
+ ['ARTRAID сейчас', 'npotpz', [0, 1, 1, 0, 0, 1, 1, 0], true],
+ ['Альсария, магазин', 'alsariya', [0, 1, 1, 0, 0, 0, 0, 0]],
+ ['alsaria.ru, сравнение', 'alsaria', [-1, -1, -1, -1, 2, 1, 2, 2]],
+ ['Асония', 'asoniya', [2, 0, 1, 0, 0, 0, 1, 2]],
+ ['ALDEVI', 'aldevi', [1, 1, 1, 0, 1, 1, 0, 0]],
+ ['Микросферы.ру (Светлодар)', 'microsfery', [0, 1, 1, 0, 0, 0, 1, 0]],
+ ['Ортикс', 'ortix', [0, 2, 2, 1, 2, 1, 0, 1]],
+ ['Apteka.ru', 'apteka', [1, 2, 2, 2, 0, 1, 1, 0]],
+ ['Яндекс Маркет', 'ymarket', [2, 2, 2, 2, 0, 1, 1, 1]]
+];
+const H = ['Товары на 1-м экране каталога', 'Понятный фильтр или подбор', 'Карточка в каталоге: цена, рейтинг, кнопка', 'Цена и кнопка на 1-м экране товара', 'Звонок под рукой при прокрутке', 'Доверие рядом с кнопкой', 'Читаемость для 55+', 'Всплывашки не мешают'];
+document.getElementById('matrix').innerHTML = `<thead><tr><th>Сайт</th>${H.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr class="${r[3] ? 'us' : ''}"><td>${r[0]}</td>${r[2].map(v => `<td><i class="d ${v < 0 ? 'dn' : 'd' + v}" aria-label="${['плохо', 'частично', 'хорошо'][v] || 'нет шага'}"></i></td>`).join('')}</tr>`).join('')}</tbody>`;
+
+const S = [
+ ['Вход в каталог', ['У ARTRAID первый товар на 1 077 px: над ним заголовок в 3 строки, SEO-абзац, 3 выпадающих списка и схема тела.', 'Ортикс и Альсария тоже отдают первый экран шапке и баннеру.', 'Берём: Асония и Маркет — товар сразу под заголовком.']],
+ ['Выбор', ['Три системы фильтров у ARTRAID, у Асонии фильтров нет вовсе.', 'Хорошо: чипы и «Фильтры» в шторке у Маркета и Apteka.ru, сортировка «По популярности» у Ортикса.', 'Для 55+ — подбор по зоне тела или 3 вопроса вместо 20 галочек.']],
+ ['Карточка в каталоге', ['ARTRAID: карточка выше экрана, кнопка «Купить» ведёт на страницу товара.', 'ALDEVI: «Подробнее» вместо покупки, но видно «4 варианта».', 'Берём: рейтинг с числом отзывов и цена «от» — Маркет, Apteka.ru.']],
+ ['Страница товара', ['Название уходит под галерею у ARTRAID (855 px), Асонии (609 px) и Светлодара (741 px).', 'У Альсарии цена — диапазон до выбора параметров.', 'Берём: Apteka.ru — название, рейтинг и цена до фото; Ортикс — «Купить в 1 клик» и «Как получить?».']],
+ ['Решение и заказ', ['Звонок в одном тапе только у alsaria.ru (липкая панель) и Ортикса (таб-бар).', 'Никто не пишет «оплата при получении» у кнопки, хотя для 55+ это решающий довод.', 'Берём: короткая заявка на звонок с выбором времени — Waymo, Viator на Mobbin.']]
+];
+document.getElementById('steps').innerHTML = S.map((s, i) => `<div class="step"><div class="n">${i + 1}</div><h3>${s[0]}</h3><ul>${s[1].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const SH = { m_cat_1: 'Каталог, 1-й экран', m_cat_2: 'Каталог, прокрутка', m_prod_1: 'Товар, 1-й экран', m_prod_2: 'Товар, прокрутка', d_cat_1: 'Десктоп: каталог', d_prod_1: 'Десктоп: товар' };
+const SITES = [
+ ['npotpz', 'ARTRAID сейчас', 'npotpz.ru', ['Крупный номер 8 800 и мессенджеры в шапке', 'Фильтр по частям тела на десктопе — понятная идея', 'На карточке есть «Купить в 1 клик», гарантия и срок службы'],
+  ['Cookie-баннер занимает 39% экрана, кнопка одна — «Хорошо»', 'Каталог длиной 44 660 px, первый товар только на 2-м экране', 'Название товара = перечень комплекта; цена и кнопка на 1 150 px', 'Плашка «Посмотреть 334 отзыва» липкая, а кнопка покупки нет', '86% кнопок на карточке меньше 44 px'],
+  ['Номер в шапке — оставить, но шапку закрепить', 'Схему тела сжать и поставить рядом с выдачей']],
+ ['alsariya', 'Альсария — магазин', 'alsariya.com', ['Номер 8-800 в верхней полосе на десктопе', 'Список категорий текстом — понятно, куда идти'],
+  ['Аватар «Умный онлайн-помощник» висит на каждом экране и закрывает товар', 'Цена диапазоном «9 380–27 300 ₽» до выбора параметров', 'Описание красными заглавными; 47% текста мельче 14 px', 'Покупка через отдельную страницу «Как купить»'],
+  ['Ничего не берём, кроме идеи показывать номер постоянно']],
+ ['alsaria', 'Альсария — сайт-сравнение', 'alsaria.ru', ['Липкая нижняя панель «Позвонить / Заказать» на телефоне', 'Cookie — одна строка с «Да / Нет»', 'Крупный текст: мельче 14 px только 8%', 'Таблица «наша цена / Artraid / разница» — понятно с первого взгляда'],
+  ['Нет каталога и карточек — только заявка', 'Весь сайт построен на атаке на ARTRAID'],
+  ['Нижняя панель звонка', 'Формат cookie', 'Ответить своей страницей «Почему дороже»']],
+ ['asoniya', 'Асония', 'asoniya.ru', ['Товар и цена сразу под заголовком каталога', 'Кнопка «В корзину» прямо в карточке каталога', 'Минимум отвлекающих элементов'],
+  ['Номер телефона не виден на мобильном', 'Название товара под галереей, на 609 px', 'Бежевая кнопка с низким контрастом', 'Нет отзывов, доставки, возврата', 'Длинные тексты про «импульсы мозга»'],
+  ['Чистый первый экран каталога']],
+ ['aldevi', 'ALDEVI', 'aldevi.ru', ['Рейтинг 5,0 и «100% рекомендуют» на карточке', 'Число вариантов в карточке каталога', 'Кнопка-капсула «Позвоните нам!»'],
+  ['Четыре плавающих элемента одновременно: чат, звонок, «−20%», почта', 'В каталоге «Подробнее» вместо покупки', 'Цена спрятана во вкладке «Цена и заказ»', '53% текста мельче 14 px, выбор языка в шапке'],
+  ['Сводку рейтинга', '«N вариантов» в карточке']],
+ ['microsfery', 'Микросферы.ру (Светлодар)', 'microsfery.ru', ['Нижний таб-бар как в приложении', 'Модель 55+ на фото — покупатель узнаёт себя'],
+  ['Cookie-окно с «ХОРОШО» закрывает экран', 'Первый экран каталога — текстовый баннер', 'Название под фото, размер — список из 6 радиокнопок', 'Нет телефона в шапке на мобильном'],
+  ['Фото на людях своего возраста']],
+ ['ortix', 'Ортикс', 'ortix.ru', ['Нижний таб-бар: Каталог, Адреса салонов, Позвонить, Чат', 'Два телефона с часами работы и мессенджеры в шапке', 'Звёзды и число отзывов сразу под названием', '«Купить в 1 клик», «Как получить?», противопоказания с советом врача'],
+  ['Шапка с поиском занимает пол-экрана, товары ниже', '71% текста на карточке мельче 14 px', 'Почти все кнопки меньше 44 px', 'Cookie и чат одновременно'],
+  ['Таб-бар со звонком', 'Блок «Как получить?»', 'Подачу показаний и противопоказаний']],
+ ['apteka', 'Apteka.ru', 'apteka.ru', ['Название, рейтинг и 254 отзыва — до фото', 'Плитка: цена со скидкой, рейтинг, «Выбрать из 2»', 'Инструкция по разделам с «Развернуть»'],
+  ['Окно выбора города перекрывает первый визит на десктопе', 'Крупный cookie-баннер', 'Звонка нет — только корзина'],
+  ['Порядок «название → рейтинг → фото → цена»', 'Разделы инструкции гармошкой']],
+ ['ymarket', 'Яндекс Маркет', 'market.yandex.ru', ['Чипы фильтров над выдачей', 'Рейтинг, число оценок, «N купили», срок доставки в плитке'],
+  ['Сейчас закрыт капчей для сбора — снимок из прошлого сеанса', 'Покупатель сравнит ARTRAID с поясами за 650 ₽ в одной выдаче'],
+  ['Срок доставки в карточке каталога']]
+];
+const files = { npotpz: ['m_cat_1', 'm_cat_2', 'm_prod_1', 'm_prod_2', 'd_cat_1', 'd_prod_1'], alsariya: ['m_cat_1', 'm_cat_2', 'm_prod_1', 'm_prod_2', 'd_cat_1', 'd_prod_1'], alsaria: ['m_cat_1', 'm_cat_2', 'd_cat_1'], asoniya: ['m_cat_1', 'm_prod_1', 'm_prod_2', 'd_cat_1', 'd_prod_1'], aldevi: ['m_cat_1', 'm_cat_2', 'm_prod_1', 'm_prod_2', 'd_cat_1', 'd_prod_1'], microsfery: ['m_cat_1', 'm_prod_1', 'm_prod_2', 'd_cat_1', 'd_prod_1'], ortix: ['m_cat_1', 'm_cat_2', 'm_prod_1', 'm_prod_2', 'd_cat_1', 'd_prod_1'], apteka: ['m_cat_1', 'm_prod_1', 'm_prod_2', 'd_prod_1'], ymarket: ['m_cat_1'] };
+const li = a => a.map(x => `<li>${x}</li>`).join('');
+document.getElementById('sites').innerHTML = SITES.map(s => `<article class="site"><div class="site-h"><h3>${s[1]}</h3><span class="tag">${s[2]}</span></div>
+ <div class="shots" tabindex="0" aria-label="Скриншоты ${s[1]}">${files[s[0]].map(k => `<figure><img src="web/${s[0]}_${k}.jpg" alt="${s[1]}: ${SH[k]}" loading="lazy"><figcaption>${SH[k]}</figcaption></figure>`).join('')}</div>
+ <div class="gb"><div class="g"><h4>Хорошо</h4><ul>${li(s[3])}</ul></div><div class="b"><h4>Плохо для 55+</h4><ul>${li(s[4])}</ul></div><div class="t"><h4>Берём в ARTRAID</h4><ul>${li(s[5])}</ul></div></div></article>`).join('');
+
+const MB = [
+ ['viator_contact.jpg', 'Viator', 'https://mobbin.com/screens/a6ec4071-c2a1-43e3-9a10-7ebd0311c14b', 'Шторка «Чат / Позвонить» — два способа связи, крупно'],
+ ['waymo_callback.jpg', 'Waymo', 'https://mobbin.com/screens/eb94fdf4-b7f5-4c43-a7ca-6a83fad23a3e', 'Заявка на звонок одним вопросом «Позвонить вам?»'],
+ ['tripadvisor_call.jpg', 'Tripadvisor', 'https://mobbin.com/screens/6ee8edf3-98cc-4fba-80d2-a33a199d1e5d', 'Номер на кнопке — видно, куда звоним'],
+ ['shopee_pdp.jpg', 'Shopee', 'https://mobbin.com/screens/bae82030-f639-4b6d-8ff9-222f3b3432a3', 'Липкая панель «Чат · В корзину · Купить» и строки «15 дней возврат · оплата при получении»'],
+ ['walmart_pdp.jpg', 'Walmart', 'https://mobbin.com/screens/93fb31fe-459c-4411-9027-e3aba97e977b', 'Рейтинг и доставка/возврат до фото, две кнопки внизу'],
+ ['hers_pdp.jpg', 'Hers', 'https://mobbin.com/screens/3960d8df-eaee-4950-a94e-927fed4e8d2e', 'Описание гармошкой, «Купить» и «В корзину» закреплены'],
+ ['warby_list.jpg', 'Warby Parker', 'https://mobbin.com/screens/36c4feed-7472-46cd-a8ec-8e8c5ea9f449', 'Снимаемые чипы фильтров и счётчик результатов'],
+ ['ikea_list.jpg', 'IKEA', 'https://mobbin.com/screens/a4d6eab0-b890-4c80-bb92-c5fde0b86a84', 'В плитке: рейтинг с числом, наличие и доставка'],
+ ['shop_filter.jpg', 'Shop', 'https://mobbin.com/screens/393c5b83-3739-4628-9630-359bbbd4a821', 'Фильтр в шторке поверх выдачи, «Сбросить / Готово»'],
+ ['ulta_quiz.jpg', 'Ulta Beauty', 'https://mobbin.com/screens/3401ade4-c9d3-4670-a1c9-295c597df484', 'Подбор вопросами: крупные ответы, один вопрос на экран'],
+ ['tiimo_quiz.jpg', 'Tiimo', 'https://mobbin.com/screens/da18f710-765d-4312-8be3-23d9c0a25b92', 'Прогресс подбора и понятный «Далее»'],
+ ['walmart_reviews_web.jpg', 'Walmart, десктоп', 'https://mobbin.com/screens/0e0e3a57-9df1-4804-b6e2-4867dfda7867', 'Сводка оценок по звёздам и липкий блок покупки справа'],
+ ['amazon_pdp_web.jpg', 'Amazon, десктоп', 'https://mobbin.com/screens/8cf375c1-6ad4-401f-b4e3-abb45e4f7284', 'Размеры кнопками, доставка и возврат прямо под ценой'],
+ ['adidas_pdp_web.jpg', 'adidas, десктоп', 'https://mobbin.com/screens/a108ec8a-8ed2-47d5-b9ef-2b3ed4687b9e', 'Подсказка по размеру рядом с выбором']
+];
+document.getElementById('mobbin').innerHTML = MB.map(m => `<figure><a href="${m[2]}"><img src="web/mb_${m[0]}" alt="${m[1]}" loading="lazy"></a><figcaption><a href="${m[2]}"><b>${m[1]}</b></a> — ${m[3]}</figcaption></figure>`).join('');
+}
+</script>

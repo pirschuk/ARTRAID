@@ -1,0 +1,842 @@
+{
+ "npotpz": {
+  "name": "ARTRAID (текущий)",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://npotpz.ru/catalog/",
+    "title": "Каталог Изделий с Микросферами АртРейд ✓ Купить Микросферы ArtRaid",
+    "pageH": 44660,
+    "vh": 629,
+    "h1": "Каталог Продукции Артрейд",
+    "h1Top": 204,
+    "firstPrice": 11402,
+    "buyTop": 1734,
+    "buyTxt": "Купить",
+    "telCount": 4,
+    "telTop": 70,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "menu-mobile js-menu-mobile",
+      "top": 0,
+      "h": 629,
+      "w": 340,
+      "tel": true,
+      "txt": "МЕНЮ Главная Каталог Отзывы О компании Документы Статьи Конт"
+     },
+     {
+      "tag": "A",
+      "cls": "reviews-btn-float",
+      "top": 561,
+      "h": 68,
+      "w": 375,
+      "tel": false,
+      "txt": "Посмотреть 334 отзыва"
+     },
+     {
+      "tag": "DIV",
+      "cls": "float-notify-area",
+      "top": 382,
+      "h": 247,
+      "w": 375,
+      "tel": false,
+      "txt": "На нашем сайте используются cookie–файлы, в том числе сервис"
+     }
+    ],
+    "smallTextPct": 26,
+    "smallTapPct": 49,
+    "taps": 67,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 14
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 629,
+     "w": 340,
+     "tel": true,
+     "txt": "МЕНЮ Главная Каталог Отзывы О компании Документы Статьи Контакты Вопро"
+    },
+    {
+     "top": 561,
+     "h": 68,
+     "w": 375,
+     "tel": false,
+     "txt": "Посмотреть 334 отзыва"
+    },
+    {
+     "top": 382,
+     "h": 247,
+     "w": 375,
+     "tel": false,
+     "txt": "На нашем сайте используются cookie–файлы, в том числе сервисов веб–ана"
+    }
+   ]
+  },
+  "m_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://npotpz.ru/product/artraid-universalnaja-9-variantov-primenenija/",
+    "title": "Медицинское изделие: подушка для реабилитации и лечения",
+    "pageH": 12000,
+    "vh": 629,
+    "h1": "— Медицинское изделие: подушка для реабилитации и лечения (1 шт).\n— Чехол «Униве",
+    "h1Top": 855,
+    "firstPrice": 1165,
+    "buyTop": 1151,
+    "buyTxt": "Добавить в корзину",
+    "telCount": 5,
+    "telTop": 70,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "menu-mobile js-menu-mobile",
+      "top": 0,
+      "h": 629,
+      "w": 340,
+      "tel": true,
+      "txt": "МЕНЮ Главная Каталог Отзывы О компании Документы Статьи Конт"
+     },
+     {
+      "tag": "A",
+      "cls": "reviews-btn-float",
+      "top": 561,
+      "h": 68,
+      "w": 375,
+      "tel": false,
+      "txt": "Посмотреть 334 отзыва"
+     },
+     {
+      "tag": "DIV",
+      "cls": "float-notify-area",
+      "top": 382,
+      "h": 247,
+      "w": 375,
+      "tel": false,
+      "txt": "На нашем сайте используются cookie–файлы, в том числе сервис"
+     }
+    ],
+    "smallTextPct": 29,
+    "smallTapPct": 86,
+    "taps": 42,
+    "oneClick": true,
+    "callback": false,
+    "fsBody": 14
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 629,
+     "w": 340,
+     "tel": true,
+     "txt": "МЕНЮ Главная Каталог Отзывы О компании Документы Статьи Контакты Вопро"
+    },
+    {
+     "top": 561,
+     "h": 68,
+     "w": 375,
+     "tel": false,
+     "txt": "Посмотреть 334 отзыва"
+    },
+    {
+     "top": 382,
+     "h": 247,
+     "w": 375,
+     "tel": false,
+     "txt": "На нашем сайте используются cookie–файлы, в том числе сервисов веб–ана"
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://npotpz.ru/catalog/",
+    "title": "Каталог Изделий с Микросферами АртРейд ✓ Купить Микросферы ArtRaid",
+    "pageH": 11007,
+    "vh": 768,
+    "h1": "Каталог Продукции Артрейд",
+    "h1Top": 221,
+    "firstPrice": 3139,
+    "buyTop": 1486,
+    "buyTxt": "Купить",
+    "telCount": 3,
+    "telTop": 18,
+    "fixed": [
+     {
+      "tag": "A",
+      "cls": "reviews-btn-float",
+      "top": 680,
+      "h": 68,
+      "w": 1174,
+      "tel": false,
+      "txt": "Посмотреть 334 отзыва"
+     }
+    ],
+    "smallTextPct": 26,
+    "smallTapPct": 30,
+    "taps": 86,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 14
+   },
+   "afterScroll": [
+    {
+     "top": 680,
+     "h": 68,
+     "w": 1174,
+     "tel": false,
+     "txt": "Посмотреть 334 отзыва"
+    }
+   ]
+  },
+  "d_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://npotpz.ru/product/artraid-universalnaja-9-variantov-primenenija/",
+    "title": "Медицинское изделие: подушка для реабилитации и лечения",
+    "pageH": 8582,
+    "vh": 768,
+    "h1": "— Медицинское изделие: подушка для реабилитации и лечения (1 шт).\n— Чехол «Униве",
+    "h1Top": 301,
+    "firstPrice": 583,
+    "buyTop": 558,
+    "buyTxt": "Добавить в корзину",
+    "telCount": 4,
+    "telTop": 18,
+    "fixed": [
+     {
+      "tag": "A",
+      "cls": "reviews-btn-float",
+      "top": 680,
+      "h": 68,
+      "w": 1174,
+      "tel": false,
+      "txt": "Посмотреть 334 отзыва"
+     }
+    ],
+    "smallTextPct": 17,
+    "smallTapPct": 81,
+    "taps": 37,
+    "oneClick": true,
+    "callback": false,
+    "fsBody": 14
+   },
+   "afterScroll": [
+    {
+     "top": 680,
+     "h": 68,
+     "w": 1174,
+     "tel": false,
+     "txt": "Посмотреть 334 отзыва"
+    }
+   ]
+  }
+ },
+ "alsariya": {
+  "name": "Альсария (магазин)",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://alsariya.com/product-category/podyshki/",
+    "title": "Подушки – Альсария",
+    "pageH": 7292,
+    "vh": 629,
+    "h1": null,
+    "h1Top": null,
+    "firstPrice": 1740,
+    "buyTop": 6718,
+    "buyTxt": "КАК КУПИТЬ",
+    "telCount": 4,
+    "telTop": 35,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "l-header pos_fixed shadow_thin id_5932 b",
+      "top": 0,
+      "h": 93,
+      "w": 375,
+      "tel": true,
+      "txt": "0 Товар добавлен в корзину Корзина пуста. EN О КОМПАНИИ О ПР"
+     },
+     {
+      "tag": "UL",
+      "cls": "w-nav-list level_1 hover_underline",
+      "top": 0,
+      "h": 629,
+      "w": 314,
+      "tel": false,
+      "txt": "О КОМПАНИИ О ПРОДУКЦИИ ИНТЕРНЕТ-МАГАЗИН ЭТО ИНТЕРЕСНО КОНТАК"
+     },
+     {
+      "tag": "DIV",
+      "cls": "grecaptcha-badge",
+      "top": 555,
+      "h": 60,
+      "w": 256,
+      "tel": false,
+      "txt": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "citkb__widget-host",
+      "top": 0,
+      "h": 629,
+      "w": 375,
+      "tel": false,
+      "txt": ""
+     }
+    ],
+    "smallTextPct": 47,
+    "smallTapPct": 74,
+    "taps": 43,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 15
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 93,
+     "w": 375,
+     "tel": true,
+     "txt": "0 Товар добавлен в корзину Корзина пуста. EN О КОМПАНИИ О ПРОДУКЦИИ ИН"
+    },
+    {
+     "top": 0,
+     "h": 629,
+     "w": 314,
+     "tel": false,
+     "txt": "О КОМПАНИИ О ПРОДУКЦИИ ИНТЕРНЕТ-МАГАЗИН ЭТО ИНТЕРЕСНО КОНТАКТЫ"
+    },
+    {
+     "top": 555,
+     "h": 60,
+     "w": 256,
+     "tel": false,
+     "txt": ""
+    },
+    {
+     "top": 0,
+     "h": 629,
+     "w": 375,
+     "tel": false,
+     "txt": ""
+    }
+   ]
+  },
+  "m_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://alsariya.com/product/pillow_mask_presents/",
+    "title": "Подушка + маска для сна (подарочные комплекты) – Альсария",
+    "pageH": 5084,
+    "vh": 629,
+    "h1": null,
+    "h1Top": null,
+    "firstPrice": 1284,
+    "buyTop": 1902,
+    "buyTxt": "В корзину",
+    "telCount": 4,
+    "telTop": 35,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "l-header pos_fixed shadow_thin id_5932 b",
+      "top": 0,
+      "h": 93,
+      "w": 375,
+      "tel": true,
+      "txt": "0 Товар добавлен в корзину Корзина пуста. EN О КОМПАНИИ О ПР"
+     },
+     {
+      "tag": "UL",
+      "cls": "w-nav-list level_1 hover_underline",
+      "top": 0,
+      "h": 629,
+      "w": 314,
+      "tel": false,
+      "txt": "О КОМПАНИИ О ПРОДУКЦИИ ИНТЕРНЕТ-МАГАЗИН ЭТО ИНТЕРЕСНО КОНТАК"
+     },
+     {
+      "tag": "DIV",
+      "cls": "grecaptcha-badge",
+      "top": 555,
+      "h": 60,
+      "w": 256,
+      "tel": false,
+      "txt": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "citkb__widget-host",
+      "top": 0,
+      "h": 629,
+      "w": 375,
+      "tel": false,
+      "txt": ""
+     }
+    ],
+    "smallTextPct": 45,
+    "smallTapPct": 38,
+    "taps": 24,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 15
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 93,
+     "w": 375,
+     "tel": true,
+     "txt": "0 Товар добавлен в корзину Корзина пуста. EN О КОМПАНИИ О ПРОДУКЦИИ ИН"
+    },
+    {
+     "top": 0,
+     "h": 629,
+     "w": 314,
+     "tel": false,
+     "txt": "О КОМПАНИИ О ПРОДУКЦИИ ИНТЕРНЕТ-МАГАЗИН ЭТО ИНТЕРЕСНО КОНТАКТЫ"
+    },
+    {
+     "top": 555,
+     "h": 60,
+     "w": 256,
+     "tel": false,
+     "txt": ""
+    },
+    {
+     "top": 0,
+     "h": 629,
+     "w": 375,
+     "tel": false,
+     "txt": ""
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://alsariya.com/product-category/podyshki/",
+    "title": "Подушки – Альсария",
+    "pageH": 2583,
+    "vh": 768,
+    "h1": null,
+    "h1Top": null,
+    "firstPrice": 761,
+    "buyTop": 2431,
+    "buyTxt": "КАК КУПИТЬ",
+    "telCount": 5,
+    "telTop": 4,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "l-header pos_fixed bg_transparent shadow",
+      "top": 0,
+      "h": 143,
+      "w": 1366,
+      "tel": true,
+      "txt": "EN info@alsariya.com 8-800-333-61-64 Звонок по России беспла"
+     },
+     {
+      "tag": "DIV",
+      "cls": "citkb__widget-host",
+      "top": 0,
+      "h": 768,
+      "w": 1366,
+      "tel": false,
+      "txt": ""
+     }
+    ],
+    "smallTextPct": 21,
+    "smallTapPct": 73,
+    "taps": 73,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 15
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 93,
+     "w": 1366,
+     "tel": true,
+     "txt": "EN info@alsariya.com 8-800-333-61-64 Звонок по России бесплатный О КОМ"
+    },
+    {
+     "top": 0,
+     "h": 768,
+     "w": 1366,
+     "tel": false,
+     "txt": ""
+    }
+   ]
+  },
+  "d_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://alsariya.com/product/pillow_mask_presents/",
+    "title": "Подушка + маска для сна (подарочные комплекты) – Альсария",
+    "pageH": 2822,
+    "vh": 768,
+    "h1": null,
+    "h1Top": null,
+    "firstPrice": 506,
+    "buyTop": 1008,
+    "buyTxt": "В корзину",
+    "telCount": 5,
+    "telTop": 4,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "l-header pos_fixed bg_transparent shadow",
+      "top": 0,
+      "h": 143,
+      "w": 1366,
+      "tel": true,
+      "txt": "EN info@alsariya.com 8-800-333-61-64 Звонок по России беспла"
+     },
+     {
+      "tag": "DIV",
+      "cls": "citkb__widget-host",
+      "top": 0,
+      "h": 768,
+      "w": 1366,
+      "tel": false,
+      "txt": ""
+     }
+    ],
+    "smallTextPct": 19,
+    "smallTapPct": 32,
+    "taps": 37,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 15
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 93,
+     "w": 1366,
+     "tel": true,
+     "txt": "EN info@alsariya.com 8-800-333-61-64 Звонок по России бесплатный О КОМ"
+    },
+    {
+     "top": 0,
+     "h": 768,
+     "w": 1366,
+     "tel": false,
+     "txt": ""
+    }
+   ]
+  }
+ },
+ "alsaria": {
+  "name": "Альсария (сравнение)",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://alsaria.ru/",
+    "title": "«Альсария» — официальный сайт производителя: подушки и изделия с микросферами, цены рядом ",
+    "pageH": 14800,
+    "vh": 629,
+    "h1": "Три марки изделий с микросферами: наша цена рядом с ценой другой марки",
+    "h1Top": 144,
+    "firstPrice": 882,
+    "buyTop": 650,
+    "buyTxt": "Заказать у производителя",
+    "telCount": 3,
+    "telTop": 575,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "hd",
+      "top": 0,
+      "h": 69,
+      "w": 375,
+      "tel": true,
+      "txt": "Альсария Заявка"
+     },
+     {
+      "tag": "DIV",
+      "cls": "ck",
+      "top": 501,
+      "h": 56,
+      "w": 351,
+      "tel": false,
+      "txt": "Включить Яндекс Метрику и её cookie? Подробнее Да Нет"
+     },
+     {
+      "tag": "DIV",
+      "cls": "mb",
+      "top": 566,
+      "h": 63,
+      "w": 375,
+      "tel": true,
+      "txt": "Позвонить Заказать"
+     }
+    ],
+    "smallTextPct": 8,
+    "smallTapPct": 39,
+    "taps": 18,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 17
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 69,
+     "w": 375,
+     "tel": true,
+     "txt": "Альсария Заявка"
+    },
+    {
+     "top": 501,
+     "h": 56,
+     "w": 351,
+     "tel": false,
+     "txt": "Включить Яндекс Метрику и её cookie? Подробнее Да Нет"
+    },
+    {
+     "top": 566,
+     "h": 63,
+     "w": 375,
+     "tel": true,
+     "txt": "Позвонить Заказать"
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://alsaria.ru/",
+    "title": "«Альсария» — официальный сайт производителя: подушки и изделия с микросферами, цены рядом ",
+    "pageH": 7862,
+    "vh": 768,
+    "h1": "Три марки изделий с микросферами: наша цена рядом с ценой другой марки",
+    "h1Top": 160,
+    "firstPrice": 268,
+    "buyTop": 761,
+    "buyTxt": "Заказать у производителя",
+    "telCount": 3,
+    "telTop": 24,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "hd",
+      "top": 0,
+      "h": 69,
+      "w": 1366,
+      "tel": true,
+      "txt": "Альсария СРАВНЕНИЕ МАРОК Пары Цены Подушки Артрейд Асония Ка"
+     },
+     {
+      "tag": "DIV",
+      "cls": "ck",
+      "top": 693,
+      "h": 59,
+      "w": 520,
+      "tel": false,
+      "txt": "Включить Яндекс Метрику и её cookie? Подробнее Да Нет"
+     }
+    ],
+    "smallTextPct": 8,
+    "smallTapPct": 72,
+    "taps": 29,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 17
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 69,
+     "w": 1366,
+     "tel": true,
+     "txt": "Альсария СРАВНЕНИЕ МАРОК Пары Цены Подушки Артрейд Асония Калькулятор "
+    },
+    {
+     "top": 693,
+     "h": 59,
+     "w": 520,
+     "tel": false,
+     "txt": "Включить Яндекс Метрику и её cookie? Подробнее Да Нет"
+    }
+   ]
+  }
+ },
+ "asoniya": {
+  "name": "Асония",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://asoniya.ru/catalog/produktsiya-asoniya/",
+    "title": "Каталог",
+    "pageH": 5976,
+    "vh": 629,
+    "h1": "Каталог",
+    "h1Top": 142,
+    "firstPrice": 670,
+    "buyTop": -333,
+    "buyTxt": "Как заказать",
+    "telCount": 2,
+    "telTop": -73,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "col-12",
+      "top": 0,
+      "h": 72,
+      "w": 375,
+      "tel": true,
+      "txt": ""
+     }
+    ],
+    "smallTextPct": 3,
+    "smallTapPct": 64,
+    "taps": 33,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 18
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 72,
+     "w": 375,
+     "tel": true,
+     "txt": ""
+    }
+   ]
+  },
+  "m_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://asoniya.ru/catalog/new/podushka-50-na-70/",
+    "title": "Подушка 50 x 70 см ПАС 32",
+    "pageH": 7398,
+    "vh": 629,
+    "h1": "Подушка 50 x 70 см ПАС 32",
+    "h1Top": 609,
+    "firstPrice": 950,
+    "buyTop": -333,
+    "buyTxt": "Как заказать",
+    "telCount": 2,
+    "telTop": -73,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "col-12",
+      "top": 0,
+      "h": 72,
+      "w": 375,
+      "tel": true,
+      "txt": ""
+     }
+    ],
+    "smallTextPct": 5,
+    "smallTapPct": 59,
+    "taps": 37,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 18
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 72,
+     "w": 375,
+     "tel": true,
+     "txt": ""
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://asoniya.ru/catalog/produktsiya-asoniya/",
+    "title": "Каталог",
+    "pageH": 2288,
+    "vh": 768,
+    "h1": "Каталог",
+    "h1Top": 142,
+    "firstPrice": 726,
+    "buyTop": -398,
+    "buyTxt": "Как заказать",
+    "telCount": 3,
+    "telTop": -50,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "col-12",
+      "top": 0,
+      "h": 98,
+      "w": 1366,
+      "tel": true,
+      "txt": "Орловская область г.Малоархангельск ул.Заводская 1А RUS ENG "
+     }
+    ],
+    "smallTextPct": 3,
+    "smallTapPct": 54,
+    "taps": 74,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 18
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 98,
+     "w": 1366,
+     "tel": true,
+     "txt": "Орловская область г.Малоархангельск ул.Заводская 1А RUS ENG +7 9107 48"
+    }
+   ]
+  },
+  "d_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://asoniya.ru/catalog/new/podushka-50-na-70/",
+    "title": "Подушка 50 x 70 см ПАС 32",
+    "pageH": 3520,
+    "vh": 768,
+    "h1": "Подушка 50 x 70 см ПАС 32",
+    "h1Top": 181,
+    "firstPrice": 459,
+    "buyTop": -398,
+    "buyTxt": "Как заказать",
+    "telCount": 3,
+    "telTop": -50,
+    "fixed": [
+     {
+      "tag": "HEADER",
+      "cls": "col-12",
+      "top": 0,
+      "h": 98,
+      "w": 1366,
+      "tel": true,
+      "txt": "Орловская область г.Малоархангельск ул.Заводская 1А RUS ENG "
+     }
+    ],
+    "smallTextPct": 5,
+    "smallTapPct": 62,
+    "taps": 45,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 18
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 98,
+     "w": 1366,
+     "tel": true,
+     "txt": "Орловская область г.Малоархангельск ул.Заводская 1А RUS ENG +7 9107 48"
+    }
+   ]
+  }
+ }
+}

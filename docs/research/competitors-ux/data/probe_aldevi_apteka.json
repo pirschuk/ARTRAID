@@ -1,0 +1,432 @@
+{
+ "aldevi": {
+  "name": "ALDEVI",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://aldevi.ru/catalog/izdeliya_s_mikrosferami/",
+    "title": "Изделия из микросфер в интернет-магазине ALDEVI",
+    "pageH": 8641,
+    "vh": 629,
+    "h1": "Изделия с микросферами",
+    "h1Top": 125,
+    "firstPrice": 656,
+    "buyTop": 1172,
+    "buyTxt": "В корзину",
+    "telCount": 2,
+    "telTop": 559,
+    "fixed": [],
+    "smallTextPct": 53,
+    "smallTapPct": 40,
+    "taps": 47,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 17
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 76,
+     "w": 375,
+     "tel": false,
+     "txt": "Выбрать язык​"
+    }
+   ]
+  },
+  "m_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://aldevi.ru/catalog/detail/maska-dlya-sna-s-mikrosferami-aldevi/?oID=14322",
+    "title": "Маска для сна с микросферами ALDEVI — купить по цене производителя",
+    "pageH": 22672,
+    "vh": 629,
+    "h1": "Маска для сна с микросферами ALDEVI",
+    "h1Top": 142,
+    "firstPrice": 739,
+    "buyTop": 1079,
+    "buyTxt": "В корзину",
+    "telCount": 2,
+    "telTop": 559,
+    "fixed": [],
+    "smallTextPct": 36,
+    "smallTapPct": 43,
+    "taps": 139,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 14
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 76,
+     "w": 375,
+     "tel": false,
+     "txt": "Выбрать язык​"
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://aldevi.ru/catalog/izdeliya_s_mikrosferami/",
+    "title": "Изделия из микросфер в интернет-магазине ALDEVI",
+    "pageH": 6902,
+    "vh": 768,
+    "h1": "Изделия с микросферами",
+    "h1Top": 285,
+    "firstPrice": 60,
+    "buyTop": 680,
+    "buyTxt": "Заказать звонок",
+    "telCount": 4,
+    "telTop": -951,
+    "fixed": [],
+    "smallTextPct": 35,
+    "smallTapPct": 78,
+    "taps": 129,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 17
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 87,
+     "w": 1366,
+     "tel": true,
+     "txt": "8 (800) 222-00-71 Бесплатная доставка по России от 1000 рублей 8 (800)"
+    }
+   ]
+  },
+  "d_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://aldevi.ru/catalog/detail/maska-dlya-sna-s-mikrosferami-aldevi/?oID=14322",
+    "title": "Маска для сна с микросферами ALDEVI — купить по цене производителя",
+    "pageH": 16679,
+    "vh": 768,
+    "h1": "Маска для сна с микросферами ALDEVI",
+    "h1Top": 277,
+    "firstPrice": 60,
+    "buyTop": 680,
+    "buyTxt": "Заказать звонок",
+    "telCount": 4,
+    "telTop": -951,
+    "fixed": [],
+    "smallTextPct": 23,
+    "smallTapPct": 61,
+    "taps": 184,
+    "oneClick": false,
+    "callback": true,
+    "fsBody": 14
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 87,
+     "w": 1366,
+     "tel": true,
+     "txt": "8 (800) 222-00-71 Бесплатная доставка по России от 1000 рублей 8 (800)"
+    }
+   ]
+  }
+ },
+ "apteka": {
+  "name": "Apteka.ru",
+  "m_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://apteka.ru/search/?q=%D0%B0%D0%BB%D0%BC%D0%B0%D0%B3",
+    "title": "Apteka.ru - алмаг",
+    "pageH": 3413,
+    "vh": 629,
+    "h1": "Результаты по запросу «алмаг»",
+    "h1Top": 146,
+    "firstPrice": null,
+    "buyTop": 569,
+    "buyTxt": "Купить",
+    "telCount": 1,
+    "telTop": 2105,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "body__header",
+      "top": 0,
+      "h": 99,
+      "w": 375,
+      "tel": false,
+      "txt": "в течение 7 дней в Москве Каталог"
+     },
+     {
+      "tag": "DIV",
+      "cls": "body__panel",
+      "top": 570,
+      "h": 56,
+      "w": 339,
+      "tel": false,
+      "txt": "Корзина Вход / Регистрация"
+     },
+     {
+      "tag": "DIV",
+      "cls": "CookieNotify",
+      "top": 377,
+      "h": 193,
+      "w": 375,
+      "tel": false,
+      "txt": "Куки необходимы для более удобного посещения сайтов. Мы испо"
+     }
+    ],
+    "smallTextPct": 4,
+    "smallTapPct": 35,
+    "taps": 57,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 14
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 99,
+     "w": 375,
+     "tel": false,
+     "txt": ""
+    },
+    {
+     "top": 570,
+     "h": 56,
+     "w": 339,
+     "tel": false,
+     "txt": "Корзина Вход / Регистрация"
+    },
+    {
+     "top": 377,
+     "h": 193,
+     "w": 375,
+     "tel": false,
+     "txt": "Куки необходимы для более удобного посещения сайтов. Мы используем кук"
+    }
+   ]
+  },
+  "m_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://apteka.ru/product/almag-plyus-apparat-magnitoterapevticheskij-68d27391f8e717c79e7c70b9/",
+    "title": "Алмаг Плюс аппарат магнитотерапевтический - цена 15975 руб., купить в интернет аптеке в Мо",
+    "pageH": 7058,
+    "vh": 629,
+    "h1": "Алмаг Плюс аппарат магнитотерапевтический",
+    "h1Top": 115,
+    "firstPrice": null,
+    "buyTop": 508,
+    "buyTxt": "Купить",
+    "telCount": 2,
+    "telTop": 3029,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "body__header",
+      "top": 0,
+      "h": 99,
+      "w": 375,
+      "tel": false,
+      "txt": "в течение 7 дней в Москве Каталог"
+     },
+     {
+      "tag": "DIV",
+      "cls": "",
+      "top": 500,
+      "h": 73,
+      "w": 375,
+      "tel": false,
+      "txt": "15 975 .00 ₽ Купить"
+     },
+     {
+      "tag": "DIV",
+      "cls": "body__panel",
+      "top": 570,
+      "h": 56,
+      "w": 339,
+      "tel": false,
+      "txt": "Корзина Вход / Регистрация"
+     },
+     {
+      "tag": "DIV",
+      "cls": "CookieNotify",
+      "top": 377,
+      "h": 193,
+      "w": 375,
+      "tel": false,
+      "txt": "Куки необходимы для более удобного посещения сайтов. Мы испо"
+     }
+    ],
+    "smallTextPct": 3,
+    "smallTapPct": 82,
+    "taps": 45,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 99,
+     "w": 375,
+     "tel": false,
+     "txt": ""
+    },
+    {
+     "top": 500,
+     "h": 73,
+     "w": 375,
+     "tel": false,
+     "txt": "15 975 .00 ₽ Купить"
+    },
+    {
+     "top": 570,
+     "h": 56,
+     "w": 339,
+     "tel": false,
+     "txt": "Корзина Вход / Регистрация"
+    },
+    {
+     "top": 377,
+     "h": 193,
+     "w": 375,
+     "tel": false,
+     "txt": "Куки необходимы для более удобного посещения сайтов. Мы используем кук"
+    }
+   ]
+  },
+  "d_cat": {
+   "status": "ok",
+   "probe": {
+    "url": "https://apteka.ru/search/?q=%D0%B0%D0%BB%D0%BC%D0%B0%D0%B3",
+    "title": "Apteka.ru - алмаг",
+    "pageH": 768,
+    "vh": 768,
+    "h1": "Результаты по запросу «алмаг»",
+    "h1Top": 200,
+    "firstPrice": null,
+    "buyTop": 735,
+    "buyTxt": "Купить",
+    "telCount": 2,
+    "telTop": 12,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "body__header",
+      "top": 0,
+      "h": 105,
+      "w": 1366,
+      "tel": true,
+      "txt": "8 800 700 88 88 Звонок бесплатный Доставим в течение 7 дней "
+     },
+     {
+      "tag": "DIV",
+      "cls": "CookieNotify",
+      "top": 672,
+      "h": 96,
+      "w": 1366,
+      "tel": false,
+      "txt": "Куки необходимы для более удобного посещения сайтов. Мы испо"
+     },
+     {
+      "tag": "DIV",
+      "cls": "Modal__wrapper Modal__wrapper--fullscree",
+      "top": 0,
+      "h": 768,
+      "w": 1366,
+      "tel": false,
+      "txt": "Выберите город Угадать Выбранный город: Москва Москва Санкт-"
+     }
+    ],
+    "smallTextPct": 4,
+    "smallTapPct": 60,
+    "taps": 134,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 105,
+     "w": 1366,
+     "tel": true,
+     "txt": "8 800 700 88 88 Звонок бесплатный Доставим в течение 7 дней в любую из"
+    },
+    {
+     "top": 672,
+     "h": 96,
+     "w": 1366,
+     "tel": false,
+     "txt": "Куки необходимы для более удобного посещения сайтов. Мы используем кук"
+    },
+    {
+     "top": 0,
+     "h": 768,
+     "w": 1366,
+     "tel": false,
+     "txt": "Выберите город Угадать Выбранный город: Москва Москва Санкт-Петербург "
+    }
+   ]
+  },
+  "d_prod": {
+   "status": "ok",
+   "probe": {
+    "url": "https://apteka.ru/product/almag-plyus-apparat-magnitoterapevticheskij-68d27391f8e717c79e7c70b9/",
+    "title": "Алмаг Плюс аппарат магнитотерапевтический - цена 15975 руб., купить в интернет аптеке в Мо",
+    "pageH": 5679,
+    "vh": 768,
+    "h1": "Алмаг Плюс аппарат магнитотерапевтический",
+    "h1Top": 210,
+    "firstPrice": null,
+    "buyTop": 505,
+    "buyTxt": "Купить",
+    "telCount": 3,
+    "telTop": 12,
+    "fixed": [
+     {
+      "tag": "DIV",
+      "cls": "body__header",
+      "top": 0,
+      "h": 105,
+      "w": 1366,
+      "tel": true,
+      "txt": "8 800 700 88 88 Звонок бесплатный Доставим в течение 7 дней "
+     },
+     {
+      "tag": "DIV",
+      "cls": "CookieNotify",
+      "top": 672,
+      "h": 96,
+      "w": 1366,
+      "tel": false,
+      "txt": "Куки необходимы для более удобного посещения сайтов. Мы испо"
+     }
+    ],
+    "smallTextPct": 3,
+    "smallTapPct": 76,
+    "taps": 78,
+    "oneClick": false,
+    "callback": false,
+    "fsBody": 16
+   },
+   "afterScroll": [
+    {
+     "top": 0,
+     "h": 105,
+     "w": 1366,
+     "tel": true,
+     "txt": ""
+    },
+    {
+     "top": 672,
+     "h": 96,
+     "w": 1366,
+     "tel": false,
+     "txt": "Куки необходимы для более удобного посещения сайтов. Мы используем кук"
+    }
+   ]
+  }
+ }
+}

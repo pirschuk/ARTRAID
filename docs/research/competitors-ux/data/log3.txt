@@ -1,0 +1,10 @@
+apteka m ok -
+apteka d ok https://apteka.ru/product/almag-plyus-apparat-magnitoterapevticheskij-68d27391f8e717c79e7c70b9/
+elamed m err page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://shop.elamed.com/catalog/ -
+elamed d err page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://shop.elamed.com/catalog/ -
+askona m err page.goto: Timeout 45000ms exceeded. -
+askona d err page.goto: Timeout 45000ms exceeded. -
+ormatek m ok -
+ormatek d ok -
+dobrota m ok -
+dobrota d ok -

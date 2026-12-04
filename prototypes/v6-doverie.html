@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вариант 6 · Доверие и документы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* Вариант 6: цена объясняется доказательствами. Одна карточка изделия с переключателем «бытовое / медицинское», честная акция с датой. */
+.promo{background:#1d2333;color:#fff;font-size:.95rem}
+.promo a{color:#ffd37a}
+.hdr{background:#fff;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.3rem;color:var(--brand);text-decoration:none}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.proof div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.95rem;display:flex;gap:8px;align-items:flex-start}
+.proof i{color:var(--brand);font-size:1.2rem}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.lcard img{aspect-ratio:4/3;object-fit:cover;width:100%;background:#eef0f7}
+.lcard .b{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.year{font-size:.88rem;color:var(--ink-2)}
+.ver{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ver input{position:absolute;opacity:0}
+.ver label{border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;background:#fff;min-height:64px}
+.ver input:checked+label{border-color:var(--brand);background:var(--brand-l)}
+.ver input:focus-visible+label{outline:3px solid var(--brand);outline-offset:2px}
+.cost{background:var(--brand-l);border-radius:16px;padding:14px}
+.rsum .bar{height:10px;background:#eef0f7;border-radius:6px;overflow:hidden}
+.rsum .bar i{display:block;height:100%;background:#f5a524}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:1030;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(30,40,80,.08);padding:.5rem max(12px,env(safe-area-inset-left,0px)) calc(.5rem + env(safe-area-inset-bottom,0px))}
+@media (min-width:768px){.proof{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:992px){.sbar{display:none}.buy{position:sticky;top:88px}}
+</style>
+</head>
+<body class="has-bar">
+<div class="promo"><div class="wrap py-2 d-flex gap-2 align-items-center flex-wrap"><i class="bi bi-gift"></i><span><b>До 31 декабря 2026:</b> второй чехол в подарок к любой подушке.</span><a href="#" onclick="return false">Условия акции</a></div></div>
+<header class="hdr sticky-top-safe"><div class="wrap d-flex align-items-center gap-3 py-2">
+  <a class="logo" href="#catalog">ARTRAID</a>
+  <span class="small text-2 d-none d-lg-inline">Производитель с 2013 года · Тверь</span>
+  <a class="ms-auto fw-7 plain nowrap d-none d-sm-inline" href="tel:88003331660">8 800 333-16-60</a>
+  <button class="btn btn-call px-3 ms-auto d-sm-none" data-call aria-label="Позвонить"><i class="bi bi-telephone-fill"></i></button>
+  <button class="btn btn-soft d-none d-md-inline-flex" data-callback>Перезвоните мне</button>
+  <a href="#cart" class="btn btn-light position-relative px-3" aria-label="Корзина"><i class="bi bi-bag fs-5"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count hidden>0</span></a>
+</div></header>
+<main id="app" class="wrap py-3"></main>
+<div class="bottom-bar mobile-only" id="bbar"><button class="btn btn-call" data-call><i class="bi bi-telephone-fill"></i> Позвонить</button><button class="btn btn-soft" data-callback>Перезвоните мне</button></div>
+
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/blocks.js"></script>
+<script>
+{
+const A = ART, app = document.getElementById('app'), bbar = document.getElementById('bbar');
+let group = 'all', onlyMed = false;
+const perYear = p => Math.round(A.minPrice(p) / 5 / 10) * 10;
+
+const proof = () => `<div class="proof">
+  <div><i class="bi bi-patch-check"></i><span><b>Регистрационное удостоверение</b><br><span class="text-2 small">${A.RU}</span></span></div>
+  <div><i class="bi bi-buildings"></i><span><b>Своё производство</b><br><span class="text-2 small">Тверь, с 2018 года</span></span></div>
+  <div><i class="bi bi-arrow-counterclockwise"></i><span><b>Возврат в течение года</b><br><span class="text-2 small">без объяснения причин</span></span></div>
+  <div><i class="bi bi-wallet2"></i><span><b>Оплата при получении</b><br><span class="text-2 small">сначала посмотрите</span></span></div></div>`;
+
+const card = p => `<div class="col-6 col-lg-3"><article class="lcard">
+  <a href="#p-${p.id}"><img src="${p.img}" alt="${A.esc(p.name)}" loading="lazy"></a>
+  <div class="b">
+   ${p.med ? '<span class="badge-med align-self-start"><i class="bi bi-patch-check-fill"></i> Есть мед. версия</span>' : ''}
+   <h2 class="fs-6 fw-7 m-0"><a class="plain" href="#p-${p.id}">${A.esc(p.name)}</a></h2>
+   <div class="small">${A.stars(p.rating)} <span class="text-2">· ${A.revs(p.reviews)}</span></div>
+   <div class="price fs-5 mt-auto">${p.sizes.some(s => s.p !== p.price) ? 'от ' : ''}${A.fmt(A.minPrice(p))}</div>
+   <div class="year">≈ ${A.fmt(perYear(p))} в год при сроке службы 5 лет</div>
+  </div></article></div>`;
+
+function catalog() {
+  bbar.hidden = false;
+  const list = A.P.filter(p => (group === 'all' || p.group === group) && (!onlyMed || p.med));
+  app.innerHTML = `
+  <h1 class="h1x mb-2">Изделия с микросферами</h1>
+  <p class="text-2 mb-3">Шьём в Твери. Каждое изделие можно вернуть в течение года.</p>
+  <div class="mb-3">${proof()}</div>
+  <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
+   <div class="chips flex-grow-1">${[{ id: 'all', name: 'Все' }, ...A.GROUPS].map(g => `<button class="chip ${g.id === group ? 'on' : ''}" data-g="${g.id}">${g.name}</button>`).join('')}</div>
+   <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="med" ${onlyMed ? 'checked' : ''}><label class="form-check-label" for="med">Только с мед. версией</label></div>
+  </div>
+  <div class="row g-3">${list.map(card).join('')}</div>
+  <div class="card-p p-4 mt-4"><div class="row g-3 align-items-center"><div class="col-md-8"><h2 class="section-title mb-1">Почему изделия ARTRAID дороже похожих?</h2><p class="text-2 mb-0">Мы шьём сами и отвечаем за каждое изделие: есть регистрационное удостоверение, инструкция, гарантия 1 год и возврат в течение года. Изделие служит от 5 лет — это около 2 000 ₽ в год за универсальную повязку.</p></div><div class="col-md-4 d-grid gap-2"><button class="btn btn-call" data-call><i class="bi bi-telephone-fill"></i> Задать вопрос</button><button class="btn btn-soft" data-callback>Перезвоните мне</button></div></div></div>`;
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { group = b.dataset.g; catalog(); });
+  document.getElementById('med').onchange = e => { onlyMed = e.target.checked; catalog(); };
+}
+
+function product(p) {
+  bbar.hidden = true;
+  app.innerHTML = `
+  <a href="#catalog" class="plain text-2 d-inline-block mb-2"><i class="bi bi-arrow-left"></i> Каталог</a>
+  <div class="row g-4">
+   <div class="col-lg-6">${A.galleryHTML(p)}</div>
+   <div class="col-lg-6"><div class="buy">
+    <h1 class="h1x mb-1">${A.esc(p.name)}</h1>
+    <div class="mb-3">${A.stars(p.rating)} · <a href="#rev">${A.revs(p.reviews)}</a></div>
+    ${p.med ? `<fieldset class="mb-3"><legend class="fs-6 fw-7 mb-2">Исполнение</legend><div class="ver">
+      <div><input type="radio" name="ver" id="vh" value="h" checked><label for="vh"><b>Для дома</b><div class="small text-2">Бытовое изделие</div></label></div>
+      <div><input type="radio" name="ver" id="vm" value="m"><label for="vm"><b>Медицинское</b><div class="small text-2">С РУ и инструкцией</div></label></div></div>
+      <p class="small text-2 mt-2 mb-0" id="verTxt">Наполнитель, размер и чехол одинаковые. Отличаются документы в комплекте.</p></fieldset>` : ''}
+    ${A.sizesHTML(p, 'mb-3')}
+    <div class="d-flex align-items-baseline gap-3 flex-wrap mb-1"><span class="price fs-2" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</span><span class="text-2">≈ ${A.fmt(perYear(p))} в год</span></div>
+    ${p.group === 'pillow' ? '<div class="small mb-3"><i class="bi bi-gift text-danger"></i> Второй чехол в подарок до 31.12.2026</div>' : '<div class="mb-3"></div>'}
+    <div class="d-grid gap-2" id="mainCta" style="grid-template-columns:1fr 1fr"><button class="btn btn-cta btn-lg" data-add="${p.id}">В корзину</button><button class="btn btn-call btn-lg" data-call="${p.id}"><i class="bi bi-telephone-fill"></i> Позвонить</button></div>
+    <div class="cost mt-3">${A.trustHTML()}</div>
+    <div class="mt-3" id="legal">${A.legalHTML({ med: false })}</div>
+   </div></div>
+  </div>
+  <section class="mt-5"><h2 class="section-title mb-3">Документы и производство</h2>
+   <div class="row g-3">
+    <div class="col-md-4"><div class="card-p p-3 h-100"><i class="bi bi-file-earmark-medical fs-2 text-primary"></i><div class="fw-7 mt-1">Регистрационное удостоверение</div><div class="text-2 small mb-2">${A.RU} · для медицинского исполнения</div><a href="#" onclick="return false" class="btn btn-soft btn-sm">Открыть PDF</a></div></div>
+    <div class="col-md-4"><div class="card-p p-3 h-100"><i class="bi bi-journal-text fs-2 text-primary"></i><div class="fw-7 mt-1">Инструкция</div><div class="text-2 small mb-2">Показания, противопоказания, уход</div><a href="#" onclick="return false" class="btn btn-soft btn-sm">Открыть PDF</a></div></div>
+    <div class="col-md-4"><div class="card-p p-3 h-100"><i class="bi bi-camera-video fs-2 text-primary"></i><div class="fw-7 mt-1">Как мы шьём</div><div class="text-2 small mb-2">Видео с производства в Твери, 3 минуты</div><a href="#" onclick="return false" class="btn btn-soft btn-sm">Смотреть</a></div></div>
+   </div></section>
+  <section id="rev" class="mt-5"><div class="row g-4"><div class="col-md-4"><div class="card-p p-3 rsum"><div class="d-flex align-items-baseline gap-2"><span style="font-size:2.6rem;font-weight:700">${String(p.rating).replace('.', ',')}</span><span class="stars fs-5">★★★★★</span></div><div class="text-2 mb-2">${A.revs(p.reviews)}</div>${[[5, 82], [4, 12], [3, 4], [2, 1], [1, 1]].map(r => `<div class="d-flex align-items-center gap-2 small mb-1"><span style="width:12px">${r[0]}</span><div class="bar flex-grow-1"><i style="width:${r[1]}%"></i></div><span style="width:34px" class="text-end">${r[1]}%</span></div>`).join('')}<p class="note mt-2 mb-0">Распределение — пример.</p></div></div><div class="col-md-8">${A.reviewsHTML(p, 2)}</div></div></section>
+  <div class="mt-5">${A.accHTML(p)}</div>
+  <div class="sbar" id="sbar" hidden><div class="d-flex gap-2 align-items-center"><span class="price fs-5 me-auto" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</span><button class="btn btn-call px-3" data-call="${p.id}" aria-label="Позвонить"><i class="bi bi-telephone-fill"></i></button><button class="btn btn-cta" data-add="${p.id}">В корзину</button></div></div>`;
+  A.initSizes(p); A.bindGallery(); A.stickyWhenGone('#mainCta', '#sbar');
+  app.querySelectorAll('[name=ver]').forEach(r => r.onchange = () => {
+    const m = r.value === 'm' && r.checked;
+    document.getElementById('legal').innerHTML = A.legalHTML({ med: m });
+    document.getElementById('verTxt').textContent = m ? 'В комплекте инструкция и копия РУ. Цена та же.' : 'Наполнитель, размер и чехол одинаковые. Отличаются документы в комплекте.';
+  });
+}
+function cart() { bbar.hidden = false; app.innerHTML = A.cartHTML(); A.bindCart(app); }
+document.addEventListener('DOMContentLoaded', () => A.route({ catalog, product, cart }));
+}
+</script>
+</body>
+</html>

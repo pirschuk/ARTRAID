@@ -1,0 +1,82 @@
+<title>Прототипы каталога ARTRAID</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: черновики для команды и заказчика
+   IDEA стенд с шестью макетами телефона и десктопа
+   PICTURE пары скриншотов каждого варианта, телефон рядом с десктопом
+   COLOUR белый, чернила #23262f, синий бренда #486CF0, зелёный звонка #1f8a4c
+   TYPE Inter Tight
+   LAYOUT заголовок и сравнительная таблица; ниже по варианту на полосу: текст слева, скриншоты справа */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#23262f,#e9ebf2);--mut:light-dark(#5d6270,#a3a8b6);--line:light-dark(#e3e6ef,#2c303b);--panel:light-dark(#f4f6fc,#1b1e26);--brand:light-dark(#486CF0,#7d96ff);--call:light-dark(#1f8a4c,#4cc283)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.mut{color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{color:var(--mut);font-weight:600;font-size:14px}
+td.c{text-align:center}
+.ok{color:var(--call);font-weight:700}
+.var{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;border-top:1px solid var(--line);padding-top:28px;margin-top:28px;align-items:start}
+.num{font-size:48px;font-weight:700;color:var(--brand);line-height:1}
+.var ul{padding-left:18px;margin:8px 0 14px}
+.var li{margin-bottom:5px}
+.open{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px;min-height:48px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a.sec{background:var(--panel);color:var(--ink)}
+.pics{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,.75fr) minmax(0,2fr);gap:10px;align-items:start}
+.pics img{width:100%;display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.pics figure{margin:0}
+.pics figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.tag{display:inline-block;font-size:13px;background:var(--panel);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.panel{background:var(--panel);border-radius:14px;padding:18px 20px}
+@media(max-width:900px){.var{grid-template-columns:1fr}.pics{grid-template-columns:1fr 1fr}.pics figure:last-child{grid-column:1/-1}}
+</style>
+
+<section class="band"><div class="in">
+ <h1>Шесть черновиков нового каталога и карточки товара</h1>
+ <p>Кликабельные прототипы: каталог → карточка товара → звонок, заявка на звонок или корзина и заказ. Работают на телефоне и на десктопе. Собраны на Bootstrap 5 в цветах ARTRAID; цены и число отзывов — с сайта, рейтинги и тексты отзывов — пример.</p>
+ <p class="mut">Во всех шести: звонок в один тап, заявка «Перезвоните мне» с выбором времени, оплата при получении рядом с кнопкой, cookie в одну строку, одна карточка на изделие, без фиктивной «старой цены».</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Вариант</th><th>Главная идея</th><th>Звонок</th><th>Вход в каталог</th><th>Для кого сильнее всего</th></tr></thead>
+  <tbody id="cmp"></tbody></table></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in" id="vars"></div></section>
+<section class="band" style="background:var(--panel)"><div class="in">
+ <h2>Что проверить на показе</h2>
+ <p>Предлагаю выбрать 1–2 варианта как основу и забрать в них сильные блоки остальных. Например, звонок из варианта 1, схему тела из варианта 2 и переключатель «для дома / медицинское» из варианта 6.</p>
+ <p class="mut">Вопросы к заказчику: можно ли объединить бытовые и медицинские карточки, какая акция реально планируется и с какой датой, сколько времени отдел продаж реально перезванивает.</p>
+</div></section>
+<script>
+{
+const V = [
+ ['v1-zvonok', 'Звонок рядом', 'Каждая карточка — с кнопкой «Заказать» по телефону, консультант в выдаче', 'Зелёная кнопка в шапке, нижняя панель, липкий бар', 'Группы чипами', 'Тех, кто привык заказывать голосом',
+  ['Звонок — главная зелёная кнопка в карточке и на странице товара', 'Карточка консультанта среди товаров: «Не знаете, что выбрать?»', 'Липкий бар «цена · Заказать · корзина» после прокрутки', 'Каталог: горизонтальные карточки, «Показать ещё» по 6'], ['Звонки', 'Колл-центр', 'Мобайл'], 'p-povyazka'],
+ ['v2-telo', 'Схема тела', 'Человек остаётся точкой входа, но занимает треть экрана', 'Нижняя панель «Позвонить / Подобрать по телефону»', 'Схема + список зон с количеством', 'Тех, кто ищет «от чего болит»',
+  ['Нажал на зону — сразу видно число изделий и выдача рядом', 'Снимаемые чипы выбранной зоны и задачи', 'На странице товара — «Где носить» на той же схеме', 'Блок «Для тех же зон» вместо случайных рекомендаций'], ['Схема тела', 'Фильтры', 'Неделя 2'], 'p-poyas'],
+ ['v3-market', 'Как на маркетплейсе', 'Поиск, фильтры с мультивыбором, сортировка, плитка 2 в ряд', 'Кнопка в шторке и в нижнем баре товара', 'Поиск, чипы, «Фильтры» в шторке', 'Тех, кто сравнивает на Ozon и Маркете',
+  ['Фильтры шторкой на телефоне и колонкой на десктопе', 'Сортировка: популярные, рейтинг, дешевле, дороже', 'Плитка: цена, рейтинг, отзывы, срок доставки, «В корзину»', 'Карточка товара в три колонки с липким блоком покупки'], ['Маркетплейс', 'Фильтры', 'Десктоп'], 'p-tapki'],
+ ['v4-krupno', 'Крупно и просто', 'Текст 19–22 px, один товар в строке, один шаг за раз', '«Позвонить сейчас» — первый из трёх способов заказа', '«Что вас беспокоит?» — 6 больших кнопок', 'Покупателей 65+',
+  ['Кнопка «Аа» увеличивает весь текст', 'Простые слова: «Посмотреть и заказать», «Назад к списку»', 'Заказ в два шага: размер → как удобнее заказать', 'Тёмный блок помощи с номером в каталоге и на товаре'], ['55+', 'Доступность', 'Мобайл'], 'p-pod32'],
+ ['v5-podbor', 'Подбор за 3 вопроса', 'Вместо фильтров — три вопроса и три рекомендации', '«Обсудить с консультантом» после подбора', 'Квиз, ниже полки каталога по группам', 'Тех, кто не знает, что выбрать',
+  ['Где нужно тепло → когда пользоваться → для кого', 'Результат: 3 изделия с объяснением «почему подходит»', 'Заявка на звонок с уже подобранным изделием', 'На товаре — таблица сравнения с двумя похожими'], ['Подбор', 'Лиды', 'Неделя 2'], 'p-povyazka'],
+ ['v6-doverie', 'Доверие и документы', 'Цена объясняется: документы, производство, стоимость в год', 'Кнопка в шапке и рядом с «В корзину»', 'Четыре доказательства и фильтр «с мед. версией»', 'Тех, кто сомневается в цене',
+  ['Одна карточка с переключателем «Для дома / Медицинское»', 'Цена в год при сроке службы 5 лет', 'Акция с датой окончания и условиями, без фиктивной скидки', 'Документы PDF и сводка оценок по звёздам'], ['Единая карточка', 'Скидки', 'Неделя 3'], 'p-pod32']
+];
+document.getElementById('cmp').innerHTML = V.map((v, i) => `<tr><td><a href="${v[0]}.html"><b>${i + 1}. ${v[1]}</b></a></td><td>${v[2]}</td><td>${v[3]}</td><td>${v[4]}</td><td>${v[5]}</td></tr>`).join('');
+document.getElementById('vars').innerHTML = V.map((v, i) => `<article class="var" id="${v[0]}">
+ <div><div class="num">${i + 1}</div><h2>${v[1]}</h2><div>${v[7].map(t => `<span class="tag">${t}</span>`).join('')}</div><p>${v[2]}.</p><ul>${v[6].map(x => `<li>${x}</li>`).join('')}</ul>
+  <div class="links"><a class="open" href="${v[0]}.html#catalog">Открыть каталог</a><a class="open sec" href="${v[0]}.html#${v[8]}">Карточка товара</a></div></div>
+ <div class="pics"><figure><img src="shots/${v[0]}_m_cat.jpg" alt="${v[1]}: каталог на телефоне" loading="lazy"><figcaption>Каталог, телефон</figcaption></figure><figure><img src="shots/${v[0]}_m_prod.jpg" alt="${v[1]}: товар на телефоне" loading="lazy"><figcaption>Товар, телефон</figcaption></figure><figure><img src="shots/${v[0]}_d_cat.jpg" alt="${v[1]}: каталог на десктопе" loading="lazy"><figcaption>Каталог, десктоп 1366</figcaption><img src="shots/${v[0]}_d_prod.jpg" alt="${v[1]}: товар на десктопе" loading="lazy" style="margin-top:10px"><figcaption>Товар, десктоп</figcaption></figure></div>
+</article>`).join('');
+}
+</script>
