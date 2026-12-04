@@ -5,40 +5,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Вариант 1 · Звонок рядом</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/bootstrap.min.css">
 <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="assets/base.css">
 <style>
-/* Вариант 1: телефон — главный канал. Звонок и заявка на звонок в каждой точке пути. */
-.topline{background:#1d2333;color:#dfe3f0;font-size:.9rem}
-.hdr{background:#fff;border-bottom:1px solid var(--line)}
-.logo{font-weight:800;letter-spacing:-.02em;font-size:1.35rem;color:var(--brand);text-decoration:none}
-.logo small{display:block;font-size:.68rem;color:var(--ink-2);font-weight:500;letter-spacing:0}
-.hphone{font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none;white-space:nowrap}
-.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:108px 1fr;gap:12px}
-.pcard img{border-radius:10px;aspect-ratio:3/4;object-fit:cover;width:100%}
-.pcard .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.consult{background:linear-gradient(0deg,#eef2ff,#eef2ff);border:1px solid #d6defb;border-radius:16px}
-.consult .ava{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.6rem;flex:none}
-.buybox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-.sbar{position:fixed;left:0;right:0;bottom:0;z-index:1030;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(30,40,80,.08);padding:.5rem max(12px,env(safe-area-inset-left,0px)) calc(.5rem + env(safe-area-inset-bottom,0px))}
-@media (min-width:768px){.pcard{grid-template-columns:1fr;padding:14px}.pcard .acts{grid-template-columns:1fr}}
-@media (min-width:992px){.buybox{position:sticky;top:96px}.sbar{display:none}}
+/* Вариант 1: телефон — главный канал. Звонок рядом на каждом шаге, без шума. */
+.hphone{font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;line-height:1.1}
+.strip{background:var(--surface);border-radius:var(--r);padding:14px 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+.grid .span{grid-column:1/-1}
+.pdp{display:grid;gap:28px}
+.buy .btn-call{min-height:60px;font-size:1.08rem}
+@media (min-width:768px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}}
+@media (min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid .span{grid-column:auto}}
+@media (min-width:992px){.pdp{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}.buy,.pdp>div:first-child{position:sticky;top:96px;align-self:start}}
 </style>
 </head>
 <body class="has-bar">
-<div class="topline"><div class="wrap d-flex justify-content-between py-1 gap-3"><span><i class="bi bi-truck"></i> Доставка по России · оплата при получении</span><span class="d-none d-md-inline">Консультанты: ${HOURS}</span></div></div>
-<header class="hdr sticky-top-safe"><div class="wrap d-flex align-items-center gap-3 py-2">
-  <a class="logo" href="#catalog">ARTRAID<small>изделия с микросферами</small></a>
-  <nav class="ms-4 d-none d-lg-flex gap-4 fw-600"><a href="#catalog" class="plain fw-7">Каталог</a><a href="#" onclick="return false" class="plain">Отзывы</a><a href="#" onclick="return false" class="plain">Доставка</a></nav>
-  <div class="ms-auto d-none d-md-block text-end"><a class="hphone" href="tel:88003331660">8 800 333-16-60</a><div class="small text-2">бесплатно · 8:00–21:00</div></div>
-  <button class="btn btn-soft d-none d-md-inline-flex" data-callback>Перезвоните мне</button>
-  <button class="btn btn-call ms-auto ms-md-0 d-md-none px-3" data-call aria-label="Позвонить"><i class="bi bi-telephone-fill"></i> Звонок</button>
-  <a href="#cart" class="btn btn-light position-relative px-3" aria-label="Корзина"><i class="bi bi-bag fs-5"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count hidden>0</span></a>
+<header class="hdr sticky-top-safe"><div class="wrap d-flex align-items-center gap-3" style="height:68px">
+  <div id="logo"></div>
+  <nav class="ms-4 d-none d-lg-flex gap-4"><a href="#catalog" class="plain fw-5">Каталог</a><a href="#" onclick="return false" class="plain text-2">Отзывы</a><a href="#" onclick="return false" class="plain text-2">Доставка и оплата</a></nav>
+  <div class="ms-auto d-none d-md-block text-end me-1"><a class="hphone" href="tel:88003331660">8 800 333-16-60</a><div class="small text-2">бесплатно · 8:00–21:00</div></div>
+  <button class="btn btn-call btn-sm ms-auto ms-md-0" data-call style="min-height:44px"><i class="bi bi-telephone"></i> Позвонить</button>
+  <span id="cartb"></span>
 </div></header>
-<main id="app" class="wrap py-3"></main>
-<div class="bottom-bar mobile-only" id="bbar"><button class="btn btn-call" data-call><i class="bi bi-telephone-fill"></i> Позвонить</button><button class="btn btn-soft" data-callback>Перезвоните мне</button></div>
+<main id="app" class="wrap pt-4 pb-5"></main>
+<div class="bottom-bar mobile-only" id="bbar"><button class="btn btn-call" data-call><i class="bi bi-telephone"></i> Позвонить</button><button class="btn btn-soft" data-callback>Перезвоните мне</button></div>
 
 <script src="vendor/bootstrap.bundle.min.js"></script>
 <script src="assets/data.js"></script>
@@ -47,78 +40,60 @@
 <script>
 {
 const A = ART, app = document.getElementById('app'), bbar = document.getElementById('bbar');
-document.querySelector('.topline .d-md-inline').textContent = 'Консультанты: ' + A.HOURS;
-let group = 'all';
-
-const card = p => `<article class="pcard">
-  <a href="#p-${p.id}"><img src="${p.img}" alt="${A.esc(p.name)}" loading="lazy"></a>
-  <div>
-    ${p.hit ? '<span class="badge-hit">Часто заказывают</span>' : ''}
-    <h2 class="fs-5 fw-7 mb-1 mt-1"><a class="plain" href="#p-${p.id}">${A.esc(p.name)}</a></h2>
-    <div class="text-2 small mb-2">${A.esc(p.sub)}</div>
-    <div class="d-flex align-items-baseline gap-2 flex-wrap"><span class="price fs-5">${p.sizes.length > 1 && p.sizes.some(s => s.p !== p.price) ? 'от ' : ''}${A.fmt(A.minPrice(p))}</span><span class="small text-2">${A.stars(p.rating)} · ${A.revs(p.reviews)}</span></div>
-  </div>
-  <div class="acts"><a class="btn btn-outline-primary" href="#p-${p.id}">Подробнее</a><button class="btn btn-call" data-call="${p.id}"><i class="bi bi-telephone-fill"></i> Заказать</button></div>
-</article>`;
-
-const consult = (wide) => `<div class="consult p-3 d-flex gap-3 align-items-center ${wide ? 'flex-wrap' : 'flex-column text-center'}">
-  <div class="ava"><i class="bi bi-headset"></i></div>
-  <div class="flex-grow-1"><div class="fw-7 fs-5">Не знаете, что выбрать?</div><div class="text-2">Консультант подберёт изделие и размер за 5 минут. Звонок бесплатный.</div></div>
-  <div class="d-grid gap-2 ${wide ? '' : 'w-100'}"><button class="btn btn-call" data-call><i class="bi bi-telephone-fill"></i> 8 800 333-16-60</button><button class="btn btn-soft" data-callback>Перезвоните мне</button></div></div>`;
+document.getElementById('logo').innerHTML = A.logo(); document.getElementById('cartb').innerHTML = A.cartBtn();
+let group = 'all', n = 8;
 
 function catalog() {
   bbar.hidden = false;
   const list = A.P.filter(p => group === 'all' || p.group === group);
   app.innerHTML = `
-  <div class="d-flex align-items-baseline gap-2 mb-3"><h1 class="h1x">Каталог</h1><span class="text-2">${list.length} ${A.plural(list.length, 'изделие', 'изделия', 'изделий')}</span></div>
-  <div class="chips mb-3" role="tablist">${[{ id: 'all', name: 'Все' }, ...A.GROUPS].map(g => `<button class="chip ${g.id === group ? 'on' : ''}" data-g="${g.id}" role="tab" aria-selected="${g.id === group}">${g.name}</button>`).join('')}</div>
-  <div class="row g-4">
-    <aside class="col-lg-3 desk-only"><div style="position:sticky;top:96px">${consult(false)}
-      <div class="card-p p-3 mt-3">${A.trustHTML()}</div></div></aside>
-    <div class="col-lg-9"><div class="row g-3" id="grid"></div>
-      <div class="text-center mt-4"><button class="btn btn-outline-primary btn-lg" id="more"></button></div></div>
-  </div>`;
-  const grid = document.getElementById('grid');
-  let n = 6;
+  <div class="d-flex align-items-end justify-content-between gap-3 mb-3 flex-wrap">
+    <div><div class="eyebrow mb-2">Изделия с микросферами</div><h1 class="h1x">Каталог</h1></div>
+    <span class="text-2">${list.length} ${A.plural(list.length, 'изделие', 'изделия', 'изделий')}</span></div>
+  <div class="strip d-flex align-items-center gap-3 mb-4 flex-wrap">
+    <div class="flex-grow-1"><b class="fw-7">Закажите по телефону</b><div class="text-2 small">Подберём размер, оплата при получении</div></div>
+    <button class="btn btn-line btn-sm" data-callback>Перезвоните</button></div>
+  <div class="chips mb-4" role="tablist">${[{ id: 'all', name: 'Все' }, ...A.GROUPS].map(g => `<button class="chip ${g.id === group ? 'on' : ''}" data-g="${g.id}" role="tab" aria-selected="${g.id === group}">${g.name}</button>`).join('')}</div>
+  <div class="grid" id="grid"></div>
+  <div class="text-center mt-5"><button class="btn btn-line" id="more"></button></div>`;
   const draw = () => {
-    const items = list.slice(0, n).map(p => `<div class="col-12 col-md-6 col-xl-4">${card(p)}</div>`);
-    if (items.length > 3) items.splice(3, 0, `<div class="col-12 mob-only">${consult(true)}</div>`);
-    grid.innerHTML = items.join('');
-    const m = document.getElementById('more'); m.hidden = n >= list.length; m.textContent = 'Показать ещё ' + Math.min(6, list.length - n);
+    const items = list.slice(0, n).map(p => A.tile(p, { add: 'call' }));
+    if (items.length >= 4) items.splice(4, 0, `<div class="span">${A.helpHTML({ cls: 'h-100 d-flex flex-column justify-content-center', title: 'Не знаете, что выбрать?' })}</div>`);
+    document.getElementById('grid').innerHTML = items.join('');
+    const m = document.getElementById('more'); m.hidden = n >= list.length; m.textContent = 'Показать ещё ' + Math.min(8, list.length - n);
   };
-  document.getElementById('more').onclick = () => { n += 6; draw(); };
+  document.getElementById('more').onclick = () => { n += 8; draw(); };
   draw();
-  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { group = b.dataset.g; catalog(); });
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { group = b.dataset.g; n = 8; catalog(); });
 }
 
 function product(p) {
   bbar.hidden = true;
-  app.innerHTML = `
-  <nav aria-label="Навигация" class="mb-2"><a href="#catalog" class="plain text-2"><i class="bi bi-arrow-left"></i> Каталог</a></nav>
-  <div class="row g-4">
-    <div class="col-lg-6">${A.galleryHTML(p)}</div>
-    <div class="col-lg-6">
-      <div class="buybox">
-        <div class="d-flex gap-2 flex-wrap mb-2">${p.hit ? '<span class="badge-hit">Часто заказывают</span>' : ''}${A.medLine(p)}</div>
-        <h1 class="h1x mb-1">${A.esc(p.name)}</h1>
-        <div class="mb-3">${A.stars(p.rating)} · <a href="#rev">${A.revs(p.reviews)}</a></div>
-        <div class="price fs-2 mb-3" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div>
-        ${A.sizesHTML(p, 'mb-3')}
-        <div class="d-grid gap-2" id="mainCta">
-          <button class="btn btn-call btn-lg" data-call="${p.id}"><i class="bi bi-telephone-fill"></i> Заказать по телефону</button>
-          <div class="d-grid gap-2" style="grid-template-columns:1fr 1fr"><button class="btn btn-soft" data-callback="${p.id}">Перезвоните мне</button><button class="btn btn-outline-primary" data-add="${p.id}"><i class="bi bi-bag-plus"></i> В корзину</button></div>
-        </div>
-        <p class="small text-2 mt-2 mb-3"><i class="bi bi-clock"></i> Перезваниваем за 15 минут · ${A.HOURS}</p>
-        ${A.trustHTML()}
+  const sim = A.P.filter(x => x.id !== p.id && x.zones.some(z => p.zones.includes(z))).slice(0, 4);
+  app.innerHTML = `${A.back()}
+  <div class="pdp">
+    <div>${A.galleryHTML(p)}</div>
+    <div class="buy">
+      <div class="d-flex gap-2 flex-wrap mb-3">${p.hit ? '<span class="tag">Часто заказывают</span>' : ''}${A.medLine(p)}</div>
+      <h1 class="h1x mb-2">${A.esc(p.name)}</h1>
+      <p class="text-2 mb-2">${A.esc(p.sub)}</p>
+      <a href="#rev" class="link small">★ ${String(p.rating).replace('.', ',')} · ${A.revs(p.reviews)}</a>
+      <div class="price fs-2 mt-3 mb-3" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div>
+      ${p.sizes.length > 1 ? `<div class="fw-5 mb-2">Размер</div>${A.sizesHTML(p, 'mb-4')}` : ''}
+      <div class="d-grid gap-2" id="mainCta">
+        <button class="btn btn-call btn-lg" data-call="${p.id}"><i class="bi bi-telephone"></i> Заказать по телефону</button>
+        <div class="d-grid gap-2" style="grid-template-columns:1fr 1fr"><button class="btn btn-soft" data-callback="${p.id}">Перезвоните мне</button><button class="btn btn-line" data-add="${p.id}">В корзину</button></div>
       </div>
+      <p class="note mt-2 mb-4 text-center">Перезваниваем за 15 минут · ${A.HOURS}</p>
+      <div class="panel p-4">${A.trustHTML()}</div>
+      <div class="mt-4">${A.accHTML(p)}</div>
+      <div class="mt-3">${A.legalHTML(p)}</div>
     </div>
   </div>
-  <div class="row g-4 mt-1">
-    <div class="col-lg-8">${A.accHTML(p)}<div class="mt-3">${A.legalHTML(p)}</div></div>
-    <div class="col-lg-4">${consult(false)}</div>
-  </div>
-  <section id="rev" class="mt-5">${A.reviewsHTML(p)}</section>
-  <div class="sbar" id="sbar" hidden><div class="d-flex gap-2 align-items-center"><div class="me-auto"><div class="small text-2 text-truncate" style="max-width:40vw">${A.esc(p.name)}</div><div class="price fs-5" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div></div><button class="btn btn-call" data-call="${p.id}"><i class="bi bi-telephone-fill"></i> Заказать</button><button class="btn btn-soft px-3" data-add="${p.id}" aria-label="В корзину"><i class="bi bi-bag-plus"></i></button></div></div>`;
+  <section class="mt-5 pt-3">${A.helpHTML({ pid: p.id, title: 'Остались вопросы о «' + A.esc(p.name) + '»?', text: 'Расскажем, как пользоваться, и подберём размер', cls: 'mx-auto' }).replace('class="help', 'style="max-width:560px" class="help')}</section>
+  <section id="rev" class="mt-5 pt-3">${A.reviewsHTML(p)}</section>
+  <section class="mt-5 pt-3"><h2 class="section-title mb-4">Для тех же зон</h2><div class="grid">${sim.map(x => A.tile(x, { add: 'call', meta: false })).join('')}</div></section>
+  <div class="sbar" id="sbar" hidden><div class="info"><div class="small text-2 text-truncate" style="max-width:38vw">${A.esc(p.name)}</div><div class="price" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div></div><button class="btn btn-soft btn-icon" data-add="${p.id}" aria-label="В корзину"><i class="bi bi-bag-plus"></i></button><button class="btn btn-call" data-call="${p.id}"><i class="bi bi-telephone"></i> Заказать</button></div>`;
   A.initSizes(p); A.bindGallery(); A.stickyWhenGone('#mainCta', '#sbar');
 }
 

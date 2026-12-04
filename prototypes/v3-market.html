@@ -5,44 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Вариант 3 · Как на маркетплейсе</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/bootstrap.min.css">
 <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="assets/base.css">
 <style>
-/* Вариант 3: привычные паттерны маркетплейсов — поиск, фильтры с мультивыбором, сортировка, плитка 2 в ряд */
-.hdr{background:var(--brand);color:#fff}
-.logo{font-weight:800;font-size:1.3rem;color:#fff;text-decoration:none}
+/* Вариант 3: привычные паттерны Ozon/Маркета, но спокойно: поиск, фильтры шторкой, сортировка. */
 .search{position:relative;flex:1}
-.search input{min-height:46px;border-radius:12px;border:0;padding-left:42px;font-size:17px}
-.search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-2)}
-.tile{display:flex;flex-direction:column;height:100%;gap:4px}
-.tile img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:12px;background:#eef0f7}
-.tile h2{font-size:1rem;font-weight:500;margin:0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tile .btn{margin-top:auto}
-.ship{color:var(--ok);font-size:.9rem;font-weight:600}
-.fbox .form-check{min-height:40px;display:flex;align-items:center}
-.ozbuy{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-.specs td{padding:.45rem 0;border-bottom:1px dashed var(--line)}
-.specs td:first-child{color:var(--ink-2);padding-right:12px}
-.pbar{position:fixed;left:0;right:0;bottom:0;z-index:1030;background:#fff;border-top:1px solid var(--line);padding:.5rem max(12px,env(safe-area-inset-left,0px)) calc(.5rem + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(30,40,80,.08)}
-@media (min-width:992px){.ozbuy{position:sticky;top:92px}.pbar{display:none}}
+.search input{border-radius:999px;background:var(--surface);border-color:var(--surface);padding-left:46px;min-height:48px}
+.search i{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+.sel{appearance:none;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2315171c' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center/14px;padding:.45rem 2.4rem .45rem 1rem;min-height:44px;font-weight:500;font-size:.95rem;color:var(--ink)}
+.fbtn .cnt{background:var(--brand);color:#fff;border-radius:999px;font-size:.75rem;padding:0 .45rem;line-height:1.4}
+.fl h3{font-size:1rem;font-weight:600;margin:0 0 .6rem}
+.fl .form-check{min-height:40px;display:flex;align-items:center;gap:.4rem;padding-left:0}
+.fl .form-check-input{margin:0 .4rem 0 0;float:none}
+.fl .form-check-label{flex:1;padding:0}
+.fl .c{color:var(--ink-3);font-size:.9rem}
+.fl section{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.offcanvas-bottom{height:auto;max-height:88vh;border-radius:24px 24px 0 0;border:0}
+.offcanvas .grab{width:40px;height:5px;border-radius:9px;background:var(--line-2);margin:8px auto 0}
+.del{font-size:.85rem;color:var(--ok)}
+.pdp{display:grid;gap:28px}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:22px}
+@media (min-width:768px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}}
+@media (min-width:992px){.cat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}.side{position:sticky;top:96px}
+ .pdp{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px}.pdp>div{position:sticky;top:96px;align-self:start}}
 </style>
 </head>
 <body class="has-bar">
-<header class="hdr sticky-top-safe"><div class="wrap d-flex align-items-center gap-3 py-2">
-  <a class="logo" href="#catalog">ARTRAID</a>
-  <form class="search" role="search" onsubmit="event.preventDefault();ART.q=this.q.value;location.hash='catalog';window.dispatchEvent(new HashChangeEvent('hashchange'))"><i class="bi bi-search"></i><input name="q" id="q" class="form-control" placeholder="Подушка, пояс, тапки…" aria-label="Поиск"></form>
-  <a class="text-white fw-7 nowrap d-none d-lg-inline text-decoration-none" href="tel:88003331660"><i class="bi bi-telephone"></i> 8 800 333-16-60</a>
-  <a href="#cart" class="btn btn-light position-relative px-3" aria-label="Корзина"><i class="bi bi-bag fs-5"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count hidden>0</span></a>
+<header class="hdr sticky-top-safe"><div class="wrap py-2">
+  <div class="d-flex align-items-center gap-3" style="min-height:52px">
+    <div id="logo"></div>
+    <label class="search d-none d-md-block"><i class="bi bi-search"></i><input class="form-control" id="q" placeholder="Подушка, пояс, тапки…" aria-label="Поиск"></label>
+    <a href="tel:88003331660" class="plain fw-7 d-none d-lg-inline nowrap">8 800 333-16-60</a>
+    <button class="btn btn-soft btn-icon ms-auto ms-md-0" data-call aria-label="Позвонить"><i class="bi bi-telephone"></i></button>
+    <span id="cartb"></span>
+  </div>
+  <label class="search d-block d-md-none mt-1 mb-1"><i class="bi bi-search"></i><input class="form-control" id="qm" placeholder="Подушка, пояс, тапки…" aria-label="Поиск"></label>
 </div></header>
-<main id="app" class="wrap py-3"></main>
-<div class="bottom-bar mobile-only" id="bbar"><button class="btn btn-call" data-call><i class="bi bi-telephone-fill"></i> Позвонить</button><a class="btn btn-soft" href="#cart"><i class="bi bi-bag"></i> Корзина</a></div>
+<main id="app" class="wrap pt-4 pb-5"></main>
 
-<div class="offcanvas offcanvas-bottom h-auto" style="max-height:88vh;border-radius:18px 18px 0 0" tabindex="-1" id="ocF" aria-labelledby="ocFT">
- <div class="offcanvas-header"><h2 class="offcanvas-title fs-4 fw-7" id="ocFT">Фильтры</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button></div>
- <div class="offcanvas-body pt-0" id="ocFB"></div>
- <div class="p-3 border-top d-flex gap-2"><button class="btn btn-soft flex-fill" id="fReset">Сбросить</button><button class="btn btn-primary flex-fill" id="fShow" data-bs-dismiss="offcanvas">Показать</button></div>
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="ocF" aria-labelledby="ocFT">
+  <div class="grab"></div>
+  <div class="offcanvas-header pb-0"><h2 class="offcanvas-title fs-4 fw-7" id="ocFT">Фильтры</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button></div>
+  <div class="offcanvas-body pt-0 fl" id="flm"></div>
+  <div class="p-3 d-grid gap-2 border-top" style="grid-template-columns:1fr 2fr"><button class="btn btn-soft" id="rst">Сбросить</button><button class="btn btn-call" data-bs-dismiss="offcanvas" id="showN">Показать</button></div>
 </div>
 
 <script src="vendor/bootstrap.bundle.min.js"></script>
@@ -51,112 +59,88 @@
 <script src="assets/blocks.js"></script>
 <script>
 {
-const A = ART, app = document.getElementById('app'), bbar = document.getElementById('bbar');
-const F = { zones: new Set(), tasks: new Set(), groups: new Set(), cheap: false, med: false };
-let sort = 'pop';
-A.q = '';
-
-const match = p => (!F.zones.size || p.zones.some(z => F.zones.has(z))) && (!F.tasks.size || p.tasks.some(t => F.tasks.has(t))) && (!F.groups.size || F.groups.has(p.group)) && (!F.cheap || A.minPrice(p) <= 5000) && (!F.med || p.med) && (!A.q || (p.name + ' ' + p.sub).toLowerCase().includes(A.q.toLowerCase()));
-const sorted = l => l.sort(sort === 'cheap' ? (a, b) => A.minPrice(a) - A.minPrice(b) : sort === 'exp' ? (a, b) => A.minPrice(b) - A.minPrice(a) : sort === 'rate' ? (a, b) => b.rating - a.rating : (a, b) => b.reviews - a.reviews);
-const cnt = fn => A.P.filter(fn).length;
-
-const fHTML = () => [['Где', A.ZONES, 'zones', z => p => p.zones.includes(z)], ['Задача', A.TASKS, 'tasks', t => p => p.tasks.includes(t)], ['Тип изделия', A.GROUPS, 'groups', g => p => p.group === g]].map(([t, arr, key, fn]) =>
- `<fieldset class="mb-3"><legend class="fs-6 fw-7 mb-1">${t}</legend>${arr.map(o => `<div class="form-check"><input class="form-check-input" type="checkbox" id="f_${key}_${o.id}" data-k="${key}" data-v="${o.id}" ${F[key].has(o.id) ? 'checked' : ''}><label class="form-check-label flex-grow-1 d-flex" for="f_${key}_${o.id}">${o.name}<span class="ms-auto text-2">${cnt(fn(o.id))}</span></label></div>`).join('')}</fieldset>`).join('') +
- `<fieldset class="mb-2"><legend class="fs-6 fw-7 mb-1">Ещё</legend><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="f_cheap" ${F.cheap ? 'checked' : ''}><label class="form-check-label" for="f_cheap">До 5 000 ₽</label></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="f_med" ${F.med ? 'checked' : ''}><label class="form-check-label" for="f_med">Есть версия «медизделие»</label></div></fieldset>`;
-
+const A = ART, app = document.getElementById('app');
+document.getElementById('logo').innerHTML = A.logo(); document.getElementById('cartb').innerHTML = A.cartBtn();
+const F = { zone: new Set(), group: new Set(), task: new Set(), cheap: false, med: false }; let sort = 'pop', q = '';
+const match = (p, skip) => (skip === 'zone' || !F.zone.size || p.zones.some(z => F.zone.has(z))) && (skip === 'group' || !F.group.size || F.group.has(p.group)) && (skip === 'task' || !F.task.size || p.tasks.some(t => F.task.has(t))) && (!F.cheap || A.minPrice(p) <= 5000) && (!F.med || p.med) && (!q || (p.name + ' ' + p.sub).toLowerCase().includes(q));
+const listNow = () => { const l = A.P.filter(p => match(p)); const s = { pop: (a, b) => b.reviews - a.reviews, rate: (a, b) => b.rating - a.rating, cheap: (a, b) => A.minPrice(a) - A.minPrice(b), exp: (a, b) => A.minPrice(b) - A.minPrice(a) }[sort]; return l.sort(s); };
+const nActive = () => F.zone.size + F.group.size + F.task.size + F.cheap + F.med;
+const filtersHTML = () => {
+  const sec = (key, title, arr, test) => `<section><h3>${title}</h3>${arr.map(x => `<div class="form-check"><input class="form-check-input" type="checkbox" id="${key}-${x.id}-%" data-f="${key}" value="${x.id}" ${F[key].has(x.id) ? 'checked' : ''}><label class="form-check-label" for="${key}-${x.id}-%">${x.name}</label><span class="c">${A.P.filter(p => match(p, key) && test(p, x.id)).length}</span></div>`).join('')}</section>`;
+  return `<section><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="cheap-%" data-sw="cheap" ${F.cheap ? 'checked' : ''}><label class="form-check-label" for="cheap-%">До 5 000 ₽</label></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="med-%" data-sw="med" ${F.med ? 'checked' : ''}><label class="form-check-label" for="med-%">Есть мед. версия</label></div></section>`
+    + sec('zone', 'Где носить', A.ZONES, (p, id) => p.zones.includes(id)) + sec('task', 'Для чего', A.TASKS, (p, id) => p.tasks.includes(id)) + sec('group', 'Тип изделия', A.GROUPS, (p, id) => p.group === id);
+};
 const bindF = root => {
-  root.querySelectorAll('[data-k]').forEach(c => c.onchange = () => { const s = F[c.dataset.k]; c.checked ? s.add(c.dataset.v) : s.delete(c.dataset.v); upd(); });
-  root.querySelector('#f_cheap').onchange = e => { F.cheap = e.target.checked; upd(); };
-  root.querySelector('#f_med').onchange = e => { F.med = e.target.checked; upd(); };
+  root.querySelectorAll('[data-f]').forEach(i => i.onchange = () => { F[i.dataset.f][i.checked ? 'add' : 'delete'](i.value); refresh(); });
+  root.querySelectorAll('[data-sw]').forEach(i => i.onchange = () => { F[i.dataset.sw] = i.checked; refresh(); });
 };
-let upd = () => {};
-
-const tile = p => `<div class="col-6 col-md-4 col-xl-3"><article class="tile">
-  <a href="#p-${p.id}" class="position-relative d-block"><img src="${p.img}" alt="${A.esc(p.name)}" loading="lazy">${p.hit ? '<span class="badge-hit position-absolute top-0 start-0 m-2">Хит</span>' : ''}</a>
-  <div class="price fs-5 mt-1">${p.sizes.some(s => s.p !== p.price) ? 'от ' : ''}${A.fmt(A.minPrice(p))}</div>
-  <h2><a class="plain" href="#p-${p.id}">${A.esc(p.name)}</a></h2>
-  <div class="small">${A.stars(p.rating)} <span class="text-2">· ${A.revs(p.reviews)}</span></div>
-  <div class="ship"><i class="bi bi-truck"></i> 2–5 дней, бесплатно</div>
-  <button class="btn btn-primary btn-sm mt-2" data-add="${p.id}">В корзину</button>
-</article></div>`;
-
-const applied = () => {
-  const out = [];
-  F.zones.forEach(v => out.push(['zones', v, A.ZONES.find(x => x.id === v).name]));
-  F.tasks.forEach(v => out.push(['tasks', v, A.TASKS.find(x => x.id === v).name]));
-  F.groups.forEach(v => out.push(['groups', v, A.GROUPS.find(x => x.id === v).name]));
-  if (F.cheap) out.push(['cheap', 1, 'До 5 000 ₽']); if (F.med) out.push(['med', 1, 'Медизделие']); if (A.q) out.push(['q', 1, '«' + A.q + '»']);
-  return out;
-};
+function refresh() {
+  if (!document.getElementById('grid')) return catalog();
+  const l = listNow();
+  document.getElementById('grid').innerHTML = l.map(p => A.tile(p, { meta: false, extra: () => `<div class="del mt-1"><i class="bi bi-truck"></i> 2–5 дней, бесплатно</div>` })).join('') || '<p class="text-2">Ничего не нашли. Сбросьте фильтры или позвоните — подберём.</p>';
+  document.getElementById('cnt').textContent = l.length + ' ' + A.plural(l.length, 'товар', 'товара', 'товаров');
+  const fs = document.getElementById('fs'); if (fs) { fs.innerHTML = filtersHTML().replace(/%/g, 'd'); bindF(fs); }
+  document.getElementById('flm').innerHTML = filtersHTML().replace(/%/g, 'm'); bindF(document.getElementById('flm'));
+  document.getElementById('showN').textContent = 'Показать ' + l.length;
+  const n = nActive(); document.querySelectorAll('.fbtn .cnt').forEach(c => { c.textContent = n; c.hidden = !n; });
+  const ap = [...[...F.zone].map(id => ['zone', id, A.ZONES.find(z => z.id === id).name]), ...[...F.task].map(id => ['task', id, A.TASKS.find(z => z.id === id).name]), ...[...F.group].map(id => ['group', id, A.GROUPS.find(z => z.id === id).name])];
+  if (F.cheap) ap.push(['cheap', 1, 'До 5 000 ₽']); if (F.med) ap.push(['med', 1, 'Мед. версия']);
+  document.getElementById('applied').innerHTML = ap.map(a => `<button class="chip on" data-rm="${a[0]}" data-v="${a[1]}">${a[2]} <span class="x">×</span></button>`).join('') + (ap.length ? '<button class="btn btn-sm text-2" id="clr" style="min-height:44px">Сбросить всё</button>' : '');
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const k = b.dataset.rm; if (k === 'cheap' || k === 'med') F[k] = false; else F[k].delete(b.dataset.v); refresh(); });
+  const c = document.getElementById('clr'); if (c) c.onclick = reset;
+  document.querySelectorAll('[data-qz]').forEach(b => { const on = F.zone.has(b.dataset.qz); b.classList.toggle('on', on); });
+}
+const reset = () => { F.zone.clear(); F.group.clear(); F.task.clear(); F.cheap = F.med = false; refresh(); };
+document.getElementById('rst').onclick = reset;
+['q', 'qm'].forEach(id => document.getElementById(id).addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); if (!location.hash.startsWith('#catalog') && location.hash) location.hash = 'catalog'; else refresh(); }));
 
 function catalog() {
-  bbar.hidden = false;
   app.innerHTML = `
-  <div class="d-flex align-items-baseline gap-2 mb-2"><h1 class="h1x">Каталог</h1><span class="text-2" id="cnt"></span></div>
-  <div class="chips mb-2">
-    <button class="chip mob-only" data-bs-toggle="offcanvas" data-bs-target="#ocF"><i class="bi bi-sliders"></i> Фильтры <span class="badge rounded-pill bg-primary" id="fN"></span></button>
-    <select class="form-select chip w-auto" id="sort" aria-label="Сортировка"><option value="pop">Популярные</option><option value="rate">С высоким рейтингом</option><option value="cheap">Дешевле</option><option value="exp">Дороже</option></select>
-    ${A.ZONES.slice(0, 5).map(z => `<button class="chip ${F.zones.has(z.id) ? 'on' : ''}" data-qz="${z.id}">${z.name}</button>`).join('')}
-  </div>
-  <div class="d-flex flex-wrap gap-2 mb-3" id="applied"></div>
-  <div class="row g-4"><aside class="col-lg-3 desk-only"><div class="card-p p-3 fbox" id="side">${fHTML()}</div></aside><div class="col-lg-9"><div class="row g-3" id="grid"></div><div class="text-center mt-4"><button class="btn btn-outline-primary btn-lg" id="more"></button></div></div></div>`;
-  document.getElementById('sort').value = sort;
-  document.getElementById('sort').onchange = e => { sort = e.target.value; upd(); };
-  bindF(document.getElementById('side'));
-  let n = 8;
-  upd = () => {
-    const list = sorted(A.P.filter(match));
-    document.getElementById('cnt').textContent = list.length + ' ' + A.plural(list.length, 'товар', 'товара', 'товаров');
-    document.getElementById('grid').innerHTML = list.length ? list.slice(0, n).map(tile).join('') : '<div class="col-12 card-p p-4 text-center">Ничего не нашлось. <button class="btn btn-link" data-reset>Сбросить фильтры</button></div>';
-    const m = document.getElementById('more'); m.hidden = n >= list.length; m.textContent = 'Показать ещё ' + Math.min(8, list.length - n);
-    const ap = applied();
-    document.getElementById('fN').textContent = ap.length || '';
-    document.getElementById('applied').innerHTML = ap.map(a => `<button class="chip on" data-rm="${a[0]}" data-v="${a[1]}">${A.esc(a[2])} <span class="x" aria-hidden="true">×</span><span class="visually-hidden">убрать</span></button>`).join('') + (ap.length ? '<button class="btn btn-link" data-reset>Сбросить всё</button>' : '');
-    document.querySelectorAll('[data-qz]').forEach(b => b.classList.toggle('on', F.zones.has(b.dataset.qz)));
-    document.getElementById('fShow').textContent = 'Показать ' + list.length;
-    const side = document.getElementById('side'); side.querySelectorAll('[data-k]').forEach(c => c.checked = F[c.dataset.k].has(c.dataset.v)); side.querySelector('#f_cheap').checked = F.cheap; side.querySelector('#f_med').checked = F.med;
-  };
-  document.getElementById('more').onclick = () => { n += 8; upd(); };
-  app.onclick = e => {
-    const rm = e.target.closest('[data-rm]'); if (rm) { const k = rm.dataset.rm; if (k === 'cheap') F.cheap = false; else if (k === 'med') F.med = false; else if (k === 'q') { A.q = ''; document.getElementById('q').value = ''; } else F[k].delete(rm.dataset.v); upd(); }
-    if (e.target.closest('[data-reset]')) reset();
-    const qz = e.target.closest('[data-qz]'); if (qz) { F.zones.has(qz.dataset.qz) ? F.zones.delete(qz.dataset.qz) : F.zones.add(qz.dataset.qz); upd(); }
-  };
-  upd();
+  <div class="d-flex align-items-baseline gap-3 mb-3"><h1 class="h1x">Каталог</h1><span class="text-2" id="cnt"></span></div>
+  <div class="cat">
+   <aside class="side desk-only fl"><div id="fs"></div></aside>
+   <div>
+    <div class="d-flex gap-2 mb-3 align-items-center">
+      <button class="btn btn-line btn-sm fbtn mob-only" style="min-height:44px" data-bs-toggle="offcanvas" data-bs-target="#ocF"><i class="bi bi-sliders2"></i> Фильтры <span class="cnt" hidden></span></button>
+      <select class="sel ms-lg-0" id="sort" aria-label="Сортировка"><option value="pop">Популярные</option><option value="rate">С высоким рейтингом</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option></select>
+    </div>
+    <div class="chips mb-3">${A.ZONES.map(z => `<button class="chip" data-qz="${z.id}">${z.name}</button>`).join('')}</div>
+    <div class="d-flex gap-2 flex-wrap mb-4" id="applied"></div>
+    <div class="grid" id="grid"></div>
+    <div class="panel p-4 mt-5 d-flex gap-3 align-items-center flex-wrap"><div class="flex-grow-1"><div class="fw-7">Не нашли нужное?</div><div class="text-2 small">Консультант подберёт по телефону, ${A.HOURS}</div></div><button class="btn btn-call" data-call><i class="bi bi-telephone"></i> ${A.PHONE}</button></div>
+   </div>
+  </div>`;
+  const s = document.getElementById('sort'); s.value = sort; s.onchange = () => { sort = s.value; refresh(); };
+  app.querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { const z = b.dataset.qz; F.zone.has(z) ? F.zone.delete(z) : F.zone.add(z); refresh(); });
+  refresh();
 }
-const reset = () => { F.zones.clear(); F.tasks.clear(); F.groups.clear(); F.cheap = F.med = false; A.q = ''; document.getElementById('q').value = ''; upd(); };
-document.getElementById('ocF').addEventListener('show.bs.offcanvas', () => { const b = document.getElementById('ocFB'); b.innerHTML = fHTML(); bindF(b); });
-document.getElementById('fReset').onclick = () => { reset(); const b = document.getElementById('ocFB'); b.innerHTML = fHTML(); bindF(b); };
 
 function product(p) {
-  bbar.hidden = true;
   const sim = A.P.filter(x => x.id !== p.id && x.group === p.group).slice(0, 4);
-  app.innerHTML = `
-  <a href="#catalog" class="plain text-2 d-inline-block mb-2"><i class="bi bi-arrow-left"></i> Назад к товарам</a>
-  <div class="row g-4">
-   <div class="col-lg-5">${A.galleryHTML(p)}</div>
-   <div class="col-lg-4">
-    <h1 class="fs-3 fw-7 mb-1">${A.esc(p.name)}</h1>
-    <div class="mb-3">${A.stars(p.rating)} · <a href="#rev">${A.revs(p.reviews)}</a></div>
-    ${p.sizes.length > 1 ? `<div class="fw-7 mb-2">Размер</div>${A.sizesHTML(p, 'mb-2')}<button class="btn btn-link px-0 mb-3" data-callback="${p.id}" data-title="Подскажем размер">Как выбрать размер?</button>` : ''}
-    <table class="specs w-100 mb-3"><tbody><tr><td>Где</td><td>${p.zones.map(z => A.ZONES.find(x => x.id === z).name).join(', ')}</td></tr><tr><td>Когда</td><td>${A.esc(p.use)}</td></tr><tr><td>Наполнитель</td><td>Полые стеклянные микросферы</td></tr><tr><td>Производство</td><td>Тверь, Россия</td></tr><tr><td>Документы</td><td>${p.med ? 'Есть версия с РУ ' + A.RU : 'Декларация соответствия'}</td></tr></tbody></table>
-   </div>
-   <div class="col-lg-3">
-    <div class="ozbuy">
-     <div class="price fs-2" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div>
-     <div class="ship mb-3"><i class="bi bi-truck"></i> Пункт выдачи СДЭК: 2–5 дней, бесплатно</div>
-     <div class="d-grid gap-2" id="mainCta"><button class="btn btn-cta btn-lg" data-add="${p.id}">В корзину</button><button class="btn btn-soft" data-call="${p.id}"><i class="bi bi-telephone"></i> Заказать по телефону</button></div>
-     <hr>${A.trustHTML('small')}
+  app.innerHTML = `${A.back()}
+  <div class="pdp">
+    <div>${A.galleryHTML(p)}</div>
+    <div>
+      <h1 class="h1x mb-2" style="font-size:clamp(1.6rem,3vw,2.2rem)">${A.esc(p.name)}</h1>
+      <div class="d-flex gap-3 align-items-center flex-wrap mb-3"><a href="#rev" class="link small">★ ${String(p.rating).replace('.', ',')} · ${A.revs(p.reviews)}</a>${A.medLine(p)}</div>
+      <div class="box">
+        <div class="price fs-2 mb-1" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div>
+        <div class="del mb-3"><i class="bi bi-truck"></i> Доставим за 2–5 дней, бесплатно</div>
+        ${p.sizes.length > 1 ? `<div class="fw-5 mb-2">Размер</div>${A.sizesHTML(p, 'mb-3')}` : ''}
+        <div class="d-grid gap-2" id="mainCta"><button class="btn btn-primary btn-lg" data-add="${p.id}">В корзину</button><button class="btn btn-line" data-callback="${p.id}" data-title="Купить в один клик">Купить в 1 клик — перезвоним</button></div>
+        <div class="hairline mt-3 pt-3">${A.trustHTML()}</div>
+      </div>
+      <div class="d-flex gap-3 align-items-center mt-3 px-1"><i class="bi bi-telephone fs-5"></i><div class="small flex-grow-1">Вопросы по размеру — <a class="link fw-7" href="${A.PHONE_TEL}" data-call="${p.id}">${A.PHONE}</a>, бесплатно</div></div>
+      <div class="mt-4">${A.accHTML(p)}</div>
+      <div class="mt-3">${A.legalHTML(p)}</div>
     </div>
-   </div>
   </div>
-  <div class="row g-4 mt-2"><div class="col-lg-8">${A.accHTML(p)}<div class="mt-3">${A.legalHTML(p)}</div></div></div>
-  <section id="rev" class="mt-5">${A.reviewsHTML(p)}</section>
-  ${sim.length ? `<section class="mt-5"><h2 class="section-title mb-3">Похожие</h2><div class="row g-3">${sim.map(tile).join('')}</div></section>` : ''}
-  <div class="pbar"><div class="d-flex gap-2 align-items-center"><div class="me-auto"><div class="price fs-5" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div><div class="small text-2">оплата при получении</div></div><button class="btn btn-soft px-3" data-call="${p.id}" aria-label="Позвонить"><i class="bi bi-telephone-fill"></i></button><button class="btn btn-cta" data-add="${p.id}">В корзину</button></div></div>`;
-  A.initSizes(p); A.bindGallery();
+  <section id="rev" class="mt-5 pt-3">${A.reviewsHTML(p)}</section>
+  <section class="mt-5 pt-3"><h2 class="section-title mb-4">Похожие товары</h2><div class="grid">${sim.map(x => A.tile(x, { meta: false })).join('')}</div></section>
+  <div class="sbar" id="sbar" hidden><div class="info"><div class="price fs-5" data-price="${p.id}">${A.fmt(p.sizes[0].p)}</div><div class="del" style="font-size:.78rem">2–5 дней</div></div><button class="btn btn-soft btn-icon" data-call="${p.id}" aria-label="Позвонить"><i class="bi bi-telephone"></i></button><button class="btn btn-primary px-4" data-add="${p.id}">В корзину</button></div>`;
+  A.initSizes(p); A.bindGallery(); A.stickyWhenGone('#mainCta', '#sbar');
 }
-function cart() { bbar.hidden = false; app.innerHTML = A.cartHTML(); A.bindCart(app); }
+function cart() { app.innerHTML = A.cartHTML(); A.bindCart(app); }
 document.addEventListener('DOMContentLoaded', () => A.route({ catalog, product, cart }));
 }
 </script>

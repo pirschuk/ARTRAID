@@ -39,17 +39,17 @@ A.updateCart = () => document.querySelectorAll('[data-cart-count]').forEach(el =
 function inject() {
   const d = document.createElement('div');
   d.innerHTML = `
-<div class="modal fade" id="mCall" tabindex="-1" aria-labelledby="mCallT" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down"><div class="modal-content p-2">
+<div class="modal fade" id="mCall" tabindex="-1" aria-labelledby="mCallT" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down"><div class="modal-content p-2 p-md-3">
  <div class="modal-header border-0"><h2 class="modal-title fs-4 fw-7" id="mCallT">Позвоните нам</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button></div>
  <div class="modal-body pt-0">
   <p class="text-2 mb-2">Консультант поможет выбрать изделие и размер, оформит заказ по телефону.</p>
   <a class="d-block fs-2 fw-7 text-decoration-none mb-1 nowrap" href="${A.PHONE_TEL}" style="color:var(--ink)">${A.PHONE}</a>
   <div class="text-2 mb-3">Бесплатно по России · ${A.HOURS}</div>
-  <a class="btn btn-call btn-lg w-100 mb-2" href="${A.PHONE_TEL}"><i class="bi bi-telephone-fill"></i> Позвонить</a>
-  <button class="btn btn-soft btn-lg w-100" data-open-callback><i class="bi bi-telephone-inbound"></i> Лучше перезвоните мне</button>
+  <a class="btn btn-call btn-lg w-100 mb-2" href="${A.PHONE_TEL}"><i class="bi bi-telephone"></i> Позвонить</a>
+  <button class="btn btn-soft btn-lg w-100" data-open-callback>Лучше перезвоните мне</button>
   <p class="note mt-3 mb-0" id="mCallCtx"></p>
  </div></div></div></div>
-<div class="modal fade" id="mCb" tabindex="-1" aria-labelledby="mCbT" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down"><div class="modal-content p-2">
+<div class="modal fade" id="mCb" tabindex="-1" aria-labelledby="mCbT" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down"><div class="modal-content p-2 p-md-3">
  <div class="modal-header border-0"><h2 class="modal-title fs-4 fw-7" id="mCbT">Перезвоним за 15 минут</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button></div>
  <div class="modal-body pt-0">
   <form id="cbForm" novalidate>
@@ -66,11 +66,11 @@ function inject() {
     <span class="chip" role="radio" aria-checked="false" tabindex="0" data-t="Вечером">Вечером</span>
    </div>
    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="cbAgree" required><label class="form-check-label" for="cbAgree">Согласен(на) на <a href="#" onclick="return false">обработку персональных данных</a></label><div class="invalid-feedback">Нужно согласие, чтобы мы могли позвонить</div></div>
-   <button class="btn btn-cta btn-lg w-100" type="submit"><i class="bi bi-telephone-inbound"></i> Жду звонка</button>
+   <button class="btn btn-cta btn-lg w-100" type="submit">Жду звонка</button>
    <p class="note mt-2 mb-0">Звонок бесплатный. Номер не передаём третьим лицам. Не спрашиваем о диагнозах.</p>
   </form>
   <div id="cbDone" hidden class="text-center py-3">
-   <div class="display-5 text-success mb-2"><i class="bi bi-check-circle-fill"></i></div>
+   <div class="mx-auto mb-3 d-grid rounded-circle" style="width:64px;height:64px;place-items:center;background:var(--ink);color:#fff;font-size:1.8rem"><i class="bi bi-check-lg"></i></div>
    <h3 class="fs-4 fw-7">Заявка принята</h3>
    <p class="mb-1" id="cbDoneTxt"></p>
    <p class="text-2">Звонок будет с номера <b class="nowrap">+7 980 148-88-15</b> — пожалуйста, возьмите трубку.</p>
@@ -114,7 +114,7 @@ A.callback = (p, title) => {
   A._ctx = p;
   const f = document.getElementById('cbForm'); f.hidden = false; document.getElementById('cbDone').hidden = true;
   document.getElementById('mCbT').textContent = title || 'Перезвоним за 15 минут';
-  document.getElementById('cbProd').innerHTML = p ? `<img src="${p.img}" alt="" width="56" height="74" style="object-fit:cover;border-radius:8px"><div><div class="fw-7">${esc(p.name)}</div><div class="text-2">от ${A.fmt(A.minPrice(p))}</div></div>` : '';
+  document.getElementById('cbProd').innerHTML = p ? `<img src="${p.img}" alt="" width="64" height="64" style="object-fit:contain;border-radius:12px;background:var(--surface);padding:4px"><div><div class="fw-7">${esc(p.name)}</div><div class="text-2">от ${A.fmt(A.minPrice(p))}</div></div>` : '';
   bootstrap.Modal.getOrCreateInstance('#mCb').show();
 };
 A.toast = (html, action) => {
@@ -152,23 +152,23 @@ A.initSizes = p => { const s = p.sizes[0]; document.querySelectorAll(`[data-add=
 /* корзина и оформление — общий экран */
 A.cartHTML = () => {
   const items = A.cart.items();
-  if (!items.length) return `<div class="text-center py-5"><div class="display-5 text-2 mb-2"><i class="bi bi-bag"></i></div><h1 class="h1x mb-2">Корзина пуста</h1><p class="text-2 mb-4">Выберите изделие в каталоге или закажите по телефону.</p><a href="#catalog" class="btn btn-primary btn-lg me-2 mb-2">В каталог</a><button class="btn btn-soft btn-lg mb-2" data-call>Позвонить</button></div>`;
+  if (!items.length) return `<div class="text-center py-5"><div class="mx-auto mb-3 d-grid rounded-circle panel" style="width:72px;height:72px;place-items:center;font-size:1.8rem"><i class="bi bi-bag"></i></div><h1 class="h1x mb-2">Корзина пуста</h1><p class="text-2 mb-4">Выберите изделие в каталоге или закажите по телефону.</p><a href="#catalog" class="btn btn-primary btn-lg me-2 mb-2">В каталог</a><button class="btn btn-soft btn-lg mb-2" data-call>Позвонить</button></div>`;
   return `<h1 class="h1x mb-3">Оформление заказа</h1>
   <div class="row g-4">
    <div class="col-lg-7">
-    <div class="card-p p-3 mb-3">${items.map(i => `<div class="d-flex gap-3 align-items-center py-2 border-bottom"><img src="img/${i.id}.webp" alt="" width="64" height="85" style="object-fit:cover;border-radius:10px"><div class="flex-grow-1"><div class="fw-7">${esc(i.name)}</div><div class="text-2 small">${esc(i.size)}</div><div class="price mt-1">${A.fmt(i.price * i.q)}</div></div><div class="d-flex align-items-center gap-1"><button class="btn btn-soft btn-sm px-3" data-q="${esc(i.key)}" data-d="-1" aria-label="Меньше">−</button><span class="px-2 fw-7">${i.q}</span><button class="btn btn-soft btn-sm px-3" data-q="${esc(i.key)}" data-d="1" aria-label="Больше">+</button></div></div>`).join('')}
+    <div class="panel p-3 p-md-4 mb-3">${items.map(i => `<div class="d-flex gap-3 align-items-center py-3 border-bottom"><img src="img/${i.id}.webp" alt="" width="76" height="76" style="object-fit:contain;border-radius:14px;background:var(--surface);padding:6px"><div class="flex-grow-1"><div class="fw-7">${esc(i.name)}</div><div class="text-2 small">${esc(i.size)}</div><div class="price mt-1">${A.fmt(i.price * i.q)}</div></div><div class="d-flex align-items-center gap-1"><button class="btn btn-soft btn-sm px-3" data-q="${esc(i.key)}" data-d="-1" aria-label="Меньше">−</button><span class="px-2 fw-7">${i.q}</span><button class="btn btn-soft btn-sm px-3" data-q="${esc(i.key)}" data-d="1" aria-label="Больше">+</button></div></div>`).join('')}
      <div class="d-flex justify-content-between pt-3 fs-5"><span>Итого</span><span class="price">${A.fmt(A.cart.total())}</span></div></div>
-    <div class="card-p p-3 d-flex gap-3 align-items-center"><i class="bi bi-headset fs-2 text-primary"></i><div class="flex-grow-1"><div class="fw-7">Удобнее по телефону?</div><div class="text-2 small">Оформим заказ за 5 минут, подскажем размер</div></div><button class="btn btn-call" data-call><i class="bi bi-telephone-fill"></i><span class="d-none d-sm-inline"> Позвонить</span></button></div>
+    <div class="help d-flex gap-3 align-items-center"><div class="ava">ОК</div><div class="flex-grow-1"><div class="fw-7">Удобнее по телефону?</div><div class="text-2 small">Оформим заказ за 5 минут, подскажем размер</div></div><button class="btn btn-call" data-call><i class="bi bi-telephone"></i><span class="d-none d-sm-inline"> Позвонить</span></button></div>
    </div>
    <div class="col-lg-5">
-    <form id="coForm" class="card-p p-3" novalidate>
-     <h2 class="fs-5 fw-7">Куда доставить</h2>
+    <form id="coForm" class="card-p p-3 p-md-4" novalidate>
+     <h2 class="fs-5 fw-7 mb-3">Куда доставить</h2>
      <label class="form-label" for="coName">Имя и фамилия</label><input id="coName" class="form-control mb-3" autocomplete="name" required>
      <label class="form-label" for="coPhone">Телефон</label><input id="coPhone" class="form-control mb-3" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required>
      <label class="form-label" for="coCity">Город</label><input id="coCity" class="form-control mb-3" autocomplete="address-level2" required>
      <div class="fw-7 mb-2">Способ получения</div>
-     ${[['pvz', 'Пункт выдачи СДЭК', '2–5 дней · бесплатно'], ['post', 'Почта России', '5–10 дней · бесплатно'], ['cour', 'Курьер до двери', '2–4 дня · 390 ₽']].map((o, i) => `<div class="form-check border rounded-3 p-3 ps-5 mb-2"><input class="form-check-input" type="radio" name="dl" id="dl${o[0]}" ${i ? '' : 'checked'}><label class="form-check-label w-100" for="dl${o[0]}"><b>${o[1]}</b><div class="small text-2">${o[2]}</div></label></div>`).join('')}
-     <div class="alert alert-success d-flex gap-2 align-items-start mt-3 mb-3 py-2"><i class="bi bi-wallet2 mt-1"></i><div><b>Оплата при получении</b><div class="small">Сначала посмотрите изделие, потом платите. Возврат в течение года.</div></div></div>
+     ${[['pvz', 'Пункт выдачи СДЭК', '2–5 дней · бесплатно'], ['post', 'Почта России', '5–10 дней · бесплатно'], ['cour', 'Курьер до двери', '2–4 дня · 390 ₽']].map((o, i) => `<label class="opt mb-2" for="dl${o[0]}"><input type="radio" name="dl" id="dl${o[0]}" ${i ? '' : 'checked'}><span class="ck"><i class="bi bi-check-lg"></i></span><span class="fw-7 d-block">${o[1]}</span><span class="small text-2">${o[2]}</span></label>`).join('')}
+     <div class="alert alert-success d-flex gap-3 align-items-start mt-3 mb-3"><i class="bi bi-wallet2 fs-5"></i><div><b>Оплата при получении</b><div class="small">Сначала посмотрите изделие, потом платите. Возврат в течение года.</div></div></div>
      <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="coAgree" required><label class="form-check-label" for="coAgree">Согласен(на) на обработку персональных данных</label></div>
      <button class="btn btn-cta btn-lg w-100" type="submit">Заказать · ${A.fmt(A.cart.total())}</button>
      <p class="note mt-2 mb-0">После заказа консультант позвонит, чтобы подтвердить размер и адрес.</p>
@@ -176,7 +176,7 @@ A.cartHTML = () => {
    </div>
   </div>`;
 };
-A.cartDone = () => `<div class="text-center py-5"><div class="display-4 text-success mb-2"><i class="bi bi-check-circle-fill"></i></div><h1 class="h1x mb-2">Спасибо, заказ принят</h1><p class="fs-5 mb-1">Консультант позвонит в течение 15 минут, чтобы подтвердить заказ.</p><p class="text-2">Звонок будет с номера <b>+7 980 148-88-15</b>. Вопросы — <b class="nowrap">${A.PHONE}</b>.</p><a href="#catalog" class="btn btn-primary btn-lg mt-2">Вернуться в каталог</a><p class="note mt-3">Прототип: заказ никуда не отправляется.</p></div>`;
+A.cartDone = () => `<div class="text-center py-5"><div class="mx-auto mb-3 d-grid rounded-circle" style="width:72px;height:72px;place-items:center;background:var(--ink);color:#fff;font-size:2rem"><i class="bi bi-check-lg"></i></div><h1 class="h1x mb-2">Спасибо, заказ принят</h1><p class="fs-5 mb-1">Консультант позвонит в течение 15 минут, чтобы подтвердить заказ.</p><p class="text-2">Звонок будет с номера <b>+7 980 148-88-15</b>. Вопросы — <b class="nowrap">${A.PHONE}</b>.</p><a href="#catalog" class="btn btn-primary btn-lg mt-2">Вернуться в каталог</a><p class="note mt-3">Прототип: заказ никуда не отправляется.</p></div>`;
 A.bindCart = root => {
   root.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { const it = A.cart.items().find(i => i.key === b.dataset.q); A.cart.setQ(b.dataset.q, it.q + (+b.dataset.d)); root.innerHTML = A.cartHTML(); A.bindCart(root); }));
   const f = root.querySelector('#coForm'); if (!f) return;
