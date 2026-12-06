@@ -1,120 +1,124 @@
-<title>Каталог ARTRAID: прототипы</title>
+<title>Каталог ARTRAID: прототип</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: рабочий материал для обсуждения с заказчиком
-   IDEA лист сравнения вариантов, как в проектном бюро: три экрана рядом, под ними чем отличаются
-   PICTURE три живых экрана телефона, первый экран каждого варианта
-   COLOUR белый, чернила #15171c, бренд-синий #486CF0, зелёный для «мед. изделие»
-   TYPE системный sans: прототипы черновые, без брендового шрифта
-   LAYOUT ноутбук: три колонки с телефонами; телефон: варианты друг под другом */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#15171c,#eceef3);--mut:light-dark(#5f6575,#9aa1b2);--line:light-dark(#e3e5eb,#272b34);--soft:light-dark(#f4f5f8,#1a1d23);--acc:light-dark(#486CF0,#8aa2ff);--ok:light-dark(#1f8a4c,#5fd08f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE рабочий материал для обсуждения с заказчиком
+   IDEA итерация 2: один каталог вместо трёх, рядом — что поменяли по замечаниям
+   PICTURE четыре живых экрана телефона и две карточки крупно
+   COLOUR тёплый белый, чернила, бренд-синий, зелёный для «Медицинское изделие»
+   TYPE Onest, как в прототипе
+   LAYOUT ноутбук: телефоны в ряд, таблицы во всю ширину; телефон: всё в колонку */
+:root{color-scheme:light dark;--bg:#fbfaf7;--ink:#1c1b1f;--mut:#5e5c66;--line:#e2dfd8;--soft:#f1efea;--acc:#3f5fe0;--ok:#1d7a47}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141418;--ink:#ecebf0;--mut:#a3a1ab;--line:#2c2b31;--soft:#1d1c21;--acc:#9fb0ff;--ok:#6fd39a}}
+:root[data-theme=dark]{--bg:#141418;--ink:#ecebf0;--mut:#a3a1ab;--line:#2c2b31;--soft:#1d1c21;--acc:#9fb0ff;--ok:#6fd39a}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0;max-width:20ch}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}
-h3{font-size:20px;margin:0}
-.lead{color:var(--mut);max-width:68ch;margin:12px 0 0}
-.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:28px}
-.v{display:flex;flex-direction:column;gap:14px}
-.phone{display:block;border:8px solid #15171c;border-radius:34px;overflow:hidden;aspect-ratio:375/629;background:#fff;transition:transform .15s}
-.phone:hover{transform:translateY(-3px)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0;max-width:18ch}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--mut);max-width:66ch;margin:14px 0 0}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;margin-top:22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#10183d}}
+:root[data-theme=dark] .go{color:#10183d}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:32px}
+.phones figure{margin:0}
+.phone{display:block;border:7px solid #1c1b1f;border-radius:32px;overflow:hidden;aspect-ratio:375/629;background:#fff}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.v .k{display:flex;align-items:baseline;gap:10px}
-.v .k b{font-size:28px;color:var(--acc);line-height:1}
-.v p{margin:0;color:var(--mut)}
-.v ul{margin:0;padding-left:18px}
-.v li{margin-bottom:4px}
-.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
-.pm div{background:var(--soft);border-radius:12px;padding:10px 12px}
-.pm b{display:block;margin-bottom:2px}
-.open{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;margin-top:auto}
-.grey{background:var(--soft)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.anat{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.anat li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.anat li span{color:var(--mut)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+figcaption{font-size:15px;color:var(--mut);margin-top:10px}
+figcaption b{color:var(--ink);display:block}
+.soft{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
 th{font-size:14px;color:var(--mut);font-weight:600}
-td.law{color:var(--mut);font-size:14px}
-.note{font-size:14px;color:var(--mut);margin-top:14px;max-width:80ch}
-@media(max-width:900px){.vs{grid-template-columns:minmax(0,1fr)}.v{max-width:420px}.phone{max-width:300px}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.anat li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+td:first-child{color:var(--mut);width:36%}
+td.law{color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:24px}
+.cards img{width:100%;border-radius:26px;display:block;box-shadow:0 1px 3px #0000001a}
+.anat{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.anat li{border-bottom:1px solid var(--line);padding-bottom:12px}
+.anat b{display:block}
+.anat span{color:var(--mut);font-size:16px}
+.note{font-size:15px;color:var(--mut);margin-top:14px;max-width:80ch}
+a{color:var(--acc)}
+@media(max-width:980px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards ul{grid-column:1/-1}}
+@media(max-width:600px){.phones{gap:12px}.phone{border-width:5px;border-radius:24px}.cards{grid-template-columns:minmax(0,1fr)}
+ table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
 </style>
 
 <section class="band"><div class="in">
- <h1>Каталог на телефоне: три варианта фильтрации и карточек</h1>
- <p class="lead">Черновые прототипы, этап 1: структура и логика без визуального дизайна. Во всех трёх человек остаётся главным фильтром, карточки одинаковые по составу. Всё кликается: фильтры, сортировка, избранное, корзина, выбор размера. 16 товаров с реальными ценами с сайта, рейтинги — пример.</p>
- <div class="vs" id="vs"></div>
+ <h1>Каталог на телефоне: прототип v2</h1>
+ <p class="lead">Собрали из трёх вариантов один по вашим замечаниям: поиск, общий фильтр с фигурой, выбранное сверху, карточки в один или два столбика. Интерфейс крупный и округлый, по мотивам Material 3. Всё кликается.</p>
+ <a class="go" href="catalog.html">Открыть прототип</a>
+ <div class="phones">
+  <figure><a class="phone" href="catalog.html"><img src="shots/v2-start.jpg" alt="Первый экран: приветствие, поиск, фигура «Где беспокоит?»"></a><figcaption><b>Первый экран</b>Поиск и фигура — вход в подбор</figcaption></figure>
+  <figure><a class="phone" href="catalog.html"><img src="shots/v2-one.jpg" alt="Подборка «Для сна и отдыха», карточка в один столбик"></a><figcaption><b>Один столбик</b>Фото крупно, подборки с понятными заголовками</figcaption></figure>
+  <figure><a class="phone" href="catalog.html"><img src="shots/v2-two.jpg" alt="Те же товары в два столбика"></a><figcaption><b>Два столбика</b>Переключатель вида рядом с фильтром</figcaption></figure>
+  <figure><a class="phone" href="catalog.html"><img src="shots/v2-filter.jpg" alt="Общий фильтр на весь экран: фигура, части тела, назначение"></a><figcaption><b>Общий фильтр</b>Всё в одном месте, «Показать N изделий»</figcaption></figure>
+ </div>
 </div></section>
 
-<section class="band grey"><div class="in cols">
- <div><h2>Карточка товара в каталоге</h2><p class="lead" style="margin-bottom:20px">Одинаковая во всех вариантах. В варианте A — строкой, фото слева; в B и C — сеткой по два.</p>
-  <ul class="anat" id="anat"></ul></div>
- <div><h2>Что общего у вариантов</h2><ul class="anat" id="common"></ul></div>
+<section class="band soft"><div class="in">
+ <h2>Что поменяли по замечаниям</h2>
+ <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Замечание</th><th>Решение в v2</th></tr></thead><tbody id="fb"></tbody></table></div>
 </div></section>
 
 <section class="band"><div class="in">
+ <h2>Карточка</h2>
+ <p class="lead">Фото главное: на нём «Хит», скидка, ♡ и рейтинг. Ниже — название, человеческое описание, вид изделия, цена и одна кнопка.</p>
+ <div class="cards">
+  <img src="shots/v2-card-med.jpg" alt="Карточка подушки 32×32: выбрано полное наполнение, цена 10 590 ₽, кнопка превратилась в «В корзине: 1 шт.» с минусом и плюсом">
+  <img src="shots/v2-card-ask.jpg" alt="Карточка пояса со скидкой: 5 500 ₽ вместо 5 900 ₽, после нажатия «В корзину» в карточке раскрылся выбор размера">
+  <ul class="anat" id="anat"></ul>
+ </div>
+</div></section>
+
+<section class="band soft"><div class="in">
  <h2>Что требует закон и как это учтено</h2>
- <p class="lead">Карточки и каталог на сайте продавца ФАС обычно не считает рекламой. Баннеры, акции и выделенные промо-блоки — уже реклама, к ним требования строже.</p>
- <div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Требование</th><th>Основание</th><th>В прототипе</th></tr></thead><tbody id="law"></tbody></table></div>
- <p class="note">Сводка по нашему исследованию (docs/research), не юридическое заключение. Пункты про возврат и маркировку нужно подтвердить у юриста заказчика.</p>
+ <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Требование</th><th>Основание</th><th>В прототипе</th></tr></thead><tbody id="law"></tbody></table></div>
+ <p class="note">Сводка по нашему исследованию (docs/research), не юридическое заключение. Номер РУ — единственный известный нам, у каждого изделия его нужно сверить с реестром Росздравнадзора.</p>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Первая итерация</h2>
+ <p class="lead">Три варианта, из которых собран v2: A — фигура и список, B — подбор по шагам, C — поиск и быстрые фильтры. <a href="v1/index.html">Открыть варианты A, B, C</a></p>
 </div></section>
 
 <script>
 {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const V = [
- ['a', 'A', 'Фигура и список', 'Всё на одном экране: человек с кнопками зон, под ним «что беспокоит» и тип изделия. Карточки строкой — 3 на экран.',
-  ['Счётчик на каждой зоне и кнопке, пустые отключены', '«Что беспокоит» показывает только то, что есть у выбранной зоны', 'Закреплённая полоса: «Фильтры (n)» и выбранное с ✕', 'Полный фильтр в шторке с фигурой и «Показать N»', 'Кнопка звонка всегда внизу'],
-  'Видно всё сразу, понятно с первого взгляда', 'Длинный верх: до товаров около экрана'],
- ['b', 'B', 'Подбор по шагам', 'Три вопроса по одному на экран: где беспокоит, что хотите получить, когда пользоваться. Потом подборка с «Изменить» у каждого ответа.',
-  ['Крупные ответы, у каждого — сколько изделий подойдёт', 'Любой шаг можно пропустить', '«Смотреть все» сразу со старта', 'В результате — сводка ответов и сетка по два', 'Звонок консультанту как отдельный путь'],
-  'Проще всего для 55+: один вопрос за раз', 'Лишний шаг для тех, кто знает, что ищет'],
- ['c', 'C', 'Поиск и быстрые фильтры', 'Как в больших магазинах: поиск «что беспокоит», под ним ряд кнопок-фильтров. Каждая открывает шторку, «Часть тела» — с фигурой.',
-  ['Поиск с подсказками: часть тела, назначение, товар', 'Кнопка фильтра показывает выбранное значение', 'Товары на первом экране', 'Пример промо-блока с условиями и предупреждением', 'Снимаемые метки и «Сбросить всё»'],
-  'Быстрее всего, товары сразу', 'Фигура спрятана в шторку, её надо найти']
+const F = [
+ ['«Мед. изделие» — писать полностью', '«Медицинское изделие» и номер РУ с датой на каждой карточке. У бытовых — «Не является медицинским изделием», как советует наш юридический разбор'],
+ ['Не нужен онбординг из трёх вопросов', 'Пошаговый подбор убран. Фигура осталась: нажали на зону — открылся общий фильтр с ней'],
+ ['«Цена от» без причины, не видно скидок', 'Если цена зависит от размера, размер выбирается прямо в карточке и цена меняется. Скидка — метка на фото, красная цена, зачёркнутая старая и срок'],
+ ['Фильтрация везде не очень', 'Один общий фильтр на весь экран: где беспокоит (фигура), что хотите получить, какое изделие, цена, только медицинские. Счётчики у каждого пункта'],
+ ['Выглядит как маркетплейс', 'Тёплый тон и текст: «Тепло и мягкая поддержка», подборки «Для сна и отдыха», «Тепло там, где нужно». После выбора — «Подбираем для вас: колени и ноги». Человеческие описания вместо списка зон'],
+ ['Кнопка «Выбрать размер» не подходит', 'Кнопка всегда «В корзину». Если нужен размер — после нажатия в карточке раскрываются размеры. После выбора кнопка становится «В корзине: 1 шт.» с − и +'],
+ ['Карточки строкой в варианте A', 'Убраны. Карточка вертикальная, фото сверху'],
+ ['Нравится: поиск, блок «Позвонить», выбранные фильтры из A', 'Оставили: поиск с подсказками, тёмный блок консультанта в ленте и кнопка звонка внизу, закреплённая полоса с выбранным и ✕'],
+ ['Вид в 1 и 2 столбика', 'Переключатель в закреплённой полосе, выбор запоминается'],
+ ['Акцент на фото', 'Фото на цветной подложке по типу изделия, крупно. Рейтинг, скидка и ♡ — на фото'],
+ ['Крупно, просто, округло', 'База 17 px, кнопки 56 px, всё на «таблетках» и скруглениях 20–28 px, волна при нажатии — по мотивам Material 3']
 ];
-document.getElementById('vs').innerHTML = V.map(v => `<article class="v"><a class="phone" href="${v[0]}.html" aria-label="Открыть вариант ${v[1]}"><img src="shots/${v[0]}.jpg" alt="Первый экран варианта ${v[1]}: ${esc(v[2])}"></a>
- <div class="k"><b>${v[1]}</b><h3>${esc(v[2])}</h3></div><p>${esc(v[3])}</p><ul>${v[4].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
- <div class="pm"><div><b>Плюс</b>${esc(v[5])}</div><div><b>Минус</b>${esc(v[6])}</div></div><a class="open" href="${v[0]}.html">Открыть вариант ${v[1]}</a></article>`).join('');
+document.getElementById('fb').innerHTML = F.map(r => `<tr><td data-l="Замечание">${esc(r[0])}</td><td data-l="Решение">${esc(r[1])}</td></tr>`).join('');
 const A = [
- ['Фото', 'Чистое фото изделия на светлом фоне, без текста. Нажатие — страница товара'],
- ['Метки на фото', '«−7 %» только при реальной старой цене, «Хит» по продажам'],
- ['♡ Избранное', 'Работает: счётчик в шапке, список в шторке, «Открыть» в уведомлении'],
- ['Название', 'Короткое: тип и размер. «Подушка 40×50 см» вместо «Медицинское изделие: подушка…»'],
- ['Для чего', 'Одна строка: «Голень от щиколотки до колена»'],
- ['Вид изделия', '«Мед. изделие · РУ» или «Для дома»'],
- ['Рейтинг', '★ 4,8 · 86 отзывов — с числом отзывов'],
- ['Цена', '«от …», если цена зависит от размера; старая цена зачёркнута рядом'],
- ['Кнопка', '«В корзину», если размер один; «Выбрать размер» — шторка с размерами; после — «В корзине ✓»']
+ ['Фото', 'Цветная подложка по типу изделия; нажатие — страница товара'],
+ ['На фото', '«−7 %» при скидке, «Хит продаж», ♡ и рейтинг с числом отзывов'],
+ ['Описание', 'Одна фраза по-человечески: как и где пользоваться'],
+ ['Вид изделия', '«Медицинское изделие» + РУ или «Не является медицинским изделием»'],
+ ['Размер в карточке', 'Только если от него зависит цена: подушка 32×32, матрас'],
+ ['Цена', 'Точная, без «от»; при скидке — старая цена и срок'],
+ ['Кнопка', '«В корзину» → размеры в карточке, если нужны → «В корзине: 1 шт.» с − и +']
 ];
 document.getElementById('anat').innerHTML = A.map(a => `<li><b>${esc(a[0])}</b><span>${esc(a[1])}</span></li>`).join('');
-const C = [
- ['Фигура', 'Шесть зон: голова, шея и плечи, руки, спина, колени и ноги, стопы. «Сон» ушёл в назначение'],
- ['Один фильтр', 'Вместо четырёх систем: где → что беспокоит → тип → цена → только мед. изделия'],
- ['Счётчики', 'У каждого варианта — сколько изделий останется. Пустые отключены'],
- ['Без перезагрузки', 'Отбор на месте, выбор не сбрасывается'],
- ['Шапка', 'Закреплена: телефон, избранное, корзина, меню'],
- ['Помощь', 'После 4-го товара: «Не знаете, что выбрать?» — звонок или «Перезвоните мне»'],
- ['Пустой результат', '«Ничего не нашлось» и сброс в одно нажатие'],
- ['Низ каталога', 'Что значит «Мед. изделие» и «Для дома», противопоказания, продавец']
-];
-document.getElementById('common').innerHTML = C.map(a => `<li><b>${esc(a[0])}</b><span>${esc(a[1])}</span></li>`).join('');
 const L = [
- ['Медицинское изделие продаётся только с регистрационным удостоверением; номер РУ и инструкция доступны покупателю', 'ФЗ-323 ст. 38; ЗоЗПП ст. 10; Правила продажи, ПП № 2463', 'Метка «Мед. изделие · РУ»; номер и инструкция — на странице товара'],
- ['Бытовым изделиям нельзя приписывать лечебный эффект', 'ФЗ-38 ст. 24; КоАП ст. 6.28, 6.33', 'Метка «Для дома» и пояснение «не являются медицинскими изделиями»; описания — про тепло и комфорт'],
- ['Реклама медизделия — с предупреждением о противопоказаниях не меньше 5 % площади; без гарантий эффекта и благодарностей', 'ФЗ-38 ст. 24 ч. 1, ч. 7', 'Промо-блок в варианте C с предупреждением; в каталоге — общее предупреждение внизу'],
- ['Старая цена — только реальная, условия и срок акции рядом, крупно', 'ФЗ-38 ст. 5 ч. 3 п. 4, ч. 7', 'Зачёркнутая цена только у S1 (есть на сайте); срок и условия — в самом промо-блоке'],
- ['Отзывы — о качестве и удобстве, не «вылечила» в рекламных блоках', 'ФЗ-38 ст. 24', 'В каталоге только рейтинг и число отзывов'],
- ['Согласие на обработку персональных данных — отдельной галочкой, не отмеченной заранее', '152-ФЗ, ред. с 01.09.2025', 'Форма «Перезвоните мне» с отдельным пустым чекбоксом'],
- ['Сведения о продавце: наименование, адрес, ОГРН', 'ЗоЗПП ст. 9; ПП № 2463', 'Строка о продавце внизу каталога, полные данные — в подвале'],
- ['Мед. изделия надлежащего качества по закону можно не принимать обратно; добровольный возврат допустим, если он реально есть', 'ПП № 2463, перечень невозвратных товаров', 'Нужно подтвердить у заказчика условия «возврат в течение года»'],
- ['Маркировка «Честный знак» для отдельных видов медизделий', 'ПП № 860 и последующие, вторая волна с 01.09.2026', 'Проверить, входят ли изделия ARTRAID в перечень']
+ ['Медицинское изделие продаётся с регистрационным удостоверением; сведения о регистрации доводятся до покупателя', 'ФЗ-323 ст. 38; ЗоЗПП ст. 10; ПП № 2463', '«Медицинское изделие» и «РУ № … от …» на карточке, инструкция — на странице товара'],
+ ['Бытовым изделиям нельзя приписывать лечебный эффект; фильтр «по заболеванию» для них недопустим', 'ФЗ-38 ст. 24; КоАП ст. 6.28, 6.33', '«Не является медицинским изделием»; назначения в фильтре — через комфорт: «Тепло для суставов», «Лёгкость в ногах», без болезней'],
+ ['Реклама медизделия — с предупреждением о противопоказаниях, без гарантий эффекта и благодарностей', 'ФЗ-38 ст. 24 ч. 1, ч. 7', 'Предупреждение внизу каталога; в карточках нет обещаний и отзывов-историй'],
+ ['Старая цена — только реальная, условия и срок скидки рядом', 'ФЗ-38 ст. 5 ч. 3 п. 4, ч. 7', 'Зачёркнутая цена и «Скидка до 31 декабря» прямо в карточке. Скидки у пояса и маски — пример'],
+ ['Согласие на обработку персональных данных — отдельной незаполненной галочкой', '152-ФЗ, ред. с 01.09.2025', 'Форма «Перезвоните мне» с отдельным пустым чекбоксом'],
+ ['Сведения о продавце', 'ЗоЗПП ст. 9; ПП № 2463', 'Строка о продавце внизу каталога']
 ];
 document.getElementById('law').innerHTML = L.map(r => `<tr><td data-l="Требование">${esc(r[0])}</td><td class="law" data-l="Основание">${esc(r[1])}</td><td data-l="В прототипе">${esc(r[2])}</td></tr>`).join('');
 }

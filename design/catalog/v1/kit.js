@@ -56,7 +56,7 @@ const P = [
   { id: 'zhilet', name: 'Жилет', for: 'Спина и грудь', price: 12890, group: 'clothes', zones: ['back', 'neck'], tasks: ['warm'], med: false, reviews: 27, rating: 4.7, sizes: ['S', 'M', 'L', 'XL'].map(n => S(n, 12890)) },
   { id: 'matras', name: 'Матрас двуспальный', for: 'Сон и уход за лежачими', price: 89700, group: 'sleep', zones: ['back', 'head', 'legs'], tasks: ['care', 'sleep'], med: false, reviews: 39, rating: 4.9, sizes: [S('140×200', 89700), S('160×200', 95700), S('180×200', 101670)] }
 ];
-P.forEach(p => { p.img = 'img/' + p.id + '.webp'; p.from = p.sizes.length > 1 && new Set(p.sizes.map(s => s.p)).size > 1; });
+P.forEach(p => { p.img = '../img/' + p.id + '.webp'; p.from = p.sizes.length > 1 && new Set(p.sizes.map(s => s.p)).size > 1; });
 const byId = id => P.find(p => p.id === id);
 const name = (L, id) => (L.find(x => x.id === id) || {}).name;
 const fmt = n => n.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₽';
