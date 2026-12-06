@@ -416,3 +416,30 @@ body{font-size:18px}
 /* блок звонка: заголовок и два тега */
 .help .htags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
 .help .htags span{border-radius:999px;background:#ffffff1f;color:#fff;font-size:15px;font-weight:600;padding:7px 14px}
+
+/* ===== v2.7: единая сетка отступов. Поле 16 px везде; шаг по вертикали 8 / 12 / 16 / 24 ===== */
+.top{padding:12px var(--gut) 12px}
+.r2{margin-top:10px}
+/* части тела: прилипание к полю, а не к краю экрана */
+.zones{padding:16px var(--gut) 4px;gap:10px;scroll-padding-inline:var(--gut)}
+.zones button{flex:0 0 112px;padding:12px 8px;gap:6px;border-radius:20px}
+.zones button .part{width:60px;height:60px}
+/* панель: все контролы по полю 16 px, одна высота 48 px у первого ряда и 44 px у чипов */
+.tbar{padding:12px 0}
+.row1{padding:0 var(--gut);gap:8px}
+.tbar .seg{height:48px;padding:3px;border-radius:14px}
+.tbar .seg button{height:42px;width:46px}
+.fbtn{width:48px;height:48px;border-radius:14px}
+.sortb{height:48px}
+.quick{padding:10px var(--gut) 0;gap:8px;scroll-padding-inline:var(--gut)}
+.quick .chip{min-height:44px}
+/* лента */
+.feed{padding:4px var(--gut) 0;gap:16px}
+.feed.two{gap:12px 10px}
+.help{margin:16px var(--gut)}
+.more{padding:16px var(--gut) 0}
+.card,.two .card{padding:6px 6px 12px}
+.cb,.two .cb{padding:10px 6px 0}
+.two .cb{padding:8px 4px 0}
+.act,.two .act{margin-top:auto;padding-top:12px}
+.dots,.two .dots{padding-top:8px}
