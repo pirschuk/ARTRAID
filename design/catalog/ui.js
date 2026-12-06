@@ -34,11 +34,11 @@ const PRICES = [
   { id: 'p4', name: 'Дороже 30 тыс. ₽', f: p => p > 30000 }
 ];
 const SORTS = [
-  { id: 'pop', name: 'Популярные', f: (a, b) => b.reviews - a.reviews },
-  { id: 'rate', name: 'С высоким рейтингом', f: (a, b) => b.rating - a.rating || b.reviews - a.reviews },
-  { id: 'sale', name: 'Со скидкой', f: (a, b) => !!b.old - !!a.old || b.reviews - a.reviews },
-  { id: 'cheap', name: 'Сначала дешевле', f: (a, b) => a.price - b.price },
-  { id: 'exp', name: 'Сначала дороже', f: (a, b) => b.price - a.price }
+  { id: 'pop', name: 'Популярные', sh: 'Популярные', f: (a, b) => b.reviews - a.reviews },
+  { id: 'rate', name: 'С высоким рейтингом', sh: 'По рейтингу', f: (a, b) => b.rating - a.rating || b.reviews - a.reviews },
+  { id: 'sale', name: 'Со скидкой', sh: 'Со скидкой', f: (a, b) => !!b.old - !!a.old || b.reviews - a.reviews },
+  { id: 'cheap', name: 'Сначала дешевле', sh: 'Дешевле', f: (a, b) => a.price - b.price },
+  { id: 'exp', name: 'Сначала дороже', sh: 'Дороже', f: (a, b) => b.price - a.price }
 ];
 const S = (n, p, sh) => ({ n, p, sh: sh || n });
 const sz = (L, p) => L.map(n => S(n, p));
@@ -76,22 +76,23 @@ const izd = n => `${n} ${plural(n, 'изделие', 'изделия', 'изде
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* фильтр: «или» внутри группы, «и» между группами */
-const blank = () => ({ zones: [], tasks: [], groups: [], prices: [], med: false, sort: 'pop', q: '' });
+const blank = () => ({ zones: [], tasks: [], groups: [], prices: [], med: false, sale: false, hit: false, sort: 'pop', q: '' });
 const hay = p => (p.name + ' ' + p.about + ' ' + p.zones.map(z => name(ZONES, z)).join(' ') + ' ' + p.tasks.map(t => name(TASKS, t)).join(' ') + ' ' + name(GROUPS, p.group)).toLowerCase();
 const match = (p, st, skip) => (skip === 'zones' || !st.zones.length || st.zones.some(z => p.zones.includes(z)))
   && (skip === 'tasks' || !st.tasks.length || st.tasks.some(t => p.tasks.includes(t)))
   && (skip === 'groups' || !st.groups.length || st.groups.includes(p.group))
   && (skip === 'prices' || !st.prices.length || st.prices.some(id => PRICES.find(x => x.id === id).f(p.price)))
   && (skip === 'med' || !st.med || p.med)
+  && (!st.sale || !!p.old) && (!st.hit || !!p.hit)
   && (!st.q || st.q.toLowerCase().split(/\s+/).every(w => hay(p).includes(w.slice(0, Math.max(3, w.length - 2)))));
 const list = st => P.filter(p => match(p, st)).sort(SORTS.find(s => s.id === st.sort).f);
 const countIn = (st, key, id) => P.filter(p => match(p, st, key) && (key === 'zones' ? p.zones.includes(id) : key === 'tasks' ? p.tasks.includes(id) : key === 'groups' ? p.group === id : PRICES.find(x => x.id === id).f(p.price))).length;
-const active = st => st.zones.length + st.tasks.length + st.groups.length + st.prices.length + (st.med ? 1 : 0);
+const active = st => st.zones.length + st.tasks.length + st.groups.length + st.prices.length + (st.med ? 1 : 0) + (st.sale ? 1 : 0) + (st.hit ? 1 : 0);
 const toggle = (arr, id) => arr.includes(id) ? arr.filter(x => x !== id) : [...arr, id];
 const chipsOf = st => [
   ...st.zones.map(id => ['zones', id, name(ZONES, id)]), ...st.tasks.map(id => ['tasks', id, name(TASKS, id)]),
   ...st.groups.map(id => ['groups', id, name(GROUPS, id)]), ...st.prices.map(id => ['prices', id, name(PRICES, id)]),
-  ...(st.med ? [['med', 1, 'Медицинские изделия']] : [])];
+  ...(st.med ? [['med', 1, 'Медицинские изделия']] : []), ...(st.sale ? [['sale', 1, 'Со скидкой']] : []), ...(st.hit ? [['hit', 1, 'Хиты']] : [])];
 
 /* избранное, корзина, выбранный размер, раскрытый выбор размера */
 const fav = new Set(), cart = [], sel = {};
@@ -107,6 +108,7 @@ const I = {
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   tune: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg>',
   one: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>',
   two: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
@@ -155,8 +157,9 @@ const vname = p => p.szLabel || 'Размер';
 const range = p => `${p.sizes[0].n.split('–')[0]}–${p.sizes[p.sizes.length - 1].n.split('–').pop()}`;
 /* фото как рилс: листаются вбок, на 2-м и 3-м слайде — инфо крупно */
 function slides(p) {
-  return `<div class="gal" data-open="${p.id}">${p.photos.map((f, i) => `<div class="sl"><img src="${f}" alt="${i ? '' : esc(p.name)}" loading="lazy"></div>`).join('')}</div><div class="dots">${p.photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+  return `<div class="gal" data-open="${p.id}">${p.photos.map((f, i) => `<div class="sl"><img src="${f}" alt="${i ? '' : esc(p.name)}" loading="lazy"></div>`).join('')}</div>`;
 }
+const dots = p => `<div class="dots">${p.photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
 function buyArea(p, two) {
   const n = inCart(p);
   if (n) return `<div class="step"><button data-dec="${p.id}" aria-label="Убрать одну">${I.minus}</button><span>В корзине${two ? '<br>' : ': '}${n} шт.</span><button data-inc="${p.id}" aria-label="Добавить ещё">${I.plus}</button></div>`;
@@ -170,9 +173,11 @@ function card(p, two) {
   return `<article class="card" data-card="${p.id}">
    <div class="ph">${slides(p)}<div class="bdg">${tags.join('')}</div>
     <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heart}</button></div>
+   ${dots(p)}
    <div class="cb">
-    <a class="nm" href="#" data-open="${p.id}">${esc(p.name)}</a>
     <div class="pr${sale ? ' sale' : ''}"><b>${fmt(price)}</b>${sale ? `<s>${fmt(p.old)}</s>` : ''}${p.priced ? `<span class="for">за ${esc(p.sizes[0].n.toLowerCase())}</span>` : ''}</div>
+    <a class="nm" href="#" data-open="${p.id}">${esc(p.name)}</a>
+    <div class="ab">${esc(p.about)}</div>
     <div class="act">${buyArea(p, two)}</div>
    </div></article>`;
 }
@@ -265,8 +270,10 @@ document.addEventListener('click', e => {
   if (d.close !== undefined) { close(); return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-document.addEventListener('scroll', e => { const g = e.target; if (!g.classList || !g.classList.contains('gal')) return; const i = Math.round(g.scrollLeft / g.clientWidth); g.nextElementSibling.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i)); }, { capture: true, passive: true });
-addEventListener('scroll', () => { const t = document.getElementById('top'); if (t) t.classList.toggle('mini', scrollY > 60); }, { passive: true });
+document.addEventListener('scroll', e => { const g = e.target; if (!g.classList || !g.classList.contains('gal')) return; const i = Math.round(g.scrollLeft / g.clientWidth); g.closest('.card').querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k === i)); }, { capture: true, passive: true });
+/* шапка уходит при прокрутке вниз и возвращается при прокрутке вверх */
+let lastY = scrollY;
+addEventListener('scroll', () => { const t = document.getElementById('topw'); if (!t) return; const y = scrollY; if (Math.abs(y - lastY) < 6) return; const hide = y > lastY && y > t.offsetHeight; t.classList.toggle('hid', hide); document.documentElement.classList.toggle('hdr-hid', hide); lastY = y; }, { passive: true });
 
 return { PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, part, card, help, legal, empty, sheet, close, isOpen, toast };
 })();
