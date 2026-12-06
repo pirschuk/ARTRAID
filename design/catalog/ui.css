@@ -349,3 +349,51 @@ main{position:relative;z-index:1}
 .vbtn{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 0 30px #486cf01a}
 .vbtn svg{width:22px;height:22px}
 .two .bdg span.tg-m{white-space:nowrap;font-size:12.5px;padding:5px 9px}
+
+/* ===== v2.5: белые карточки, сердечко без подложки, крупнее текст и цели нажатия, разделы фильтра ===== */
+body{font-size:18px}
+:root{--gut:16px}
+/* части тела: крупнее, видно, что лента листается вбок (≈2,8 карточки на экране) */
+.zones{gap:12px;padding:18px var(--gut) 6px}
+.zones button{flex:0 0 120px;border-radius:24px;padding:14px 8px 12px;gap:8px;font-size:18px}
+.zones button .part{width:68px;height:68px}
+
+/* уровень 1: вид слева, сортировка текстом, все фильтры справа — без плашек */
+.row1{gap:4px;padding:0 calc(var(--gut) - 8px)}
+.vbtn,.fbtn{width:48px;height:48px;padding:0;background:none;box-shadow:none;border-radius:14px;justify-content:center;display:grid;place-items:center}
+.vbtn svg,.fbtn svg{width:26px;height:26px}
+.fbtn .b{position:absolute;top:2px;right:0}
+.sortb{flex:1;justify-content:center;background:none;box-shadow:none;height:48px;font-size:17px;font-weight:600;gap:4px}
+.sortb svg{width:20px;height:20px}
+.vbtn:active,.fbtn:active,.sortb:active{background:#486cf014}
+/* уровень 2: разделы фильтра со стрелкой и быстрые переключатели */
+.quick{padding-top:6px;gap:8px}
+.quick .chip{min-height:44px;font-size:16px;padding:0 16px;font-weight:500}
+.quick .chip.dd{gap:4px;padding-right:12px}
+.quick .chip.dd svg{width:18px;height:18px;color:var(--mut)}
+.quick .chip[aria-pressed=true] svg{color:var(--pri)}
+.quick .chip.clr{width:44px}
+.sect .chip{min-height:52px;font-size:17px;padding:0 18px}
+.sect .chip .part{width:32px;height:32px;margin-left:-6px}
+.sect .chip[aria-pressed=true] .part{color:inherit}
+
+/* карточки: белая подложка */
+.feed{gap:16px}
+.feed.two{gap:12px 10px}
+.card,.two .card{background:#fff;border-radius:24px;padding:6px 6px 14px;box-shadow:0 0 30px #486cf012}
+.two .card{border-radius:20px;padding:5px 5px 12px}
+.ph{border-radius:20px}.two .ph{border-radius:16px}
+.cb{padding:6px 10px 0}.two .cb{padding:6px 6px 0}
+.pr b{font-size:28px}.two .pr b{font-size:22px}
+.pr s{font-size:17px}.two .pr s{font-size:15px}
+.pr .for{font-size:15px}.two .pr .for{font-size:13.5px}
+.nm{font-size:19px;margin-top:4px}.two .nm{font-size:17px;line-height:1.25}
+.ab{font-size:16px}.two .ab{font-size:14.5px}
+.act{margin-top:14px}
+.two .act .btn{min-height:52px;font-size:16px}
+
+/* избранное: только иконка — белая заливка, тёмный контур, белый ореол для тёмных фото */
+.fav,.two .fav{background:none;width:48px;height:48px;right:4px;top:4px;border-radius:0}
+.fav svg,.two .fav svg{width:30px;height:30px;fill:#fff;stroke:var(--ink);stroke-width:1.8;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.two .fav svg{width:27px;height:27px}

@@ -172,7 +172,7 @@ function card(p, two) {
   if (p.med) tags.push('<span class="tg-m">Медицинское изделие</span>');
   return `<article class="card" data-card="${p.id}">
    <div class="ph">${slides(p)}<div class="bdg">${tags.join('')}</div>
-    <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heart}</button></div>
+    <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heartO}</button></div>
    ${dots(p)}
    <div class="cb">
     <div class="pr${sale ? ' sale' : ''}"><b>${fmt(price)}</b>${sale ? `<s>${fmt(p.old)}</s>` : ''}${p.priced ? `<span class="for">за ${esc(p.sizes[0].n.toLowerCase())}</span>` : ''}</div>
