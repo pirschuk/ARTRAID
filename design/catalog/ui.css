@@ -443,3 +443,11 @@ body{font-size:18px}
 .two .cb{padding:8px 4px 0}
 .act,.two .act{margin-top:auto;padding-top:12px}
 .dots,.two .dots{padding-top:8px}
+
+/* ===== v2.8: теги на фото компактнее ===== */
+.bdg,.two .bdg{left:8px;bottom:8px;gap:4px}
+.bdg span,.two .bdg span{font-size:13px;font-weight:700;line-height:1.2;padding:4px 9px;box-shadow:0 1px 4px #0000001a;white-space:nowrap}
+.two .bdg span,.two .bdg span.tg-m{font-size:12px;padding:3px 8px}
+.two .bdg{left:6px;bottom:6px}
+.two .bdg span,.two .bdg span.tg-m{font-size:11.5px;font-weight:600;padding:3px 7px}
+.two .bdg span,.two .bdg span.tg-m{font-size:12.5px;font-weight:700;padding:3px 8px}

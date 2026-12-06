@@ -169,7 +169,7 @@ function card(p, two) {
   const price = Math.min(...p.sizes.map(s => s.p)), sale = !!p.old;  // есть варианты — минимальная цена
   // теги на фото: рейтинг и «Медицинское изделие» (номер РУ — на странице товара)
   const tags = [`<span class="tg-r">★ ${String(p.rating).replace('.', ',')}</span>`];
-  if (p.med) tags.push('<span class="tg-m">Медицинское изделие</span>');
+  if (p.med) tags.push(`<span class="tg-m" title="Медицинское изделие">${two ? 'Медизделие' : 'Медицинское изделие'}</span>`);  // в два столбика — коротко, чтобы не закрывать фото
   return `<article class="card" data-card="${p.id}">
    <div class="ph">${slides(p)}<div class="bdg">${tags.join('')}</div>
     <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heartO}</button></div>
