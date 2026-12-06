@@ -57,14 +57,7 @@ table.m{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
 .gb ul{margin:0;padding-left:18px;font-size:15px}
 .gb li{margin-bottom:5px}
 .g h4{color:var(--good)}.b h4{color:var(--bad)}.t h4{color:var(--brand)}
-.mb{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.mb figure{margin:0}
-.mb img{width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px;display:block}
-.mb figcaption{font-size:14px;margin-top:6px}
-.req{columns:2 340px;column-gap:32px;padding-left:20px}
-.req li{break-inside:avoid;margin-bottom:8px}
 .panel{background:var(--panel);border-radius:14px;padding:18px 20px}
-.cta{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px;margin-top:6px}
 @media(max-width:900px){.top{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line);margin-right:0}.gb{grid-template-columns:1fr}.shots img{height:300px}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:26px}}
 </style>
@@ -101,28 +94,6 @@ table.m{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
  <div id="sites"></div>
 </div></section>
 
-<section class="band" style="background:var(--panel)"><div class="in">
- <h2>Референсы с Mobbin</h2>
- <p>Не из нашей ниши, но решают те же задачи: звонок без поиска, понятный выбор, доверие у кнопки.</p>
- <div class="mb" id="mobbin"></div>
-</div></section>
-
-<section class="band"><div class="in">
- <h2>Требования к новому каталогу и карточке</h2>
- <ol class="req">
-  <li><b>Товары на первом экране каталога.</b> Заголовок в одну строку, SEO-текст вниз, схема тела компактная или сворачивается.</li>
-  <li><b>Звонок всегда в один тап.</b> Липкая шапка с номером или нижняя панель «Позвонить / Перезвоните мне», как у alsaria.ru и Ортикса.</li>
-  <li><b>Заявка на звонок — короткая.</b> Одно поле телефона, выбор времени, отдельная галочка согласия. Звонок менеджера после заявки — основной путь продаж.</li>
-  <li><b>Карточка в каталоге:</b> фото, короткое название, цена, рейтинг с числом отзывов, кнопка. Без комплектации в названии.</li>
-  <li><b>Цена и кнопка на первом экране карточки,</b> название над фото или сразу под ним.</li>
-  <li><b>Липкая панель покупки</b> появляется, когда основная кнопка ушла с экрана: цена, «В корзину», ☎.</li>
-  <li><b>Строка доверия у кнопки:</b> оплата при получении, возврат в течение года, гарантия, доставка. Сейчас этого нет ни у кого.</li>
-  <li><b>Текст от 16–17 px, кнопки от 48 px.</b> У конкурентов 15–70% текста мельче 14 px, а 40–100% кнопок меньше 44 px.</li>
-  <li><b>Не больше одного плавающего элемента.</b> Cookie в одну строку, чат только по нажатию. У ALDEVI на экране одновременно четыре плавающие кнопки.</li>
-  <li><b>Одна карточка на изделие.</b> Бытовая и медицинская версии — переключатель внутри, с разными текстами и документами.</li>
- </ol>
- <div class="panel" style="margin-top:18px"><h3>6 вариантов нового дизайна</h3><p>Кликабельные прототипы каталога и карточки на Bootstrap 5, мобильный и десктоп. Каждый решает эти проблемы по-своему: от «звонок рядом» до подбора вопросами.</p><a class="cta" href="https://claude.ai/artifact/FxRFRVvUoiTXujSBQp4NPc" target="_blank" rel="noopener" id="protoLink">Открыть прототипы</a></div>
-</div></section>
 
 <script>
 {
@@ -185,22 +156,5 @@ document.getElementById('sites').innerHTML = SITES.map(s => `<article class="sit
  <div class="shots" tabindex="0" aria-label="Скриншоты ${s[1]}">${files[s[0]].map(k => `<figure><img src="web/${s[0]}_${k}.jpg" alt="${s[1]}: ${SH[k]}" loading="lazy"><figcaption>${SH[k]}</figcaption></figure>`).join('')}</div>
  <div class="gb"><div class="g"><h4>Хорошо</h4><ul>${li(s[3])}</ul></div><div class="b"><h4>Плохо для 55+</h4><ul>${li(s[4])}</ul></div><div class="t"><h4>Берём в ARTRAID</h4><ul>${li(s[5])}</ul></div></div></article>`).join('');
 
-const MB = [
- ['viator_contact.jpg', 'Viator', 'https://mobbin.com/screens/a6ec4071-c2a1-43e3-9a10-7ebd0311c14b', 'Шторка «Чат / Позвонить» — два способа связи, крупно'],
- ['waymo_callback.jpg', 'Waymo', 'https://mobbin.com/screens/eb94fdf4-b7f5-4c43-a7ca-6a83fad23a3e', 'Заявка на звонок одним вопросом «Позвонить вам?»'],
- ['tripadvisor_call.jpg', 'Tripadvisor', 'https://mobbin.com/screens/6ee8edf3-98cc-4fba-80d2-a33a199d1e5d', 'Номер на кнопке — видно, куда звоним'],
- ['shopee_pdp.jpg', 'Shopee', 'https://mobbin.com/screens/bae82030-f639-4b6d-8ff9-222f3b3432a3', 'Липкая панель «Чат · В корзину · Купить» и строки «15 дней возврат · оплата при получении»'],
- ['walmart_pdp.jpg', 'Walmart', 'https://mobbin.com/screens/93fb31fe-459c-4411-9027-e3aba97e977b', 'Рейтинг и доставка/возврат до фото, две кнопки внизу'],
- ['hers_pdp.jpg', 'Hers', 'https://mobbin.com/screens/3960d8df-eaee-4950-a94e-927fed4e8d2e', 'Описание гармошкой, «Купить» и «В корзину» закреплены'],
- ['warby_list.jpg', 'Warby Parker', 'https://mobbin.com/screens/36c4feed-7472-46cd-a8ec-8e8c5ea9f449', 'Снимаемые чипы фильтров и счётчик результатов'],
- ['ikea_list.jpg', 'IKEA', 'https://mobbin.com/screens/a4d6eab0-b890-4c80-bb92-c5fde0b86a84', 'В плитке: рейтинг с числом, наличие и доставка'],
- ['shop_filter.jpg', 'Shop', 'https://mobbin.com/screens/393c5b83-3739-4628-9630-359bbbd4a821', 'Фильтр в шторке поверх выдачи, «Сбросить / Готово»'],
- ['ulta_quiz.jpg', 'Ulta Beauty', 'https://mobbin.com/screens/3401ade4-c9d3-4670-a1c9-295c597df484', 'Подбор вопросами: крупные ответы, один вопрос на экран'],
- ['tiimo_quiz.jpg', 'Tiimo', 'https://mobbin.com/screens/da18f710-765d-4312-8be3-23d9c0a25b92', 'Прогресс подбора и понятный «Далее»'],
- ['walmart_reviews_web.jpg', 'Walmart, десктоп', 'https://mobbin.com/screens/0e0e3a57-9df1-4804-b6e2-4867dfda7867', 'Сводка оценок по звёздам и липкий блок покупки справа'],
- ['amazon_pdp_web.jpg', 'Amazon, десктоп', 'https://mobbin.com/screens/8cf375c1-6ad4-401f-b4e3-abb45e4f7284', 'Размеры кнопками, доставка и возврат прямо под ценой'],
- ['adidas_pdp_web.jpg', 'adidas, десктоп', 'https://mobbin.com/screens/a108ec8a-8ed2-47d5-b9ef-2b3ed4687b9e', 'Подсказка по размеру рядом с выбором']
-];
-document.getElementById('mobbin').innerHTML = MB.map(m => `<figure><a href="${m[2]}"><img src="web/mb_${m[0]}" alt="${m[1]}" loading="lazy"></a><figcaption><a href="${m[2]}"><b>${m[1]}</b></a> — ${m[3]}</figcaption></figure>`).join('');
 }
 </script>
