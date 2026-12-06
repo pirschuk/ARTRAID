@@ -6,15 +6,16 @@
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
-<div class="proto"><a href="index.html">← Обзор</a><span>Каталог · прототип v2</span></div>
-<div class="bgfx" aria-hidden="true"></div>
+<div class="proto"><a href="index.html">← Обзор</a><span class="bgsw" role="group" aria-label="Вариант фона">Фон: <button data-bg="1">1</button><button data-bg="2">2</button><button data-bg="3">3</button></span></div>
 <div id="topw" class="topw"></div>
 <main>
- <div class="hello"><h1>Каталог <span style="color:var(--pri)">Артрейд</span></h1><p>Изделия с микросферами из Твери</p></div>
- <div class="srch"><span id="qi"></span><input id="q" type="search" placeholder="Например, колени или сон" autocomplete="off" aria-label="Поиск по каталогу"><div class="sug hide" id="sug" role="listbox"></div></div>
- <div id="who"></div>
- <div class="bar" id="bar"><div class="chips" id="chips"></div><div class="seg" role="group" aria-label="Вид списка"><button data-view="1" aria-label="Одна карточка в ряд"></button><button data-view="2" aria-label="Две карточки в ряд"></button></div></div>
- <div class="tools"><span class="cnt" id="cnt"></span><button class="sortb" id="sortBtn"></button></div>
+ <div class="tbar" id="bar">
+  <div class="row1"><div class="srch"><span id="qi"></span><input id="q" type="search" placeholder="Колени, сон, подушка…" autocomplete="off" aria-label="Поиск по каталогу"><div class="sug hide" id="sug" role="listbox"></div></div>
+   <button class="fbtn" data-filter aria-label="Все фильтры"><span id="fi"></span><span class="b" id="fn"></span></button></div>
+  <div class="chips quick" id="chips"></div>
+ </div>
+ <div class="tools"><span class="cnt" id="cnt"></span><button class="sortb" id="sortBtn"></button>
+  <div class="seg" role="group" aria-label="Вид списка"><button data-view="1" aria-label="Одна карточка в ряд"></button><button data-view="2" aria-label="Две карточки в ряд"></button></div></div>
  <div id="feed"></div>
  <div id="legal"></div>
 </main>
@@ -24,7 +25,7 @@
 {
 const $ = id => document.getElementById(id);
 $('topw').innerHTML = U.top(); U.refreshTop();
-$('qi').outerHTML = U.I.search;
+$('qi').outerHTML = U.I.search; $('fi').outerHTML = U.I.tune;
 $('legal').innerHTML = U.legal();
 $('callBtn').href = U.TEL; $('callBtn').innerHTML = `${U.I.phone}Позвонить консультанту`;
 document.querySelector('[data-view="1"]').innerHTML = U.I.one; document.querySelector('[data-view="2"]').innerHTML = U.I.two;
@@ -33,38 +34,27 @@ const st = U.blank();
 let view = 2, shown = 8;
 try { view = +localStorage.getItem('artraid-view') || 2; } catch (e) {}
 
-/* подборки, когда ничего не выбрано: каталог как витрина, а не сетка маркетплейса */
-const COLL = [
-  ['Для сна и отдыха', 'Подушки, маска и матрас: мягко ночью и днём', p => p.group === 'pillow' || p.group === 'sleep'],
-  ['Тепло там, где нужно', 'Повязки и пояса: надели — и занимаетесь своими делами', p => p.group === 'wear'],
-  ['Для ног и стоп', 'Тапки, боты и стельки', p => p.group === 'shoes'],
-  ['Одежда, которая греет', 'Шапка и жилет для дома и прогулок', p => p.group === 'clothes']
-];
 const grid = L => `<div class="feed${view === 2 ? ' two' : ''}">${L.map(p => U.card(p, view === 2)).join('')}</div>`;
 
 function render() {
   const n = U.active(st), L = U.list(st);
-  // часть тела: одна строка с мини-фигурами, нажатие сразу отбирает
+  // быстрые фильтры: части тела с картинками и «Медицинские»; выбранное во «всех фильтрах» — тут же, со ✕
   const zc = Object.fromEntries(U.ZONES.map(z => [z.id, U.countIn(st, 'zones', z.id)]));
-  $('who').innerHTML = `<div class="zq" role="group" aria-label="Части тела">${U.ZONES.map(z => `<button data-zq="${z.id}" aria-pressed="${st.zones.includes(z.id)}" ${zc[z.id] || st.zones.includes(z.id) ? '' : 'disabled'}>${U.part(z.id)}${z.name}</button>`).join('')}</div>`;
-  // панель: общий фильтр и выбранное
-  $('chips').innerHTML = `<button class="chip f" data-filter>${U.I.tune}Фильтр${n ? ` <span class="b">${n}</span>` : ''}</button>` +
+  const other = U.chipsOf(st).filter(([k]) => k !== 'zones' && k !== 'med');
+  $('chips').innerHTML = (n || st.q ? '<button class="chip clr" data-reset aria-label="Сбросить всё">' + U.I.close + '</button>' : '') +
     (st.q ? `<button class="chip x" data-x="q:">«${U.esc(st.q)}» ${U.I.close}</button>` : '') +
-    U.chipsOf(st).map(([k, id, nm]) => `<button class="chip x" data-x="${k}:${id}">${nm} ${U.I.close}</button>`).join('') +
-    (n || st.q ? '<button class="chip" data-reset>Сбросить всё</button>' : '');
+    other.map(([k, id, nm]) => `<button class="chip x" data-x="${k}:${id}">${nm} ${U.I.close}</button>`).join('') +
+    U.ZONES.map(z => `<button class="chip pt" data-zq="${z.id}" aria-pressed="${st.zones.includes(z.id)}" ${zc[z.id] || st.zones.includes(z.id) ? '' : 'disabled'}>${U.part(z.id)}${z.name}</button>`).join('') +
+    `<button class="chip" data-medq aria-pressed="${st.med}">Медицинские</button>`;
+  $('fn').textContent = n || '';
   $('cnt').textContent = U.izd(L.length);
   $('sortBtn').innerHTML = U.SORTS.find(s => s.id === st.sort).name + U.I.down;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.view === view));
-  // лента
   if (!L.length) { $('feed').innerHTML = U.empty(); return; }
-  if (!n && !st.q && st.sort === 'pop') {
-    $('feed').innerHTML = COLL.map(([t, d, f], i) => `<div class="coll"><h2>${t}</h2><p>${d}</p></div>${grid(L.filter(f))}${i === 0 ? U.help() : ''}`).join('');
-  } else {
-    const a = L.slice(0, 4), b = L.slice(4, shown);
-    $('feed').innerHTML = grid(a) + (L.length > 4 ? U.help() : '') + (b.length ? grid(b) : '') +
-      (L.length > shown ? `<div class="more"><button class="btn out w" id="moreBtn">Показать ещё ${Math.min(8, L.length - shown)}</button></div>` : '') +
-      (L.length <= 4 ? U.help() : '');
-  }
+  const a = L.slice(0, 4), b = L.slice(4, shown);
+  $('feed').innerHTML = grid(a) + (L.length > 4 ? U.help() : '') + (b.length ? grid(b) : '') +
+    (L.length > shown ? `<div class="more"><button class="btn out w" id="moreBtn">Показать ещё ${Math.min(8, L.length - shown)}</button></div>` : '') +
+    (L.length <= 4 ? U.help() : '');
 }
 U.subs.push(() => {});
 
@@ -86,7 +76,7 @@ function filterSheet() {
     if (b.dataset.k) d[b.dataset.k] = U.toggle(d[b.dataset.k], b.dataset.v);
     else if (b.dataset.med !== undefined) d.med = !d.med;
     else if (b.dataset.clr !== undefined) Object.assign(d, U.blank(), { sort: d.sort, q: d.q });
-    else if (b.dataset.apply !== undefined) { Object.assign(st, d); shown = 8; U.close(); render(); $('bar').scrollIntoView({ block: 'start' }); scrollBy(0, -tw.offsetHeight); return; }
+    else if (b.dataset.apply !== undefined) { Object.assign(st, d); shown = 8; U.close(); render(); scrollTo(0, 0); return; }
     re();
   };
 }
@@ -113,12 +103,13 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter') { st.q = q.value.tri
 document.addEventListener('click', e => {
   if (!e.target.closest('.srch')) sug.classList.add('hide');
   if (U.isOpen()) return;
-  const b = e.target.closest('[data-filter],[data-search],[data-zq],[data-x],[data-reset],[data-sg],[data-view],#sortBtn,#moreBtn');
+  const b = e.target.closest('[data-filter],[data-search],[data-zq],[data-medq],[data-x],[data-reset],[data-sg],[data-view],#sortBtn,#moreBtn');
   if (!b) return;
   const d = b.dataset;
   if (d.filter !== undefined) return filterSheet();
-  if (d.search !== undefined) { q.focus(); q.scrollIntoView({ block: 'center' }); return; }
+  if (d.search !== undefined) { q.focus(); return; }
   if (d.zq) st.zones = U.toggle(st.zones, d.zq);
+  else if (d.medq !== undefined) st.med = !st.med;
   else if (d.view) { view = +d.view; try { localStorage.setItem('artraid-view', view); } catch (err) {} render(); return; }
   if (b.id === 'sortBtn') return sortSheet();
   if (b.id === 'moreBtn') { shown += 8; render(); return; }
@@ -129,7 +120,11 @@ document.addEventListener('click', e => {
 });
 const tw = $('topw'), setH = () => document.documentElement.style.setProperty('--hh', tw.offsetHeight + 'px');
 new ResizeObserver(setH).observe(tw); setH();
-addEventListener('scroll', () => $('bar').classList.toggle('lift', $('bar').getBoundingClientRect().top <= tw.offsetHeight + .5), { passive: true });
+addEventListener('scroll', () => $('bar').classList.toggle('lift', scrollY > 8), { passive: true });
+/* три варианта фона */
+const setBg = v => { document.documentElement.dataset.bg = v; document.querySelectorAll('[data-bg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bg === v)); try { localStorage.setItem('artraid-bg', v); } catch (e) {} };
+let bg0 = '1'; try { bg0 = localStorage.getItem('artraid-bg') || '1'; } catch (e) {} setBg(new URLSearchParams(location.search).get('bg') || bg0);
+document.querySelector('.bgsw').addEventListener('click', e => { const b = e.target.closest('[data-bg]'); if (b) setBg(b.dataset.bg); });
 render();
 }
 </script>

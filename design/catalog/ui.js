@@ -120,7 +120,7 @@ const I = {
 /* верхняя панель */
 /* шапка — копия npotpz.ru (без знака «Сколково»: не подтверждён); закреплена, строка с телефоном прячется при прокрутке */
 const top = () => `<header class="top" id="top"><div class="r1">
-  <a class="lg" href="#" aria-label="ARTRAID — на главную"><img src="site/logo-artraid-full.svg" alt="ARTRAID" width="101" height="24"><span>Производитель изделий с&nbsp;микросферами</span></a>
+  <a class="lg" href="#" aria-label="ARTRAID — на главную"><img src="site/logo-artraid-full.svg" alt="ARTRAID" width="152" height="36"></a>
   <div class="hb"><button class="sq" data-favs aria-label="Избранное"><img src="site/heart-2.svg" alt="" width="18" height="16"><span class="n" id="nFav"></span></button>
   <button class="sq" data-search aria-label="Поиск">${I.search}</button>
   <button class="sq" data-cart aria-label="Корзина"><img src="site/cart.svg" alt="" width="20" height="18"><span class="n" id="nCart"></span></button>
@@ -144,7 +144,7 @@ const part = id => `<svg class="part" viewBox="0 0 64 64" fill="none" stroke="cu
 
 /* карточка */
 const curSize = p => p.sizes[sel[p.id] ?? 0];
-const curPrice = p => curSize(p).p;
+const curPrice = p => p.sizes[0].p;
 const inCart = p => cart.filter(x => x.id === p.id).reduce((a, x) => a + x.q, 0);
 const off = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
 const kind = p => p.med
@@ -163,36 +163,39 @@ function buyArea(p, two) {
   return `<button class="btn pri" data-buy="${p.id}">${I.cart}В корзину</button>`;
 }
 function card(p, two) {
-  const price = curPrice(p), sale = p.old && (!p.priced || (sel[p.id] || 0) === 0);
-  const b = [];
-  if (sale) b.push(`<span class="sale">−${off(p)} %</span>`);
-  if (p.hit) b.push('<span>Хит</span>');
-  return `<article class="card t-${p.group}" data-card="${p.id}">
-   <div class="ph">${slides(p)}${b.length ? `<div class="bdg">${b.join('')}</div>` : ''}
+  const price = curPrice(p), sale = !!p.old;
+  // теги на фото: рейтинг и «Медицинское изделие» (номер РУ — на странице товара)
+  const tags = [`<span class="tg-r">★ ${String(p.rating).replace('.', ',')}</span>`];
+  if (p.med) tags.push('<span class="tg-m">Медицинское изделие</span>');
+  return `<article class="card" data-card="${p.id}">
+   <div class="ph">${slides(p)}<div class="bdg">${tags.join('')}</div>
     <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heart}</button></div>
    <div class="cb">
-    <div class="pr${sale ? ' sale' : ''}"><b>${fmt(price)}</b>${sale ? `<s>${fmt(p.old)}</s>` : ''}</div>
-    ${sale ? `<div class="until">${UNTIL}</div>` : ''}
     <a class="nm" href="#" data-open="${p.id}">${esc(p.name)}</a>
-    <div class="rt2">${stars(p)}</div>
-    ${kind(p)}
-    ${p.sizes.length > 1 ? `<div class="vars" role="group" aria-label="${vname(p)}">${p.sizes.map((s, i) => `<button data-sel="${p.id}:${i}" aria-pressed="${sel[p.id] === i || (p.priced && sel[p.id] == null && i === 0)}">${esc(two && p.priced ? s.sh : s.n)}</button>`).join('')}</div>` : ''}
+    <div class="pr${sale ? ' sale' : ''}"><b>${fmt(price)}</b>${sale ? `<s>${fmt(p.old)}</s>` : ''}${p.priced ? `<span class="for">за ${esc(p.sizes[0].n.toLowerCase())}</span>` : ''}</div>
     <div class="act">${buyArea(p, two)}</div>
    </div></article>`;
 }
-/* выбор варианта: если размер не выбран, кнопка «В корзину» открывает шторку */
+/* выбор варианта при добавлении в корзину: первый вариант уже выбран */
 function varSheet(p) {
-  const o = sheet(p.name, `<p class="pad mut" style="margin:0 0 14px">${p.priced ? 'Выберите вариант' : 'Выберите размер'}. Не уверены — консультант подскажет по телефону.</p>
-   <div class="vsheet">${p.sizes.map((s, i) => `<button data-vput="${i}"><b>${esc(s.n)}</b>${p.priced ? `<span>${fmt(s.p)}</span>` : ''}</button>`).join('')}</div>`);
-  o.onclick = e => { const x = e.target.closest('[data-vput]'); if (!x) return; sel[p.id] = +x.dataset.vput; close(); add(p, p.sizes[sel[p.id]]); };
+  let i0 = sel[p.id] ?? 0;
+  const body = () => `<p class="pad mut" style="margin:0 0 14px">${p.priced ? vname(p) : 'Размер'}. Не уверены — консультант подскажет по телефону.</p>
+   <div class="vsheet">${p.sizes.map((s, i) => `<button data-vput="${i}" aria-pressed="${i === i0}"><b>${esc(s.n)}</b>${p.priced ? `<span>${fmt(s.p)}</span>` : ''}</button>`).join('')}</div>`;
+  const foot = () => `<button class="btn pri" data-vgo>${I.cart}В корзину · ${fmt(p.sizes[i0].p)}</button>`;
+  const o = sheet(p.name, body(), foot());
+  o.onclick = e => {
+    const x = e.target.closest('[data-vput],[data-vgo]'); if (!x) return;
+    if (x.dataset.vput) { i0 = +x.dataset.vput; o.querySelector('.sh-b').innerHTML = body(); o.querySelector('.sh-f').innerHTML = foot(); return; }
+    sel[p.id] = i0; close(); add(p, p.sizes[i0]);
+  };
 }
 const redraw = id => document.querySelectorAll(`[data-card="${id}"]`).forEach(el => { el.outerHTML = card(byId(id), !!el.closest('.two')); });
 
 const help = () => `<section class="help"><div class="who"><span class="av">${I.person}</span>Консультанты ARTRAID, ежедневно 8:00–21:00</div>
  <div class="t">Расскажите, что беспокоит, — подберём изделие и размер</div><p>Звонок бесплатный. Объясним, чем отличаются модели, и оформим заказ.</p>
  <a class="btn pri w" href="${TEL}">${I.phone}${PHONE}</a><button class="btn out w" data-callback>Перезвоните мне</button></section>`;
-const legal = () => `<div class="legal"><p><b>Медицинские изделия</b> отмечены «Медицинское изделие» с номером регистрационного удостоверения. Инструкция — на странице товара. Имеются противопоказания: перед применением ознакомьтесь с инструкцией или проконсультируйтесь со специалистом.</p>
- <p><b>Бытовые изделия</b> — для тепла и комфорта, не являются медицинскими изделиями.</p>
+const legal = () => `<div class="legal"><p><b>Медицинские изделия</b> отмечены тегом «Медицинское изделие». Номер регистрационного удостоверения и инструкция — на странице товара. Имеются противопоказания: перед применением ознакомьтесь с инструкцией или проконсультируйтесь со специалистом.</p>
+ <p>Изделия без тега — бытовые, для тепла и комфорта.</p>
  <p>Зачёркнутая цена — цена, по которой изделие продавалось до скидки. Рейтинг и отзывы — оценки покупателей ARTRAID.</p>
  <p>Продавец: ООО НПО «Технологии и продукты здоровья». Оплата при получении.</p></div>`;
 const empty = () => `<div class="empty"><h2>Ничего не нашлось</h2><p class="mut">Уберите один из выбранных пунктов или позвоните — подберём вместе.</p><button class="btn pri" data-reset>Сбросить всё</button></div>`;
@@ -253,7 +256,7 @@ document.addEventListener('click', e => {
   if (d.open !== undefined) { e.preventDefault(); toast('Страница товара — следующий этап'); return; }
   if (d.fav) { const id = d.fav, on = !fav.has(id); on ? fav.add(id) : fav.delete(id); redraw(id); refreshTop(); if (isOpen() && !on) favSheet(); else toast(on ? 'Отложено в избранное' : 'Убрано из избранного', on ? ['Открыть', 'data-favs'] : null); return; }
   if (d.sel) { const [id, i] = d.sel.split(':'); sel[id] = sel[id] === +i && byId(id).pick ? undefined : +i; redraw(id); return; }
-  if (d.buy) { const p = byId(d.buy); if (p.pick && sel[p.id] == null) varSheet(p); else add(p, curSize(p)); return; }
+  if (d.buy) { const p = byId(d.buy); if (p.sizes.length > 1) varSheet(p); else add(p, curSize(p)); return; }
       if (d.inc) { const p = byId(d.inc), s0 = curSize(p), x = cart.find(c => c.id === p.id && c.s === s0.n) || [...cart].reverse().find(c => c.id === p.id); x.q++; emit(); redraw(p.id); return; }
   if (d.dec) { const i = cart.map(x => x.id).lastIndexOf(d.dec); if (i > -1) { cart[i].q--; if (!cart[i].q) cart.splice(i, 1); } emit(); redraw(d.dec); return; }
   if (d.favs !== undefined) { favSheet(); return; }

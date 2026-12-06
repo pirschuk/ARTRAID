@@ -40,8 +40,7 @@ main{position:relative;z-index:1}
 .r1{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .lg{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
 .lg img{display:block}
-.lg span{font-size:13px;line-height:1.1;max-width:150px}
-.hb{display:flex;gap:8px;padding-top:4px}
+.hb{display:flex;gap:8px;padding-top:0}
 .sq{position:relative;width:36px;height:36px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 50px #486cf033;display:grid;place-items:center;color:var(--ink)}
 .sq svg{width:18px;height:18px}
 .sq.red{background:var(--red)}
@@ -283,3 +282,75 @@ main{position:relative;z-index:1}
 .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);z-index:60;width:calc(100% - 32px);max-width:398px;background:#313033;color:#f4eff4;border-radius:var(--r-m);padding:14px 16px;display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;transition:.2s;font-size:16px}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast .txt{color:#b7c4ff;margin-left:auto;white-space:nowrap}
+
+/* ===== v2.3: панель каталога, карточка, три варианта фона ===== */
+.proto .bgsw{display:flex;align-items:center;gap:4px}
+.proto .bgsw button{width:28px;height:22px;border:0;border-radius:6px;background:#ffffff26;color:#fff;font-size:12px;font-weight:700}
+.proto .bgsw button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.r1{align-items:center}
+
+/* уровень 1: поиск и все фильтры; уровень 2: быстрые фильтры */
+.tbar{position:sticky;top:var(--hh,64px);z-index:20;padding:12px 0 8px;transition:background .2s,box-shadow .2s}
+.tbar.lift{background:var(--bar-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.row1{display:flex;gap:8px;padding:0 var(--gut)}
+.tbar .srch{flex:1;min-width:0;padding:0}
+.tbar .srch input{height:52px;border-radius:16px;background:var(--ctl);padding:0 14px 0 46px;font-size:17px}
+.tbar .srch>svg{left:14px;top:14px}
+.tbar .sug{top:58px;left:0;right:0}
+.fbtn{position:relative;flex:none;width:52px;height:52px;border:0;border-radius:16px;background:var(--ctl);color:var(--ink);display:grid;place-items:center}
+.fbtn svg{width:24px;height:24px}
+.fbtn .b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc-fill);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.fbtn .b:empty{display:none}
+.quick{padding-top:10px}
+.quick .chip{min-height:40px;background:var(--ctl);box-shadow:none;font-size:15px;padding:0 14px}
+.quick .chip.pt{padding-left:6px;gap:4px}
+.quick .chip .part{width:28px;height:28px;color:var(--mut)}
+.quick .chip[aria-pressed=true]{background:var(--acc-fill);color:#fff}
+.quick .chip[aria-pressed=true]::before{display:none}
+.quick .chip[aria-pressed=true] .part{color:#fff}
+.quick .chip.x{background:var(--pri-c);color:var(--on-pri-c)}
+.quick .chip.clr{width:40px;padding:0;justify-content:center}
+.quick .chip.clr svg{width:18px;height:18px}
+
+/* уровень 3: сколько, сортировка, вид */
+.tools{display:flex;align-items:center;gap:6px;padding:6px var(--gut) 8px}
+.tools .cnt{font-weight:600;color:var(--mut);font-size:15px;margin-right:auto}
+.tools .seg{box-shadow:none;background:var(--ctl)}
+.tools .seg button+button{box-shadow:none}
+.tools .seg button{width:44px;height:40px}
+.tools .seg button[aria-pressed=true]{background:var(--acc-fill);color:#fff}
+
+/* карточка: без белой подложки; название главное, цена второе */
+.card,.two .card{background:none;padding:0;border-radius:0}
+.cb,.two .cb{padding:10px 2px 0}
+.nm{margin:0;font-size:20px;font-weight:700;line-height:1.22}
+.two .nm{font-size:17px}
+.pr{margin-top:6px;gap:2px 8px}
+.pr b{font-size:18px;font-weight:600;letter-spacing:0}
+.two .pr b{font-size:16px}
+.pr.sale b{color:var(--red)}
+.pr s{font-size:15px}.two .pr s{font-size:13px}
+.pr .for{font-size:14px;color:var(--mut);flex-basis:100%}
+.two .pr .for{font-size:12.5px}
+.bdg,.two .bdg{left:8px;bottom:20px;top:auto;flex-direction:column;align-items:flex-start;gap:4px}
+.bdg span,.two .bdg span{background:#343843d9;color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 9px}
+.bdg span.tg-r{background:#fff;color:var(--ink)}
+.bdg span.tg-m{background:var(--acc-fill)}
+.act .btn.pri{background:var(--acc-fill)}
+.vsheet button[aria-pressed=true]{background:var(--pri-c);box-shadow:inset 0 0 0 2px var(--pri);color:var(--on-pri-c)}
+
+/* фон 1 — мягкий градиент по странице, контролы тоном, без белых плашек */
+:root,[data-bg="1"]{--ctl:#486cf014;--acc-fill:var(--pri);--bar-bg:#e8e8f7cc}
+[data-bg="1"] body{background:linear-gradient(170deg,#fbe1e6 0,#eee6f6 220px,#e4e8f7 560px) no-repeat,#e4e8f7}
+/* фон 2 — градиент только в шапке, ниже ровный светлый фон */
+[data-bg="2"]{--ctl:#486cf012;--bar-bg:#eef1fbe6}
+[data-bg="2"] body{background:#eef1fb}
+[data-bg="2"] .top{background:linear-gradient(115deg,#fde4e6 0%,#ece9fb 50%,#dde5ff 100%)}
+[data-bg="2"] .sq{background:#ffffff8c;box-shadow:none}
+[data-bg="2"] .sq.red{background:var(--red)}
+/* фон 3 — ровный фон, градиент только на главных элементах */
+[data-bg="3"]{--ctl:#dfe4f6;--acc-fill:linear-gradient(120deg,#486cf0,#7a5cf0);--bar-bg:#eef1fbe6}
+[data-bg="3"] body{background:#eef1fb}
+[data-bg="3"] .fbtn{background:var(--acc-fill);color:#fff}
+[data-bg="3"] .fbtn .b{background:var(--red)}
+[data-bg="3"] .call .btn{background:var(--acc-fill)}
