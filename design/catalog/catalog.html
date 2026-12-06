@@ -41,15 +41,22 @@ const grid = L => `<div class="feed${view === 2 ? ' two' : ''}">${L.map(p => U.c
 /* второй уровень — разделы фильтра, как на WB и Ozon: нажали — шторка с вариантами; и быстрые переключатели */
 const SECT = [['zones', 'Часть тела', U.ZONES], ['tasks', 'Назначение', U.TASKS], ['groups', 'Тип изделия', U.GROUPS], ['prices', 'Цена', U.PRICES]];
 const FLAGS = [['med', 'Медицинские'], ['sale', 'Со скидкой'], ['hit', 'Хиты']];
+/* порядок: выбранные, затем доступные, в конце — недоступные (порядок внутри групп сохраняется) */
+const ord = (L, on, ok) => L.map(x => [x, on(x) ? 0 : ok(x) ? 1 : 2]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+const sectOk = (k, L) => L.some(x => U.countIn(st, k, x.id));
+const flagOk = k => U.list(Object.assign({}, st, { [k]: true })).length > 0;
 const sectLabel = (k, nm, L) => { const v = st[k]; return !v.length ? nm : v.length === 1 ? L.find(x => x.id === v[0]).name : `${nm} · ${v.length}`; };
 
 function render() {
   const n = U.active(st), L = U.list(st);
-  $('zones').innerHTML = U.ZONES.map(z => { const on = st.zones.includes(z.id), c = U.countIn(st, 'zones', z.id);
+  $('zones').innerHTML = ord(U.ZONES, z => st.zones.includes(z.id), z => U.countIn(st, 'zones', z.id)).map(z => { const on = st.zones.includes(z.id), c = U.countIn(st, 'zones', z.id);
     return `<button data-zq="${z.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${U.part(z.id)}${z.name}</button>`; }).join('');
   $('chips').innerHTML = (n ? '<button class="chip clr" data-reset aria-label="Сбросить всё">' + U.I.close + '</button>' : '') +
-    SECT.map(([k, nm, L]) => `<button class="chip dd" data-sect="${k}" aria-pressed="${!!st[k].length}">${U.esc(sectLabel(k, nm, L))}${U.I.down}</button>`).join('') +
-    FLAGS.map(([k, nm]) => `<button class="chip" data-flagq="${k}" aria-pressed="${st[k]}">${nm}</button>`).join('');
+    ord([...SECT.map(x => ['s', ...x]), ...FLAGS.map(x => ['f', ...x])],
+      x => x[0] === 's' ? !!st[x[1]].length : st[x[1]],
+      x => x[0] === 's' ? sectOk(x[1], x[3]) : flagOk(x[1])).map(x => x[0] === 's'
+      ? `<button class="chip dd" data-sect="${x[1]}" aria-pressed="${!!st[x[1]].length}" ${st[x[1]].length || sectOk(x[1], x[3]) ? '' : 'disabled'}>${U.esc(sectLabel(x[1], x[2], x[3]))}${U.I.down}</button>`
+      : `<button class="chip" data-flagq="${x[1]}" aria-pressed="${st[x[1]]}" ${st[x[1]] || flagOk(x[1]) ? '' : 'disabled'}>${x[2]}</button>`).join('');
   $('fn').textContent = n || '';
   $('sortBtn').innerHTML = '<span>' + U.SORTS.find(s => s.id === st.sort).sh + '</span>' + U.I.down;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.view === view));
@@ -64,9 +71,9 @@ U.subs.push(() => {});
 /* общий фильтр: всё в одном месте, на весь экран */
 function filterSheet() {
   const d = JSON.parse(JSON.stringify(st));
-  const ch = (key, L) => L.map(x => { const c = U.countIn(d, key, x.id), on = d[key].includes(x.id); return `<button class="chip" data-k="${key}" data-v="${x.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${x.name} <span class="c">${c}</span></button>`; }).join('');
+  const ch = (key, L) => ord(L, x => d[key].includes(x.id), x => U.countIn(d, key, x.id)).map(x => { const c = U.countIn(d, key, x.id), on = d[key].includes(x.id); return `<button class="chip" data-k="${key}" data-v="${x.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${x.name} <span class="c">${c}</span></button>`; }).join('');
   const body = () => `<div class="grp" style="padding-top:4px"><div class="t">Часть тела</div>
-     <div class="parts">${U.ZONES.map(z => { const c = U.countIn(d, 'zones', z.id), on = d.zones.includes(z.id); return `<button data-k="zones" data-v="${z.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${U.part(z.id)}${z.name}<span class="c">${c}</span></button>`; }).join('')}</div></div>
+     <div class="parts">${ord(U.ZONES, z => d.zones.includes(z.id), z => U.countIn(d, 'zones', z.id)).map(z => { const c = U.countIn(d, 'zones', z.id), on = d.zones.includes(z.id); return `<button data-k="zones" data-v="${z.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${U.part(z.id)}${z.name}<span class="c">${c}</span></button>`; }).join('')}</div></div>
     <div class="grp"><div class="t">Что хотите получить?</div><div class="chips wrap">${ch('tasks', U.TASKS)}</div></div>
     <div class="grp"><div class="t">Какое изделие?</div><div class="chips wrap">${ch('groups', U.GROUPS)}</div></div>
     <div class="grp"><div class="t">Цена</div><div class="chips wrap">${ch('prices', U.PRICES)}</div></div>
@@ -90,7 +97,7 @@ function sectSheet(key) {
   const [, title, L] = SECT.find(x => x[0] === key);
   let d = [...st[key]];
   const tmp = () => Object.assign({}, st, { [key]: d });
-  const body = () => `<div class="chips wrap sect">${L.map(x => { const c = U.countIn(tmp(), key, x.id), on = d.includes(x.id);
+  const body = () => `<div class="chips wrap sect">${ord(L, x => d.includes(x.id), x => U.countIn(tmp(), key, x.id)).map(x => { const c = U.countIn(tmp(), key, x.id), on = d.includes(x.id);
     return `<button class="chip" data-v="${x.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${key === 'zones' ? U.part(x.id) : ''}${x.name} <span class="c">${c}</span></button>`; }).join('')}</div>`;
   const foot = () => { const c = U.list(tmp()).length; return `<button class="txt" data-clr>Сбросить</button><button class="btn pri" data-apply ${c ? '' : 'disabled'}>${c ? `Показать ${U.izd(c)}` : 'Ничего не подходит'}</button>`; };
   const o = U.sheet(title, body(), foot());
