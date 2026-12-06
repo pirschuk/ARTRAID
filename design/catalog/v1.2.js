@@ -100,6 +100,9 @@ const subs = [];
 const emit = () => { subs.forEach(f => f()); refreshTop(); };
 
 const I = {
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>',
   heartO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>',
   cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
@@ -119,16 +122,24 @@ const I = {
   person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5" stroke-linecap="round"/></svg>'
 };
 
-/* верхняя панель */
-/* шапка — копия npotpz.ru (без знака «Сколково»: не подтверждён); закреплена, строка с телефоном прячется при прокрутке */
+/* вариант 1.2: шапка — только логотип и телефон; всё остальное — в нижних табах */
 const top = () => `<header class="top" id="top"><div class="r1">
-  <a class="lg" href="#" aria-label="ARTRAID — на главную"><img src="site/logo-artraid-full.svg" alt="ARTRAID" width="152" height="36"></a>
-  <div class="hb"><button class="sq" data-favs aria-label="Избранное"><img src="site/heart-2.svg" alt="" width="18" height="16"><span class="n" id="nFav"></span></button>
-  <button class="sq" data-search aria-label="Поиск">${I.search}</button>
-  <button class="sq" data-cart aria-label="Корзина"><img src="site/cart.svg" alt="" width="20" height="18"><span class="n" id="nCart"></span></button>
-  <button class="sq red" aria-label="Меню"><img src="site/menu.svg" alt="" width="18" height="14"></button></div></div>
- <div class="r2"><a href="#" aria-label="Telegram"><img src="site/tg.svg" alt="" width="36" height="36"></a><a href="#" aria-label="WhatsApp"><img src="site/wa.svg" alt="" width="36" height="36"></a>
-  <a class="tel" href="${TEL}"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a></div></header>`;
+  <a class="lg" href="#" aria-label="ARTRAID — на главную"><img src="site/logo-artraid-full.svg" alt="ARTRAID" width="132" height="31"></a>
+  <a class="tel" href="${TEL}"><b>8 800 333 16 60</b><span>Звонок бесплатный</span></a></div></header>`;
+/* нижние табы: то, что на сайте было в шапке и в меню-бургере */
+const tabs = () => `<nav class="tabs" aria-label="Разделы">
+  <a class="tab" href="#" aria-current="page">${I.grid}<span>Каталог</span></a>
+  <button class="tab" data-favs>${I.heartO}<span>Избранное</span><i class="n" id="nFav"></i></button>
+  <a class="tab call-t" href="${TEL}"><b>${I.phone}</b><span>Позвонить</span></a>
+  <button class="tab" data-cart>${I.cart}<span>Корзина</span><i class="n" id="nCart"></i></button>
+  <button class="tab" data-menu>${I.menu}<span>Меню</span></button></nav>`;
+/* меню — разделы сайта из бургера и подвала npotpz.ru */
+const MENU = ['Главная', 'Отзывы покупателей', 'Доставка и оплата', 'Вопрос / ответ', 'О компании', 'Документы и сертификаты', 'Статьи', 'Новости', 'Контакты'];
+function menuSheet() {
+  sheet('Меню', `<div class="mnu">${MENU.map(m => `<a href="#">${m}${I.chev}</a>`).join('')}</div>
+   <div class="mnu-c"><a class="btn ton" href="#"><img src="site/tg.svg" alt="" width="28" height="28">Telegram</a><a class="btn ton" href="#"><img src="site/wa.svg" alt="" width="28" height="28">WhatsApp</a></div>
+   <div class="mnu-c"><button class="btn out w" data-callback>Перезвоните мне</button></div>`);
+}
 function refreshTop() {
   const f = document.getElementById('nFav'), c = document.getElementById('nCart');
   if (f) f.textContent = fav.size || ''; if (c) c.textContent = cart.reduce((a, x) => a + x.q, 0) || '';
@@ -254,7 +265,7 @@ document.addEventListener('pointerdown', e => {
   b.appendChild(s); setTimeout(() => s.remove(), 520);
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-fav],[data-buy],[data-inc],[data-dec],[data-sel],[data-favs],[data-cart],[data-close],[data-callback],[data-open]');
+  const t = e.target.closest('[data-fav],[data-buy],[data-inc],[data-dec],[data-sel],[data-favs],[data-cart],[data-menu],[data-close],[data-callback],[data-open]');
   if (!t) return;
   const d = t.dataset;
   if (d.open !== undefined) { e.preventDefault(); toast('Страница товара — следующий этап'); return; }
@@ -265,6 +276,7 @@ document.addEventListener('click', e => {
   if (d.dec) { const i = cart.map(x => x.id).lastIndexOf(d.dec); if (i > -1) { cart[i].q--; if (!cart[i].q) cart.splice(i, 1); } emit(); redraw(d.dec); return; }
   if (d.favs !== undefined) { favSheet(); return; }
   if (d.cart !== undefined) { cartSheet(); return; }
+  if (d.menu !== undefined) { menuSheet(); return; }
   if (d.callback !== undefined) { callback(); return; }
   if (d.close !== undefined) { close(); return; }
 });
@@ -274,5 +286,5 @@ document.addEventListener('scroll', e => { const g = e.target; if (!g.classList 
 let lastY = scrollY;
 addEventListener('scroll', () => { const t = document.getElementById('topw'); if (!t) return; const y = scrollY; if (Math.abs(y - lastY) < 6) return; const hide = y > lastY && y > t.offsetHeight; t.classList.toggle('hid', hide); document.documentElement.classList.toggle('hdr-hid', hide); lastY = y; }, { passive: true });
 
-return { PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, part, card, help, legal, empty, sheet, close, isOpen, toast };
+return { tabs, PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, part, card, help, legal, empty, sheet, close, isOpen, toast };
 })();

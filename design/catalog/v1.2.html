@@ -21,7 +21,7 @@
  <div id="feed"></div>
  <div id="legal"></div>
 </main>
-<div class="call"><a class="btn ink w" id="callBtn"></a></div>
+<div id="tabs"></div>
 <script src="v1.2.js"></script>
 <script>
 {
@@ -30,7 +30,7 @@ $('topw').innerHTML = U.top(); U.refreshTop();
 $('fi').outerHTML = U.I.tune;
 document.querySelector('[data-view="1"]').innerHTML = U.I.one; document.querySelector('[data-view="2"]').innerHTML = U.I.two;
 $('legal').innerHTML = U.legal();
-$('callBtn').href = U.TEL; $('callBtn').innerHTML = `${U.I.phone}Позвонить консультанту`;
+$('tabs').outerHTML = U.tabs(); U.refreshTop();
 
 const st = U.blank();
 let view = 2, shown = 8;

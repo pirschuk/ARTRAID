@@ -487,3 +487,31 @@ body{font-size:18px}
 /* кнопка с иконкой: со стороны иконки на 2 px меньше */
 .btn:has(>svg:first-child){padding-left:22px}
 .row1{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+
+/* ===== вариант 1.2: нижние табы, шапка — логотип и телефон ===== */
+.top{padding:10px var(--gut);border-radius:0 0 20px 20px}
+.r1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top .tel{align-items:flex-end;text-align:right}
+.top .tel b{font-size:21px;font-weight:800;letter-spacing:-.4px}
+.top .tel span{font-size:12.5px;margin-top:3px}
+/* табы: 5 разделов, подписи под иконками, «Позвонить» — акцент по центру */
+.tabs{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:40;width:100%;max-width:430px;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #486cf01f;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;background:none;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;padding:0;border-radius:14px}
+.tab svg{width:26px;height:26px}
+.tab[aria-current=page]{color:var(--pri)}
+.tab:active{background:#486cf014}
+.tab .n{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:700 12px/20px "Inter Tight",sans-serif;text-align:center;padding:0 5px;font-style:normal}
+.tab .n:empty{display:none}
+.call-t{color:var(--ink)}
+.call-t b{display:grid;place-items:center;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:var(--ok);color:#fff;box-shadow:0 6px 16px #1d7a4759,0 0 0 4px #fff}
+.call-t b svg{width:26px;height:26px}
+/* место под табы внизу страницы и над ними — для всплывающих сообщений */
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+/* меню */
+.mnu{display:flex;flex-direction:column;padding:0 var(--gut)}
+.mnu a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:18px}
+.mnu a svg{width:20px;height:20px;color:var(--mut)}
+.mnu-c{display:flex;gap:10px;padding:16px var(--gut) 0}
+.mnu-c .btn{flex:1;min-height:52px}
+.mnu-c .btn img{border-radius:50%}
