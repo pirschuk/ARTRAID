@@ -92,7 +92,7 @@ const chipsOf = st => [
   ...(st.med ? [['med', 1, 'Медицинские изделия']] : [])];
 
 /* избранное, корзина, выбранный размер, раскрытый выбор размера */
-const fav = new Set(), cart = [], sel = {}, asking = new Set();
+const fav = new Set(), cart = [], sel = {};
 const subs = [];
 const emit = () => { subs.forEach(f => f()); refreshTop(); };
 
@@ -140,7 +140,7 @@ const figure = (on = [], opts = {}) => {
 };
 
 /* карточка */
-const curSize = p => p.sizes[sel[p.id] || 0];
+const curSize = p => p.sizes[sel[p.id] ?? 0];
 const curPrice = p => curSize(p).p;
 const inCart = p => cart.filter(x => x.id === p.id).reduce((a, x) => a + x.q, 0);
 const off = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
@@ -148,12 +148,19 @@ const kind = p => p.med
   ? `<div class="kind med">${I.med}<div><b>Медицинское изделие</b><span>${RU}</span></div></div>`
   : `<div class="kind home">${I.home}<div>Не является медицинским изделием</div></div>`;
 const stars = p => `<span class="s">★</span><b>${String(p.rating).replace('.', ',')}</b>`;
-const reviews = p => `${p.reviews} ${plural(p.reviews, 'отзыв', 'отзыва', 'отзывов')}`;
+const vname = p => p.szLabel || 'Размер';
+const range = p => `${p.sizes[0].n.split('–')[0]}–${p.sizes[p.sizes.length - 1].n.split('–').pop()}`;
+/* фото как рилс: листаются вбок, на 2-м и 3-м слайде — инфо крупно */
+function slides(p) {
+  const img = `<img src="${p.img}" alt="" loading="lazy">`;
+  const s2 = `<div class="sl info"><b>${esc(p.about)}</b><img class="mini" src="${p.img}" alt="" loading="lazy"></div>`;
+  const s3 = p.sizes.length > 1
+    ? `<div class="sl info"><span class="k">${p.priced ? vname(p) : 'Размеры'}</span><div class="vv">${p.sizes.map(s => `<i>${esc(s.sh)}</i>`).join('')}</div><span class="k">${p.priced ? 'Цена зависит от варианта' : 'Одна цена для всех размеров'}</span></div>`
+    : `<div class="sl info"><span class="k">Размер</span><b>${esc(p.sizes[0].n)}</b><span class="k">${p.med ? 'Медицинское изделие' : 'Для дома'}</span></div>`;
+  return `<div class="gal" data-open="${p.id}"><div class="sl">${img}</div>${s2}${s3}</div><div class="dots"><i class="on"></i><i></i><i></i></div>`;
+}
 function buyArea(p, two) {
   const n = inCart(p);
-  if (asking.has(p.id)) return `<div class="ask"><div class="q"><span>${two ? 'Размер?' : 'Какой размер?'}</span><button data-unask="${p.id}" aria-label="Отмена">${I.close}</button></div>
-    <div class="sz">${p.sizes.map((s, i) => `<button data-put="${p.id}:${i}">${esc(s.n)}</button>`).join('')}</div>
-    ${two ? '' : '<p class="hint">Не уверены? Консультант подскажет по телефону.</p>'}</div>`;
   if (n) return `<div class="step"><button data-dec="${p.id}" aria-label="Убрать одну">${I.minus}</button><span>В корзине${two ? '<br>' : ': '}${n} шт.</span><button data-inc="${p.id}" aria-label="Добавить ещё">${I.plus}</button></div>`;
   return `<button class="btn pri" data-buy="${p.id}">${I.cart}В корзину</button>`;
 }
@@ -161,22 +168,25 @@ function card(p, two) {
   const price = curPrice(p), sale = p.old && (!p.priced || (sel[p.id] || 0) === 0);
   const b = [];
   if (sale) b.push(`<span class="sale">−${off(p)} %</span>`);
-  if (p.hit) b.push('<span>Хит продаж</span>');
-  return `<article class="card" data-card="${p.id}">
-   <a class="ph t-${p.group}" href="#" data-open="${p.id}" aria-label="${esc(p.name)}"><img src="${p.img}" alt="" loading="lazy">
-    ${b.length ? `<div class="bdg">${b.join('')}</div>` : ''}${two ? '' : `<span class="rtp">${stars(p)}<span class="mut">· ${reviews(p)}</span></span>`}</a>
-   <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heart}</button>
+  if (p.hit) b.push('<span>Хит</span>');
+  return `<article class="card t-${p.group}" data-card="${p.id}">
+   <div class="ph">${slides(p)}${b.length ? `<div class="bdg">${b.join('')}</div>` : ''}
+    <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heart}</button></div>
    <div class="cb">
-    <a class="nm" href="#" data-open="${p.id}">${esc(p.name)}</a>
-    ${two ? `<div class="rt2">${stars(p)}<span class="mut">· ${p.reviews}</span></div>` : ''}
-    <div class="ab">${esc(p.about)}</div>
-    ${kind(p)}
-    ${p.priced ? `<div class="szs">${two ? '' : `<div class="l">${p.szLabel || 'Размер'}</div>`}<div class="seg" role="group" aria-label="${p.szLabel || 'Размер'}">${p.sizes.map((s, i) => `<button data-sel="${p.id}:${i}" aria-pressed="${(sel[p.id] || 0) === i}">${esc(two ? s.sh : s.n)}</button>`).join('')}</div></div>` : ''}
     <div class="pr${sale ? ' sale' : ''}"><b>${fmt(price)}</b>${sale ? `<s>${fmt(p.old)}</s>` : ''}</div>
     ${sale ? `<div class="until">${UNTIL}</div>` : ''}
-    ${p.pick ? `<div class="szinfo">Размеры ${esc(p.sizes[0].n.split('–')[0])}–${esc(p.sizes[p.sizes.length - 1].n.split('–').pop())}</div>` : ''}
+    <a class="nm" href="#" data-open="${p.id}">${esc(p.name)}</a>
+    <div class="rt2">${stars(p)}</div>
+    ${kind(p)}
+    ${p.sizes.length > 1 ? `<div class="vars" role="group" aria-label="${vname(p)}">${p.sizes.map((s, i) => `<button data-sel="${p.id}:${i}" aria-pressed="${sel[p.id] === i || (p.priced && sel[p.id] == null && i === 0)}">${esc(two && p.priced ? s.sh : s.n)}</button>`).join('')}</div>` : ''}
     <div class="act">${buyArea(p, two)}</div>
    </div></article>`;
+}
+/* выбор варианта: если размер не выбран, кнопка «В корзину» открывает шторку */
+function varSheet(p) {
+  const o = sheet(p.name, `<p class="pad mut" style="margin:0 0 14px">${p.priced ? 'Выберите вариант' : 'Выберите размер'}. Не уверены — консультант подскажет по телефону.</p>
+   <div class="vsheet">${p.sizes.map((s, i) => `<button data-vput="${i}"><b>${esc(s.n)}</b>${p.priced ? `<span>${fmt(s.p)}</span>` : ''}</button>`).join('')}</div>`);
+  o.onclick = e => { const x = e.target.closest('[data-vput]'); if (!x) return; sel[p.id] = +x.dataset.vput; close(); add(p, p.sizes[sel[p.id]]); };
 }
 const redraw = id => document.querySelectorAll(`[data-card="${id}"]`).forEach(el => { el.outerHTML = card(byId(id), !!el.closest('.two')); });
 
@@ -239,16 +249,14 @@ document.addEventListener('pointerdown', e => {
   b.appendChild(s); setTimeout(() => s.remove(), 520);
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-fav],[data-buy],[data-put],[data-unask],[data-inc],[data-dec],[data-sel],[data-favs],[data-cart],[data-close],[data-callback],[data-open]');
+  const t = e.target.closest('[data-fav],[data-buy],[data-inc],[data-dec],[data-sel],[data-favs],[data-cart],[data-close],[data-callback],[data-open]');
   if (!t) return;
   const d = t.dataset;
   if (d.open !== undefined) { e.preventDefault(); toast('Страница товара — следующий этап'); return; }
   if (d.fav) { const id = d.fav, on = !fav.has(id); on ? fav.add(id) : fav.delete(id); redraw(id); refreshTop(); if (isOpen() && !on) favSheet(); else toast(on ? 'Отложено в избранное' : 'Убрано из избранного', on ? ['Открыть', 'data-favs'] : null); return; }
-  if (d.sel) { const [id, i] = d.sel.split(':'); sel[id] = +i; redraw(id); return; }
-  if (d.buy) { const p = byId(d.buy); if (p.pick) { asking.add(p.id); redraw(p.id); } else add(p, curSize(p)); return; }
-  if (d.put) { const [id, i] = d.put.split(':'), p = byId(id); asking.delete(id); add(p, p.sizes[+i]); return; }
-  if (d.unask) { asking.delete(d.unask); redraw(d.unask); return; }
-  if (d.inc) { const p = byId(d.inc), last = [...cart].reverse().find(x => x.id === p.id); if (p.pick && !last) { asking.add(p.id); redraw(p.id); return; } last.q++; emit(); redraw(p.id); return; }
+  if (d.sel) { const [id, i] = d.sel.split(':'); sel[id] = sel[id] === +i && byId(id).pick ? undefined : +i; redraw(id); return; }
+  if (d.buy) { const p = byId(d.buy); if (p.pick && sel[p.id] == null) varSheet(p); else add(p, curSize(p)); return; }
+      if (d.inc) { const p = byId(d.inc), s0 = curSize(p), x = cart.find(c => c.id === p.id && c.s === s0.n) || [...cart].reverse().find(c => c.id === p.id); x.q++; emit(); redraw(p.id); return; }
   if (d.dec) { const i = cart.map(x => x.id).lastIndexOf(d.dec); if (i > -1) { cart[i].q--; if (!cart[i].q) cart.splice(i, 1); } emit(); redraw(d.dec); return; }
   if (d.favs !== undefined) { favSheet(); return; }
   if (d.cart !== undefined) { cartSheet(); return; }
@@ -256,6 +264,7 @@ document.addEventListener('click', e => {
   if (d.close !== undefined) { close(); return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+document.addEventListener('scroll', e => { const g = e.target; if (!g.classList || !g.classList.contains('gal')) return; const i = Math.round(g.scrollLeft / g.clientWidth); g.nextElementSibling.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i)); }, { capture: true, passive: true });
 addEventListener('scroll', () => { const t = document.getElementById('top'); if (t) t.classList.toggle('lift', scrollY > 4); }, { passive: true });
 
 return { PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, figure, card, help, legal, empty, sheet, close, isOpen, toast };

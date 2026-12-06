@@ -9,7 +9,7 @@
 <div class="proto"><a href="index.html">← Обзор</a><span>Каталог · прототип v2</span></div>
 <div id="topw" class="topw"></div>
 <main>
- <div class="hello"><h1>Тепло и мягкая поддержка</h1><p>Изделия с микросферами из Твери. Подберём под ваш случай — на фигуре, поиском или по телефону.</p></div>
+ <div class="hello"><h1>Тепло и мягкая поддержка</h1><p>Изделия с микросферами из Твери</p></div>
  <div class="srch"><span id="qi"></span><input id="q" type="search" placeholder="Например, колени или сон" autocomplete="off" aria-label="Поиск по каталогу"><div class="sug hide" id="sug" role="listbox"></div></div>
  <div id="who"></div>
  <div class="bar" id="bar"><div class="chips" id="chips"></div><div class="seg" role="group" aria-label="Вид списка"><button data-view="1" aria-label="Одна карточка в ряд"></button><button data-view="2" aria-label="Две карточки в ряд"></button></div></div>
@@ -29,8 +29,8 @@ $('callBtn').href = U.TEL; $('callBtn').innerHTML = `${U.I.phone}Позвони�
 document.querySelector('[data-view="1"]').innerHTML = U.I.one; document.querySelector('[data-view="2"]').innerHTML = U.I.two;
 
 const st = U.blank();
-let view = 1, shown = 8;
-try { view = +localStorage.getItem('artraid-view') || 1; } catch (e) {}
+let view = 2, shown = 8;
+try { view = +localStorage.getItem('artraid-view') || 2; } catch (e) {}
 
 /* подборки, когда ничего не выбрано: каталог как витрина, а не сетка маркетплейса */
 const COLL = [
@@ -40,17 +40,12 @@ const COLL = [
   ['Одежда, которая греет', 'Шапка и жилет для дома и прогулок', p => p.group === 'clothes']
 ];
 const grid = L => `<div class="feed${view === 2 ? ' two' : ''}">${L.map(p => U.card(p, view === 2)).join('')}</div>`;
-const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 function render() {
   const n = U.active(st), L = U.list(st);
-  // кто вы: фигура как вход в подбор или сводка выбранного
-  if (!st.zones.length && !st.tasks.length) {
-    $('who').innerHTML = `<section class="body"><div>${U.figure([], { w: 88 })}</div><div><h2>Где беспокоит?</h2><p>Нажмите на фигуру — покажем то, что подходит.</p><button class="btn ton sm" data-filter>Подобрать</button></div></section>`;
-  } else {
-    const parts = [...st.zones.map(z => U.name(U.ZONES, z)), ...st.tasks.map(t => U.name(U.TASKS, t))].map((s, i) => i ? lower(s) : s);
-    $('who').innerHTML = `<section class="mine"><div><div class="t">Подбираем для вас</div><b>${U.esc(parts.join(', '))}</b></div><button class="btn sm" style="background:#fff" data-filter>Изменить</button></section>`;
-  }
+  // часть тела: одна строка с мини-фигурами, нажатие сразу отбирает
+  const zc = Object.fromEntries(U.ZONES.map(z => [z.id, U.countIn(st, 'zones', z.id)]));
+  $('who').innerHTML = `<div class="zq" role="group" aria-label="Где беспокоит">${U.ZONES.map(z => `<button data-zq="${z.id}" aria-pressed="${st.zones.includes(z.id)}" ${zc[z.id] || st.zones.includes(z.id) ? '' : 'disabled style="opacity:.4"'}><span class="ic">${U.figure([z.id], { w: 30 }).replace(/ data-zone="[^"]*"| role="button"| tabindex="0"/g, '')}</span>${z.name}</button>`).join('')}<button data-filter><span class="ic">${U.I.tune.replace('<svg', '<svg style="height:28px"')}</span>Весь подбор</button></div>`;
   // панель: общий фильтр и выбранное
   $('chips').innerHTML = `<button class="chip f" data-filter>${U.I.tune}Фильтр${n ? ` <span class="b">${n}</span>` : ''}</button>` +
     (st.q ? `<button class="chip x" data-x="q:">«${U.esc(st.q)}» ${U.I.close}</button>` : '') +
@@ -119,12 +114,13 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter') { st.q = q.value.tri
 document.addEventListener('click', e => {
   if (!e.target.closest('.srch')) sug.classList.add('hide');
   if (U.isOpen()) return;
-  const b = e.target.closest('[data-filter],[data-zone],[data-x],[data-reset],[data-sg],[data-view],#sortBtn,#moreBtn');
+  const b = e.target.closest('[data-filter],[data-zq],[data-zone],[data-x],[data-reset],[data-sg],[data-view],#sortBtn,#moreBtn');
   if (!b) return;
   const d = b.dataset;
   if (d.filter !== undefined) return filterSheet();
   if (d.zone) return filterSheet(d.zone);
-  if (d.view) { view = +d.view; try { localStorage.setItem('artraid-view', view); } catch (err) {} render(); return; }
+  if (d.zq) st.zones = U.toggle(st.zones, d.zq);
+  else if (d.view) { view = +d.view; try { localStorage.setItem('artraid-view', view); } catch (err) {} render(); return; }
   if (b.id === 'sortBtn') return sortSheet();
   if (b.id === 'moreBtn') { shown += 8; render(); return; }
   if (d.sg) { const [k, v] = d.sg.split(/:(.*)/); sug.classList.add('hide'); q.value = ''; q.blur(); if (k === 'q') st.q = v; else if (!st[k].includes(v)) st[k] = [...st[k], v]; }
