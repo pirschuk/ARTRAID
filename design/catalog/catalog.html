@@ -2,14 +2,15 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Каталог ARTRAID · прототип v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
 <div class="proto"><a href="index.html">← Обзор</a><span>Каталог · прототип v2</span></div>
+<div class="bgfx" aria-hidden="true"></div>
 <div id="topw" class="topw"></div>
 <main>
- <div class="hello"><h1>Тепло и мягкая поддержка</h1><p>Изделия с микросферами из Твери</p></div>
+ <div class="hello"><h1>Каталог <span style="color:var(--pri)">Артрейд</span></h1><p>Изделия с микросферами из Твери</p></div>
  <div class="srch"><span id="qi"></span><input id="q" type="search" placeholder="Например, колени или сон" autocomplete="off" aria-label="Поиск по каталогу"><div class="sug hide" id="sug" role="listbox"></div></div>
  <div id="who"></div>
  <div class="bar" id="bar"><div class="chips" id="chips"></div><div class="seg" role="group" aria-label="Вид списка"><button data-view="1" aria-label="Одна карточка в ряд"></button><button data-view="2" aria-label="Две карточки в ряд"></button></div></div>
@@ -45,7 +46,7 @@ function render() {
   const n = U.active(st), L = U.list(st);
   // часть тела: одна строка с мини-фигурами, нажатие сразу отбирает
   const zc = Object.fromEntries(U.ZONES.map(z => [z.id, U.countIn(st, 'zones', z.id)]));
-  $('who').innerHTML = `<div class="zq" role="group" aria-label="Где беспокоит">${U.ZONES.map(z => `<button data-zq="${z.id}" aria-pressed="${st.zones.includes(z.id)}" ${zc[z.id] || st.zones.includes(z.id) ? '' : 'disabled style="opacity:.4"'}><span class="ic">${U.figure([z.id], { w: 30 }).replace(/ data-zone="[^"]*"| role="button"| tabindex="0"/g, '')}</span>${z.name}</button>`).join('')}<button data-filter><span class="ic">${U.I.tune.replace('<svg', '<svg style="height:28px"')}</span>Весь подбор</button></div>`;
+  $('who').innerHTML = `<div class="zq" role="group" aria-label="Части тела">${U.ZONES.map(z => `<button data-zq="${z.id}" aria-pressed="${st.zones.includes(z.id)}" ${zc[z.id] || st.zones.includes(z.id) ? '' : 'disabled'}>${U.part(z.id)}${z.name}</button>`).join('')}</div>`;
   // панель: общий фильтр и выбранное
   $('chips').innerHTML = `<button class="chip f" data-filter>${U.I.tune}Фильтр${n ? ` <span class="b">${n}</span>` : ''}</button>` +
     (st.q ? `<button class="chip x" data-x="q:">«${U.esc(st.q)}» ${U.I.close}</button>` : '') +
@@ -68,12 +69,11 @@ function render() {
 U.subs.push(() => {});
 
 /* общий фильтр: всё в одном месте, на весь экран */
-function filterSheet(preZone) {
+function filterSheet() {
   const d = JSON.parse(JSON.stringify(st));
-  if (preZone && !d.zones.includes(preZone)) d.zones.push(preZone);
   const ch = (key, L) => L.map(x => { const c = U.countIn(d, key, x.id), on = d[key].includes(x.id); return `<button class="chip" data-k="${key}" data-v="${x.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${x.name} <span class="c">${c}</span></button>`; }).join('');
-  const body = () => `<div class="grp" style="padding-top:4px"><div class="t">Где беспокоит?</div>
-     <div class="zfig"><div>${U.figure(d.zones, { w: 128, counts: Object.fromEntries(U.ZONES.map(z => [z.id, U.countIn(d, 'zones', z.id)])) })}</div><div class="chips wrap">${ch('zones', U.ZONES)}</div></div></div>
+  const body = () => `<div class="grp" style="padding-top:4px"><div class="t">Часть тела</div>
+     <div class="parts">${U.ZONES.map(z => { const c = U.countIn(d, 'zones', z.id), on = d.zones.includes(z.id); return `<button data-k="zones" data-v="${z.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${U.part(z.id)}${z.name}<span class="c">${c}</span></button>`; }).join('')}</div></div>
     <div class="grp"><div class="t">Что хотите получить?</div><div class="chips wrap">${ch('tasks', U.TASKS)}</div></div>
     <div class="grp"><div class="t">Какое изделие?</div><div class="chips wrap">${ch('groups', U.GROUPS)}</div></div>
     <div class="grp"><div class="t">Цена</div><div class="chips wrap">${ch('prices', U.PRICES)}</div></div>
@@ -82,12 +82,11 @@ function filterSheet(preZone) {
   const o = U.sheet('Подбор', body(), foot(), true);
   const re = () => { const b = o.querySelector('.sh-b'), sc = b.scrollTop; b.innerHTML = body(); o.querySelector('.sh-f').innerHTML = foot(); b.scrollTop = sc; };
   o.onclick = e => {
-    const b = e.target.closest('[data-k],[data-zone],[data-med],[data-clr],[data-apply]'); if (!b) return;
+    const b = e.target.closest('[data-k],[data-med],[data-clr],[data-apply]'); if (!b) return;
     if (b.dataset.k) d[b.dataset.k] = U.toggle(d[b.dataset.k], b.dataset.v);
-    else if (b.dataset.zone) { if (b.classList.contains('off')) return; d.zones = U.toggle(d.zones, b.dataset.zone); }
     else if (b.dataset.med !== undefined) d.med = !d.med;
     else if (b.dataset.clr !== undefined) Object.assign(d, U.blank(), { sort: d.sort, q: d.q });
-    else if (b.dataset.apply !== undefined) { Object.assign(st, d); shown = 8; U.close(); render(); $('bar').scrollIntoView({ block: 'start' }); scrollBy(0, -64); return; }
+    else if (b.dataset.apply !== undefined) { Object.assign(st, d); shown = 8; U.close(); render(); $('bar').scrollIntoView({ block: 'start' }); scrollBy(0, -tw.offsetHeight); return; }
     re();
   };
 }
@@ -114,11 +113,11 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter') { st.q = q.value.tri
 document.addEventListener('click', e => {
   if (!e.target.closest('.srch')) sug.classList.add('hide');
   if (U.isOpen()) return;
-  const b = e.target.closest('[data-filter],[data-zq],[data-zone],[data-x],[data-reset],[data-sg],[data-view],#sortBtn,#moreBtn');
+  const b = e.target.closest('[data-filter],[data-search],[data-zq],[data-x],[data-reset],[data-sg],[data-view],#sortBtn,#moreBtn');
   if (!b) return;
   const d = b.dataset;
   if (d.filter !== undefined) return filterSheet();
-  if (d.zone) return filterSheet(d.zone);
+  if (d.search !== undefined) { q.focus(); q.scrollIntoView({ block: 'center' }); return; }
   if (d.zq) st.zones = U.toggle(st.zones, d.zq);
   else if (d.view) { view = +d.view; try { localStorage.setItem('artraid-view', view); } catch (err) {} render(); return; }
   if (b.id === 'sortBtn') return sortSheet();
@@ -128,7 +127,9 @@ document.addEventListener('click', e => {
   else if (d.reset !== undefined) Object.assign(st, U.blank(), { sort: st.sort });
   shown = 8; render();
 });
-addEventListener('scroll', () => $('bar').classList.toggle('lift', $('bar').getBoundingClientRect().top <= 64.5), { passive: true });
+const tw = $('topw'), setH = () => document.documentElement.style.setProperty('--hh', tw.offsetHeight + 'px');
+new ResizeObserver(setH).observe(tw); setH();
+addEventListener('scroll', () => $('bar').classList.toggle('lift', $('bar').getBoundingClientRect().top <= tw.offsetHeight + .5), { passive: true });
 render();
 }
 </script>

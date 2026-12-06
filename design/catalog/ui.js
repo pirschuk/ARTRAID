@@ -4,13 +4,13 @@
 window.U = (() => {
 const PHONE = '8 800 333-16-60', TEL = 'tel:88003331660';
 const RU = 'РУ № РЗН 2024/24297 от 23.12.2024';
+/* части тела — перечень с npotpz.ru: Голова, Тело, Руки, Ноги, Сон */
 const ZONES = [
   { id: 'head', name: 'Голова', full: 'Голова' },
-  { id: 'neck', name: 'Шея и плечи', full: 'Шея и плечи' },
-  { id: 'arms', name: 'Руки', full: 'Руки и локти' },
-  { id: 'back', name: 'Спина', full: 'Спина и поясница' },
-  { id: 'legs', name: 'Колени и ноги', full: 'Колени и ноги' },
-  { id: 'feet', name: 'Стопы', full: 'Стопы' }
+  { id: 'body', name: 'Тело', full: 'Тело: шея, спина, поясница' },
+  { id: 'arms', name: 'Руки', full: 'Руки' },
+  { id: 'legs', name: 'Ноги', full: 'Ноги и стопы' },
+  { id: 'sleep', name: 'Сон', full: 'Сон' }
 ];
 /* назначение — через комфорт, без болезней: такой фильтр допустим и для бытовых изделий */
 const TASKS = [
@@ -62,7 +62,9 @@ const P = [
 ];
 const UNTIL = 'Скидка до 31 декабря';
 P.forEach(p => {
-  p.img = 'img/' + p.id + '.webp';
+  p.img = 'photo/' + p.id + '-1.webp';
+  p.photos = Array.from({ length: p.id === 'sidushka' ? 5 : 6 }, (_, i) => `photo/${p.id}-${i + 1}.webp`);   // оригинальные фото с сайта, с инфографикой
+  p.zones = [...new Set(p.zones.map(z => ({ neck: 'body', back: 'body', feet: 'legs' }[z] || z)).concat(p.tasks.includes('sleep') || p.group === 'sleep' ? ['sleep'] : []))];
   p.priced = p.sizes.length > 1 && new Set(p.sizes.map(s => s.p)).size > 1;   // цена зависит от размера: выбор прямо в карточке
   p.pick = p.sizes.length > 1 && !p.priced;                                       // размер нужен, цена одна: спросим при нажатии «В корзину»
 });
@@ -116,28 +118,29 @@ const I = {
 };
 
 /* верхняя панель */
-const top = () => `<header class="top" id="top"><span class="logo">ARTRAID</span>
- <a class="ib" href="${TEL}" aria-label="Позвонить ${PHONE}">${I.phone}</a>
- <button class="ib" data-favs aria-label="Избранное">${I.heartO}<span class="n" id="nFav"></span></button>
- <button class="ib" data-cart aria-label="Корзина">${I.cart}<span class="n" id="nCart"></span></button>
- <button class="ib" aria-label="Меню">${I.menu}</button></header>`;
+/* шапка — копия npotpz.ru (без знака «Сколково»: не подтверждён); закреплена, строка с телефоном прячется при прокрутке */
+const top = () => `<header class="top" id="top"><div class="r1">
+  <a class="lg" href="#" aria-label="ARTRAID — на главную"><img src="site/logo-artraid-full.svg" alt="ARTRAID" width="101" height="24"><span>Производитель изделий с&nbsp;микросферами</span></a>
+  <div class="hb"><button class="sq" data-favs aria-label="Избранное"><img src="site/heart-2.svg" alt="" width="18" height="16"><span class="n" id="nFav"></span></button>
+  <button class="sq" data-search aria-label="Поиск">${I.search}</button>
+  <button class="sq" data-cart aria-label="Корзина"><img src="site/cart.svg" alt="" width="20" height="18"><span class="n" id="nCart"></span></button>
+  <button class="sq red" aria-label="Меню"><img src="site/menu.svg" alt="" width="18" height="14"></button></div></div>
+ <div class="r2"><a href="#" aria-label="Telegram"><img src="site/tg.svg" alt="" width="36" height="36"></a><a href="#" aria-label="WhatsApp"><img src="site/wa.svg" alt="" width="36" height="36"></a>
+  <a class="tel" href="${TEL}"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a></div></header>`;
 function refreshTop() {
   const f = document.getElementById('nFav'), c = document.getElementById('nCart');
   if (f) f.textContent = fav.size || ''; if (c) c.textContent = cart.reduce((a, x) => a + x.q, 0) || '';
 }
 
-/* фигура человека */
-const figure = (on = [], opts = {}) => {
-  const cnt = opts.counts || {}, z = (id, d) => `<g class="z${on.includes(id) ? ' on' : ''}${cnt[id] === 0 ? ' off' : ''}" data-zone="${id}" role="button" tabindex="0" aria-label="${name(ZONES, id)}" aria-pressed="${on.includes(id)}">${d}</g>`;
-  return `<svg class="fig" viewBox="0 0 120 262" width="${opts.w || 120}" aria-label="Фигура: выберите, где беспокоит">
-  ${z('head', '<circle cx="60" cy="22" r="17"/>')}
-  ${z('neck', '<path d="M51 38h18v8l17 5c3 1 5 3 5 6v6H29v-6c0-3 2-5 5-6l17-5z"/>')}
-  ${z('arms', '<rect x="14" y="64" width="15" height="84" rx="7.5"/><rect x="91" y="64" width="15" height="84" rx="7.5"/>')}
-  ${z('back', '<path d="M31 64h58v56c0 8-4 14-10 14H41c-6 0-10-6-10-14z"/>')}
-  ${z('legs', '<rect x="38" y="136" width="20" height="96" rx="10"/><rect x="62" y="136" width="20" height="96" rx="10"/>')}
-  ${z('feet', '<ellipse cx="46" cy="246" rx="13" ry="9"/><ellipse cx="74" cy="246" rx="13" ry="9"/>')}
-  </svg>`;
+/* части тела: буквально голова, тело, рука, нога; потом заменим на картинки */
+const PART = {
+  head: '<circle cx="32" cy="27" r="15"/><path d="M17 27c-3 0-3 7 0 7M47 27c3 0 3 7 0 7M26 42v8M38 42v8M18 58c3-5 8-8 14-8s11 3 14 8"/>',
+  body: '<path d="M27 6v5c-7 2-14 4-16 9l-2 34M37 6v5c7 2 14 4 16 9l2 34M17 22c1 12 2 20 0 32h30c-2-12-1-20 0-32M32 24v26"/>',
+  arms: '<path d="M10 14c6 4 10 10 12 18l4 12c1 4 4 7 8 8l12 2c3 1 6-1 7-4l2-8M18 10c6 4 10 10 12 18l3 10"/><path d="M47 54c2-4 3-9 2-13"/>',
+  legs: '<path d="M24 4c-1 14-1 26 1 36 1 6 1 10-1 14-1 3 1 5 4 5h16c3 0 4-3 1-5l-8-4c-1-3-1-7 0-12 2-10 3-22 3-34"/>',
+  sleep: '<path d="M8 40c0-8 4-12 24-12s24 4 24 12c0 6-4 9-24 9S8 46 8 40z"/><path d="M40 8h10l-10 10h10M30 16h6l-6 6h6"/>'
 };
+const part = id => `<svg class="part" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PART[id]}</svg>`;
 
 /* карточка */
 const curSize = p => p.sizes[sel[p.id] ?? 0];
@@ -152,12 +155,7 @@ const vname = p => p.szLabel || 'Размер';
 const range = p => `${p.sizes[0].n.split('–')[0]}–${p.sizes[p.sizes.length - 1].n.split('–').pop()}`;
 /* фото как рилс: листаются вбок, на 2-м и 3-м слайде — инфо крупно */
 function slides(p) {
-  const img = `<img src="${p.img}" alt="" loading="lazy">`;
-  const s2 = `<div class="sl info"><b>${esc(p.about)}</b><img class="mini" src="${p.img}" alt="" loading="lazy"></div>`;
-  const s3 = p.sizes.length > 1
-    ? `<div class="sl info"><span class="k">${p.priced ? vname(p) : 'Размеры'}</span><div class="vv">${p.sizes.map(s => `<i>${esc(s.sh)}</i>`).join('')}</div><span class="k">${p.priced ? 'Цена зависит от варианта' : 'Одна цена для всех размеров'}</span></div>`
-    : `<div class="sl info"><span class="k">Размер</span><b>${esc(p.sizes[0].n)}</b><span class="k">${p.med ? 'Медицинское изделие' : 'Для дома'}</span></div>`;
-  return `<div class="gal" data-open="${p.id}"><div class="sl">${img}</div>${s2}${s3}</div><div class="dots"><i class="on"></i><i></i><i></i></div>`;
+  return `<div class="gal" data-open="${p.id}">${p.photos.map((f, i) => `<div class="sl"><img src="${f}" alt="${i ? '' : esc(p.name)}" loading="lazy"></div>`).join('')}</div><div class="dots">${p.photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
 }
 function buyArea(p, two) {
   const n = inCart(p);
@@ -265,7 +263,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 document.addEventListener('scroll', e => { const g = e.target; if (!g.classList || !g.classList.contains('gal')) return; const i = Math.round(g.scrollLeft / g.clientWidth); g.nextElementSibling.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i)); }, { capture: true, passive: true });
-addEventListener('scroll', () => { const t = document.getElementById('top'); if (t) t.classList.toggle('lift', scrollY > 4); }, { passive: true });
+addEventListener('scroll', () => { const t = document.getElementById('top'); if (t) t.classList.toggle('mini', scrollY > 60); }, { passive: true });
 
-return { PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, figure, card, help, legal, empty, sheet, close, isOpen, toast };
+return { PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, part, card, help, legal, empty, sheet, close, isOpen, toast };
 })();

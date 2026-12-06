@@ -2,16 +2,17 @@
    Токены пойдут в дизайн-систему на этапе 2. */
 :root{
   color-scheme:light;
-  --pri:#3f5fe0;--on-pri:#fff;--pri-c:#dfe5ff;--on-pri-c:#132a7a;
-  --ink:#1c1b1f;--mut:#5e5c66;--line:#e2dfd8;--line2:#cdc9c0;
-  --bg:#fbfaf7;--s1:#f4f2ee;--s2:#edeae4;--s3:#e6e2db;--white:#fff;
+  /* цвета и шрифт — с npotpz.ru */
+  --pri:#486CF0;--on-pri:#fff;--pri-c:#dfe6ff;--on-pri-c:#1f3ea8;--red:#ED5454;
+  --ink:#343843;--mut:#7A8193;--line:#d6dbef;--line2:#c3c9e2;
+  --bg:#E4E8F7;--s1:#EEF1FB;--s2:#f4f6fd;--s3:#dde2f3;--white:#fff;
   --sale:#c62f3a;--sale-c:#ffe2e0;--ok:#1d7a47;--ok-c:#dcf2e4;--star:#e8a200;
   --r-xl:28px;--r-l:20px;--r-m:16px;--gut:16px;
   --t-pillow:#ebe7f6;--t-wear:#e3efe8;--t-shoes:#f5eadf;--t-sleep:#e2ebf5;--t-clothes:#f4e5ea;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:#e4e2dd}
-body{margin:0 auto;max-width:430px;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.45 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+html{background:#d5dbef}
+body{position:relative;margin:0 auto;max-width:430px;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.45 "Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 img{display:block;max-width:100%}
@@ -26,16 +27,37 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 .proto{display:flex;justify-content:space-between;gap:8px;background:var(--ink);color:#fff;font-size:13px;padding:7px var(--gut)}
 .proto a{color:#b7c4ff;text-decoration:none}
 
-/* верхняя панель */
+/* фон как на сайте: два размытых пятна, красное и синее */
+.bgfx{position:absolute;inset:0 0 auto;height:900px;overflow:hidden;pointer-events:none;z-index:0}
+.bgfx::before{content:"";position:absolute;top:148px;left:-134px;width:268px;height:219px;background:#ED5454;opacity:.3;filter:blur(100px)}
+.bgfx::after{content:"";position:absolute;top:420px;left:302px;width:73px;height:302px;background:#486CF0;opacity:.5;filter:blur(100px)}
+main{position:relative;z-index:1}
+
+/* шапка — как на сайте */
 .topw{position:sticky;top:0;z-index:30}
-.top{background:var(--bg);height:64px;display:flex;align-items:center;gap:2px;padding:0 6px 0 var(--gut);transition:box-shadow .2s}
-.top.lift{box-shadow:0 1px 0 var(--line)}
-.logo{font-weight:800;letter-spacing:.06em;font-size:18px;margin-right:auto}
-.ib{position:relative;width:48px;height:48px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none}
-.ib:active{background:var(--s2)}
+.top{background:#fff;border-radius:0 0 20px 20px;padding:12px 12px 4px;transition:box-shadow .2s}
+.top.mini{box-shadow:0 6px 24px #486cf01f}
+.r1{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.lg{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
+.lg img{display:block}
+.lg span{font-size:13px;line-height:1.1;max-width:150px}
+.hb{display:flex;gap:8px;padding-top:4px}
+.sq{position:relative;width:36px;height:36px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 50px #486cf033;display:grid;place-items:center;color:var(--ink)}
+.sq svg{width:18px;height:18px}
+.sq.red{background:var(--red)}
+.sq .n{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pri);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.sq .n:empty{display:none}
+.r2{display:flex;align-items:center;gap:13px;margin-top:10px;overflow:hidden;max-height:60px;transition:max-height .25s,margin .25s,opacity .2s}
+.r2 img{display:block}
+.tel{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1}
+.tel b{font-size:34px;font-weight:800;letter-spacing:-.7px;white-space:nowrap}
+.tel span{font-size:13px;color:var(--mut);margin-top:3px}
+.top.mini .r2{max-height:0;margin-top:0;opacity:0}
+@media (max-width:380px){.tel b{font-size:31px}}
+
+.ib{position:relative;width:48px;height:48px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.ib:active{background:var(--s1)}
 .ib svg{width:24px;height:24px}
-.ib .n{position:absolute;top:5px;right:4px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--sale);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
-.ib .n:empty{display:none}
 
 /* кнопки: таблетки, реагируют на нажатие */
 .btn{position:relative;overflow:hidden;min-height:56px;border-radius:999px;border:0;background:var(--s2);padding:0 24px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);transition:transform .12s,background .2s,color .2s}
@@ -72,7 +94,7 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 .hello{padding:8px var(--gut) 4px}
 .hello p{margin:8px 0 0;color:var(--mut)}
 .srch{position:relative;padding:16px var(--gut) 0}
-.srch input{width:100%;height:60px;border:0;border-radius:999px;background:var(--s2);padding:0 20px 0 56px;font-size:18px;outline:none}
+.srch input{width:100%;height:60px;border:0;border-radius:999px;background:#fff;padding:0 20px 0 56px;font-size:18px;outline:none}
 .srch input:focus{box-shadow:inset 0 0 0 2px var(--pri);background:var(--white)}
 .srch>svg{position:absolute;left:36px;top:34px;width:24px;height:24px;color:var(--mut)}
 .sug{position:absolute;left:var(--gut);right:var(--gut);top:84px;background:var(--white);border-radius:var(--r-l);box-shadow:0 8px 28px #0002;z-index:25;overflow:hidden;padding:6px 0}
@@ -86,7 +108,7 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 .fig .z.off{fill:#ebe8e2;cursor:default}
 
 /* панель: фильтр и выбранное */
-.bar{position:sticky;top:64px;z-index:20;background:var(--bg);padding:10px var(--gut) 10px 0;margin-top:14px;display:flex;align-items:center;gap:4px}
+.bar{position:sticky;top:var(--hh,64px);z-index:20;background:var(--bg);padding:10px var(--gut) 10px 0;margin-top:14px;display:flex;align-items:center;gap:4px}
 .bar .chips{flex:1;min-width:0;padding-right:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 20px),#0000)}
 .bar .seg{flex:none;background:var(--bg)}
 .bar.lift{box-shadow:0 1px 0 var(--line)}
@@ -108,14 +130,14 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 /* карточки: вертикальные, фото как рилс 3:4, инфо под фото — как на WB и Ozon */
 .feed{display:grid;gap:24px;padding:6px var(--gut) 8px}
 .feed.two{grid-template-columns:1fr 1fr;gap:24px 10px}
-.card{position:relative;display:flex;flex-direction:column;min-width:0}
-.ph{position:relative;border-radius:var(--r-xl);aspect-ratio:3/4;overflow:hidden;color:var(--ink)}
-.two .ph{border-radius:var(--r-l)}
-.t-pillow .ph{background:var(--t-pillow)}.t-wear .ph{background:var(--t-wear)}.t-shoes .ph{background:var(--t-shoes)}.t-sleep .ph{background:var(--t-sleep)}.t-clothes .ph{background:var(--t-clothes)}
+.card{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border-radius:var(--r-xl);padding:6px 6px 14px}
+.two .card{border-radius:var(--r-l);padding:5px 5px 12px}
+.ph{position:relative;border-radius:22px;aspect-ratio:3/4;overflow:hidden;color:var(--ink);background:var(--s1)}
+.two .ph{border-radius:16px}
 .gal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:pointer}
 .gal::-webkit-scrollbar{display:none}
 .sl{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;display:grid;place-items:center}
-.sl>img{width:100%;height:100%;object-fit:contain;padding:12% 8%}
+.sl>img{width:100%;height:100%;object-fit:cover}
 .sl.info{place-items:start;align-content:center;gap:12px;padding:0 22px 40px}
 .two .sl.info{padding:0 12px 30px;gap:8px}
 .sl.info b{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700;max-width:12ch}
@@ -131,9 +153,9 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 .dots i{width:7px;height:7px;border-radius:4px;background:#1c1b1f40;transition:.2s}
 .dots i.on{width:20px;background:var(--ink)}
 .two .dots i{width:5px;height:5px}.two .dots i.on{width:14px}
-.bdg{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
-.two .bdg{left:8px;top:8px;flex-direction:column;align-items:flex-start}
-.bdg span{font-size:14px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--white)}
+.bdg{position:absolute;left:10px;bottom:26px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.two .bdg{left:6px;bottom:18px;flex-direction:column;align-items:flex-start;gap:4px}
+.bdg span{font-size:14px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--ink);color:#fff}
 .two .bdg span{font-size:12px;padding:3px 8px}
 .bdg .sale{background:var(--sale);color:#fff}
 .fav{position:absolute;right:10px;top:10px;width:48px;height:48px;border:0;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;transition:transform .15s}
@@ -142,8 +164,8 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 .fav svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2}
 .fav[aria-pressed=true] svg{fill:var(--sale);stroke:var(--sale);animation:pop .3s}
 @keyframes pop{50%{transform:scale(1.3)}}
-.cb{padding:12px 4px 0;display:flex;flex-direction:column;flex:1}
-.two .cb{padding:10px 2px 0}
+.cb{padding:12px 8px 0;display:flex;flex-direction:column;flex:1}
+.two .cb{padding:10px 5px 0}
 .pr{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
 .pr b{font-size:28px;letter-spacing:-.02em}
 .two .pr b{font-size:21px}
@@ -191,16 +213,18 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 .step span{font-weight:700;font-size:16px;text-align:center;line-height:1.2}
 .two .step span{font-size:14px}
 
-/* быстрый выбор части тела: одна строка вместо большого блока */
-.zq{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:16px var(--gut) 2px}
-.zq::-webkit-scrollbar{display:none}
-.zq button{flex:none;width:76px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;line-height:1.2;text-align:center}
-.zq .ic{width:68px;height:68px;border-radius:50%;background:var(--s2);display:grid;place-items:center;transition:background .15s}
-.zq .ic svg{height:56px;width:auto}
-.zq .ic .z{fill:#cfcac2;stroke:none}
-.zq .ic .z.on{fill:var(--pri)}
-.zq button[aria-pressed=true] .ic{background:var(--pri-c);box-shadow:inset 0 0 0 2px var(--pri)}
-.zq button[aria-pressed=true]{font-weight:700;color:var(--on-pri-c)}
+/* части тела — как на сайте: Голова, Тело, Руки, Ноги, Сон; картинки-заглушки */
+.zq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:16px var(--gut) 2px}
+.zq button,.parts button{border:0;background:#fff;border-radius:18px;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:0 0 30px #486cf01a;transition:background .15s}
+.part{width:44px;height:44px;color:var(--mut)}
+.zq button[aria-pressed=true],.parts button[aria-pressed=true]{background:var(--pri);color:#fff}
+.zq button[aria-pressed=true] .part,.parts button[aria-pressed=true] .part{color:#fff}
+.zq button:disabled,.parts button:disabled{opacity:.4}
+.zall{display:flex;justify-content:flex-end;padding:8px var(--gut) 0}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 var(--gut)}
+.parts button{background:var(--s1);box-shadow:none;padding:12px 4px;font-size:16px}
+.parts .part{width:56px;height:56px}
+.parts .c{font-size:13px;font-weight:500;opacity:.7}
 
 /* помощь: звонок */
 .help{margin:8px var(--gut);border-radius:var(--r-xl);background:var(--ink);color:#fff;padding:24px 20px}
@@ -219,7 +243,7 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700
 .more{padding:8px var(--gut) 0}
 
 /* звонок снизу */
-.call{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:15;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#fbfaf700,var(--bg) 35%);pointer-events:none}
+.call{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:15;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#e4e8f700,var(--bg) 35%);pointer-events:none}
 .call .btn{pointer-events:auto;box-shadow:0 4px 16px #0003}
 
 /* шторки и полноэкранный подбор */

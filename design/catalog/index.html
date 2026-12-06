@@ -1,7 +1,7 @@
 <title>Каталог ARTRAID: прототип</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE рабочий материал для обсуждения с заказчиком
    IDEA итерация 2: один каталог вместо трёх, рядом — что поменяли по замечаниям
@@ -9,11 +9,11 @@
    COLOUR тёплый белый, чернила, бренд-синий, зелёный для «Медицинское изделие»
    TYPE Onest, как в прототипе
    LAYOUT ноутбук: телефоны в ряд, таблицы во всю ширину; телефон: всё в колонку */
-:root{color-scheme:light dark;--bg:#fbfaf7;--ink:#1c1b1f;--mut:#5e5c66;--line:#e2dfd8;--soft:#f1efea;--acc:#3f5fe0;--ok:#1d7a47}
+:root{color-scheme:light dark;--bg:#EEF1FB;--ink:#343843;--mut:#7A8193;--line:#d6dbef;--soft:#E4E8F7;--acc:#486CF0;--ok:#1d7a47}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141418;--ink:#ecebf0;--mut:#a3a1ab;--line:#2c2b31;--soft:#1d1c21;--acc:#9fb0ff;--ok:#6fd39a}}
 :root[data-theme=dark]{--bg:#141418;--ink:#ecebf0;--mut:#a3a1ab;--line:#2c2b31;--soft:#1d1c21;--acc:#9fb0ff;--ok:#6fd39a}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:0 auto}
 h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0;max-width:18ch}
@@ -51,13 +51,13 @@ a{color:var(--acc)}
 
 <section class="band"><div class="in">
  <h1>Каталог на телефоне: прототип v2</h1>
- <p class="lead">Один каталог, собранный из трёх вариантов и доработанный по двум кругам замечаний. Карточки вертикальные, как на WB и Ozon: высокое фото листается, на слайдах крупно написано главное. Интерфейс крупный и округлый, по мотивам Material 3. Всё кликается.</p>
+ <p class="lead">Один каталог, собранный из трёх вариантов и доработанный по двум кругам замечаний. Шапка, фон, шрифт и цвета — как на npotpz.ru. Фото — оригинальные, с инфографикой, листаются в карточке, как на WB и Ozon. Части тела — по перечню сайта. Всё кликается.</p>
  <a class="go" href="catalog.html">Открыть прототип</a>
  <div class="phones">
-  <figure><a class="phone" href="catalog.html"><img src="shots/v2-start.jpg" alt="Первый экран: поиск и строка частей тела с мини-фигурами"></a><figcaption><b>Первый экран</b>Поиск и части тела одной строкой</figcaption></figure>
-  <figure><a class="phone" href="catalog.html"><img src="shots/v2-two.jpg" alt="Карточки в два столбика с высоким фото"></a><figcaption><b>Два столбика</b>Вид по умолчанию, как на WB и Ozon</figcaption></figure>
+  <figure><a class="phone" href="catalog.html"><img src="shots/v2-start.jpg" alt="Первый экран: шапка сайта, поиск и пять частей тела"></a><figcaption><b>Первый экран</b>Шапка сайта, поиск, части тела</figcaption></figure>
+  <figure><a class="phone" href="catalog.html"><img src="shots/v2-two.jpg" alt="Карточки в два столбика с высоким фото"></a><figcaption><b>Два столбика</b>Вид по умолчанию; шапка при прокрутке сжимается</figcaption></figure>
   <figure><a class="phone" href="catalog.html"><img src="shots/v2-one.jpg" alt="Карточка в один столбик на весь экран"></a><figcaption><b>Один столбик</b>Фото на весь экран, как рилс</figcaption></figure>
-  <figure><a class="phone" href="catalog.html"><img src="shots/v2-filter.jpg" alt="Общий фильтр на весь экран"></a><figcaption><b>Общий фильтр</b>Фигура, назначение, тип, цена</figcaption></figure>
+  <figure><a class="phone" href="catalog.html"><img src="shots/v2-filter.jpg" alt="Общий фильтр на весь экран"></a><figcaption><b>Общий фильтр</b>Часть тела, назначение, тип, цена</figcaption></figure>
  </div>
 </div></section>
 
@@ -68,11 +68,11 @@ a{color:var(--acc)}
 
 <section class="band"><div class="in">
  <h2>Карточка</h2>
- <p class="lead">Фото высокое, 3:4, листается вбок, как у WB и Ozon: на втором и третьем слайде крупно — зачем изделие и какие есть варианты. Под фото по порядку: цена, название, рейтинг, вид изделия, варианты, кнопка.</p>
+ <p class="lead">Фото 3:4 — оригинальные с сайта, 5–6 на товар, листаются вбок. Подложки не красим. Метки «Хит» и скидка — внизу фото, чтобы не закрывать заголовки на инфографике. Под фото: цена, название, рейтинг, вид изделия, варианты, кнопка.</p>
  <div class="slides">
-  <figure><img src="shots/v2-slide0.jpg" alt="Слайд 1: фото подушки, метка «Хит», сердечко"><figcaption>1. Фото</figcaption></figure>
-  <figure><img src="shots/v2-slide1.jpg" alt="Слайд 2: крупно «Под шею, поясницу или в дорогу — повторяет форму тела»"><figcaption>2. Зачем — крупно</figcaption></figure>
-  <figure><img src="shots/v2-slide2.jpg" alt="Слайд 3: варианты наполнения ½ и полное"><figcaption>3. Варианты</figcaption></figure>
+  <figure><img src="shots/v2-slide0.jpg" alt="Слайд 1: оригинальное фото подушки 32×32 с подписями"><figcaption>1. Главное фото</figcaption></figure>
+  <figure><img src="shots/v2-slide1.jpg" alt="Слайд 2: оригинальная инфографика"><figcaption>2. Инфографика</figcaption></figure>
+  <figure><img src="shots/v2-slide3.jpg" alt="Слайд 4: оригинальная инфографика «Применяется»"><figcaption>4. Применение</figcaption></figure>
  </div>
  <div class="cards">
   <figure><div class="phone"><img src="shots/v2-sheet.jpg" alt="Шторка выбора размера тапок крупными кнопками"></div><figcaption><b>«В корзину» без выбранного размера</b>Открывается шторка с крупными размерами, одно нажатие — и в корзине</figcaption></figure>
@@ -96,10 +96,13 @@ a{color:var(--acc)}
 {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const F = [
+ ['Вернуть оригинальный фон и шапку', 'Фон #E4E8F7 с двумя размытыми пятнами, красным и синим, как на сайте. Шапка скопирована: логотип, подпись, ♡, поиск, корзина, красное меню, Telegram, WhatsApp, телефон. Шапка закреплена, при прокрутке строка с телефоном прячется. Знак «Сколково» не ставили — не подтверждён'],
+ ['Не красить фото произвольно, добавить фото с описанием', 'Цветные подложки убраны. В карточках оригинальные фото с сайта, включая инфографику, 5–6 на товар'],
+ ['Части тела — с оригинала и буквально', 'Перечень сайта: Голова, Тело, Руки, Ноги, Сон. Вместо фигуры с выделением — отдельные рисунки частей тела, потом заменим на картинки. То же в общем фильтре'],
  ['Карточки вертикальные, как рилсы; инфо читается с фото, как на WB и Ozon', 'Фото 3:4 листается вбок. Слайды: фото, крупно «зачем», варианты. Два столбика — вид по умолчанию'],
  ['Выбор размера неудобный, но хорошо, что это варианты одного товара', 'Варианты остаются в одной карточке — чипами под фото. «В корзину» без выбранного размера открывает шторку с крупными кнопками'],
  ['Странный отдельный блок при выборе фильтров', 'Убран. Выбранное — только в закреплённой полосе с ✕'],
- ['Блок подбора странный и большой', 'Вместо него одна строка: части тела с мини-фигурами, нажатие сразу отбирает. Последняя кнопка — «Весь подбор»'],
+ ['Блок подбора странный и большой', 'Вместо него одна строка из пяти частей тела, нажатие сразу отбирает'],
  ['Количество отзывов не писать', 'Только рейтинг: ★ 4,9'],
  ['«Медицинское изделие» полностью', '«Медицинское изделие» и номер РУ с датой. У бытовых — «Не является медицинским изделием»'],
  ['Без онбординга, без «цена от», видны скидки', 'Пошагового подбора нет. Цена точная по выбранному варианту. Скидка — метка на фото, красная цена, старая зачёркнутая и срок'],
@@ -109,7 +112,7 @@ const F = [
 ];
 document.getElementById('fb').innerHTML = F.map(r => `<tr><td data-l="Замечание">${esc(r[0])}</td><td data-l="Решение">${esc(r[1])}</td></tr>`).join('');
 const A = [
- ['Фото 3:4', 'Листается: фото → зачем → варианты. На фото «Хит», скидка, ♡'],
+ ['Фото 3:4', 'Оригинальные фото и инфографика, листаются. ♡ сверху, «Хит» и скидка снизу'],
  ['Цена', 'Первой строкой, крупно; при скидке — старая зачёркнутая и срок'],
  ['Название', 'До двух строк'],
  ['Рейтинг', '★ 4,9, без числа отзывов'],
