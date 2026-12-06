@@ -1,0 +1,42 @@
+# Публикация для заказчика на GitHub Pages: только прототип каталога и презентация багов.
+# Исследования, метрики и бриф в публикацию не попадают.
+name: Pages
+on:
+  push:
+    branches: [claude/pensive-carson-uaarik]
+    paths: ['design/catalog/**', 'docs/audit/bugs/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Собрать сайт
+        run: |
+          mkdir -p _site/catalog _site/bugs
+          cd design/catalog
+          cp catalog.html ../../_site/catalog/index.html
+          cp v1.*.html v1.*.css v1.*.js ../../_site/catalog/
+          cp -r photo site ../../_site/catalog/
+          cd ../../docs/audit/bugs
+          cp -r index.html img ../../../_site/bugs/
+          cd ../../..
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=catalog/"><title>ARTRAID</title><a href="catalog/">Каталог</a>\n' > _site/index.html
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: dep
+        uses: actions/deploy-pages@v4
