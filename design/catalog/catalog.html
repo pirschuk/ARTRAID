@@ -6,10 +6,12 @@
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
-<div class="proto"><a href="index.html">← Обзор</a><span>Прототип v2.8</span></div>
+<div class="proto"><a href="index.html">← Обзор</a><span>Прототип v2.9</span></div>
 <div class="bgfx" aria-hidden="true"></div>
 <div id="topw" class="topw"></div>
 <main>
+ <nav class="crumbs" aria-label="Хлебные крошки"><a href="#">Главная</a><span aria-hidden="true">›</span><span aria-current="page">Каталог</span></nav>
+ <h1 class="ttl">Каталог</h1>
  <div class="zones" id="zones" role="group" aria-label="Часть тела"></div>
  <div class="tbar" id="bar">
   <div class="row1"><div class="seg" role="group" aria-label="Вид списка"><button data-view="1" aria-label="Одна карточка в ряд"></button><button data-view="2" aria-label="Две карточки в ряд"></button></div>
@@ -50,7 +52,7 @@ function render() {
     SECT.map(([k, nm, L]) => `<button class="chip dd" data-sect="${k}" aria-pressed="${!!st[k].length}">${U.esc(sectLabel(k, nm, L))}${U.I.down}</button>`).join('') +
     FLAGS.map(([k, nm]) => `<button class="chip" data-flagq="${k}" aria-pressed="${st[k]}">${nm}</button>`).join('');
   $('fn').textContent = n || '';
-  $('sortBtn').innerHTML = '<span>' + U.SORTS.find(s => s.id === st.sort).name + '</span>' + U.I.down;
+  $('sortBtn').innerHTML = '<span>' + U.SORTS.find(s => s.id === st.sort).sh + '</span>' + U.I.down;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.view === view));
   if (!L.length) { $('feed').innerHTML = U.empty(); return; }
   const a = L.slice(0, 4), b = L.slice(4, shown);
