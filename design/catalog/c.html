@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>C · Поиск и быстрые фильтры</title><link rel="stylesheet" href="kit.css">
+<style>
+.srch{padding:14px var(--gut) 6px;position:relative}
+.srch input{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:0 14px 0 44px;font-size:17px}
+.srch svg{position:absolute;left:30px;top:30px;width:20px;height:20px;color:var(--mut)}
+.sug{position:absolute;left:var(--gut);right:var(--gut);top:68px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #0002;z-index:25;overflow:hidden}
+.sug button{display:flex;width:100%;min-height:48px;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;padding:0 14px;text-align:left}
+.sug .k{font-size:12px;color:var(--mut);margin-left:auto}
+.zsheet{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;padding:8px var(--gut)}
+.zsheet .opt{padding:0 8px;min-height:46px}
+</style></head>
+<body>
+<div class="proto"><a href="index.html">← Все варианты</a><span>C · Поиск и быстрые фильтры</span></div>
+<div id="hdr" class="hdrw"></div>
+<main>
+ <div class="srch"><input id="q" type="search" placeholder="Что беспокоит? Например, колени" autocomplete="off" aria-label="Поиск по каталогу"><span id="qi"></span><div class="sug hide" id="sug"></div></div>
+ <div class="bar" id="bar"><div class="chips" id="pills"></div></div>
+ <div id="promo"></div>
+ <div class="res"><b id="found"></b><button class="link sm" id="sortBtn"></button></div>
+ <div class="chips" id="applied" style="padding-bottom:8px"></div>
+ <div id="grid"></div>
+ <div id="more" class="pad"></div>
+ <div id="legal"></div>
+</main>
+<script src="kit.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+$('qi').outerHTML = K.I.search;
+$('hdr').innerHTML = K.header({ search: false }); K.refreshHeader();
+$('legal').innerHTML = K.legal();
+const st = K.blank(); let shown = 8;
+/* промо — это реклама: условия рядом и предупреждение для медизделий */
+$('promo').innerHTML = `<div class="promo"><div class="xs mut" style="margin-bottom:4px">Пример промо-блока</div><b>Повязка на ногу S1 — 9 960 ₽ вместо 10 657 ₽</b><div class="sm mut">Цена действует до 31.12.2026 включительно. Скидка не суммируется с другими акциями.</div><div class="w">Имеются противопоказания. Необходимо ознакомиться с инструкцией или проконсультироваться со специалистом</div></div>`;
+const PILLS = [['zones', 'Часть тела'], ['tasks', 'Назначение'], ['groups', 'Тип'], ['prices', 'Цена']];
+function render() {
+  const n = K.active(st);
+  $('pills').innerHTML = `<button class="chip" data-p="all">${K.I.filter} Фильтры${n ? ` <span class="b">${n}</span>` : ''}</button>` +
+    PILLS.map(([k, t]) => `<button class="chip dd" data-p="${k}" aria-pressed="${st[k].length > 0}">${st[k].length === 1 ? K.name(k === 'zones' ? K.ZONES : k === 'tasks' ? K.TASKS : k === 'groups' ? K.GROUPS : K.PRICES, st[k][0]) : st[k].length ? `${t} · ${st[k].length}` : t}</button>`).join('') +
+    `<button class="chip" data-p="med" aria-pressed="${st.med}">Мед. изделия</button>`;
+  $('applied').innerHTML = K.chipsOf(st).map(([k, id, nm]) => `<button class="chip x" data-x="${k}:${id}">${nm} ✕</button>`).join('') + (n ? '<button class="chip" data-reset>Сбросить всё</button>' : '') + (st.q ? `<button class="chip x" data-x="q:">«${K.esc(st.q)}» ✕</button>` : '');
+  $('applied').classList.toggle('hide', !n && !st.q);
+  const L = K.list(st);
+  $('found').textContent = `Найдено ${K.izd(L.length)}`;
+  $('sortBtn').textContent = K.SORTS.find(s => s.id === st.sort).name + ' ▾';
+  $('grid').innerHTML = L.length ? `<div class="grid">${L.slice(0, Math.min(shown, 4)).map(K.card).join('')}</div>${L.length > 4 && shown > 4 ? K.help() + `<div class="grid">${L.slice(4, shown).map(K.card).join('')}</div>` : ''}` : K.empty();
+  $('more').innerHTML = L.length > shown ? `<button class="btn w" id="moreBtn">Показать ещё ${Math.min(8, L.length - shown)}</button>` : '';
+}
+K.subs.push(render);
+
+/* шторка одной группы: «Часть тела» с фигурой */
+function sheetOne(key) {
+  const draft = JSON.parse(JSON.stringify(st));
+  const L = key === 'zones' ? K.ZONES : key === 'tasks' ? K.TASKS : key === 'groups' ? K.GROUPS : K.PRICES;
+  const title = { zones: 'Где беспокоит?', tasks: 'Назначение', groups: 'Тип изделия', prices: 'Цена' }[key];
+  const opts = () => L.map(x => { const c = K.countIn(draft, key, x.id), on = draft[key].includes(x.id); return `<button class="opt" data-v="${x.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}><span class="bx"></span>${x.full || x.name}<span class="c">${c}</span></button>`; }).join('');
+  const body = () => key === 'zones' ? `<div class="zsheet"><div>${K.figure(draft.zones, { w: 124, counts: Object.fromEntries(K.ZONES.map(z => [z.id, K.countIn(draft, 'zones', z.id)])) })}</div><div>${opts()}</div></div><p class="pad xs mut">Нажмите на фигуру или выберите в списке. Можно несколько.</p>` : opts();
+  const foot = () => `<button class="link" data-clr>Сбросить</button><button class="btn pri" data-apply>Показать ${K.izd(K.list(draft).length)}</button>`;
+  const o = K.sheet(title, body(), foot());
+  o.onclick = e => {
+    const b = e.target.closest('[data-v],[data-zone],[data-clr],[data-apply]'); if (!b) return;
+    if (b.dataset.v) draft[key] = K.toggle(draft[key], b.dataset.v);
+    else if (b.dataset.zone) { if (b.classList.contains('off')) return; draft.zones = K.toggle(draft.zones, b.dataset.zone); }
+    else if (b.dataset.clr !== undefined) draft[key] = [];
+    else if (b.dataset.apply !== undefined) { Object.assign(st, draft); shown = 8; K.close(); render(); return; }
+    o.querySelector('.sh-b').innerHTML = body(); o.querySelector('.sh-f').innerHTML = foot();
+  };
+}
+/* все фильтры: группы свёрнуты в строки с выбранным значением */
+function sheetAll() {
+  const draft = JSON.parse(JSON.stringify(st));
+  const body = () => `<div class="grp"><div class="t">Где беспокоит</div><div class="chips wrap">${K.ZONES.map(z => { const c = K.countIn(draft, 'zones', z.id), on = draft.zones.includes(z.id); return `<button class="chip" data-k="zones" data-v="${z.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${z.name} <span class="c">${c}</span></button>`; }).join('')}</div></div>` +
+    [['tasks', 'Назначение', K.TASKS], ['groups', 'Тип изделия', K.GROUPS], ['prices', 'Цена', K.PRICES]].map(([k, t, L]) => `<div class="grp"><div class="t">${t}</div><div class="chips wrap">${L.map(x => { const c = K.countIn(draft, k, x.id), on = draft[k].includes(x.id); return `<button class="chip" data-k="${k}" data-v="${x.id}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${x.name} <span class="c">${c}</span></button>`; }).join('')}</div></div>`).join('') +
+    `<div class="tg"><div><b>Только медицинские изделия</b><div class="xs mut">С регистрационным удостоверением</div></div><button class="sw" data-med aria-pressed="${draft.med}" aria-label="Только медицинские изделия"></button></div>`;
+  const foot = () => `<button class="link" data-clr>Сбросить</button><button class="btn pri" data-apply>Показать ${K.izd(K.list(draft).length)}</button>`;
+  const o = K.sheet('Фильтры', body(), foot());
+  o.onclick = e => {
+    const b = e.target.closest('[data-k],[data-med],[data-clr],[data-apply]'); if (!b) return;
+    if (b.dataset.k) draft[b.dataset.k] = K.toggle(draft[b.dataset.k], b.dataset.v);
+    else if (b.dataset.med !== undefined) draft.med = !draft.med;
+    else if (b.dataset.clr !== undefined) Object.assign(draft, K.blank(), { sort: draft.sort, q: draft.q });
+    else if (b.dataset.apply !== undefined) { Object.assign(st, draft); shown = 8; K.close(); render(); return; }
+    const sc = o.querySelector('.sh-b').scrollTop; o.querySelector('.sh-b').innerHTML = body(); o.querySelector('.sh-f').innerHTML = foot(); o.querySelector('.sh-b').scrollTop = sc;
+  };
+}
+/* поиск с подсказками: зона, назначение, товар */
+const q = $('q'), sug = $('sug');
+q.addEventListener('input', () => {
+  const v = q.value.trim().toLowerCase();
+  if (!v) { sug.classList.add('hide'); return; }
+  const S = [
+    ...K.ZONES.filter(z => z.full.toLowerCase().includes(v)).map(z => [`zones:${z.id}`, z.full, 'часть тела']),
+    ...K.TASKS.filter(t => t.name.toLowerCase().includes(v)).map(t => [`tasks:${t.id}`, t.name, 'назначение']),
+    ...K.P.filter(p => (p.name + ' ' + p.for).toLowerCase().includes(v)).slice(0, 4).map(p => [`p:${p.id}`, p.name, 'товар'])
+  ].slice(0, 6);
+  sug.innerHTML = (S.length ? S.map(s => `<button data-sg="${s[0]}">${K.esc(s[1])}<span class="k">${s[2]}</span></button>`).join('') : '') + `<button data-sg="q:${K.esc(q.value.trim())}"><b>Искать «${K.esc(q.value.trim())}»</b></button>`;
+  sug.classList.remove('hide');
+});
+q.addEventListener('keydown', e => { if (e.key === 'Enter') { st.q = q.value.trim(); sug.classList.add('hide'); q.blur(); render(); } });
+document.addEventListener('click', e => {
+  if (!e.target.closest('.srch')) sug.classList.add('hide');
+  const b = e.target.closest('[data-p],[data-x],[data-reset],[data-sg],#sortBtn,#moreBtn');
+  if (!b || K.isOpen()) return;
+  if (b.dataset.sg) { const [k, v] = b.dataset.sg.split(/:(.*)/); sug.classList.add('hide'); q.value = '';
+    if (k === 'q') st.q = v; else if (k === 'p') st.q = K.byId(v).name; else if (!st[k].includes(v)) st[k] = [...st[k], v]; }
+  else if (b.dataset.p === 'all') return sheetAll();
+  else if (b.dataset.p === 'med') st.med = !st.med;
+  else if (b.dataset.p) return sheetOne(b.dataset.p);
+  else if (b.dataset.x) { const [k, v] = b.dataset.x.split(':'); if (k === 'med') st.med = false; else if (k === 'q') st.q = ''; else st[k] = st[k].filter(x => x !== v); }
+  else if (b.dataset.reset !== undefined) Object.assign(st, K.blank(), { sort: st.sort });
+  else if (b.id === 'sortBtn') { const o = K.sheet('Сортировка', K.SORTS.map(s => `<button class="opt r" data-s="${s.id}" aria-pressed="${st.sort === s.id}"><span class="bx"></span>${s.name}</button>`).join('')); o.onclick = ev => { const x = ev.target.closest('[data-s]'); if (!x) return; st.sort = x.dataset.s; K.close(); render(); }; return; }
+  else if (b.id === 'moreBtn') { shown += 8; render(); return; }
+  shown = 8; render();
+});
+render();
+}
+</script>
+</body></html>

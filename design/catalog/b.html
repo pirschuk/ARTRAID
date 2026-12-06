@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>B · Подбор по шагам</title><link rel="stylesheet" href="kit.css">
+<style>
+.wz{padding:16px var(--gut) 24px}
+.prog{display:flex;gap:6px;margin-bottom:18px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--acc)}
+.step{font-size:14px;color:var(--mut);margin-bottom:6px}
+.q{font-size:24px;font-weight:700;line-height:1.2;margin:0 0 16px}
+.wfig{display:flex;justify-content:center;margin:4px 0 16px}
+.ans{display:grid;gap:8px}
+.an{display:flex;align-items:center;gap:12px;min-height:56px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 16px;font-size:17px;text-align:left;width:100%}
+.an .c{margin-left:auto;color:var(--mut);font-size:14px}
+.an[aria-pressed=true]{border:2px solid var(--acc);background:var(--acc-soft);padding:0 15px}
+.an.ghost{color:var(--mut);border-style:dashed}
+.zg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zg .an{min-height:52px;font-size:16px}
+.nav{display:flex;gap:10px;margin-top:18px}.nav .btn{flex:1}
+.sum{margin:12px var(--gut) 4px;border-radius:var(--r);background:var(--soft);padding:14px 16px}
+.sum .r{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px}
+.sum .r b{font-weight:600}
+.best{margin:0 var(--gut) 10px;font-size:13px;font-weight:700;color:var(--acc)}
+.start{margin:16px var(--gut);border-radius:var(--r);border:1px solid var(--line);padding:18px;display:grid;grid-template-columns:1fr 84px;gap:12px;align-items:center}
+</style></head>
+<body>
+<div class="proto"><a href="index.html">← Все варианты</a><span>B · Подбор по шагам</span></div>
+<div id="hdr" class="hdrw"></div>
+<main id="app"></main>
+<script src="kit.js"></script>
+<script>
+{
+const app = document.getElementById('app');
+document.getElementById('hdr').innerHTML = K.header({ search: false }); K.refreshHeader();
+let step = 0;                              // 0 — старт, 1–3 — вопросы, 4 — результат
+const st = K.blank(); let groupsF = [];
+const USES = [
+  { id: 'day', name: 'Днём, на ходу', g: ['wear', 'shoes', 'clothes'] },
+  { id: 'night', name: 'Для сна и отдыха', g: ['pillow', 'sleep'] },
+  { id: 'all', name: 'Не важно, покажите всё', g: [] }
+];
+let use = null;
+const cnt = s => K.list(s).length;
+const prog = n => `<div class="prog">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
+function render() {
+  window.scrollTo(0, 0);
+  if (step === 0) {
+    app.innerHTML = `<div class="pad" style="padding-top:18px"><h1>Подберём изделие за 3 вопроса</h1><p class="mut" style="margin:8px 0 0">Где беспокоит, что чувствуете и когда удобнее пользоваться. Можно пропустить и смотреть весь каталог.</p></div>
+     <div class="wz"><div class="wfig">${K.figure([], { w: 150 })}</div><button class="btn pri w" data-go="1">Начать подбор</button><button class="btn w" style="margin-top:8px" data-go="4">Смотреть все ${K.izd(K.P.length)}</button></div>
+     <div class="help" style="margin-top:0"><div class="t">Или спросите консультанта</div><p class="sm mut" style="margin:6px 0 12px">Подберёт по телефону за 5 минут, звонок бесплатный.</p><a class="btn ink w" style="text-decoration:none" href="${K.TEL}">Позвонить · ${K.PHONE}</a></div>`;
+    return;
+  }
+  if (step === 1) {
+    const c = Object.fromEntries(K.ZONES.map(z => [z.id, K.countIn(K.blank(), 'zones', z.id)]));
+    app.innerHTML = `<div class="wz">${prog(1)}<div class="step">Вопрос 1 из 3</div><h2 class="q">Где беспокоит?</h2>
+     <div class="wfig">${K.figure(st.zones, { w: 140, counts: c })}</div>
+     <div class="zg">${K.ZONES.map(z => `<button class="an" data-zz="${z.id}" aria-pressed="${st.zones.includes(z.id)}">${z.full}</button>`).join('')}</div>
+     <button class="an ghost" style="margin-top:8px" data-zz="">Везде понемногу / не знаю</button>
+     <div class="nav"><button class="btn" data-go="0">Назад</button><button class="btn pri" data-go="2">${st.zones.length ? 'Дальше' : 'Пропустить'}</button></div></div>`;
+    return;
+  }
+  if (step === 2) {
+    const L = K.TASKS.filter(t => K.countIn(st, 'tasks', t.id) > 0);
+    app.innerHTML = `<div class="wz">${prog(2)}<div class="step">Вопрос 2 из 3 · ${st.zones.length ? K.name(K.ZONES, st.zones[0]) : 'везде'}</div><h2 class="q">Что хотите получить?</h2>
+     <div class="ans">${L.map(t => `<button class="an" data-tt="${t.id}" aria-pressed="${st.tasks.includes(t.id)}">${t.name}<span class="c">${K.izd(K.countIn(st, 'tasks', t.id))}</span></button>`).join('')}</div>
+     <p class="xs mut" style="margin-top:10px">Можно выбрать несколько.</p>
+     <div class="nav"><button class="btn" data-go="1">Назад</button><button class="btn pri" data-go="3">${st.tasks.length ? 'Дальше' : 'Пропустить'}</button></div></div>`;
+    return;
+  }
+  if (step === 3) {
+    app.innerHTML = `<div class="wz">${prog(3)}<div class="step">Вопрос 3 из 3</div><h2 class="q">Когда удобнее пользоваться?</h2>
+     <div class="ans">${USES.map(u => { const s = { ...st, groups: u.g }; return `<button class="an" data-uu="${u.id}" aria-pressed="${use === u.id}">${u.name}<span class="c">${K.izd(cnt(s))}</span></button>`; }).join('')}</div>
+     <div class="nav"><button class="btn" data-go="2">Назад</button><button class="btn pri" data-go="4">Показать ${K.izd(cnt({ ...st, groups: groupsF }))}</button></div></div>`;
+    return;
+  }
+  // результат
+  st.groups = groupsF;
+  const L = K.list(st), asked = st.zones.length || st.tasks.length || use;
+  const line = (t, v, s) => `<div class="r"><span class="mut sm">${t}</span><span style="flex:1;text-align:right"><b>${v}</b></span><button class="link sm" data-go="${s}">Изменить</button></div>`;
+  app.innerHTML = `<div class="pad" style="padding-top:18px"><h1>${asked ? 'Подходят вам' : 'Каталог'}</h1></div>
+   ${asked ? `<div class="sum">${line('Где', st.zones.length ? K.name(K.ZONES, st.zones[0]) : 'Везде', 1)}${line('Что', st.tasks.length ? st.tasks.map(t => K.name(K.TASKS, t)).join(', ') : 'Всё', 2)}${line('Когда', use ? USES.find(u => u.id === use).name : 'Не важно', 3)}</div>`
+     : `<div class="start"><div><b>Подобрать за 3 вопроса</b><div class="sm mut">Покажем только то, что подходит</div><button class="btn pri sm" style="margin-top:10px" data-go="1">Начать</button></div>${K.figure([], { w: 70 })}</div>`}
+   <div class="chips" style="margin:10px 0 4px">${K.GROUPS.map(g => { const c = K.countIn(st, 'groups', g.id); return `<button class="chip" data-gg="${g.id}" aria-pressed="${st.groups.includes(g.id)}" ${c || st.groups.includes(g.id) ? '' : 'disabled'}>${g.name} <span class="c">${c}</span></button>`; }).join('')}</div>
+   <div class="res"><b>${K.izd(L.length)}</b><button class="link sm" data-sort>${K.SORTS.find(s => s.id === st.sort).name} ▾</button></div>
+   ${L.length ? `<div class="grid">${L.slice(0, 4).map(K.card).join('')}</div>${L.length > 4 ? K.help() + `<div class="grid">${L.slice(4).map(K.card).join('')}</div>` : ''}` : K.empty()}
+   ${asked ? '<div class="pad"><button class="btn w" data-restart>Начать подбор заново</button></div>' : ''}
+   ${K.legal()}`;
+}
+K.subs.push(() => step === 4 && render());
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-zz],[data-zone],[data-tt],[data-uu],[data-gg],[data-sort],[data-restart],[data-reset]'); if (!b) return;
+  if (b.dataset.go) { step = +b.dataset.go; }
+  else if (b.dataset.zz !== undefined || b.dataset.zone) { const z = b.dataset.zz ?? b.dataset.zone; if (b.classList.contains('off')) return; st.zones = z && !st.zones.includes(z) ? [z] : []; st.tasks = []; if (z === '') step = 2; }
+  else if (b.dataset.tt) st.tasks = K.toggle(st.tasks, b.dataset.tt);
+  else if (b.dataset.uu) { use = b.dataset.uu; groupsF = USES.find(u => u.id === use).g; }
+  else if (b.dataset.gg) { groupsF = K.toggle(st.groups, b.dataset.gg); }
+  else if (b.dataset.restart !== undefined || b.dataset.reset !== undefined) { Object.assign(st, K.blank()); groupsF = []; use = null; step = b.dataset.reset !== undefined ? 4 : 1; }
+  else if (b.dataset.sort !== undefined) {
+    const o = K.sheet('Сортировка', K.SORTS.map(s => `<button class="opt r" data-s="${s.id}" aria-pressed="${st.sort === s.id}"><span class="bx"></span>${s.name}</button>`).join(''));
+    o.onclick = ev => { const x = ev.target.closest('[data-s]'); if (!x) return; st.sort = x.dataset.s; K.close(); render(); }; return;
+  }
+  render();
+});
+render();
+}
+</script>
+</body></html>
