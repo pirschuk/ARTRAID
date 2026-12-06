@@ -1,0 +1,536 @@
+[
+{
+"id": "cookie-mini",
+"dev": "mini",
+"page": "catalog",
+"keepCookie": true,
+"marks": [
+{
+"sel": ".float-notify-area"
+}
+]
+},
+{
+"id": "cookie-p17",
+"dev": "p17",
+"page": "catalog",
+"keepCookie": true,
+"marks": [
+{
+"sel": ".float-notify-area"
+}
+]
+},
+{
+"id": "cookie-d1366",
+"dev": "d1366",
+"page": "catalog",
+"keepCookie": true,
+"marks": [
+{
+"sel": ".float-notify-area"
+}
+]
+},
+{
+"id": "cookie-d1920",
+"dev": "d1920",
+"page": "catalog",
+"keepCookie": true,
+"marks": [
+{
+"sel": ".float-notify-area"
+}
+]
+},
+{
+"id": "tabs-mini",
+"dev": "mini",
+"page": "catalog",
+"scrollSel": ".catalog-filter__tab",
+"off": 120,
+"marks": [
+{
+"sel": ".catalog-filter__tab",
+"n": 2
+}
+]
+},
+{
+"id": "tabs-p17",
+"dev": "p17",
+"page": "catalog",
+"scrollSel": ".catalog-filter__tab",
+"off": 120,
+"marks": [
+{
+"sel": ".catalog-filter__tab",
+"n": 2
+}
+]
+},
+{
+"id": "tabs-d1366",
+"dev": "d1366",
+"page": "catalog",
+"scrollSel": ".catalog-filter__tab",
+"off": 120,
+"marks": [
+{
+"sel": ".catalog-filter__tab",
+"n": 2
+}
+]
+},
+{
+"id": "tabs-d1920",
+"dev": "d1920",
+"page": "catalog",
+"scrollSel": ".catalog-filter__tab",
+"off": 120,
+"marks": [
+{
+"sel": ".catalog-filter__tab",
+"n": 2
+}
+]
+},
+{
+"id": "h1long-mini",
+"dev": "mini",
+"page": "longname",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "h1long-p17",
+"dev": "p17",
+"page": "longname",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "h1long-d1366",
+"dev": "d1366",
+"page": "longname",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "h1long-d1920",
+"dev": "d1920",
+"page": "longname",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "h1rev-mini",
+"dev": "mini",
+"page": "longname",
+"scrollTxt": "Отзывы о товаре",
+"off": 20,
+"marks": [
+{
+"txt": "Отзывы о товаре",
+"up": "h2"
+}
+]
+},
+{
+"id": "h1rev-p17",
+"dev": "p17",
+"page": "longname",
+"scrollTxt": "Отзывы о товаре",
+"off": 20,
+"marks": [
+{
+"txt": "Отзывы о товаре",
+"up": "h2"
+}
+]
+},
+{
+"id": "h1rev-d1366",
+"dev": "d1366",
+"page": "longname",
+"scrollTxt": "Отзывы о товаре",
+"off": 20,
+"marks": [
+{
+"txt": "Отзывы о товаре",
+"up": "h2"
+}
+]
+},
+{
+"id": "h1rev-d1920",
+"dev": "d1920",
+"page": "longname",
+"scrollTxt": "Отзывы о товаре",
+"off": 20,
+"marks": [
+{
+"txt": "Отзывы о товаре",
+"up": "h2"
+}
+]
+},
+{
+"id": "kith1-mini",
+"dev": "mini",
+"page": "kith1",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "kith1-p17",
+"dev": "p17",
+"page": "kith1",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "kith1-d1366",
+"dev": "d1366",
+"page": "kith1",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "kith1-d1920",
+"dev": "d1920",
+"page": "kith1",
+"scrollSel": "h1",
+"off": 40,
+"marks": [
+{
+"sel": "h1"
+}
+]
+},
+{
+"id": "kith1-crumb-mini",
+"dev": "mini",
+"page": "kith1",
+"scrollY": 0,
+"marks": [
+{
+"sel": "[class*=bread]"
+}
+]
+},
+{
+"id": "kith1-crumb-p17",
+"dev": "p17",
+"page": "kith1",
+"scrollY": 0,
+"marks": [
+{
+"sel": "[class*=bread]"
+}
+]
+},
+{
+"id": "kith1-crumb-d1366",
+"dev": "d1366",
+"page": "kith1",
+"scrollY": 0,
+"marks": [
+{
+"sel": "[class*=bread]"
+}
+]
+},
+{
+"id": "kith1-crumb-d1920",
+"dev": "d1920",
+"page": "kith1",
+"scrollY": 0,
+"marks": [
+{
+"sel": "[class*=bread]"
+}
+]
+},
+{
+"id": "crumb-mini",
+"dev": "mini",
+"page": "longname",
+"scrollY": 0,
+"marks": [
+{
+"txt": "Для страницы Мягкие модули"
+}
+]
+},
+{
+"id": "crumb-p17",
+"dev": "p17",
+"page": "longname",
+"scrollY": 0,
+"marks": [
+{
+"txt": "Для страницы Мягкие модули"
+}
+]
+},
+{
+"id": "crumb-d1366",
+"dev": "d1366",
+"page": "longname",
+"scrollY": 0,
+"marks": [
+{
+"txt": "Для страницы Мягкие модули"
+}
+]
+},
+{
+"id": "crumb-d1920",
+"dev": "d1920",
+"page": "longname",
+"scrollY": 0,
+"marks": [
+{
+"txt": "Для страницы Мягкие модули"
+}
+]
+},
+{
+"id": "names-mini",
+"dev": "mini",
+"page": "catalog",
+"scrollTxt": "Медицинское изделие: подушка",
+"off": 420,
+"marks": [
+{
+"txt": "Медицинское изделие: подушка",
+"n": 4
+}
+]
+},
+{
+"id": "names-p17",
+"dev": "p17",
+"page": "catalog",
+"scrollTxt": "Медицинское изделие: подушка",
+"off": 420,
+"marks": [
+{
+"txt": "Медицинское изделие: подушка",
+"n": 4
+}
+]
+},
+{
+"id": "names-d1366",
+"dev": "d1366",
+"page": "catalog",
+"scrollTxt": "Медицинское изделие: подушка",
+"off": 420,
+"marks": [
+{
+"txt": "Медицинское изделие: подушка",
+"n": 4
+}
+]
+},
+{
+"id": "names-d1920",
+"dev": "d1920",
+"page": "catalog",
+"scrollTxt": "Медицинское изделие: подушка",
+"off": 420,
+"marks": [
+{
+"txt": "Медицинское изделие: подушка",
+"n": 4
+}
+]
+},
+{
+"id": "imgs-mini",
+"dev": "mini",
+"page": "catalog",
+"scrollSel": ".product-card",
+"off": 20,
+"marks": []
+},
+{
+"id": "imgs-p17",
+"dev": "p17",
+"page": "catalog",
+"scrollSel": ".product-card",
+"off": 20,
+"marks": []
+},
+{
+"id": "imgs-d1366",
+"dev": "d1366",
+"page": "catalog",
+"scrollSel": ".product-card",
+"off": 20,
+"marks": []
+},
+{
+"id": "imgs-d1920",
+"dev": "d1920",
+"page": "catalog",
+"scrollSel": ".product-card",
+"off": 20,
+"marks": []
+},
+{
+"id": "gallery-mini",
+"dev": "mini",
+"page": "longname",
+"scrollY": 0
+},
+{
+"id": "gallery-p17",
+"dev": "p17",
+"page": "longname",
+"scrollY": 0
+},
+{
+"id": "gallery-d1366",
+"dev": "d1366",
+"page": "longname",
+"scrollY": 0
+},
+{
+"id": "gallery-d1920",
+"dev": "d1920",
+"page": "longname",
+"scrollY": 0
+},
+{
+"id": "cap-mini",
+"dev": "mini",
+"page": "catalog",
+"scrollY": 0,
+"marks": [
+{
+"sel": ".hdr-cap"
+}
+],
+"js": "document.querySelector('meta[name=viewport]')"
+},
+{
+"id": "cap-p17",
+"dev": "p17",
+"page": "catalog",
+"scrollY": 0,
+"marks": [
+{
+"sel": ".hdr-cap"
+}
+],
+"js": "document.querySelector('meta[name=viewport]')"
+},
+{
+"id": "cap-d1366",
+"dev": "d1366",
+"page": "catalog",
+"scrollY": 0,
+"marks": [
+{
+"sel": ".hdr-cap"
+}
+],
+"js": "document.querySelector('meta[name=viewport]')"
+},
+{
+"id": "cap-d1920",
+"dev": "d1920",
+"page": "catalog",
+"scrollY": 0,
+"marks": [
+{
+"sel": ".hdr-cap"
+}
+],
+"js": "document.querySelector('meta[name=viewport]')"
+},
+{
+"id": "fold-mini",
+"dev": "mini",
+"page": "catalog",
+"full": 1400,
+"marks": [
+{
+"sel": ".product-card"
+}
+],
+"js": "(()=>{const vh=innerHeight;for(let k=1;k<=2;k++){const d=document.createElement('div');d.style.cssText=`position:absolute;left:0;right:0;top:${k*vh}px;border-top:3px dashed #FF1F4B;z-index:99999;pointer-events:none`;d.innerHTML=`<span style='background:#FF1F4B;color:#fff;font:600 13px sans-serif;padding:3px 8px;position:absolute;right:8px;top:-22px'>конец ${k}-го экрана</span>`;document.body.appendChild(d)}})()"
+},
+{
+"id": "fold-p17",
+"dev": "p17",
+"page": "catalog",
+"full": 1400,
+"marks": [
+{
+"sel": ".product-card"
+}
+],
+"js": "(()=>{const vh=innerHeight;for(let k=1;k<=2;k++){const d=document.createElement('div');d.style.cssText=`position:absolute;left:0;right:0;top:${k*vh}px;border-top:3px dashed #FF1F4B;z-index:99999;pointer-events:none`;d.innerHTML=`<span style='background:#FF1F4B;color:#fff;font:600 13px sans-serif;padding:3px 8px;position:absolute;right:8px;top:-22px'>конец ${k}-го экрана</span>`;document.body.appendChild(d)}})()"
+},
+{
+"id": "fold-d1366",
+"dev": "d1366",
+"page": "catalog",
+"marks": [
+{
+"sel": ".product-card",
+"n": 4
+}
+]
+},
+{
+"id": "fold-d1920",
+"dev": "d1920",
+"page": "catalog",
+"marks": [
+{
+"sel": ".product-card",
+"n": 4
+}
+]
+}
+]
