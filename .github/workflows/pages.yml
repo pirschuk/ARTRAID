@@ -26,7 +26,7 @@ jobs:
           mkdir -p _site/catalog _site/bugs
           cd design/catalog
           cp catalog.html ../../_site/catalog/index.html
-          cp v1.*.html v1.*.css v1.*.js ../../_site/catalog/
+          cp ui.css ui.js ../../_site/catalog/
           cp -r photo site ../../_site/catalog/
           cd ../../docs/audit/bugs
           cp -r index.html img ../../../_site/bugs/
