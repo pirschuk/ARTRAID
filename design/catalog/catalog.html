@@ -6,13 +6,13 @@
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
-<div class="proto"><a href="index.html">← Обзор</a><span>Прототип v2.5</span></div>
+<div class="proto"><a href="index.html">← Обзор</a><span>Прототип v2.6</span></div>
 <div class="bgfx" aria-hidden="true"></div>
 <div id="topw" class="topw"></div>
 <main>
  <div class="zones" id="zones" role="group" aria-label="Часть тела"></div>
  <div class="tbar" id="bar">
-  <div class="row1"><button class="vbtn" id="viewBtn" aria-label="Вид списка"></button>
+  <div class="row1"><div class="seg" role="group" aria-label="Вид списка"><button data-view="1" aria-label="Одна карточка в ряд"></button><button data-view="2" aria-label="Две карточки в ряд"></button></div>
    <button class="sortb" id="sortBtn"></button>
    <button class="fbtn" data-filter aria-label="Все фильтры"><span id="fi"></span><span class="b" id="fn"></span></button></div>
   <div class="chips quick" id="chips"></div>
@@ -27,6 +27,7 @@
 const $ = id => document.getElementById(id);
 $('topw').innerHTML = U.top(); U.refreshTop();
 $('fi').outerHTML = U.I.tune;
+document.querySelector('[data-view="1"]').innerHTML = U.I.one; document.querySelector('[data-view="2"]').innerHTML = U.I.two;
 $('legal').innerHTML = U.legal();
 $('callBtn').href = U.TEL; $('callBtn').innerHTML = `${U.I.phone}Позвонить консультанту`;
 
@@ -50,8 +51,7 @@ function render() {
     FLAGS.map(([k, nm]) => `<button class="chip" data-flagq="${k}" aria-pressed="${st[k]}">${nm}</button>`).join('');
   $('fn').textContent = n || '';
   $('sortBtn').innerHTML = '<span>' + U.SORTS.find(s => s.id === st.sort).name + '</span>' + U.I.down;
-  // один переключатель вида: показывает, на что переключит
-  const vb = $('viewBtn'); vb.dataset.view = view === 2 ? 1 : 2; vb.innerHTML = view === 2 ? U.I.one : U.I.two; vb.setAttribute('aria-label', view === 2 ? 'Одна карточка в ряд' : 'Две карточки в ряд');
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.view === view));
   if (!L.length) { $('feed').innerHTML = U.empty(); return; }
   const a = L.slice(0, 4), b = L.slice(4, shown);
   $('feed').innerHTML = grid(a) + (L.length > 4 ? U.help() : '') + (b.length ? grid(b) : '') +

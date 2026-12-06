@@ -397,3 +397,22 @@ body{font-size:18px}
 .fav svg,.two .fav svg{width:30px;height:30px;fill:#fff;stroke:var(--ink);stroke-width:1.8;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 .fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
 .two .fav svg{width:27px;height:27px}
+
+/* ===== v2.6: переключатель вида, кнопка фильтров с подложкой, белые шторки, фото на белом ===== */
+.tbar .seg{flex:none;display:flex;gap:2px;padding:3px;background:#fff;border-radius:14px;box-shadow:0 0 30px #486cf01a}
+.tbar .seg button{width:44px;height:42px;border-radius:11px;color:var(--mut);box-shadow:none}
+.tbar .seg button svg{width:22px;height:22px}
+.tbar .seg button[aria-pressed=true]{background:var(--pri-c);color:var(--on-pri-c);box-shadow:none;border-radius:11px}
+.fbtn{background:#fff;box-shadow:0 0 30px #486cf01a}
+.fbtn .b{top:-5px;right:-5px}
+/* шторки белые, варианты без обводок — заливкой */
+.sh,.sh-f{background:#fff}
+.sh .chip,.sh .vsheet button,.sh .parts button{box-shadow:none;background:var(--s1)}
+.sh .chip[aria-pressed=true],.sh .vsheet button[aria-pressed=true],.sh .parts button[aria-pressed=true]{background:var(--pri-c);color:var(--on-pri-c);box-shadow:none}
+.sh .parts button[aria-pressed=true]{background:var(--pri);color:#fff}
+.sh .tg{background:var(--s1)}
+/* фото: белый фон по умолчанию — без тёмных пятен, пока грузится */
+.ph,.gal,.sl{background:#fff}
+/* блок звонка: заголовок и два тега */
+.help .htags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.help .htags span{border-radius:999px;background:#ffffff1f;color:#fff;font-size:15px;font-weight:600;padding:7px 14px}

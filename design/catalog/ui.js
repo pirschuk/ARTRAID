@@ -166,7 +166,7 @@ function buyArea(p, two) {
   return `<button class="btn pri" data-buy="${p.id}">${I.cart}В корзину</button>`;
 }
 function card(p, two) {
-  const price = curPrice(p), sale = !!p.old;
+  const price = Math.min(...p.sizes.map(s => s.p)), sale = !!p.old;  // есть варианты — минимальная цена
   // теги на фото: рейтинг и «Медицинское изделие» (номер РУ — на странице товара)
   const tags = [`<span class="tg-r">★ ${String(p.rating).replace('.', ',')}</span>`];
   if (p.med) tags.push('<span class="tg-m">Медицинское изделие</span>');
@@ -175,9 +175,8 @@ function card(p, two) {
     <button class="fav" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${fav.has(p.id) ? 'Убрать из избранного' : 'В избранное'}">${I.heartO}</button></div>
    ${dots(p)}
    <div class="cb">
-    <div class="pr${sale ? ' sale' : ''}"><b>${fmt(price)}</b>${sale ? `<s>${fmt(p.old)}</s>` : ''}${p.priced ? `<span class="for">за ${esc(p.sizes[0].n.toLowerCase())}</span>` : ''}</div>
+    <div class="pr${sale ? ' sale' : ''}"><b>${fmt(price)}</b>${sale ? `<s>${fmt(p.old)}</s>` : ''}</div>
     <a class="nm" href="#" data-open="${p.id}">${esc(p.name)}</a>
-    <div class="ab">${esc(p.about)}</div>
     <div class="act">${buyArea(p, two)}</div>
    </div></article>`;
 }
@@ -196,8 +195,8 @@ function varSheet(p) {
 }
 const redraw = id => document.querySelectorAll(`[data-card="${id}"]`).forEach(el => { el.outerHTML = card(byId(id), !!el.closest('.two')); });
 
-const help = () => `<section class="help"><div class="who"><span class="av">${I.person}</span>Консультанты ARTRAID, ежедневно 8:00–21:00</div>
- <div class="t">Расскажите, что беспокоит, — подберём изделие и размер</div><p>Звонок бесплатный. Объясним, чем отличаются модели, и оформим заказ.</p>
+const help = () => `<section class="help">
+ <div class="t">Расскажите, что беспокоит, — подберём изделие и размер</div><div class="htags"><span>Ежедневно 8:00–21:00</span><span>Звонок бесплатный</span></div>
  <a class="btn pri w" href="${TEL}">${I.phone}${PHONE}</a><button class="btn out w" data-callback>Перезвоните мне</button></section>`;
 const legal = () => `<div class="legal"><p><b>Медицинские изделия</b> отмечены тегом «Медицинское изделие». Номер регистрационного удостоверения и инструкция — на странице товара. Имеются противопоказания: перед применением ознакомьтесь с инструкцией или проконсультируйтесь со специалистом.</p>
  <p>Изделия без тега — бытовые, для тепла и комфорта.</p>
