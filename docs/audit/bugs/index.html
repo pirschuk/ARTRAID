@@ -41,12 +41,13 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-h
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .grid.desk{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 .shots{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;background:var(--panel);border-radius:18px;padding:clamp(14px,2.5vw,28px)}
-.ph{width:min(100%,280px);display:flex;flex-direction:column;gap:8px}
+.ph{width:min(100%,calc(280px * var(--vw) / 375));display:flex;flex-direction:column;gap:8px}
 .ph a{display:block;border:6px solid var(--frame);border-radius:28px;overflow:hidden;background:#fff}
 .ph.tall a{max-height:620px;overflow:auto}
-.dk{width:100%;display:flex;flex-direction:column;gap:8px}
+.dk{width:calc(100% * var(--vw) / 1920);display:flex;flex-direction:column;gap:8px}
 .dk a{display:block;border:6px solid var(--frame);border-top-width:18px;border-radius:12px;overflow:hidden;background:#fff}
 .shots img{display:block;width:100%;height:auto}
+.sz{font-size:12px;font-weight:600;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
 .cap{font-size:13px;color:var(--mut);text-align:center}
 .no{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-bottom:10px}
 .no b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -85,7 +86,7 @@ td:first-child{white-space:nowrap}
     <h1>Баги каталога и карточек товаров</h1>
     <p>Аудит npotpz.ru от 01.12.2026. Каталог, категория и пять сложных товаров: самое длинное название, заголовок-перечень комплекта, размеры, широкий диапазон цен, хит продаж. На каждом слайде: где проблема, на каких экранах, как исправить.</p>
     <div class="kpis" id="kpis"></div>
-    <div class="devs"><span>iPhone 13 mini · 375×812</span><span>iPhone 17 Pro · 402×874</span><span>Десктоп 1366×768</span><span>Десктоп 1920×1080</span></div>
+    <div class="devs"><span>iPhone 13 mini · 375×629</span><span>iPhone 17 Pro · 402×681</span><span>Десктоп 1366×768</span><span>Десктоп 1920×1080</span></div>
   </div>
 </header>
 
@@ -233,7 +234,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const total=B.length+NS.length;const c3=B.filter(b=>b.sev===3).length;
 document.getElementById('kpis').innerHTML=[[total,'проблем всего'],[c3,'мешают покупке'],[B.length,'со скриншотами'],['4','размера экрана']].map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
 document.getElementById('toc').innerHTML=B.map((b,i)=>`<li><a href="#bug-${i+1}"><i>${i+1}</i><span class="dot s${b.sev}"></span><span>${esc(b.t)}</span></a></li>`).join('')+`<li><a href="#noshot"><i>${B.length+1}+</i><span class="dot s2"></span><span>Проблемы без скриншотов · ${NS.length}</span></a></li>`;
-const shot=(b,[f,c])=>{const isD=f.includes('1366')||f.includes('1920');const cls=isD?'dk':'ph'+(b.tall?' tall':'');return `<figure class="${cls}" style="margin:0"><a href="img/${f}.jpg" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></a><figcaption class="cap">${esc(c)}</figcaption></figure>`};
+const SZ=f=>/1920/.test(f)?[1920,'Десктоп 1920×1080']:/1366/.test(f)?[1366,'Десктоп 1366×768']:/p17/.test(f)?[402,'iPhone 17 Pro · 402 px']:[375,'iPhone 13 mini · 375 px'];
+const shot=(b,[f,c])=>{const isD=f.includes('1366')||f.includes('1920');const cls=isD?'dk':'ph'+(b.tall?' tall':'');const [w,l]=SZ(f);return `<figure class="${cls}" style="margin:0;--vw:${w}"><div class="sz">${l}</div><a href="img/${f}.jpg" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></a><figcaption class="cap">${esc(c)}</figcaption></figure>`};
 document.getElementById('slides').innerHTML=B.map((b,i)=>{const desk=b.dk||b.shots.some(s=>/1366|1920/.test(s[0]));
  return `<section class="band slide" id="bug-${i+1}"><div class="wrap grid${desk?' desk':''}">
  <div class="shots">${b.shots.map(s=>shot(b,s)).join('')}</div>
