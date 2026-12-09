@@ -10,7 +10,7 @@
 <div id="topw" class="topw"></div>
 <main>
  <nav class="crumbs" aria-label="Хлебные крошки"><a href="#">Главная</a><span aria-hidden="true">›</span><span aria-current="page">Каталог</span></nav>
- <h1 class="ttl">Каталог</h1>
+ <h1 class="ttl">Каталог <span>изделий</span></h1>
  <div class="zones" id="zones" role="group" aria-label="Часть тела"></div>
  <div class="tbar" id="bar">
   <div class="row1"><div class="seg" role="group" aria-label="Вид списка"><button data-view="1" aria-label="Одна карточка в ряд"></button><button data-view="2" aria-label="Две карточки в ряд"></button></div>
@@ -33,8 +33,8 @@ $('legal').innerHTML = U.legal();
 $('callBtn').href = U.TEL; $('callBtn').innerHTML = `${U.I.phone}Позвонить консультанту`;
 
 const st = U.blank();
-let view = 2, shown = 8;
-try { view = +localStorage.getItem('artraid-view') || 2; } catch (e) {}
+let view = 1, shown = 8;  // по умолчанию один столбец
+try { view = +localStorage.getItem('artraid-view1') || 1; } catch (e) {}
 
 const grid = L => `<div class="feed${view === 2 ? ' two' : ''}">${L.map(p => U.card(p, view === 2)).join('')}</div>`;
 
@@ -123,7 +123,7 @@ document.addEventListener('click', e => {
   if (b.id === 'sortBtn') return sortSheet();
   if (d.sect) return sectSheet(d.sect);
   if (b.id === 'moreBtn') { shown += 8; render(); return; }
-  if (d.view) { view = +d.view; try { localStorage.setItem('artraid-view', view); } catch (err) {} render(); return; }
+  if (d.view) { view = +d.view; try { localStorage.setItem('artraid-view1', view); } catch (err) {} render(); return; }
   if (d.zq) st.zones = U.toggle(st.zones, d.zq);
   else if (d.flagq) st[d.flagq] = !st[d.flagq];
   else if (d.reset !== undefined) Object.assign(st, U.blank(), { sort: st.sort });
@@ -131,7 +131,10 @@ document.addEventListener('click', e => {
 });
 const tw = $('topw'), setH = () => document.documentElement.style.setProperty('--hh', tw.offsetHeight + 'px');
 new ResizeObserver(setH).observe(tw); setH();
-addEventListener('scroll', () => $('bar').classList.toggle('lift', scrollY > 8), { passive: true });
+/* подложка панели — только когда панель уже прилипла к верху (или к низу шапки), не раньше */
+const lift = () => { const b = $('bar'), top = parseFloat(getComputedStyle(b).top) || 0; b.classList.toggle('lift', b.getBoundingClientRect().top <= top + 0.5 && scrollY > 0); };
+addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift);
+$('bar').addEventListener('transitionend', lift);
 render();
 }
 </script>

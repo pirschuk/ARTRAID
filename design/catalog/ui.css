@@ -487,3 +487,27 @@ body{font-size:18px}
 /* кнопка с иконкой: со стороны иконки на 2 px меньше */
 .btn:has(>svg:first-child){padding-left:22px}
 .row1{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+
+/* ===== v2.10: заголовок, прилипание панели, размеры иконок, кнопки карточки ===== */
+.ttl span{color:var(--pri)}
+/* панель: подложка появляется сразу в момент прилипания, без плавного проявления размытия */
+.tbar{transition:top .25s ease}
+/* части тела: иконка 56 px, карточка крупнее */
+.zones button{flex:0 0 120px;padding:14px 8px 12px;gap:8px;border-radius:22px}
+.zones button .part{width:56px;height:56px}
+/* шевроны 20×20, иконки фильтров и вида 24×24 */
+.quick .chip.dd svg,.sortb svg{width:20px;height:20px}
+.fbtn svg,.tbar .seg button svg{width:24px;height:24px}
+.tbar .seg button{width:44px}
+/* карточка: тег рейтинга со звездой 16×16, избранное 24×24, у фото без контура */
+.bdg span.tg-r{display:inline-flex;align-items:center;gap:3px}
+.bdg .st{width:16px;height:16px;fill:#F5B301;flex:none}
+.fav svg,.two .fav svg{width:24px;height:24px}
+.ph::after{content:none}
+/* «В корзину»: красная, как на сайте; скругление = скругление карточки − отступ до края (26−12, 22−10) */
+.act .btn.pri{background:var(--red);color:#fff;min-height:56px;border-radius:14px;font-size:17px}
+.two .act .btn.pri{min-height:48px;border-radius:12px;font-size:16px;padding:0 10px}
+.act .step{min-height:56px;border-radius:14px}
+.act .step button{border-radius:10px}
+.two .act .step{min-height:48px;border-radius:12px}
+.two .act .step button{width:40px;height:40px;border-radius:8px}

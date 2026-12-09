@@ -100,6 +100,7 @@ const subs = [];
 const emit = () => { subs.forEach(f => f()); refreshTop(); };
 
 const I = {
+  star: '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>',
   heartO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>',
   cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
@@ -168,7 +169,7 @@ function buyArea(p, two) {
 function card(p, two) {
   const price = Math.min(...p.sizes.map(s => s.p)), sale = !!p.old;  // есть варианты — минимальная цена
   // теги на фото: рейтинг и «Медицинское изделие» (номер РУ — на странице товара)
-  const tags = [`<span class="tg-r">★ ${String(p.rating).replace('.', ',')}</span>`];
+  const tags = [`<span class="tg-r">${I.star}${String(p.rating).replace('.', ',')}</span>`];
   if (p.med) tags.push(`<span class="tg-m" title="Медицинское изделие">${two ? 'Медизделие' : 'Медицинское изделие'}</span>`);  // в два столбика — коротко, чтобы не закрывать фото
   return `<article class="card" data-card="${p.id}">
    <div class="ph">${slides(p)}<div class="bdg">${tags.join('')}</div>
