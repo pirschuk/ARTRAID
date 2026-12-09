@@ -199,6 +199,25 @@ const redraw = id => document.querySelectorAll(`[data-card="${id}"]`).forEach(el
 const help = () => `<section class="help">
  <div class="t">Расскажите, что беспокоит, — подберём изделие и размер</div><div class="htags"><span>Ежедневно 8:00–21:00</span><span>Звонок бесплатный</span></div>
  <a class="btn pri w" href="${TEL}">${I.phone}${PHONE}</a><button class="btn out w" data-callback>Перезвоните мне</button></section>`;
+/* подвал — как на npotpz.ru (без знаков «Сколково» и «Запатентовано»: не подтверждены) */
+const FOOT_MENU = ['Отзывы', 'О компании', 'Новости', 'Документы', 'Статьи', 'Контакты', 'Вопрос/ответ', 'Доставка и оплата', 'Кабинет партнёра', 'Категории товаров Артрейд', 'Политика обработки персональных данных'];
+const FOOT_CAT = ['Для головы', 'Для животных', 'Для ног', 'Для сна', 'Для области малого таза', 'Для рук', 'Для шейно-грудного отдела и позвоночника', 'Капсулы', 'Матрасы', 'Одеяла', 'Подушки', 'Универсальные изделия', 'Чехлы из ткани Дюспо', 'Чехлы из ткани Страйп-Сатин'];
+const FOOT_PAY = [['card.svg', 'Банковской картой'], ['yoomoney.webp', 'Кошельком или картой ЮMoney'], ['sber-pay.webp', 'SberPay'], ['cash.svg', 'Наличными']];
+const foot = () => `<footer class="ft"><div class="ft-c">
+  <p>Производитель: Общество с ограниченной ответственностью НПО Технологии и продукты здоровья</p>
+  <p>127572, г. Москва, Вн. Тер. Г. Муниципальный округ Лианозово, ул. Абрамцевская д. 30, стр. 4 (Прием по записи)</p>
+  <div class="ft-r"><span class="ic"><img src="site/delivery.svg" alt="" width="29" height="18"></span>Доставка по всей России</div>
+  <div class="ft-r"><span class="ic"><img src="site/time-2.svg" alt="" width="22" height="22"></span>График работы: с 8:00 до 20:00</div>
+  <div class="ft-r ft-t"><a href="#" aria-label="Telegram"><img src="site/tg.svg" alt="" width="28" height="28"></a><a href="#" aria-label="WhatsApp"><img src="site/wa.svg" alt="" width="28" height="28"></a><a href="${TEL}">8 800 333 16 60</a></div>
+  <div class="ft-r ft-t"><span class="ic"><img src="site/f-phone.svg" alt="" width="28" height="32"></span><a href="tel:+79801488815">8 980 148 88 15</a></div>
+  <div class="ft-r ft-t"><span class="ic"><img src="site/f-email.svg" alt="" width="28" height="21"></span><a href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a></div>
+  <button class="ft-cons" data-callback><span><img src="site/f-chat.svg" alt="" width="32" height="32"></span>Получить консультацию</button>
+  <nav class="ft-l" aria-label="О компании">${FOOT_MENU.map(m => `<a href="#">${m}</a>`).join('')}</nav>
+  <nav class="ft-l" aria-label="Категории">${FOOT_CAT.map(m => `<a href="#">${m}</a>`).join('')}</nav>
+  <div class="ft-pay"><div class="t">Способы оплаты:</div><div class="g">${FOOT_PAY.map(([f, n]) => `<div><img src="site/${f}" alt="" height="32">${n}</div>`).join('')}</div></div>
+  <button class="ft-cat" data-top>Каталог${I.down}</button>
+ </div>
+ <div class="ft-b"><p>ООО НПО Технологии и Продукты Здоровья © 2018–2026</p><a href="#">Политика конфиденциальности</a></div></footer>`;
 const legal = () => `<div class="legal"><p><b>Медицинские изделия</b> отмечены тегом «Медицинское изделие». Номер регистрационного удостоверения и инструкция — на странице товара. Имеются противопоказания: перед применением ознакомьтесь с инструкцией или проконсультируйтесь со специалистом.</p>
  <p>Изделия без тега — бытовые, для тепла и комфорта.</p>
  <p>Зачёркнутая цена — цена, по которой изделие продавалось до скидки. Рейтинг и отзывы — оценки покупателей ARTRAID.</p>
@@ -255,7 +274,7 @@ document.addEventListener('pointerdown', e => {
   b.appendChild(s); setTimeout(() => s.remove(), 520);
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-fav],[data-buy],[data-inc],[data-dec],[data-sel],[data-favs],[data-cart],[data-close],[data-callback],[data-open]');
+  const t = e.target.closest('[data-fav],[data-buy],[data-inc],[data-dec],[data-sel],[data-favs],[data-cart],[data-close],[data-callback],[data-top],[data-open]');
   if (!t) return;
   const d = t.dataset;
   if (d.open !== undefined) { e.preventDefault(); toast('Страница товара — следующий этап'); return; }
@@ -267,6 +286,7 @@ document.addEventListener('click', e => {
   if (d.favs !== undefined) { favSheet(); return; }
   if (d.cart !== undefined) { cartSheet(); return; }
   if (d.callback !== undefined) { callback(); return; }
+  if (d.top !== undefined) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (d.close !== undefined) { close(); return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -275,5 +295,5 @@ document.addEventListener('scroll', e => { const g = e.target; if (!g.classList 
 let lastY = scrollY;
 addEventListener('scroll', () => { const t = document.getElementById('topw'); if (!t) return; const y = scrollY; if (Math.abs(y - lastY) < 6) return; const hide = y > lastY && y > t.offsetHeight; t.classList.toggle('hid', hide); document.documentElement.classList.toggle('hdr-hid', hide); lastY = y; }, { passive: true });
 
-return { PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, part, card, help, legal, empty, sheet, close, isOpen, toast };
+return { foot, PHONE, TEL, RU, ZONES, TASKS, GROUPS, PRICES, SORTS, P, byId, name, fmt, izd, plural, esc, blank, list, match, countIn, active, toggle, chipsOf, fav, cart, subs, emit, I, top, refreshTop, part, card, help, legal, empty, sheet, close, isOpen, toast };
 })();
