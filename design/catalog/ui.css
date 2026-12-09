@@ -561,3 +561,5 @@ button{padding:0}
 .ft-cons span{border-radius:8px}
 .quick{padding-top:4px}
 .btn,.help .btn,#moreBtn{border-radius:16px}.two .act .btn.pri,.two .act .step{border-radius:12px}
+.zones button{padding:15px 7px 11px} /* +1 px прозрачной рамки = 16 / 8 / 12 */
+.crumbs{line-height:24px}.ttl{line-height:36px;padding-top:8px}

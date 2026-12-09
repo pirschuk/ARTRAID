@@ -1,0 +1,70 @@
+<title>Каталог — вайрфрейм</title>
+<meta name="claude:search" content="Вайрфрейм мобильного каталога: серые блоки на белом фоне в масштабе экрана 375 px. Розовые метки показывают отступы между блоками, подписи — размеры и скругления. Два экрана: лента в один и в два столбца. Похоже на спецификацию отступов для разработчика.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work — спецификация для дизайнера
+   IDEA лист разметки из Figma: блоки серым, отступы розовыми метками
+   PICTURE два экрана 375 px, замеренные с прототипа
+   COLOUR белый, три серых по глубине, розовый #E5398F для отступов, синий для скруглений
+   TYPE Inter
+   LAYOUT экраны рядом на ноутбуке, друг под другом на телефоне; масштаб 1× / 1,5× / 2× */
+:root{color-scheme:light;--bg:#fff;--ink:#1d1f24;--mut:#6b7079;--g1:#EDEEF0;--g2:#D6D8DC;--g3:#B9BCC2;--mk:#E5398F;--rd:#2F6BFF}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{padding:24px max(4vw,16px,env(safe-area-inset-right,0px)) 48px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{font-size:28px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:24px}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.sc{display:inline-flex;background:var(--g1);border-radius:12px;padding:4px;gap:4px}
+.sc button{font:inherit;font-size:14px;border:0;background:none;border-radius:8px;padding:0 12px;height:36px;cursor:pointer;color:var(--ink)}
+.sc button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px #0002}
+.frames{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.fr h2{font-size:16px;margin:0 0 12px}
+.vp{overflow:auto;max-width:100%}
+.scr{position:relative;width:375px;background:#fff;outline:1px solid var(--g2);transform-origin:0 0}
+.bx{position:absolute;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:1.1;color:#4a4e57;text-align:center;overflow:hidden}
+.d1{background:var(--g1)}.d2{background:var(--g2)}.d3{background:var(--g3);color:#fff}
+.bx .lb{font-weight:600;font-size:10px}
+.bx .r{position:absolute;top:2px;left:4px;color:var(--rd);font-size:9px;font-weight:600}
+.m{position:absolute;background:var(--mk);z-index:5}
+.m.v{width:1px}.m.h{height:1px}
+.m b{position:absolute;background:var(--mk);color:#fff;font:600 9px/14px Inter,sans-serif;padding:0 3px;border-radius:3px;white-space:nowrap}
+.m.v b{left:3px;top:50%;transform:translateY(-50%)}
+.m.h b{top:2px;left:50%;transform:translateX(-50%)}
+.m.bad,.m.bad b{background:#E8590C}
+.m.au{background:none;border-top:1px dashed #9aa0a8}.m.au b{background:#9aa0a8}
+.note{font-size:13px;color:var(--mut);margin-top:24px;max-width:70ch}
+</style>
+<div class="wrap">
+ <h1>Каталог: отступы и скругления</h1>
+ <p class="sub">Блоки замерены с текущего прототипа на экране 375 px. Каждая розовая метка — расстояние в пикселях, синие «r» — скругление блока. Оранжевым отмечены отступы вне шкалы 4 / 8 / 12 / 16 / 24 / 32.</p>
+ <div class="bar">
+  <div class="sc" role="group" aria-label="Масштаб"><button data-z="1">1×</button><button data-z="1.5">1,5×</button><button data-z="2">2×</button></div>
+  <div class="leg"><span><i style="background:var(--g1)"></i>блок</span><span><i style="background:var(--g2)"></i>вложенный</span><span><i style="background:var(--g3)"></i>третий уровень</span><span><i style="background:var(--mk)"></i>отступ</span><span><i style="background:#E8590C"></i>вне шкалы</span><span><i style="background:#9aa0a8"></i>авто — свободное место</span><span style="color:var(--rd);font-weight:600">r12 — скругление</span></div>
+ </div>
+ <div class="frames" id="frames"></div>
+ <p class="note">Высота текстовых блоков (цена, название, крошки) идёт от межстрочного интервала шрифта, поэтому она не всегда кратна 4. Отступы между блоками считаются по их рамкам.</p>
+</div>
+<script>
+{
+const DATA=/*DATA*/null;
+const OK=new Set([4,8,12,16,24,32,40,48,56,64]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>Math.round(v*10)/10;
+const frame=f=>{const H=f.y1-f.y0;
+ const bx=f.boxes.map(b=>`<div class="bx d${b.d}" style="left:${b.x}px;top:${b.y-f.y0}px;width:${b.w}px;height:${b.h}px;border-radius:${b.r}px">${b.r?`<span class="r">r${b.r>=200?'∞':b.r}</span>`:''}${b.w>60&&b.h>22?`<span>${b.label?`<span class="lb">${esc(b.label)}</span><br>`:''}${n(b.w)}×${n(b.h)}</span>`:''}</div>`).join('');
+ const mk=f.ann.map(a=>{const bad=!a.auto&&(!OK.has(Math.round(a.v))||Math.abs(a.v-Math.round(a.v))>.3);const lab=a.auto?'авто':n(a.v);
+  return a.t==='v'?`<div class="m v${bad?' bad':''}${a.auto?' au':''}" style="left:${a.x}px;top:${a.y1-f.y0}px;height:${a.y2-a.y1}px"><b>${lab}</b></div>`
+   :`<div class="m h${bad?' bad':''}${a.auto?' au':''}" style="top:${a.y-f.y0}px;left:${a.x1}px;width:${a.x2-a.x1}px"><b>${lab}</b></div>`}).join('');
+ return `<section class="fr"><h2>${f.view===1?'Лента в 1 столбец — верх страницы':'Лента в 2 столбца — панель и карточки'}</h2><div class="vp"><div class="box" data-h="${H}"><div class="scr" style="height:${H}px">${bx}${mk}</div></div></div></section>`};
+const root=document.getElementById('frames');
+root.innerHTML=DATA.map(frame).join('');
+const zoom=z=>{root.querySelectorAll('.box').forEach(b=>{const s=b.firstChild;s.style.transform=`scale(${z})`;b.style.width=375*z+'px';b.style.height=b.dataset.h*z+'px'});
+ document.querySelectorAll('.sc button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.z==z))};
+document.querySelector('.sc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zoom(+b.dataset.z);try{localStorage.setItem('wf-z',b.dataset.z)}catch(_){}}});
+let z=innerWidth>1000?1.5:1;try{z=+localStorage.getItem('wf-z')||z}catch(_){}
+zoom(z);
+}
+</script>
