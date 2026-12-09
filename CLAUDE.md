@@ -24,6 +24,7 @@
 | `docs/research/reports/` | Исследование бренда: полный и краткий отчёт |
 | `docs/research/research_notes/…/` | Заметки исследования: ассортимент, конкуренты, юридика, UX-практики |
 | `docs/research/competitors-ux/` | Путь к покупке у конкурентов: `index.html` + снимки web/mobbin |
+| `docs/tokens/colors.html` | Цвета текущего сайта: токены темы, где какой используется, доля, контраст |
 | `docs/done/` | Сданный блок «Фильтрация каталога» |
 | `.claude/skills/better-ui/` | Скилл проверки UI (jakubkrehel/skills), подхватывается в новых сессиях |
 | `design/catalog/` | Прототип каталога: `catalog.html` + `ui.css`/`ui.js` (данные 16 товаров, фильтр, карточки, шторки) — один вариант, он же по ссылке для заказчика; `index.html` обзор, замечания и законы, `shots/`; `photo/` — оригинальные фото и инфографика (`<id>-N.webp`, 3:4), `site/` — иконки шапки. `v1/` — первая итерация A/B/C |
@@ -44,6 +45,7 @@
 Обновлять по тому же URL, новых не плодить.
 - Баги: https://claude.ai/artifact/YVgYANaJPtvQu7hQiuGAuk — публикуется с `root: docs/audit/bugs` и `files` для `img/`
 - Путь к покупке у конкурентов: https://claude.ai/artifact/T8JCvy7JXVUEKSoji8GQ5J
+- Цвета сайта: https://claude.ai/artifact/HgvCGvJszYGjxrxsauFMU8
 - Прототипы каталога: https://claude.ai/artifact/D7R2SxpT3xL3MD4LthHqA8 — публикуется с `root: design/catalog` и `files` (catalog.html, ui.*, photo/, site/, shots/, v1/)
 
 ## Как работаем

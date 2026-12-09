@@ -1,0 +1,124 @@
+<title>Цвета npotpz.ru</title>
+<meta name="claude:search" content="Палитра цветов сайта npotpz.ru (ARTRAID): токены темы WordPress, где какой цвет используется, доля элементов, контраст текста. Полоса пропорций и таблица образцов с шестнадцатеричными кодами, градиенты, тени и фон с размытыми пятнами.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: справочник для дизайнера
+   IDEA палитра самого сайта — его фон, синий, красный и тёмный текст
+   PICTURE полоса пропорций: сколько элементов на страницах окрашено каждым цветом
+   COLOUR фон сайта #E4E8F7, текст #343843, синий #486CF0, красный #ED5454
+   TYPE Inter Tight, как на сайте
+   LAYOUT заголовок и полоса на всю ширину; ниже группы образцов; на телефоне всё в столбик */
+:root{color-scheme:light dark;--bg:light-dark(#E4E8F7,#14161d);--card:light-dark(#fff,#1f222b);--ink:light-dark(#343843,#eef0f7);--mut:light-dark(#5b6275,#a3a9bb);--line:light-dark(#d3d8ea,#2e323e);--blue:light-dark(#486CF0,#7d97ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 4px}
+.lead{max-width:68ch;margin:0;color:var(--mut);font-size:17px}
+.src{font-size:14px;color:var(--mut);margin-top:10px}
+.bar{display:flex;height:120px;border-radius:24px;overflow:hidden;margin-top:24px;box-shadow:0 0 50px #486cf033}
+.bar div{display:flex;align-items:flex-end;padding:12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px #0002}
+.grp{margin-top:32px}
+.grp>p{margin:0 0 14px;color:var(--mut);max-width:72ch}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.c{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.chip{height:96px;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 14px;font-weight:700;font-size:15px}
+.sw .chip{box-shadow:inset 0 0 0 1px #3438431a;border-radius:20px 20px 0 0}
+.c .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.c .nm b{font-size:17px}
+.c code{font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut)}
+.c ul{margin:0;padding-left:18px;font-size:15px}
+.c .k{font-size:13px;color:var(--mut);margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.ok{color:light-dark(#1d7a47,#5fd39a)}
+.warn{color:light-dark(#c0392b,#ff8a7a)}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.fx .c .chip{height:120px}
+.blobs{position:relative;background:#E4E8F7;overflow:hidden}
+.blobs::before{content:"";position:absolute;top:10px;left:-60px;width:180px;height:150px;background:#ED5454;opacity:.3;filter:blur(40px)}
+.blobs::after{content:"";position:absolute;top:20px;right:-20px;width:60px;height:180px;background:#486CF0;opacity:.5;filter:blur(40px)}
+.blobs span{position:relative;z-index:1;color:#343843}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pair{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.bar{height:88px}.bar div{font-size:12px;padding:8px}table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+
+<section class="band"><div class="in">
+ <h1>Цвета npotpz.ru</h1>
+ <p class="lead">На сайте работают пять цветов: тёмный текст, светлый сиренево-голубой фон, белые карточки, фирменный синий и красный для покупки. Остальное — оттенки серого для подписей и несколько токенов темы, которые заведены, но нигде не видны.</p>
+ <div class="bar" id="bar" role="img" aria-label="Доля элементов страницы по цветам"></div>
+ <div class="legend" id="legend"></div>
+ <p class="src">Собрано 9 декабря 2026 с живых страниц: каталог (390 и 1440 px), главная, карточка товара, корзина. Полоса — сколько видимых элементов окрашено цветом (текст, фон, рамка, иконка). Токены — из темы WordPress <code>--wp--preset--color--*</code>.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in" id="groups"></div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Градиенты, тени, фон</h2>
+ <div class="fx" style="margin-top:14px">
+  <div class="c"><div class="chip blobs"><span>Фон страницы</span></div><div class="b"><div class="nm"><b>#E4E8F7 + два пятна</b></div><ul><li>Красное пятно #ED5454, прозрачность 30 %, размытие 100 px — слева сверху</li><li>Синее пятно #486CF0, 50 %, размытие 100 px — справа ниже</li></ul></div></div>
+  <div class="c"><div class="chip" style="background:linear-gradient(100deg,#6B89FA 1.5%,#466AEF 72.5%);color:#fff">gradient-1</div><div class="b"><div class="nm"><b>Синий градиент</b><code>#6B89FA → #466AEF</code></div><ul><li>Слайд «Медицинские документы, патент» на главной</li><li>Блок «Как работает технология микросфер»</li></ul></div></div>
+  <div class="c"><div class="chip" style="background:linear-gradient(104deg,#693B3B 1.5%,#343843 77.5%);color:#fff">Заголовки-акценты</div><div class="b"><div class="nm"><b>Тёмный градиент</b><code>#693B3B → #343843</code></div><ul><li>Заголовки «Инновационные медицинские изделия», «Лечебный эффект доказан…» на главной</li><li>Не токен — задан прямо в стилях блока</li></ul></div></div>
+  <div class="c"><div class="chip" style="background:#fff;box-shadow:inset 0 0 0 1px #0000,0 0 50px #486cf033;margin:14px;border-radius:14px;height:92px;color:#343843">Тень-свечение</div><div class="b"><div class="nm"><b>Синее свечение</b><code>0 0 50px #486CF033</code></div><ul><li>Квадратные кнопки шапки, карточки, плашки</li><li>Варианты: 0 0 30px той же прозрачности; мягкая тень 0 12px 32px rgba(30,40,80,.14)</li></ul></div></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Контраст текста</h2>
+ <p class="lead" style="margin-bottom:14px">Норма WCAG AA: 4,5 для обычного текста, 3 для крупного (от 24 px или от 19 px жирным). Аудитория 55+, поэтому слабые пары стоит поправить в дизайн-системе.</p>
+ <div class="scroll"><table><thead><tr><th>Текст на фоне</th><th>Где</th><th>Контраст</th><th>Итог</th></tr></thead><tbody id="ct"></tbody></table></div>
+</div></section>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// доля элементов по цветам (видимые элементы на 5 страницах)
+const USE = [['#343843', 'dark', 884], ['#E4E8F7', 'light', 842], ['#486CF0', 'blue', 578], ['#FFFFFF', 'white', 493], ['#EEF1FB', '—', 304], ['#ED5454', 'red', 203], ['#7A8193', '—', 55], ['#75798B', 'gray', 54], ['#F1F4FD', 'super-light', 13]];
+const tot = USE.reduce((a, x) => a + x[2], 0);
+const onDark = h => ['#343843', '#486CF0', '#ED5454', '#7A8193', '#75798B'].includes(h);
+document.getElementById('bar').innerHTML = USE.map(([h, n, c]) => `<div style="flex:${c};background:${h};color:${onDark(h) ? '#fff' : '#343843'}">${c / tot > .07 ? Math.round(c / tot * 100) + ' %' : ''}</div>`).join('');
+document.getElementById('legend').innerHTML = USE.map(([h, n, c]) => `<span><i style="background:${h}"></i>${h}${n !== '—' ? ' · ' + n : ''} — ${(c / tot * 100).toFixed(1).replace('.', ',')} %</span>`).join('');
+
+const G = [
+ ['Основные', 'На них держится весь сайт.', [
+  ['#486CF0', 'blue', 'Фирменный синий', ['Цены и знак ₽ в карточках', 'Иконки: шапка, преимущества, меню', 'Вкладка фильтра «По частям тела», точки слайдера', 'Плавающая кнопка «Посмотреть 334 отзыва»', 'Цвет свечения-тени'], 'Текст 4,49 на белом — на грани нормы'],
+  ['#ED5454', 'red', 'Красный, покупка', ['Кнопки «Купить», «Подробнее»', 'Кнопка меню в шапке', 'Ссылка «Читать полностью»', 'Красное пятно на фоне (30 %)'], 'Белый текст на нём 3,5 — только для крупных надписей'],
+  ['#343843', 'dark', 'Основной текст', ['Заголовки, названия, описания', 'Теги «Гарантия 1 год», «Служит 5 лет»', 'Подложка панели основателя (20 %)'], '11,7 на белом, 9,6 на фоне'],
+  ['#E4E8F7', 'light', 'Фон страницы', ['Фон всех страниц', 'Подложка фото в слайдерах карточек', 'Блок с кнопкой «Купить»', 'Рамки: регистрационное удостоверение, раскрывающиеся вопросы'], 'Сиренево-голубой, с двумя размытыми пятнами'],
+  ['#FFFFFF', 'white', 'Карточки', ['Подложка карточек товаров, шапки, плашек', 'Текст на красных и синих кнопках'], '']]],
+ ['Серые и светлые', 'Подписи и подложки. Два серых почти одинаковы — это стоит свести в один.', [
+  ['#75798B', 'gray', 'Подписи', ['«Бесплатный звонок по России»', 'Способы оплаты в подвале', 'Реквизиты компании'], 'Контраст 3,5 на фоне — ниже нормы'],
+  ['#7A8193', 'не токен', 'Второстепенный текст', ['Мелкие подписи в карточках', 'Примечание «все отзывы…» на странице товара'], 'Задан прямо в стилях; 3,9 на белом'],
+  ['#5B6275', 'не токен', 'Подпись под логотипом', ['«Производитель изделий с микросферами» в шапке', 'Подпись под видео на главной'], '6,1 на белом — читается хорошо'],
+  ['#EEF1FB', 'не токен', 'Светлые плашки', ['Теги в карточке «Гарантия 1 год», «Служит 5 лет»', 'Подложки ссылок и иконок'], 'Почти совпадает с super-light'],
+  ['#F1F4FD', 'super-light', 'Самый светлый', ['Активный пункт меню («Каталог», «Главная»)', 'Плашки на главной: МГУ, ТГМУ, горячая линия'], '']]],
+ ['Состояния и редкие', 'Встречаются точечно.', [
+  ['#D24747', 'red-hover', 'Красный при наведении', ['Кнопки «Купить» и меню при наведении мышью'], 'Белый текст 4,4'],
+  ['#E0474733', 'red-02', 'Красная обводка', ['Обводка кнопок шапки на десктопе: «Избранное», «Поиск по симптомам», «Корзина», «Каталог»'], 'Прозрачность 20 %'],
+  ['#4BD29C', 'green', 'Зелёный', ['Одна маленькая метка в каталоге'], 'Как цвет текста не годится: 1,9 на белом'],
+  ['#0B1F4D', 'не токен', 'Тёмно-синий', ['Рамка видео на главной'], '']]],
+ ['Заведены в теме, но на страницах не видны', 'Можно не переносить в новую дизайн-систему или дать им роль.', [
+  ['#6382F5', 'blue-2', 'Синий светлее', ['Близок к началу синего градиента'], 'Есть вариант 50 %: blue-2-05'],
+  ['#A1B5FF', 'light-blue', 'Голубой', ['Не найден на проверенных страницах'], ''],
+  ['#FFCD4E', 'orange', 'Жёлтый', ['Не найден — подходит для звёзд рейтинга'], ''],
+  ['#FFFFFF1A', 'white-01', 'Белый 10 %', ['Не найден — для плашек на тёмном'], '']]]
+];
+const txt = h => { const v = parseInt(h.slice(1, 7), 16), r = v >> 16, g = v >> 8 & 255, b = v & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150 && !h.endsWith('1A') ? '#343843' : '#fff'; };
+document.getElementById('groups').innerHTML = G.map(([t, d, L]) => `<div class="grp"><h2>${esc(t)}</h2><p>${esc(d)}</p><div class="sw">${L.map(([h, tk, nm, use, note]) => `
+ <div class="c"><div class="chip" style="background:${h}${h.endsWith('1A') ? ';background-image:linear-gradient(' + h + ',' + h + '),linear-gradient(#343843,#343843)' : ''};color:${h.endsWith('1A') ? '#fff' : txt(h)};${h === '#FFFFFF' ? 'box-shadow:inset 0 -1px 0 var(--line)' : ''}"><span>${esc(h)}</span><span>${esc(tk)}</span></div>
+ <div class="b"><div class="nm"><b>${esc(nm)}</b>${tk !== 'не токен' ? `<code>--${esc(tk)}</code>` : ''}</div><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul>${note ? `<div class="k">${esc(note)}</div>` : ''}</div></div>`).join('')}</div></div>`).join('');
+
+const CT = [['#343843', '#FFFFFF', 'Основной текст на карточке', 11.71], ['#343843', '#E4E8F7', 'Основной текст на фоне', 9.59], ['#5B6275', '#FFFFFF', 'Подпись под логотипом', 6.09], ['#486CF0', '#FFFFFF', 'Цена в карточке', 4.49], ['#FFFFFF', '#486CF0', 'Белый на синей кнопке', 4.49], ['#FFFFFF', '#D24747', 'Белый на красной при наведении', 4.44], ['#75798B', '#FFFFFF', 'Подпись на белом', 4.32], ['#7A8193', '#FFFFFF', 'Второстепенный текст', 3.9], ['#486CF0', '#E4E8F7', 'Синий текст на фоне', 3.67], ['#75798B', '#E4E8F7', 'Подпись на фоне', 3.53], ['#FFFFFF', '#ED5454', 'Белый на кнопке «Купить»', 3.5], ['#7A8193', '#EEF1FB', 'Серый на светлой плашке', 3.45], ['#4BD29C', '#FFFFFF', 'Зелёный на белом', 1.91]];
+document.getElementById('ct').innerHTML = CT.map(([f, b, w, r]) => `<tr><td><span class="pair" style="color:${f};background:${b};box-shadow:inset 0 0 0 1px #0001">Аа ${f} / ${b}</span></td><td>${esc(w)}</td><td class="n">${String(r).replace('.', ',')}</td><td class="${r >= 4.5 ? 'ok' : 'warn'}">${r >= 4.5 ? 'норма' : r >= 3 ? 'только крупный текст' : 'не читается'}</td></tr>`).join('');
+}
+</script>
