@@ -184,7 +184,7 @@ function card(p, two) {
 /* выбор варианта при добавлении в корзину: первый вариант уже выбран */
 function varSheet(p) {
   let i0 = sel[p.id] ?? 0;
-  const body = () => `<p class="pad mut" style="margin:0 0 14px">${p.priced ? vname(p) : 'Размер'}. Не уверены — консультант подскажет по телефону.</p>
+  const body = () => `<p class="pad mut" style="margin:0 0 16px">${p.priced ? vname(p) : 'Размер'}. Не уверены — консультант подскажет по телефону.</p>
    <div class="vsheet">${p.sizes.map((s, i) => `<button data-vput="${i}" aria-pressed="${i === i0}"><b>${esc(s.n)}</b>${p.priced ? `<span>${fmt(s.p)}</span>` : ''}</button>`).join('')}</div>`;
   const foot = () => `<button class="btn pri" data-vgo>${I.cart}В корзину · ${fmt(p.sizes[i0].p)}</button>`;
   const o = sheet(p.name, body(), foot());
@@ -262,7 +262,7 @@ function cartSheet() {
 }
 function callback() {
   sheet('Перезвоним за 15 минут', `<div class="pad"><p class="mut" style="margin:0 0 16px">Подберём изделие и размер. Звонок бесплатный.</p>
-   <input type="tel" placeholder="+7 (___) ___-__-__" aria-label="Телефон" style="width:100%;height:60px;border:0;border-radius:16px;background:var(--s2);padding:0 18px;font-size:20px">
+   <input type="tel" placeholder="+7 (___) ___-__-__" aria-label="Телефон" style="width:100%;height:60px;border:0;border-radius:16px;background:var(--s2);padding:0 16px;font-size:20px">
    <label style="display:flex;gap:12px;margin-top:16px;align-items:flex-start;font-size:16px"><input type="checkbox" style="width:24px;height:24px;flex:none;margin:0"> Согласен на обработку персональных данных</label></div>`, '<button class="btn pri" data-close>Жду звонка</button>');
 }
 
@@ -286,7 +286,7 @@ document.addEventListener('click', e => {
   if (d.favs !== undefined) { favSheet(); return; }
   if (d.cart !== undefined) { cartSheet(); return; }
   if (d.callback !== undefined) { callback(); return; }
-  if (d.top !== undefined) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (d.top !== undefined) { scrollTo({ top:0, behavior: 'smooth' }); return; }
   if (d.close !== undefined) { close(); return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
