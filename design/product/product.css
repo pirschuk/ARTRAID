@@ -1,0 +1,151 @@
+/* Страница товара — черновые блоки. Только то, чего нет в design/final/components.css.
+   Шкала та же: отступы и радиусы 4 / 8 / 12 / 16 / 24 / 32. Мобайл 320–480 px. */
+.main{padding-bottom:var(--s-8)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.has-bar .main{padding-bottom:112px}
+.pp-card{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface);color:var(--c-ink)}
+.pp-h1{margin:0;font:800 28px/36px var(--font);letter-spacing:-.01em;color:var(--c-ink)}
+.pp-h2{margin:0;font:700 24px/32px var(--font);color:var(--c-ink)}
+.pp-h3{margin:0;font:700 var(--fs-l)/24px var(--font);color:var(--c-ink)}
+.pp-p{margin:0;font:400 var(--fs-l)/28px var(--font);color:var(--c-ink)}
+.pp-s{margin:0;font:400 var(--fs-m)/24px var(--font);color:var(--c-ink-3)}
+.pp-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s-3)}
+.pp-ul li{position:relative;padding-left:var(--s-6);font:400 var(--fs-l)/28px var(--font)}
+.pp-ul li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--c-primary)}
+.pp-ul b{font-weight:700}
+.pp-sec{display:flex;flex-direction:column;gap:var(--s-4)}
+.pp-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.pp-link{display:inline-flex;align-items:center;gap:var(--s-1);color:var(--c-primary);font:700 var(--fs-l)/24px var(--font);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.pp-note{display:flex;gap:var(--s-3);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-primary-soft);font:400 var(--fs-m)/24px var(--font);color:var(--c-ink)}
+.pp-note .ico{flex:none;color:var(--c-primary)}
+.pp-disc{margin:0;padding:var(--s-4);border-radius:var(--r-l);background:var(--c-bg);font:400 var(--fs-m)/24px var(--font);color:var(--c-ink-3)}
+
+/* Горизонтальная лента на всю ширину экрана */
+.pp-hs{display:flex;gap:var(--s-2);margin:0 calc(-1 * var(--mp,16px));padding:0 var(--mp,16px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--mp,16px);scrollbar-width:none}
+.pp-hs::-webkit-scrollbar{display:none}
+.pp-hs>*{scroll-snap-align:start;flex:none}
+.pp-card .pp-hs{margin:0 -16px;padding:0 16px}
+
+/* Gallery: A — свайп с точками и счётчиком; B — большое фото + полоса миниатюр */
+.pp-gal{position:relative;padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface)}
+.pp-gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r-l);scrollbar-width:none}
+.pp-gal-track::-webkit-scrollbar{display:none}
+.pp-gal-track img{flex:none;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;background:var(--c-bg)}
+.pp-gal .pc-dots{display:flex;justify-content:center;gap:var(--s-2);padding:var(--s-2) 0 0}
+.pp-gal .pc-dots i{width:8px;height:8px;border-radius:999px;background:var(--c-primary-soft);transition:width .2s,background .2s}
+.pp-gal .pc-dots i.on{width:24px;background:var(--c-primary)}
+.pp-gal-cnt{position:absolute;bottom:52px;right:20px;padding:var(--s-1) var(--s-3);border-radius:999px;background:rgba(52,56,67,.6);color:#fff;font:500 var(--fs-s)/20px var(--font)}
+.pp-gal .fav{position:absolute;top:20px;right:20px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--c-ink);cursor:pointer}
+.pp-gal .tag{position:absolute;left:20px;bottom:56px}
+.pp-gal.thumbs .tag{bottom:auto;top:calc(var(--s-2) + (100% - 96px) - 56px)}
+.pp-thumbs{display:flex;gap:var(--s-2);padding-top:var(--s-2);overflow-x:auto;scrollbar-width:none}
+.pp-thumbs button{flex:none;width:60px;aspect-ratio:3/4;padding:0;border:0;border-radius:var(--r-s);overflow:hidden;background:var(--c-bg);box-shadow:inset 0 0 0 2px transparent;cursor:pointer;opacity:.6}
+.pp-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.pp-thumbs button[aria-current=true]{opacity:1;outline:2px solid var(--c-primary);outline-offset:-2px}
+
+/* Название, рейтинг, цена */
+.pp-rate{display:flex;align-items:center;gap:var(--s-2);font:500 var(--fs-m)/24px var(--font);color:var(--c-ink)}
+.pp-rate .ico{color:#F5B301}.pp-rate .ico svg{fill:currentColor}
+.pp-rate a{color:var(--c-primary);text-decoration:none}
+.pp-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s-3)}
+.pp-price b{font:700 32px/40px var(--font);color:var(--c-accent-press)}
+.pp-price s{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink-3)}
+.pp-buy{display:flex;flex-direction:column;gap:var(--s-3)}
+.pp-buy.two{flex-direction:row}
+.pp-buy.two>*{flex:1}
+
+/* Sticky_Buy_Bar: закреплённая панель снизу */
+.pp-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-surface);box-shadow:0 -4px 24px rgba(52,56,67,.12);transition:transform .25s}
+.pp-bar.off{transform:translateY(110%)}
+.pp-bar-pr{display:flex;flex-direction:column;flex:none}
+.pp-bar-pr b{font:700 22px/28px var(--font);color:var(--c-accent-press)}
+.pp-bar-pr s{font:400 var(--fs-s)/20px var(--font);color:var(--c-ink-3)}
+.pp-bar .pp-act{flex:1;min-width:0}
+
+/* Trust_Chips: короткие гарантии под ценой */
+.pp-chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+
+/* Accordion */
+.pp-acc{border-top:1px solid var(--c-line)}
+.pp-acc:first-child{border-top:0}
+.pp-acc summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:56px;padding:var(--s-3) 0;list-style:none;cursor:pointer;font:700 var(--fs-l)/24px var(--font);color:var(--c-ink)}
+.pp-acc summary::-webkit-details-marker{display:none}
+.pp-acc summary .ico{flex:none;color:var(--c-primary);transition:transform .2s}
+.pp-acc[open] summary .ico{transform:rotate(180deg)}
+.pp-acc-b{display:flex;flex-direction:column;gap:var(--s-4);padding:0 0 var(--s-4)}
+.pp-accs{display:flex;flex-direction:column;padding:var(--s-1) var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+
+/* Rows → шторка */
+.pp-rows{display:flex;flex-direction:column;padding:var(--s-1) var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.pp-rowbtn{display:flex;align-items:center;gap:var(--s-3);min-height:64px;padding:var(--s-3) 0;border:0;border-top:1px solid var(--c-line);background:none;text-align:left;cursor:pointer;color:var(--c-ink);font:700 var(--fs-l)/24px var(--font)}
+.pp-rowbtn:first-child{border-top:0}
+.pp-rowbtn span{flex:1;display:flex;flex-direction:column}
+.pp-rowbtn small{font:400 var(--fs-m)/20px var(--font);color:var(--c-ink-3)}
+.pp-rowbtn>.ico:first-child{color:var(--c-primary)}
+.pp-rowbtn>.ico:last-child{color:var(--c-ink-3)}
+.pp-sheet .sheet-body{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-2) var(--s-4) var(--s-6);overflow:auto}
+.pp-sheet .sheet-title{flex:1}
+
+/* Tabs */
+.pp-tabs{display:flex;gap:var(--s-1);padding:var(--s-1);border-radius:var(--r-m);background:var(--c-bg);overflow-x:auto;scrollbar-width:none}
+.pp-tabs button{flex:1 0 auto;height:44px;padding:0 var(--s-3);border:0;border-radius:var(--r-s);background:none;color:var(--c-ink);font:500 var(--fs-m)/24px var(--font);cursor:pointer}
+.pp-tabs button[aria-selected=true]{background:var(--c-surface);color:var(--c-primary);font-weight:700}
+.pp-tab[hidden]{display:none}
+
+/* Специфика: ключ — значение */
+.pp-specs{display:grid;grid-template-columns:auto 1fr;margin:0;font:400 var(--fs-m)/24px var(--font)}
+.pp-specs dt,.pp-specs dd{margin:0;padding:var(--s-3) 0;border-top:1px solid var(--c-line)}
+.pp-specs dt{padding-right:var(--s-4);color:var(--c-ink-3)}
+.pp-specs dd{color:var(--c-ink);font-weight:500}
+.pp-specs dt:first-of-type,.pp-specs dd:first-of-type{border-top:0}
+
+/* Сценарии: кому подойдёт */
+.pp-scn{width:240px;display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.pp-scn .ico{color:var(--c-primary)}
+.pp-scn-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:var(--r-l);background:var(--c-primary-soft);color:var(--c-primary)}
+
+/* Шаги «Как работает» */
+.pp-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s-4);counter-reset:st}
+.pp-steps li{display:grid;grid-template-columns:40px 1fr;gap:var(--s-3);counter-increment:st}
+.pp-steps li::before{content:counter(st);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;font:700 var(--fs-l)/24px var(--font)}
+.pp-steps b{display:block;font:700 var(--fs-l)/24px var(--font)}
+.pp-steps span{font:400 var(--fs-m)/24px var(--font);color:var(--c-ink)}
+.pp-steps.blue{padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-primary);color:#fff}
+.pp-steps.blue li::before{background:#fff;color:var(--c-primary)}
+.pp-steps.blue span{color:#fff}
+
+/* Доставка и гарантия: список с иконками / плитки */
+.pp-ilist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s-4)}
+.pp-ilist li{display:grid;grid-template-columns:48px 1fr;gap:var(--s-3);align-items:start}
+.pp-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-m);background:var(--c-primary-soft);color:var(--c-primary)}
+.pp-ilist b{display:block;font:700 var(--fs-l)/24px var(--font)}
+.pp-ilist span{font:400 var(--fs-m)/24px var(--font);color:var(--c-ink-3)}
+.pp-ilist a{color:var(--c-primary);font-weight:700;text-decoration:none}
+.pp-tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
+.pp-tile{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-4) var(--s-3);border-radius:var(--r-xl);background:var(--c-surface)}
+.pp-tile b{font:700 var(--fs-l)/24px var(--font)}
+.pp-tile span{font:400 var(--fs-s)/20px var(--font);color:var(--c-ink-3)}
+
+/* Отзывы */
+.pp-rsum{display:grid;grid-template-columns:auto 1fr;gap:var(--s-4);align-items:center}
+.pp-rbig{display:flex;flex-direction:column;align-items:center}
+.pp-rbig b{font:800 48px/56px var(--font)}
+.pp-rbig>span:last-child{font:400 var(--fs-s)/20px var(--font);color:var(--c-ink-3)}
+.pp-stars{display:flex;gap:2px;color:#F5B301}.pp-stars svg{fill:currentColor}
+.pp-bars{display:flex;flex-direction:column;gap:var(--s-1);font:400 var(--fs-s)/20px var(--font);color:var(--c-ink-3)}
+.pp-bars div{display:grid;grid-template-columns:12px 1fr;gap:var(--s-2);align-items:center}
+.pp-bars i{display:block;height:8px;border-radius:999px;background:var(--c-bg);overflow:hidden}
+.pp-bars i::after{content:"";display:block;height:100%;width:var(--w);background:#F5B301}
+.pp-rev{width:280px;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-3);border-radius:var(--r-xl);background:var(--c-surface)}
+.pp-list .pp-rev{width:auto;padding:0;border-radius:0;background:none}
+.pp-list{display:flex;flex-direction:column;gap:var(--s-4)}
+.pp-list .pp-rev+.pp-rev{padding-top:var(--s-4);border-top:1px solid var(--c-line)}
+.pp-vid{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:var(--r-l);background:linear-gradient(135deg,#c9d3f7,#f3d3da);color:#fff}
+.pp-vid span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(52,56,67,.6)}
+.pp-vid svg{fill:currentColor}
+.pp-rev-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);font:700 var(--fs-m)/24px var(--font)}
+.pp-rev p{margin:0;font:400 var(--fs-m)/24px var(--font);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pp-rev-m{font:400 var(--fs-s)/20px var(--font);color:var(--c-ink-3)}
+
+/* Похожие: карточки каталога размера M в ленте */
+.pp-hs .pcard{width:172px}
