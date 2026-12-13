@@ -4,7 +4,12 @@ body{margin:0;background:var(--c-bg);color:var(--c-ink);font:var(--fs-m)/1.4 var
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
-.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 40% at 0 20%,#f3d3da 0,#f3d3da00 70%),radial-gradient(60% 40% at 100% 80%,#c9d3f7 0,#c9d3f700 70%)}
+/* Фон как на сайте: #E4E8F7 и два размытых пятна у верха страницы (не закреплены — уходят при прокрутке).
+   Красное слева (#ED5454, 268×219, сверху 148, blur 100, 30 %), синее у правого края (#486CF0, 73×302, сверху 420, blur 100, 50 %) */
+.bgfx{position:absolute;top:0;left:0;right:0;height:960px;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx::before,.bgfx::after{content:"";position:absolute;filter:blur(100px)}
+.bgfx::before{top:148px;left:-134px;width:268px;height:219px;background:#ED5454;opacity:.3}
+.bgfx::after{top:420px;right:0;width:73px;height:302px;background:#486CF0;opacity:.5}
 .page{position:relative;z-index:1;max-width:480px;margin:0 auto}
 
 /* ── Header ── */
