@@ -52,10 +52,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ── Title_Component: крошки + заголовок, внутри 16 ── */
 .title{display:flex;flex-direction:column;gap:var(--s-4)}
 
-/* ── Filter_Card_Component: карточка фильтра. Ширина 120, иконка 44×44 синяя, радиус 16, боковые 16, остальные 12, текст 20/24 medium ── */
+/* ── Filter_Card_Component: карточка фильтра. Ширина 120, иконка 56×56 синяя, радиус 16, боковые 16, остальные 12, текст 20/24 medium ── */
 .filter-card{flex:0 0 120px;width:120px;display:flex;flex-direction:column;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4);border:0;border-radius:var(--r-l);background:var(--c-surface);color:var(--c-ink);font:500 20px/24px var(--font);text-align:center}
-.fc-pic{display:block;width:44px;height:44px;color:var(--c-primary)}
-.fc-pic svg{display:block;width:44px;height:44px}
+.fc-pic{display:block;width:56px;height:56px;color:var(--c-primary)}
+.fc-pic svg{display:block;width:56px;height:56px}
 .fc-pic svg *{vector-effect:non-scaling-stroke}
 .filter-card[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
 /* ── Filter_Cards_Component: лента из пяти карточек, между ними 8, выходит на всю ширину экрана ── */
