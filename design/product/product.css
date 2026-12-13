@@ -205,5 +205,6 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .product-sheet .pc-price{font:700 var(--fs-h1)/var(--lh-h1) var(--font);letter-spacing:-.02em}
 .product-sheet .pc-name{margin:0;font:500 20px/24px var(--font)}
 .pp-desc{margin:0;font:400 var(--fs-l)/28px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.pp-more{width:144px}
-.pp-more .btn{justify-content:flex-start}
+.pp-more{width:100%}
+.pp-more .btn{justify-content:center}
+.product-sheet .pc-dots{margin-block:var(--s-2) var(--s-4)}
