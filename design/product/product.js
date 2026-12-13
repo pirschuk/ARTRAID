@@ -141,7 +141,7 @@ const BLOCKS={
   <div class="pc-dots" aria-hidden="true">${Array.from({length:P.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
   <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price sale">${fmtPrice(P.price)}</b><s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(P.old)}</s></div>
    <h1 class="pc-name">${P.name}</h1><p class="pp-desc">${P.lead2}</p></div>
-   <button class="btn btn-secondary" type="button" data-sheet="full">Подробнее</button></div></article></section>`,
+   <div class="pp-more"><button class="btn btn-text" type="button" data-sheet="full">Подробнее</button></div></div></article></section>`,
  'faq-sheet':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые вопросы</h2><div class="pp-rows">${P.faq.map(([q],i)=>`<button class="pp-rowbtn" type="button" data-faq="${i}"><span>${q}</span>${ic('chevron-right')}</button>`).join('')}</div></section>`,
  'deliv-4':()=>`<section class="pp-sec"><h2 class="pp-h2">Заказ, доставка и гарантия</h2><div class="pp-tiles">${P.tiles.map(([i,t,d])=>`<div class="pp-tile"><span class="pp-ic">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>${D.disc()}</section>`,
  'tech':()=>`<section class="pp-tech" data-c="Tech_Steps"><h2 class="pp-h2">Как работает технология микросфер</h2><ol class="pp-tech-l">${P.tech.map(([t,d],i)=>`<li><img src="img/how-${i+1}.webp" alt="${t}" loading="lazy"><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>`,
