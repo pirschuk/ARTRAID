@@ -217,7 +217,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet-foot{flex:none;padding:var(--s-3) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--c-line)}
 .sheet-apply{gap:var(--s-2)}
 .sheet-apply:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none}
-.is-off{visibility:hidden}
+.sheet-reset:disabled{color:var(--c-ink-3);opacity:.5}
 .sheet-back:focus-visible,.sheet-reset:focus-visible,.sheet-apply:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet-overlay{animation:none}}
 /* пустой каталог */

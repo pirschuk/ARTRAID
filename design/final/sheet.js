@@ -13,7 +13,7 @@
   const done=()=>o.remove();if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();}else{o.classList.add('closing');setTimeout(done,200);}
   opener&&opener.focus&&opener.focus();};
  const key=e=>{if(e.key==='Escape'){close();return;}if(e.key!=='Tab'||!ov)return;
-  const f=[...ov.querySelectorAll('button:not([disabled])')].filter(x=>x.offsetParent&&!x.closest('[inert]'));if(!f.length)return;
+  const f=[...ov.querySelectorAll('button:not([disabled])')].filter(x=>x.offsetParent);if(!f.length)return;
   const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}};
  const tags=(k,sel)=>FILTER_GROUPS[k].opts.map(([id,n])=>`<button class="tag-xl" type="button" data-k="${k}" data-id="${id}" aria-pressed="${sel.includes(id)}">${esc(n)}</button>`).join('');
  window.openSheet=(kind,state,from)=>{
@@ -25,20 +25,18 @@
    :keys.map(k=>`<section class="sheet-sec">${kind==='all'?`<h3 class="sheet-h">${FILTER_GROUPS[k].title}</h3>`:''}<div class="xl-tags" data-g="${k}">${tags(k,draft[k])}</div></section>`).join('');
   const t=document.createElement('div');
   t.innerHTML=`<div class="sheet-overlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
-   <header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад"><i data-icon="arrow-left"></i></button><h2 class="sheet-title" id="shT">${title}</h2><button class="sheet-reset" type="button" inert>Сбросить</button></header>
+   <header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад"><i data-icon="arrow-left"></i></button><h2 class="sheet-title" id="shT">${title}</h2><button class="sheet-reset" type="button" disabled>Сбросить</button></header>
    <div class="sheet-body">${body}</div>
-   <footer class="sheet-foot"><button class="btn-l btn-main sheet-apply" type="button">Применить<span class="badge red" hidden></span></button></footer></div></div>`;
+   <footer class="sheet-foot"><button class="btn-l btn-main sheet-apply" type="button">Применить</button></footer></div></div>`;
   ov=t.firstElementChild;document.body.appendChild(ov);hydrateIcons(ov);
   document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
-  const apply=ov.querySelector('.sheet-apply'),bd=apply.querySelector('.badge'),foot=ov.querySelector('.sheet-foot'),reset=ov.querySelector('.sheet-reset'),sheet=ov.querySelector('.sheet');
+  const apply=ov.querySelector('.sheet-apply'),foot=ov.querySelector('.sheet-foot'),reset=ov.querySelector('.sheet-reset'),sheet=ov.querySelector('.sheet');
   /* место под кнопки занято всегда: скрытая кнопка невидима и недоступна, но не двигает остальное */
-  const off=(el,v)=>{el.classList.toggle('is-off',v);el.toggleAttribute('inert',v);};
-  const appliedAny=()=>sort?state.sort!=='pop':keys.some(k=>state.sel[k].length);
+    const appliedAny=()=>sort?state.sort!=='pop':keys.some(k=>state.sel[k].length);
   const refresh=()=>{
-   off(reset,!appliedAny());
-   if(sort){off(foot,dSort===state.sort);return;}
-   off(foot,!keys.some(k=>draft[k].length));
-   const n=state.matching(draft);bd.hidden=false;bd.textContent=n;apply.disabled=n===0;apply.setAttribute('aria-label','Применить, найдено '+n);};
+   reset.disabled=!appliedAny();
+   if(sort){apply.disabled=dSort===state.sort;return;}
+      apply.disabled=!keys.some(k=>draft[k].length)||state.matching(draft)===0;};
   refresh();
   ov.addEventListener('mousedown',e=>{if(e.target===ov)close();});
   ov.querySelector('.sheet-back').addEventListener('click',close);
