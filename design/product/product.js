@@ -191,6 +191,7 @@ window.renderProduct=list=>{
   const setH=()=>root.style.setProperty('--hh',hdr.offsetHeight+'px');setH();addEventListener('resize',setH);
   /* шапка прячется при прокрутке вниз и возвращается при прокрутке вверх (как в каталоге) */
   let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)>=6){const hide=y>lastY&&y>hdr.offsetHeight;hdr.classList.toggle('hid',hide);root.classList.toggle('hdr-hid',hide);lastY=y;}hdr.classList.toggle('lift',y>0);},{passive:true});
+  mini.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
   /* мини-блок появляется, когда блок с фото ушёл за верх экрана */
   new IntersectionObserver(([en])=>{const gone=!en.isIntersecting&&en.boundingClientRect.top<0;mini.classList.toggle('off',!gone);mini.setAttribute('aria-hidden',!gone);}).observe(ph);}
  hydrateIcons(document);
