@@ -198,9 +198,9 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 
 /* Product_Sheet: белая подложка под карточкой товара — как Catalog_Sheet: на всю ширину экрана, скругление 32; фото без отступов (на всю ширину, сверху вплотную), скругление фото 32 — как у подложки,
    текст с отступом 16 от края экрана, внутри между элементами 12. Цена 32/40 (как заголовок каталога) · название 20/24 Medium · описание 18/28 Regular · кнопка «Подробнее» — Text */
-.product-sheet{margin:0 calc(-1*var(--s-4));padding:0 0 var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);overflow:hidden}
-.product-sheet .pc-photo,.product-sheet .pc-gal{border-radius:0 0 var(--r-2xl) var(--r-2xl)}
-.product-sheet .pc-body{gap:var(--s-3);padding:0 var(--s-4)}
+.product-sheet{margin:0 calc(-1*var(--s-4));padding:var(--s-1) var(--s-1) var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);overflow:hidden}
+.product-sheet .pc-photo,.product-sheet .pc-gal{border-radius:28px}
+.product-sheet .pc-body{gap:var(--s-3);padding:0 var(--s-3)}
 .product-sheet .pc-text{gap:var(--s-3)}
 .product-sheet .pc-price{font:700 var(--fs-h1)/var(--lh-h1) var(--font);letter-spacing:-.02em}
 .product-sheet .pc-name{margin:0;font:500 20px/24px var(--font)}
