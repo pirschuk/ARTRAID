@@ -123,7 +123,7 @@
 
  <section class="card">
   <h3>Шторка</h3><div class="nm">Sheet_Component</div>
-  <div class="demo"><div class="sizes"><button class="btn-l btn-soft" style="width:auto" type="button" id="shAll">Фильтры</button><button class="btn-l btn-soft" style="width:auto" type="button" id="shZone">Часть тела</button><button class="btn-l btn-soft" style="width:auto" type="button" id="shSort">Сортировка</button></div></div>
+  <div class="demo"><div class="sizes"><button class="btn btn-secondary" type="button" id="shAll">Фильтры</button><button class="btn btn-secondary" type="button" id="shZone">Часть тела</button><button class="btn btn-secondary" type="button" id="shSort">Сортировка</button></div></div>
   <table class="spec">
    <tr><th>Открывается</th><td>Снизу по нажатию на кнопку фильтров (все группы подряд), на любой быстрый фильтр (одна его группа) и на сортировку</td></tr>
    <tr><th>Подложка</th><td>Белая, скругление сверху 24, ширина до 480, высота до 90 % экрана; тело прокручивается, шапка и кнопка остаются на месте. Фон затемнён</td></tr>
@@ -161,14 +161,14 @@
 
  <section class="card">
   <h3>Поп-ап «Заказать звонок»</h3><div class="nm">Callback_Popup_Component</div>
-  <div class="demo"><button class="btn-l btn-main" type="button" data-callback style="max-width:320px">Открыть поп-ап</button></div>
+  <div class="demo"><button class="btn btn-primary block" type="button" data-callback style="max-width:320px">Открыть поп-ап</button></div>
   <table class="spec">
    <tr><th>Основа</th><td>Как «Заказ в 1 клик» на странице товара npotpz.ru: синяя карточка, имя, телефон, два согласия, красная кнопка, красный крестик на углу</td></tr>
    <tr><th>Карточка</th><td>Синяя (#486CF0), скругление 24, отступы 24, ширина до 400, по бокам от экрана 16. Фон затемнён с размытием</td></tr>
    <tr><th>Заголовок</th><td>«Заказать звонок», 24 / 32 Bold, белый; до полей 24</td></tr>
    <tr><th>Поля</th><td>Имя и телефон: высота 56, скругление 12, белые, иконка справа 24, между ними 12, текст 18 / 24. Телефон форматируется «+7 (912) 345-67-89». Имя необязательное</td></tr>
    <tr><th>Согласия</th><td>Два чекбокса 24×24 (скругление 8, белая обводка), текст 14 / 20 белый, «согласие» подчёркнуто; между ними 12. Первое (персональные данные) обязательное, второе (рассылки) нет</td></tr>
-   <tr><th>Кнопка</th><td>«Заказать звонок», красная, L (56, скругление 12). Нажатие темнее и 98 %</td></tr>
+   <tr><th>Кнопка</th><td>Button_Component, Primary, размер L</td></tr>
    <tr><th>Ошибки</th><td>Неполный номер: красная обводка поля и подпись «Введите номер полностью». Нет согласия: подпись «Без согласия мы не сможем перезвонить»</td></tr>
    <tr><th>Готово</th><td>Заголовок «Спасибо!», текст «Перезвоним в течение 15 минут. Звонок бесплатный.», кнопка «Закрыть»</td></tr>
    <tr><th>Закрытие</th><td>Крестик 44×44 (красный, скругление 12) на правом верхнем углу, клик по фону или Esc. Фокус возвращается на кнопку, с которой открыли; по Tab фокус не выходит из окна</td></tr>
@@ -190,12 +190,16 @@
  </section>
 
  <section class="card">
-  <h3>Кнопка «Показать ещё»</h3><div class="nm">More_Button_Component</div>
-  <div class="demo" style="max-width:343px"><button class="more-btn" type="button">Показать ещё<i data-icon="chevron-down"></i></button></div>
+  <h3>Кнопка</h3><div class="nm">Button_Component</div>
+  <div class="demo"><div class="cap">Primary: L · M · неактивная L</div><div class="sizes" style="margin-bottom:16px"><button class="btn btn-primary " type="button">Текст</button><button class="btn btn-primary m" type="button">Текст</button><button class="btn btn-primary " type="button" disabled>Текст</button><button class="btn btn-primary is-pressed" type="button">Нажатие</button><button class="btn btn-primary" type="button"><i data-icon="phone"></i>С иконкой</button><button class="btn btn-primary m" type="button">С иконкой<i data-icon="chevron-down"></i></button></div><div class="cap">Secondary: L · M · неактивная L</div><div class="sizes" style="margin-bottom:16px"><button class="btn btn-secondary " type="button">Текст</button><button class="btn btn-secondary m" type="button">Текст</button><button class="btn btn-secondary " type="button" disabled>Текст</button><button class="btn btn-secondary is-pressed" type="button">Нажатие</button><button class="btn btn-secondary" type="button"><i data-icon="phone"></i>С иконкой</button><button class="btn btn-secondary m" type="button">С иконкой<i data-icon="chevron-down"></i></button></div><div class="cap">Text: L · M · неактивная L</div><div class="sizes" style="margin-bottom:16px"><button class="btn btn-text " type="button">Текст</button><button class="btn btn-text m" type="button">Текст</button><button class="btn btn-text " type="button" disabled>Текст</button><button class="btn btn-text is-pressed" type="button">Нажатие</button><button class="btn btn-text" type="button"><i data-icon="phone"></i>С иконкой</button><button class="btn btn-text m" type="button">С иконкой<i data-icon="chevron-down"></i></button></div></div>
   <table class="spec">
-   <tr><th>Размер</th><td>На всю ширину контейнера (в 2 столбца тоже), высота 56, скругление 12</td></tr>
-   <tr><th>Вид</th><td>Белая, текст 18 / 24 Bold синий, шеврон вниз 24 через 8. Нажатие: светло-синяя подложка, 98 %</td></tr>
-   <tr><th>Поведение</th><td>Добавляет ещё столько же карточек (4 или 8), блок звонка не повторяется. Когда карточки кончились, кнопка исчезает</td></tr>
+   <tr><th>Один компонент</th><td>Все кнопки страницы — «В корзину», «Показать ещё», «Заказать звонок», «Позвонить», «Применить», «Сбросить», кнопки поп-апа — это Button_Component. Меняются только тип, размер и состояние</td></tr>
+   <tr><th>Тип</th><td><b>Primary</b> — красная (#ED5454), белый текст. <b>Secondary</b> — прозрачная, обводка 2 и текст синие. <b>Text</b> — без фона и обводки, синий текст</td></tr>
+   <tr><th>Размер L</th><td>Высота 56, скругление 12, отступы по бокам 16, иконка 24 · 12 · текст 18 / 24 Bold</td></tr>
+   <tr><th>Размер M</th><td>Высота 44, скругление 8, отступы по бокам 12, иконка 20 · 8 · текст 16 / 24 Bold. В карточке товара на 2 столбца включается сам</td></tr>
+   <tr><th>Ширина</th><td>По содержимому или на всю ширину контейнера (<code>block</code>); квадратная кнопка только с иконкой (<code>icon</code>)</td></tr>
+   <tr><th>Состояния</th><td>Обычная · нажатие (темнее: Primary #D63F3F, Secondary и Text — светло-синяя подложка; масштаб 98 %) · фокус (синяя обводка 2, отступ 2) · неактивная (серая подложка #D6DBEF, серый текст; у Text — только полупрозрачный текст)</td></tr>
+   <tr><th>Где какая</th><td>Primary: В корзину (L / M), Заказать звонок, Применить, кнопки поп-апа. Secondary: Позвонить, Показать ещё, Сбросить фильтры. Text (M): Сбросить в шторке</td></tr>
   </table>
  </section>
 
@@ -300,9 +304,9 @@ hydrateIcons();
 initViewSwitch(document.getElementById('vsDemo'));
 
 window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCardHTML(PRODUCTS[0]);hydrateIcons(document.getElementById('pcDemo'));initProductCards(document.getElementById('pcDemo'));
-(()=>{const A=(q,f)=>{const b=pcBuyHTML(q).replace(f?'class="pc-buy"':'§','class="pc-buy is-pressed"');return b};
+(()=>{const A=(q,f)=>{const b=pcBuyHTML(q).replace(f?'pc-buy"':'§','pc-buy is-pressed"');return b};
  const st=[['1. Обычная',0],['2. Нажатие',0,1],['3. В корзине: 1 шт.',1],['4. «+» нажата',2,2],['5. 12 шт.',12],['6. Максимум',99]];
- let h='';st.forEach(s=>{h+='<div class="cap" style="grid-column:1/-1">'+s[0]+'</div>';for(const m of [0,1]){let b=pcBuyHTML(s[1]);if(s[2]===1)b=b.replace('class="pc-buy"','class="pc-buy is-pressed"');if(s[2]===2)b=b.replace('data-d="1"','data-d="1" class="is-pressed"');h+='<div class="pcard'+(m?' m':'')+'"><div class="pc-act">'+b+'</div></div>';}});
+ let h='';st.forEach(s=>{h+='<div class="cap" style="grid-column:1/-1">'+s[0]+'</div>';for(const m of [0,1]){let b=pcBuyHTML(s[1]);if(s[2]===1)b=b.replace('pc-buy"','pc-buy is-pressed"');if(s[2]===2)b=b.replace('data-d="1"','data-d="1" class="is-pressed"');h+='<div class="pcard'+(m?' m':'')+'"><div class="pc-act">'+b+'</div></div>';}});
  const g=document.getElementById('cbStates');g.innerHTML=h;hydrateIcons(g);
  const live=document.createElement('div');live.className='cap';live.textContent='Живая: нажмите';g.appendChild(live);
  for(const m of [0,1]){const c=document.createElement('div');c.className='pcard'+(m?' m':'');c.innerHTML='<div class="pc-act" data-qty="0">'+pcBuyHTML(0)+'</div>';g.appendChild(c);hydrateIcons(c);}

@@ -100,8 +100,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc-name{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink);text-decoration:none}
 /* ── Cart_Button (в Product_Card): кнопка «В корзину» и её состояния. Размеры L: 56, M: 44.
    Обычная — красная; нажатая (:active) — темнее и чуть меньше; после нажатия — счётчик зелёного цвета; фокус с клавиатуры — синяя обводка ── */
-.pc-buy{display:flex;align-items:center;justify-content:center;gap:var(--s-3);width:100%;height:56px;padding:0;border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff;font:700 var(--fs-l)/24px var(--font);white-space:nowrap;transition:background .12s,transform .12s}
-.pc-buy:active,.pc-buy.is-pressed{background:var(--c-accent-press);transform:scale(.98)}
 .pc-step{display:flex;align-items:center;justify-content:space-between;height:56px;padding:var(--s-1);border-radius:var(--s-3);background:var(--c-ok-soft);color:var(--c-ok)}
 .pc-step.grow{animation:pc-grow .2s ease-out}
 @keyframes pc-grow{from{transform:scale(.96);opacity:.6}to{transform:none;opacity:1}}
@@ -110,7 +108,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc-step button:disabled{opacity:.4;transform:none}
 .pc-step-t{flex:1;min-width:0;padding:0 var(--s-2);text-align:center;font:700 var(--fs-l)/24px var(--font)}
 .pc-step-t b{font-weight:700;white-space:nowrap}
-.pc-buy:focus-visible,.pc-step button:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.pc-step button:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.pc-step.grow{animation:none}.pc-buy,.pc-step button{transition:none}}
 /* ── Tag_Component: тег-пилюля. Иконка 20 · 8 · текст 16/20 medium; отступы сверху и снизу 8, слева 12 с иконкой / 16 без, справа 16 ── */
 .tag{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);border-radius:999px;background:var(--c-surface);color:var(--c-ink);font:500 var(--fs-m)/20px var(--font);white-space:nowrap}
@@ -138,14 +136,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pcard.m .pc-text{gap:var(--s-1)}
 .pcard.m .pc-price{font:700 18px/24px var(--font)}
 .pcard.m .pc-name{font:400 var(--fs-m)/20px var(--font)}
-.pcard.m .pc-buy,.pcard.m .pc-step{height:44px}
-.pcard.m .pc-step{border-radius:var(--s-2)}
+.pcard.m .pc-step{height:44px;border-radius:var(--s-2)}
 .pcard.m .pc-step button{width:36px;height:36px;border-radius:var(--s-1)}
 .pcard.m .pc-step button svg{width:20px;height:20px}
 .pcard.m .pc-step-l{display:none}
 .pcard.m .pc-step-t{padding:0;font:700 var(--fs-s)/20px var(--font)}
-.pcard.m .pc-buy{border-radius:var(--s-2);gap:var(--s-2);font:700 var(--fs-m)/24px var(--font)}
-.pcard.m .pc-buy svg{width:20px;height:20px}
 .pcard.m .pc-fav{top:var(--s-2);right:var(--s-2);width:32px;height:32px}
 .pcard.m .pc-fav svg{width:20px;height:20px}
 .pcard.m .pc-tags{bottom:var(--s-2);left:var(--s-2);gap:var(--s-1)}
@@ -156,10 +151,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ── Tag_Component, вариант «светлый» (на белой подложке) ── */
 .tag-soft{background:var(--c-primary-soft);color:var(--c-primary)}
 /* ── Button_Component размера L: высота 56, скругление 12, текст 18/24 Bold, иконка 24 · 12 ── */
-.btn-l{display:flex;align-items:center;justify-content:center;gap:var(--s-3);width:100%;height:56px;padding:0 var(--s-4);border:0;border-radius:var(--s-3);font:700 var(--fs-l)/24px var(--font);text-decoration:none;white-space:nowrap;transition:background .12s,transform .12s}
-.btn-main{background:var(--c-primary);color:#fff}.btn-main:active{background:var(--c-primary-press);transform:scale(.98)}
-.btn-soft{background:var(--c-primary-soft);color:var(--c-primary)}.btn-soft:active{background:var(--c-primary-soft-press);transform:scale(.98)}
-.btn-l:focus-visible,.more-btn:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 /* ── Call_Block_Component: блок заказа звонка. Всегда на всю ширину контейнера (в 2 столбца тоже).
    Белая подложка r24, отступы 16; заголовок 24/32 Bold · 12 · два тега (L) через 8 · 24 · две кнопки L друг под другом через 12 ── */
 .call-block{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
@@ -167,14 +158,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cbl-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .cbl-btns{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-3)}
 /* ── More_Button_Component: «Показать ещё», на всю ширину, высота 56, белая, синий текст ── */
-.more-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:var(--s-2);width:100%;height:56px;padding:0 var(--s-4);border:0;border-radius:var(--s-3);background:var(--c-surface);color:var(--c-primary);font:700 var(--fs-l)/24px var(--font);transition:background .12s,transform .12s}
-.more-btn:active{background:var(--c-primary-soft);transform:scale(.98)}
 /* ── Callback_Popup_Component: поп-ап «Заказать звонок» (как «Заказ в 1 клик» на странице товара). Синяя карточка r24, отступы 24,
    заголовок 24/32 Bold белый · 24 · поля (высота 56, r12, белые, иконка справа 24) через 12 · 16 · согласия (чекбокс 24, текст 14/20) через 12 · 24 · красная кнопка L.
    Красный крестик 44×44 (r12) на углу карточки. Фон затемнён, ширина до 400 ── */
 .popup-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--s-4);background:rgba(52,56,67,.5);backdrop-filter:blur(4px);overflow:auto}
 .popup{position:relative;width:100%;max-width:400px;margin:auto;padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-primary);color:#fff;font-family:var(--font)}
-.popup-close{position:absolute;top:-12px;right:-12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff}
 .popup-title{margin:0 0 var(--s-6);font:700 24px/32px var(--font);padding-right:var(--s-6)}
 .popup-text{margin:0 0 var(--s-6);font:400 var(--fs-l)/24px var(--font)}
 .popup-fields{display:flex;flex-direction:column;gap:var(--s-3)}
@@ -189,9 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .popup-check a{color:#fff;text-decoration:underline}
 .popup-check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid #fff;border-radius:var(--s-2);background:transparent center/16px no-repeat}
 .popup-check input:checked{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23486CF0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
-.popup-submit{display:flex;align-items:center;justify-content:center;width:100%;height:56px;padding:0 var(--s-4);border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff;font:700 var(--fs-l)/24px var(--font);transition:background .12s,transform .12s}
-.popup-submit:active{background:var(--c-accent-press);transform:scale(.98)}
-.popup-close:focus-visible,.popup-submit:focus-visible,.popup-check input:focus-visible,.popup-check a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.popup .btn:focus-visible,.popup-check input:focus-visible,.popup-check a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* ── Tag_Component размера XL: выбор в шторках. Высота 48, пилюля, отступы 12 и 20, текст 18/24 Regular.
    Обычный — белый с серой обводкой 2; выбранный — синяя обводка 2 и синий текст ── */
 .tag-xl{display:inline-flex;align-items:center;height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);color:var(--c-ink);font:400 var(--fs-l)/24px var(--font);white-space:nowrap;transition:box-shadow .12s,color .12s}
@@ -208,17 +194,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes sh-up{from{transform:translateY(100%)}}
 @keyframes sh-fade{from{opacity:0}}
 .sheet-head{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-4) var(--s-4) var(--s-2) var(--s-2);flex:none}
+/* Button_Component: тип (primary / secondary / text) × размер (L / M) × состояние. Все размеры, отступы и скругления — из переменных размера */
+.btn{--bh:56px;--br:var(--s-3);--bg:var(--s-3);--bp:var(--s-4);--bf:700 var(--fs-l)/24px var(--font);--bi:24px;
+ display:inline-flex;align-items:center;justify-content:center;gap:var(--bg);height:var(--bh);padding:0 var(--bp);border:0;border-radius:var(--br);font:var(--bf);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,transform .12s}
+.btn.m,.pcard.m .btn{--bh:44px;--br:var(--s-2);--bg:var(--s-2);--bp:var(--s-3);--bf:700 var(--fs-m)/24px var(--font);--bi:20px}
+.btn svg{width:var(--bi);height:var(--bi)}
+.btn.block{display:flex;width:100%}
+.btn.icon{width:var(--bh);padding:0}
+.btn-primary{background:var(--c-accent);color:#fff}
+.btn-secondary{background:none;color:var(--c-primary);box-shadow:inset 0 0 0 2px var(--c-primary)}
+.btn-text{background:none;color:var(--c-primary)}
+.btn:active,.btn.is-pressed{transform:scale(.98)}
+.btn-primary:active,.btn-primary.is-pressed{background:var(--c-accent-press)}
+.btn-secondary:active,.btn-secondary.is-pressed{background:var(--c-primary-soft-press)}
+.btn-text:active,.btn-text.is-pressed{background:var(--c-primary-soft)}
+.btn:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.btn:disabled{background:var(--c-line);color:var(--c-ink-3);box-shadow:none;transform:none;cursor:default}
+.btn-text:disabled{background:none;opacity:.5}
+.popup .btn:focus-visible{outline-color:#fff}
+.popup-close{position:absolute;top:-12px;right:-12px}
+.more-btn{grid-column:1/-1}
 .sheet-back{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--s-3);background:none;color:var(--c-ink)}
 .sheet-title{flex:1;min-width:0;margin:0;font:700 24px/32px var(--font)}
-.sheet-reset{flex:none;height:44px;padding:0 var(--s-2);border:0;background:none;color:var(--c-primary);font:500 var(--fs-l)/24px var(--font)}
 .sheet-body{flex:1;min-height:0;overflow-y:auto;padding:var(--s-2) var(--s-4) var(--s-4);display:flex;flex-direction:column;gap:var(--s-6);overscroll-behavior:contain}
 .sheet-sec{display:flex;flex-direction:column;gap:var(--s-3)}
 .sheet-h{margin:0;font:700 var(--fs-l)/24px var(--font)}
 .sheet-foot{flex:none;padding:var(--s-3) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--c-line)}
-.sheet-apply{gap:var(--s-2)}
-.sheet-apply:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none}
-.sheet-reset:disabled{color:var(--c-ink-3);opacity:.5}
-.sheet-back:focus-visible,.sheet-reset:focus-visible,.sheet-apply:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.sheet-back:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet-overlay{animation:none}}
 /* пустой каталог */
 .cat-empty{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}

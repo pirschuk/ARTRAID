@@ -25,9 +25,9 @@
    :keys.map(k=>`<section class="sheet-sec">${kind==='all'?`<h3 class="sheet-h">${FILTER_GROUPS[k].title}</h3>`:''}<div class="xl-tags" data-g="${k}">${tags(k,draft[k])}</div></section>`).join('');
   const t=document.createElement('div');
   t.innerHTML=`<div class="sheet-overlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
-   <header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад"><i data-icon="arrow-left"></i></button><h2 class="sheet-title" id="shT">${title}</h2><button class="sheet-reset" type="button" disabled>Сбросить</button></header>
+   <header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад"><i data-icon="arrow-left"></i></button><h2 class="sheet-title" id="shT">${title}</h2><button class="btn btn-text m sheet-reset" type="button" disabled>Сбросить</button></header>
    <div class="sheet-body">${body}</div>
-   <footer class="sheet-foot"><button class="btn-l btn-main sheet-apply" type="button">Применить</button></footer></div></div>`;
+   <footer class="sheet-foot"><button class="btn btn-primary block sheet-apply" type="button">Применить</button></footer></div></div>`;
   ov=t.firstElementChild;document.body.appendChild(ov);hydrateIcons(ov);
   document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
   const apply=ov.querySelector('.sheet-apply'),foot=ov.querySelector('.sheet-foot'),reset=ov.querySelector('.sheet-reset'),sheet=ov.querySelector('.sheet');
