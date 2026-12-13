@@ -29,7 +29,7 @@
 | `.claude/skills/better-ui/` | Скилл проверки UI (jakubkrehel/skills), подхватывается в новых сессиях |
 | `.agents/skills/mobile-app-ui-design/` | Скилл мобильного UI (ceorkm), ссылка в `.claude/skills/`: сетка 8/4, радиусы |
 | `design/catalog/` | Прототип каталога: `catalog.html` + `ui.css`/`ui.js` (данные 16 товаров, фильтр, карточки, шторки) — один вариант, он же по ссылке для заказчика; `index.html` обзор, замечания и законы, `shots/`; `photo/` — оригинальные фото и инфографика (`<id>-N.webp`, 3:4), `site/` — иконки шапки и подвала. `v1/` — первая итерация A/B/C |
-| `design/final/` | **Итоговая страница каталога** (этап 3, идёт сейчас): `tokens.css` (цвет, шкала отступов и радиусов, шрифт), `components.css` (Header, Footer, Stub), `index.html` — шапка и подвал копией сайта, контент серыми заглушками. **Только мобильная версия**, адаптив 320–480 px (шире 480 — по центру); проверять на 320, 360, 375, 390, 402, 430. В GitHub Pages — только мобильная копия без выбора устройства: `<pages-url>/app/` (по просьбе заказчика, чтобы открыть на смартфоне; репозиторий публичный) |
+| `design/final/` | **Итоговая страница каталога** (этап 3, идёт сейчас): `tokens.css` (цвет, шкала отступов и радиусов, шрифт), `components.css` (Header, Footer, Stub), `index.html` — шапка и подвал копией сайта, контент серыми заглушками. **Только мобильная версия**, адаптив 320–480 px (шире 480 — по центру); проверять на 320, 360, 375, 390, 402, 430. **Это вариант 2 каталога** (белая подложка); вариант 1 — `design/final-v1/`. В GitHub Pages — только мобильные копии без выбора устройства: `<pages-url>/v1/` (вариант 1), `<pages-url>/v2/` и `<pages-url>/app/` (вариант 2; `/app/` — ссылка, которая ушла заказчику) (по просьбе заказчика, чтобы открыть на смартфоне; репозиторий публичный) |
 | `design/product/` | **Страница товара, черновики** (идёт сейчас): `index.html` — разбор блоков страницы подушки 32×32 на сайте, рефы Mobbin по блокам, 4 варианта; `page.html` — **сборка по правкам** (одна страница, только блоки сайта); `img/` — рисунки технологии, логотипы клиник, документы с сайта; `v1–v4.html` — круг 1, варианты (список блоков в `renderProduct([...])`), `product.js` (контент с сайта и все блоки), `product.css`; `photo/p32-N.webp` — фото товара. Берёт токены и компоненты из `../final/` |
 | `design/final-v1/` | **Вариант 1 каталога**: карточки белые, лежат прямо на фоне страницы, без общей белой подложки (состояние до Catalog_Sheet, коммит 34fac66). Свои `components.css`/js, `index.html`, `viewer.html`; не обновляется |
 | `design/wireframe/` | Вайрфрейм отступов и скруглений: `gen.js` замеряет прототип и пишет `wireframe.html` из `tpl.html` (`node design/wireframe/gen.js`) |
@@ -43,7 +43,7 @@
 3. **Готовый вариант.** Проектируем финальные страницы, применяя дизайн-систему.
 
 ## Для заказчика — GitHub Pages
-Собирает `.github/workflows/pages.yml` при пуше в рабочую ветку: `<pages-url>/catalog/`, `<pages-url>/app/` и `<pages-url>/bugs/`.
+Собирает `.github/workflows/pages.yml` при пуше в рабочую ветку: `<pages-url>/catalog/`, `<pages-url>/v1/` и `<pages-url>/v2/` (= `/app/`) — два варианта каталога для телефона, `<pages-url>/bugs/`.
 По ссылке всегда один актуальный вариант, без переключателя вариантов.
 
 ## Опубликованные страницы (claude.ai)
@@ -52,9 +52,9 @@
 - Путь к покупке у конкурентов: https://claude.ai/artifact/T8JCvy7JXVUEKSoji8GQ5J
 - Цвета сайта: https://claude.ai/artifact/HgvCGvJszYGjxrxsauFMU8
 - Компоненты и иконки: https://claude.ai/artifact/3dRrp7Jwvm8S5i9GQd5jQq — `design/final/components.html`, публикуется из той же плоской копии, что и страница
-- Итоговая страница (мобайл): https://claude.ai/artifact/XesMgfxHgYUqvsiTRM2XGU — открывается во вьюпорте с выбором модели телефона (`design/final/viewer.html`). Публикуется из плоской копии: `viewer.html` → `index.html`, сама страница `design/final/index.html` → `page.html` (пути `../catalog/site/` → `site/`, `../catalog/photo/` → `photo/`), плюс css/js, `site/`, `photo/`
+- Каталог, **вариант 2** (с белой подложкой; бывшая «итоговая страница», мобайл): https://claude.ai/artifact/XesMgfxHgYUqvsiTRM2XGU — открывается во вьюпорте с выбором модели телефона (`design/final/viewer.html`). Публикуется из плоской копии: `viewer.html` → `index.html`, сама страница `design/final/index.html` → `page.html` (пути `../catalog/site/` → `site/`, `../catalog/photo/` → `photo/`), плюс css/js, `site/`, `photo/`
 - Страница товара, черновики: https://claude.ai/artifact/Enw3QHgGzNWMtXk5AnMkAU — открывается во вьюпорте с выбором телефона (`design/product/viewer.html` → `index.html`, показывает `page.html`; обзор `index.html` → `overview.html`). Плоская копия `design/product/` (пути `../final/` → корень, `../catalog/site/` → `site/`, `../catalog/photo/` → `cphoto/`)
-- Каталог, вариант 1 (карточки на фоне, без белой подложки): https://claude.ai/artifact/EXkKb7rHSf8LXvrg4NzkKk — плоская копия `design/final-v1/` (как итоговая страница: viewer → `index.html`, страница → `page.html`)
+- Каталог, **вариант 1** (карточки на фоне, без белой подложки): https://claude.ai/artifact/EXkKb7rHSf8LXvrg4NzkKk — плоская копия `design/final-v1/` (как итоговая страница: viewer → `index.html`, страница → `page.html`)
 - Вайрфрейм отступов: https://claude.ai/artifact/ENMHLCNN7kVpX5UoXCPT6k — `design/wireframe/wireframe.html`, пересобирать `gen.js`
 - Прототипы каталога: https://claude.ai/artifact/D7R2SxpT3xL3MD4LthHqA8 — публикуется с `root: design/catalog` и `files` (catalog.html, ui.*, photo/, site/, shots/, v1/)
 
