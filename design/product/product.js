@@ -139,6 +139,8 @@ const BLOCKS={
  /* Сборка по правкам: только блоки сайта */
  /* Product_Sheet_Component — final/product-sheet.js */
  'hero-final':()=>productSheetHTML({name:P.name,price:P.price,old:P.old,desc:P.lead2,photos:P.photos,photoBase:'photo/p32',rating:P.rating,reviews:P.reviews}),
+ 'title-rev':()=>`<nav class="breadcrumbs" aria-label="Хлебные крошки">${P.crumbs.map(c=>`<a href="#">${c}</a>${ic('chevron-right',20)}`).join('')}<a href="page.html">Подушка 32×32 см</a>${ic('chevron-right',20)}<b aria-current="page">Отзывы</b></nav>`,
+ 'rev-all':()=>`<section class="pp-sec" id="reviews"><div class="pp-row"><h1 class="pp-h2">Отзывы <span class="pp-bl">на изделие</span></h1><span class="tag tag-rating">${ic('star',20)}${P.rating}</span></div>${PREVS().map(r=>reviewCardHTML(r,{page:true})).join('')}</section>`,
  'faq-sheet':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые <span class="pp-bl">вопросы</span></h2><div class="pp-rows">${P.faq.map(([q],i)=>`<button class="pp-rowbtn" type="button" data-faq="${i}"><span>${q}</span>${ic('chevron-right')}</button>`).join('')}</div></section>`,
  'deliv-sheet':()=>`<section class="content-sheet" data-c="Content_Sheet_Component"><h2 class="cs-title">Доставка и <span>гарантии</span></h2><div class="info-grid">${P.tiles.map(([icon,title,text])=>infoCardHTML({icon,title,text})).join('')}</div></section>`,
  'deliv-4':()=>`<section class="pp-sec"><h2 class="pp-h2">Заказ, доставка и гарантия</h2><div class="pp-tiles">${P.tiles.map(([i,t,d])=>`<div class="pp-tile"><span class="pp-ic">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>${D.disc()}</section>`,
@@ -163,7 +165,7 @@ const BLOCKS={
  'deliv-list':()=>`<section class="pp-card"><h2 class="pp-h2">Заказ, доставка и гарантия</h2>${D.deliv()}</section>`,
  'deliv-tiles':()=>`<section class="pp-sec"><h2 class="pp-h2">Заказ, доставка и гарантия</h2><div class="pp-tiles">${P.deliv.slice(0,4).map(([i,t,d])=>`<div class="pp-tile"><span class="pp-ic">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>`,
  'faq':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые вопросы</h2><div class="pp-accs">${accs(P.faq.map(([q,a])=>[q,`<p class="pp-p">${a}</p>`]))}</div></section>`,
- 'rev-cards':()=>`<section class="pp-sec" id="reviews"><div class="pp-row"><h2 class="pp-h2">Отзывы <span class="pp-bl">на изделие</span></h2><span class="tag tag-rating">${ic('star',20)}${P.rating}</span></div><div class="pp-hs">${PREVS().slice(0,3).map(revCard).join('')}</div><button class="btn btn-secondary white" type="button" data-rv-all>Все отзывы${ic('chevron-right')}</button></section>`,
+ 'rev-cards':()=>`<section class="pp-sec" id="reviews"><div class="pp-row"><h2 class="pp-h2">Отзывы <span class="pp-bl">на изделие</span></h2><span class="tag tag-rating">${ic('star',20)}${P.rating}</span></div><div class="pp-hs">${PREVS().slice(0,3).map(revCard).join('')}</div><a class="btn btn-secondary white" href="reviews.html">Все отзывы${ic('chevron-right')}</a></section>`,
  'rev-list':()=>`<section class="pp-card" id="reviews"><h2 class="pp-h2">Отзывы</h2>${revSum()}<div class="pp-list">${PREVS().slice(0,3).map(revCard).join('')}</div>${revNote}<button class="btn btn-secondary" type="button">Все отзывы · ${P.reviews}</button></section>`,
  'together':()=>`<section class="pp-sec"><h2 class="pp-h2">С этим <span class="pp-bl">покупают</span></h2>${cards(P.together)}</section>`,
  'similar':()=>`<section class="pp-sec"><h2 class="pp-h2">Похожие <span class="pp-bl">изделия</span></h2>${cards(P.similar)}</section>`,
@@ -202,7 +204,6 @@ window.renderProduct=list=>{
   const act=e.target.closest('.pp-act');
   if(act){const buy=e.target.closest('[data-buy]'),st=e.target.closest('.pc-step button');if(buy||st){QTY=buy?1:Math.min(99,Math.max(0,QTY+ +st.dataset.d));syncAct();}return;}
   const rf=e.target.closest('[data-rv-full]');if(rf)return sheet('Отзыв',reviewCardHTML(PREVS()[rf.dataset.rvFull],{full:true}));
-  if(e.target.closest('[data-rv-all]'))return sheet('Все отзывы',`<div class="pp-list">${PREVS().map(r=>reviewCardHTML(r,{full:true})).join('')}</div>`);
   const fq=e.target.closest('[data-faq]');if(fq){const [q,a]=P.faq[fq.dataset.faq];return sheet(q,`<p class="pp-p">${a}</p>`);}
   const sh=e.target.closest('[data-sheet]');if(sh)return openSheet(sh.dataset.sheet);
   const tb=e.target.closest('[data-tabs] [role=tab]');if(tb){const r=tb.closest('[data-tabs]');r.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));r.querySelectorAll('.pp-tab').forEach((p,i)=>p.hidden=i!=tb.dataset.t);return;}
