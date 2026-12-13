@@ -28,9 +28,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .f-ic{width:32px;flex:none;display:flex;justify-content:center}
 .f-big{font-size:var(--fs-l);font-weight:900}
 .f-big a{min-height:var(--tap);display:inline-flex;align-items:center}
-.f-btn{display:flex;align-items:center;gap:var(--s-3);min-height:var(--tap-l);border:0;border-radius:var(--r-l);background:var(--c-accent);color:#fff;font-weight:700;font-size:var(--fs-m);padding:var(--s-2) var(--s-6) var(--s-2) var(--s-2)}
-.f-btn i{width:40px;height:40px;border-radius:var(--r-s);background:#fff;display:grid;place-items:center}
-.f-btn.c{justify-content:center;padding:var(--s-2) var(--s-6)}
 .f-links{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s-4);border-top:1px solid var(--c-line);padding-top:var(--s-2)}
 .f-links a{min-height:var(--tap);display:flex;align-items:center;padding:var(--s-1) 0}
 .f-pay h3{font-size:17px;font-weight:400;margin:0 0 var(--s-3)}
