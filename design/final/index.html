@@ -33,9 +33,7 @@
   <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Каталог изделий</b></nav>
   <h1 class="heading">Каталог <span>изделий</span></h1>
  </section>
- <section class="filter-card" data-c="Filter_Card" aria-label="Большие фильтры">
-  <div class="stub">часть тела<br>120×120</div><div class="stub">часть тела</div><div class="stub">часть тела</div><div class="stub">часть тела</div>
- </section>
+ <section class="filter-cards" id="fcs" data-c="Filter_Cards_Component" aria-label="Часть тела"></section>
  <section class="filters" data-c="Filters">
   <div class="stub l bar">
    <div class="seg" role="group" aria-label="Вид"><button data-cols="1" aria-pressed="true">1</button><button data-cols="2" aria-pressed="false">2</button></div>
@@ -74,4 +72,4 @@ m.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('b
  </div>
  <div class="ftr-bot"><p>ООО НПО Технологии и Продукты Здоровья © 2018–2026</p><a href="#">Политика конфиденциальности</a></div>
 </footer>
-</div><script src="icons.js"></script></body></html>
+</div><script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script>initFilterCards(document.getElementById('fcs'))</script></body></html>

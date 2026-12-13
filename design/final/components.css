@@ -52,9 +52,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ── Title_Component: крошки + заголовок, внутри 16 ── */
 .title{display:flex;flex-direction:column;gap:var(--s-4)}
 
+/* ── Filter_Card_Component: карточка фильтра. Ширина 148, высота по иконке, радиус 16, отступы 12, текст 18/24 ── */
+.filter-card{flex:0 0 148px;width:148px;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-3);border:0;border-radius:var(--r-l);background:var(--c-surface);color:var(--c-ink);font:400 var(--fs-l)/24px var(--font);text-align:center}
+.fc-pic{display:block;width:100%;color:#000}
+.fc-pic svg{display:block;width:100%;height:auto}
+.fc-pic svg *{vector-effect:non-scaling-stroke}
+.filter-card[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+/* ── Filter_Cards_Component: лента из пяти карточек, между ними 8, выходит на всю ширину экрана ── */
+.filter-cards{--mp:var(--s-4);display:flex;gap:var(--s-2);margin-inline:calc(-1*var(--mp));padding-inline:var(--mp);overflow-x:auto;scrollbar-width:none}
+.filter-cards::-webkit-scrollbar{display:none}
+
 /* ── Main: контейнеры страницы ── */
 .main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
-.filter-card{display:flex;gap:var(--s-2);margin-inline:calc(-1*var(--mp));padding-inline:var(--mp);overflow-x:auto;scrollbar-width:none}
 .filters{display:flex;flex-direction:column;gap:var(--s-4)}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3)}
 .cards[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}
@@ -62,7 +71,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ── Stub: серые блоки, чтобы читать отступы ── */
 .stub{background:#D9DCE6;border-radius:var(--r-m);display:flex;align-items:center;justify-content:center;font-size:12px;color:#4a4e57;text-align:center}
 .stub.l{background:#C6CAD8}
-.filter-card .stub{flex:0 0 120px;height:120px;border-radius:var(--r-xl)}
 .filters .bar{height:44px;justify-content:space-between;align-items:stretch;padding:0 var(--s-4) 0 0;overflow:hidden}.filters .bar>span{align-self:center}
 .filters .chips{height:44px;border-radius:999px}
 .seg{display:flex;gap:var(--s-1);background:#fff;border-radius:var(--r-m);padding:var(--s-1);height:44px}

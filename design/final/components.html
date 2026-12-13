@@ -58,6 +58,30 @@
  </section>
 
  <section class="card">
+  <h3>Карточка фильтра</h3><div class="nm">Filter_Card_Component</div>
+  <div class="demo"><div class="sizes" id="fcStates"></div></div>
+  <table class="spec">
+   <tr><th>Размер</th><td>Ширина 148, высота по иконке (с иконкой 124 — 184)</td></tr>
+   <tr><th>Скругление</th><td>16</td></tr>
+   <tr><th>Отступы</th><td>По бокам 12, сверху и снизу 12, от иконки до текста 12</td></tr>
+   <tr><th>Текст</th><td>18 / высота строки 24, Regular (400)</td></tr>
+   <tr><th>Иконка</th><td>Занимает всё место внутри отступов (124 по ширине), штрих 2, пока чёрная. Картинки взяты с сайта</td></tr>
+   <tr><th>Выбрана</th><td>Синяя обводка 2 внутрь, текст синий #486CF0</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Лента карточек фильтра</h3><div class="nm">Filter_Cards_Component</div>
+  <div class="demo"><section class="filter-cards" id="fcs" aria-label="Пример"></section></div>
+  <table class="spec">
+   <tr><th>Состав</th><td>5 × Filter_Card_Component: Голова, Тело, Руки, Ноги, Сон</td></tr>
+   <tr><th>Отступ между карточками</th><td>8</td></tr>
+   <tr><th>Прокрутка</th><td>Горизонтальная, лента идёт до краёв экрана</td></tr>
+   <tr><th>Выбор</th><td>Можно выбрать несколько. Выбранная карточка плавно переезжает в начало (280 мс), лента прокручивается к началу. Снятие выбора возвращает карточку на место</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Блок заголовка</h3><div class="nm">Title_Component</div>
   <div class="demo"><section class="title"><nav class="breadcrumbs" aria-label="Пример"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Каталог изделий</b></nav><h1 class="heading">Каталог <span>изделий</span></h1></section></div>
   <table class="spec">
@@ -67,9 +91,11 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script>
 <script>
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 hydrateIcons();
+initFilterCards(document.getElementById('fcs'));
+document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');
 </script>
 </body></html>
