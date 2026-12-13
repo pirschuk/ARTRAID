@@ -35,9 +35,9 @@
  </section>
  <section class="filter-cards" id="fcs" data-c="Filter_Cards_Component" aria-label="Часть тела"></section>
  <section class="filters" data-c="Filters">
-  <div class="stub l bar">
-   <div class="seg" role="group" aria-label="Вид"><button data-cols="1" aria-pressed="true">1</button><button data-cols="2" aria-pressed="false">2</button></div>
-   <span>сортировка</span><span>фильтры</span>
+  <div class="sort-view" data-c="Sort_View_Component">
+   <button class="chip" type="button" aria-label="Сортировка: популярные"><i data-icon="sort"></i><span>Популярные</span></button>
+   <div class="view-switch" id="vs" role="group" aria-label="Вид каталога"><button type="button" data-cols="1" aria-pressed="true" aria-label="Одна карточка в ряд"><i data-icon="view-1"></i></button><button type="button" data-cols="2" aria-pressed="false" aria-label="Две карточки в ряд"><i data-icon="view-2"></i></button></div>
   </div>
   <div class="stub l chips">быстрые фильтры · 44</div>
  </section>
@@ -45,12 +45,6 @@
   <div class="stub">карточка 1</div><div class="stub">карточка 2</div><div class="stub">карточка 3</div><div class="stub">карточка 4</div>
  </section>
 </main>
-<script>
-{const m=document.getElementById('main');
-m.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- m.querySelector('.cards').dataset.cols=b.dataset.cols;
- m.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));});}
-</script>
 
 <!-- Footer: копия сайта -->
 <footer class="ftr">
@@ -72,4 +66,4 @@ m.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('b
  </div>
  <div class="ftr-bot"><p>ООО НПО Технологии и Продукты Здоровья © 2018–2026</p><a href="#">Политика конфиденциальности</a></div>
 </footer>
-</div><script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script>initFilterCards(document.getElementById('fcs'))</script></body></html>
+</div><script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script>initFilterCards(document.getElementById('fcs'));initViewSwitch(document.getElementById('vs'),n=>{document.querySelector('.cards').dataset.cols=n})</script></body></html>

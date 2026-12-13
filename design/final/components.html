@@ -82,6 +82,41 @@
  </section>
 
  <section class="card">
+  <h3>Кнопка-пилюля</h3><div class="nm">Chip_Component</div>
+  <div class="demo"><div class="sizes" id="chipStates"></div></div>
+  <table class="spec">
+   <tr><th>Высота</th><td>40 (отступы сверху и снизу 8, внутри строка 24)</td></tr>
+   <tr><th>Отступы по бокам</th><td>16 без иконки; 12 с той стороны, где иконка</td></tr>
+   <tr><th>Состав</th><td>Иконка 24×24 · 4 · Текст · 4 · Бейдж · 4 · Иконка 24×24 (крестик). Иконки и бейдж необязательные</td></tr>
+   <tr><th>Текст</th><td>16 / высота строки 24, Regular (400)</td></tr>
+   <tr><th>Бейдж</th><td>Высота 24, минимальная ширина 24, число 14 Medium, синий фон, белое число</td></tr>
+   <tr><th>Выбрана</th><td>Синяя обводка 2 внутрь, текст и иконки синие</td></tr>
+   <tr><th>Где используется</th><td>Кнопка сортировки, быстрые фильтры</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Смена вида каталога</h3><div class="nm">View_Switch_Component</div>
+  <div class="demo"><div class="view-switch" id="vsDemo"><button type="button" data-cols="1" aria-pressed="true" aria-label="1"><i data-icon="view-1"></i></button><button type="button" data-cols="2" aria-pressed="false" aria-label="2"><i data-icon="view-2"></i></button></div></div>
+  <table class="spec">
+   <tr><th>Высота</th><td>40, как у Chip_Component</td></tr>
+   <tr><th>Состав</th><td>Две кнопки 40×40 с иконками 24×24: Icon_View1 (один столбец), Icon_View2 (два столбца)</td></tr>
+   <tr><th>Выбрана</th><td>Светло-синяя подложка, синяя иконка</td></tr>
+   <tr><th>По умолчанию</th><td>Один столбец</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Первый уровень фильтров</h3><div class="nm">Sort_View_Component</div>
+  <div class="demo"><div class="sort-view"><button class="chip" type="button"><i data-icon="sort"></i><span>Популярные</span></button><div class="view-switch"><button type="button" aria-pressed="true" aria-label="1"><i data-icon="view-1"></i></button><button type="button" aria-pressed="false" aria-label="2"><i data-icon="view-2"></i></button></div></div></div>
+  <table class="spec">
+   <tr><th>Состав</th><td>Слева Chip_Component (сортировка, иконка Icon_Sort), справа View_Switch_Component</td></tr>
+   <tr><th>Высота</th><td>40</td></tr>
+   <tr><th>Выравнивание</th><td>По краям, между ними свободное место</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Блок заголовка</h3><div class="nm">Title_Component</div>
   <div class="demo"><section class="title"><nav class="breadcrumbs" aria-label="Пример"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Каталог изделий</b></nav><h1 class="heading">Каталог <span>изделий</span></h1></section></div>
   <table class="spec">
@@ -91,10 +126,13 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script>
 <script>
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
+const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
+document.getElementById('chipStates').innerHTML=[chip('','Назначение'),chip('sort','Популярные'),chip('','Цена',0,0,1),chip('','Тип изделия',2,'close',1),chip('','Назначение',12,'close',1)].join('');
 hydrateIcons();
+initViewSwitch(document.getElementById('vsDemo'));
 initFilterCards(document.getElementById('fcs'));
 document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');
 </script>
