@@ -43,16 +43,31 @@
 .pp-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
 .pp-thumbs button[aria-current=true]{opacity:1;outline:2px solid var(--c-primary);outline-offset:-2px}
 
+/* Product_Hero: галерея и покупка в одной карточке */
+.pp-hero{display:flex;flex-direction:column;border-radius:var(--r-xl);background:var(--c-surface);color:var(--c-ink)}
+.pp-hero .pp-gal{border-radius:var(--r-xl) var(--r-xl) 0 0}
+.pp-hero-b{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-2) var(--s-4) var(--s-4)}
+.pp-hero-b .pp-buy{margin-top:var(--s-2)}
+.pp-hero .pp-h1{font:700 24px/32px var(--font);letter-spacing:0}
+a.pp-rate{align-self:flex-start;min-height:44px;margin:-8px 0;text-decoration:none}
+a.pp-rate span{color:var(--c-primary)}
+a.pp-rate .ico:last-child{color:var(--c-primary)}
+.pp-clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pp-mini{margin:var(--s-1) 0 0;padding:var(--s-3) 0 0;border-top:1px solid var(--c-line);list-style:none;display:flex;flex-direction:column;gap:var(--s-3);font:400 var(--fs-m)/24px var(--font)}
+.pp-mini li{display:flex;gap:var(--s-3)}
+.pp-mini .ico{flex:none;margin-top:2px;color:var(--c-primary)}
+.pp-mini span{color:var(--c-ink-3)}.pp-mini b{color:var(--c-ink);font-weight:700}
+
 /* Название, рейтинг, цена */
 .pp-rate{display:flex;align-items:center;gap:var(--s-2);font:500 var(--fs-m)/24px var(--font);color:var(--c-ink)}
-.pp-rate .ico{color:#F5B301}.pp-rate .ico svg{fill:currentColor}
+.pp-rate .ico:first-child{color:#F5B301}.pp-rate .ico:first-child svg{fill:currentColor}
 .pp-rate a{color:var(--c-primary);text-decoration:none}
 .pp-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s-3)}
 .pp-price b{font:700 32px/40px var(--font);color:var(--c-accent-press)}
 .pp-price s{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink-3)}
 .pp-buy{display:flex;flex-direction:column;gap:var(--s-3)}
-.pp-buy.two{flex-direction:row}
-.pp-buy.two>*{flex:1}
+.pp-buy.two{flex-direction:row;flex-wrap:wrap}
+.pp-buy.two>*{flex:1 1 140px}
 
 /* Sticky_Buy_Bar: закреплённая панель снизу */
 .pp-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-surface);box-shadow:0 -4px 24px rgba(52,56,67,.12);transition:transform .25s}

@@ -1,6 +1,6 @@
 /* Страница товара — черновики. Контент — с npotpz.ru/product/podushka-artraid-32sm-h-32sm/ (бытовое изделие).
    Блоки собраны из токенов и компонентов каталога (design/final): Button, Tag, Product_Card (M), Call_Block, Callback_Popup, Sheet.
-   Вариант страницы = список блоков: renderProduct(['gallery-dots','head',…]). */
+   Вариант страницы = список блоков: renderProduct(['title','hero',…]). */
 const SITE='../catalog/site/';
 window.PHOTO_BASE='../catalog/photo/';
 Object.assign(window.ICONS,{
@@ -99,22 +99,32 @@ const revSum=()=>`<div class="pp-rsum"><div class="pp-rbig"><b>${P.rating}</b>${
 const revNote=`<p class="pp-s">Все отзывы отражают индивидуальный опыт покупателей.</p>`;
 const cards=list=>`<div class="pp-hs">${list.map(p=>productCardHTML(p).replace('class="pcard"','class="pcard m"')).join('')}</div>`;
 
+const galHTML=kind=>{const imgs=Array.from({length:P.photos},(_,i)=>`<img src="photo/p32-${i+1}.webp" alt="${i?'':P.name}"${i?' loading="lazy"':''}>`).join('');
+ return `<div class="pp-gal${kind==='thumbs'?' thumbs':''}"><div class="pp-gal-track">${imgs}</div>
+  <button class="fav" type="button" aria-pressed="false" aria-label="В избранное">${ic('heart')}</button>
+  ${kind==='thumbs'?`<div class="pp-thumbs">${Array.from({length:P.photos},(_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}" aria-current="${!i}"><img src="photo/p32-${i+1}.webp" alt="" loading="lazy"></button>`).join('')}</div>`
+  :`<span class="pp-gal-cnt">1 / ${P.photos}</span><div class="pc-dots" aria-hidden="true">${Array.from({length:P.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`}</div>`};
+const rateHTML=()=>`<a class="pp-rate" href="#reviews">${ic('star',20)}<b>${P.rating}</b><span>${P.reviews} отзывов</span>${ic('chevron-right',20)}</a>`;
+const hero=o=>`<section class="pp-hero" data-c="Product_Hero">${galHTML(o.gal)}<div class="pp-hero-b">
+ ${priceHTML()}<h1 class="pp-h1">${P.name}</h1>${rateHTML()}
+ ${o.lead?`<p class="pp-p">${P.lead}</p><button class="pp-link" type="button" data-sheet="what">Подробнее${ic('chevron-right',20)}</button>`:''}
+ ${o.chips?`<div class="pp-chips"><span class="tag tag-soft">${ic('wallet',20)}Оплата при получении</span><span class="tag tag-soft">${ic('shield',20)}Гарантия 1 год</span><span class="tag tag-soft">${ic('undo',20)}Возврат в течение года</span></div>`:''}
+ ${o.buy==='stack'?`<div class="pp-buy">${actHTML()}${oneClick()}</div>`:o.buy==='row'?`<div class="pp-buy two">${actHTML()}${oneClick()}</div>`:''}
+ ${o.trust?`<ul class="pp-mini">${P.deliv.slice(0,4).map(([i,t,d])=>`<li>${ic(i,20)}<span><b>${t}.</b> ${d}</span></li>`).join('')}</ul>`:''}</div></section>`;
+
 /* Блоки страницы. Ключ — имя варианта блока */
 const BLOCKS={
  'title':()=>`<nav class="breadcrumbs" aria-label="Хлебные крошки">${P.crumbs.map(c=>`<a href="#">${c}</a>${ic('chevron-right',20)}`).join('')}<b aria-current="page">Подушка 32×32 см</b></nav>`,
- 'gallery-dots':()=>`<section class="pp-gal" data-c="Gallery · свайп и точки"><div class="pp-gal-track">${Array.from({length:P.photos},(_,i)=>`<img src="photo/p32-${i+1}.webp" alt="${i?'':P.name}"${i?' loading="lazy"':''}>`).join('')}</div>
-  <span class="pp-gal-cnt">1 / ${P.photos}</span><button class="fav" type="button" aria-pressed="false" aria-label="В избранное">${ic('heart')}</button>
-  <div class="pc-dots" aria-hidden="true">${Array.from({length:P.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>`,
- 'gallery-thumbs':()=>`<section class="pp-gal thumbs" data-c="Gallery · миниатюры"><div class="pp-gal-track">${Array.from({length:P.photos},(_,i)=>`<img src="photo/p32-${i+1}.webp" alt="${i?'':P.name}"${i?' loading="lazy"':''}>`).join('')}</div>
-  <button class="fav" type="button" aria-pressed="false" aria-label="В избранное">${ic('heart')}</button>
-  <div class="pp-thumbs">${Array.from({length:P.photos},(_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}" aria-current="${!i}"><img src="photo/p32-${i+1}.webp" alt="" loading="lazy"></button>`).join('')}</div></section>`,
- /* Название + рейтинг + цена + покупка, всё в одной белой карточке */
- 'head-buy':()=>`<section class="pp-card" data-c="Product_Head"><div class="pp-rate">${ic('star',20)}<b>${P.rating}</b><a href="#reviews">${P.reviews} отзывов</a></div>
-  <h1 class="pp-h1">${P.name}</h1>${priceHTML()}<div class="pp-buy">${actHTML()}${oneClick()}</div></section>`,
- 'head-lead':()=>`<section class="pp-card" data-c="Product_Head"><div class="pp-rate">${ic('star',20)}<b>${P.rating}</b><a href="#reviews">${P.reviews} отзывов</a></div>
-  <h1 class="pp-h1">${P.name}</h1><p class="pp-p">${P.lead}</p>${priceHTML()}<div class="pp-chips"><span class="tag tag-soft">${ic('wallet',20)}Оплата при получении</span><span class="tag tag-soft">${ic('shield',20)}Гарантия 1 год</span><span class="tag tag-soft">${ic('undo',20)}Возврат в течение года</span></div></section>`,
- 'head-scn':()=>`<section class="pp-card" data-c="Product_Head"><h1 class="pp-h1">${P.name}</h1><div class="pp-rate">${ic('star',20)}<b>${P.rating}</b><a href="#reviews">${P.reviews} отзывов</a></div>${priceHTML()}<div class="pp-buy two">${actHTML()}${oneClick(' m')}</div></section>`,
+ /* Product_Hero: фото, цена, название, рейтинг и покупка — одна белая карточка, как на маркетплейсах.
+    gal: dots | thumbs; lead: короткое описание + «Подробнее»; chips: гарантии тегами; buy: stack | row | none (покупка в панели снизу) */
+ 'hero':()=>hero({gal:'dots',lead:1,buy:'stack'}),
+ 'hero-thumbs':()=>hero({gal:'thumbs',chips:1,buy:'none'}),
+ 'hero-trust':()=>hero({gal:'dots',buy:'stack',trust:1}),
+ 'hero-row':()=>hero({gal:'dots',buy:'row',chips:1}),
  'lead-more':()=>`<section class="pp-card"><p class="pp-p">${P.lead}</p><button class="pp-link" type="button" data-sheet="what">Подробнее${ic('chevron-right',20)}</button></section>`,
+ 'about':()=>`<section class="pp-card"><h2 class="pp-h2">О товаре</h2><p class="pp-p pp-clamp">${P.lead} ${P.what}</p><button class="pp-link" type="button" data-sheet="what">Читать полностью${ic('chevron-right',20)}</button></section>`,
+ 'specs-short':()=>`<section class="pp-card"><h2 class="pp-h2">Характеристики</h2><dl class="pp-specs">${P.specs.slice(0,4).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><button class="btn btn-secondary m" type="button" data-sheet="specs">Все характеристики</button></section>`,
+ 'who-list':()=>`<section class="pp-card"><h2 class="pp-h2">Кому подойдёт</h2>${D.who()}</section>`,
  'lead':()=>`<section class="pp-card"><h2 class="pp-h2">Об изделии</h2><p class="pp-p">${P.lead}</p>${D.what()}</section>`,
  'trust-chips':()=>`<div class="pp-chips"><span class="tag">${ic('wallet',20)}Оплата при получении</span><span class="tag">${ic('shield',20)}Гарантия 1 год</span><span class="tag">${ic('truck',20)}Доставка по России</span></div>`,
  'desc-acc':()=>{const l=[['Что это за изделие',D.what()],['Кому подойдёт и как применять',D.who()],['Как работает',D.how()],['Характеристики и комплектация',D.specs()],['Как использовать и как ухаживать',D.use()]];l.open=1;
