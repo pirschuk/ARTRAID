@@ -210,7 +210,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn-secondary:active,.btn-secondary.is-pressed{background:var(--c-primary-soft-press)}
 .btn-secondary.white:active,.btn-secondary.white.is-pressed{background:var(--c-primary-soft)}
 .btn-text:active,.btn-text.is-pressed{background:var(--c-primary-soft)}
-.btn:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--c-primary);outline-offset:2px}
 .btn:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none;cursor:default}
 .btn-text:disabled{background:none;opacity:.5}
 .popup .btn:focus-visible{outline-color:#fff}
