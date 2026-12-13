@@ -3,7 +3,7 @@
    Блок звонка и кнопка занимают всю ширину контейнера, и в два столбца тоже. Карточки не пересоздаются: их состояние (избранное, корзина) сохраняется. */
 window.PHONE_TEXT='8 800 333-16-60';window.PHONE_TEL='tel:88003331660';
 window.callBlockHTML=()=>`<section class="call-block" data-c="Call_Block_Component" aria-labelledby="cbT">
- <h2 class="cbl-title" id="cbT">Расскажите, что беспокоит, — подберём изделие и размер</h2>
+ <h2 class="cbl-title" id="cbT">Поможем выбрать изделие</h2>
  <div class="cbl-tags"><span class="tag tag-soft"><i data-icon="clock" data-size="20"></i>Ежедневно 8:00–21:00</span><span class="tag tag-soft"><i data-icon="phone-call" data-size="20"></i>Звонок бесплатный</span></div>
  <div class="cbl-btns"><button class="btn-l btn-main" type="button" data-callback>Заказать звонок</button><a class="btn-l btn-soft" href="${PHONE_TEL}"><i data-icon="phone"></i>Позвонить</a></div></section>`;
 window.initCatalog=(root,list)=>{
