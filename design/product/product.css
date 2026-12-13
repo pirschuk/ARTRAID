@@ -183,7 +183,7 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 
 /* Клинические испытания */
 .pp-clin{display:grid;grid-template-columns:72px 1fr;gap:var(--s-3);align-items:start;padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
-.pp-clin img{width:72px;height:72px;border-radius:var(--r-l)}
+
 .pp-clin b{display:block;font:700 var(--fs-m)/24px var(--font)}
 .pp-clin span{font:400 var(--fs-m)/24px var(--font);color:var(--c-ink-3)}
 

@@ -297,3 +297,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .info-card .ic-box{display:grid;place-items:center;width:48px;height:48px;margin-bottom:var(--s-2);border-radius:var(--r-m);background:var(--c-primary-soft);color:var(--c-primary)}
 .info-card b{font:700 var(--fs-l)/24px var(--font);color:var(--c-ink)}
 .info-card .ic-text{font:400 14px/20px var(--font);color:var(--c-ink-3)}
+/* Image_Card_Component (info-card.js): белая карточка r24, отступы 16; картинка 180×180 по центру (r16) · 12 · заголовок 16/24 Bold · 4 · текст 16/24 серым */
+.img-card{display:flex;flex-direction:column;padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.img-card img{width:180px;height:180px;margin:0 auto var(--s-3);object-fit:contain;border-radius:var(--r-l)}
+.img-card b{font:700 16px/24px var(--font);color:var(--c-ink)}
+.img-card span{margin-top:var(--s-1);font:400 16px/24px var(--font);color:var(--c-ink-3)}
+/* заголовок раздела с подзаголовком: подзаголовок через 4, синий */
+.sec-head{display:flex;flex-direction:column;gap:var(--s-1)}
+.sec-head .sec-sub{margin:0;font:400 var(--fs-m)/24px var(--font);color:var(--c-primary)}
