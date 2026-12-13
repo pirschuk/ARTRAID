@@ -13,7 +13,7 @@
 .card{background:#fff;border-radius:var(--r-xl);padding:var(--s-4);margin-bottom:var(--s-4)}
 .card h3{margin:0 0 var(--s-1);font-size:18px;line-height:24px;font-weight:800}
 .card .nm{font:600 14px/20px ui-monospace,Menlo,monospace;color:var(--c-primary)}
-.demo{background:var(--c-bg);border-radius:var(--r-l);padding:var(--s-4);margin:var(--s-4) 0}
+.demo{overflow-x:auto;background:var(--c-bg);border-radius:var(--r-l);padding:var(--s-4);margin:var(--s-4) 0}
 .spec{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
 .spec th,.spec td{text-align:left;padding:var(--s-2) 0;border-top:1px solid var(--c-line);vertical-align:top}
 .spec th{font-weight:400;color:var(--c-ink-2);width:40%;padding-right:var(--s-3)}
@@ -85,10 +85,10 @@
   <h3>Кнопка-пилюля</h3><div class="nm">Chip_Component</div>
   <div class="demo"><div class="sizes" id="chipStates"></div></div>
   <table class="spec">
-   <tr><th>Высота</th><td>40 (отступы сверху и снизу 8, внутри строка 24)</td></tr>
-   <tr><th>Отступы по бокам</th><td>16 без иконки; 12 с той стороны, где иконка</td></tr>
-   <tr><th>Состав</th><td>Иконка 24×24 · 4 · Текст · 4 · Бейдж · 4 · Иконка 24×24 (крестик). Иконки и бейдж необязательные</td></tr>
-   <tr><th>Текст</th><td>16 / высота строки 24, Regular (400)</td></tr>
+   <tr><th>Высота</th><td>52 (отступы сверху и снизу 12, внутри строка 28)</td></tr>
+   <tr><th>Отступы по бокам</th><td>20 без иконки; 16 с той стороны, где иконка</td></tr>
+   <tr><th>Состав</th><td>Иконка 24×24 · 8 · Текст · 8 · Бейдж · 8 · Иконка 24×24 (крестик). Иконки и бейдж необязательные</td></tr>
+   <tr><th>Текст</th><td>18 / высота строки 28, Regular (400)</td></tr>
    <tr><th>Бейдж</th><td>Высота 24, минимальная ширина 24, число 14 Medium, синий фон, белое число</td></tr>
    <tr><th>Выбрана</th><td>Синяя обводка 2 внутрь, текст и иконки синие</td></tr>
    <tr><th>Где используется</th><td>Кнопка сортировки, быстрые фильтры</td></tr>
@@ -99,8 +99,8 @@
   <h3>Смена вида каталога</h3><div class="nm">View_Switch_Component</div>
   <div class="demo"><div class="view-switch" id="vsDemo"><button type="button" data-cols="1" aria-pressed="true" aria-label="1"><i data-icon="view-1"></i></button><button type="button" data-cols="2" aria-pressed="false" aria-label="2"><i data-icon="view-2"></i></button></div></div>
   <table class="spec">
-   <tr><th>Высота</th><td>40, как у Chip_Component</td></tr>
-   <tr><th>Состав</th><td>Две кнопки 40×40 с иконками 24×24: Icon_View1 (один столбец), Icon_View2 (два столбца)</td></tr>
+   <tr><th>Высота</th><td>52, как у Chip_Component</td></tr>
+   <tr><th>Состав</th><td>Две кнопки 52×52 с иконками 24×24: Icon_View1 (один столбец), Icon_View2 (два столбца)</td></tr>
    <tr><th>Выбрана</th><td>Светло-синяя подложка, синяя иконка</td></tr>
    <tr><th>По умолчанию</th><td>Один столбец</td></tr>
   </table>
@@ -111,7 +111,7 @@
   <div class="demo"><div class="sort-view"><button class="chip" type="button"><i data-icon="sort"></i><span>Популярные</span></button><div class="view-switch"><button type="button" aria-pressed="true" aria-label="1"><i data-icon="view-1"></i></button><button type="button" aria-pressed="false" aria-label="2"><i data-icon="view-2"></i></button></div></div></div>
   <table class="spec">
    <tr><th>Состав</th><td>Слева Chip_Component (сортировка, иконка Icon_Sort), справа View_Switch_Component</td></tr>
-   <tr><th>Высота</th><td>40</td></tr>
+   <tr><th>Высота</th><td>52</td></tr>
    <tr><th>Выравнивание</th><td>По краям, между ними свободное место</td></tr>
   </table>
  </section>
