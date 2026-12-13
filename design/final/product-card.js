@@ -19,12 +19,6 @@ window.PRODUCTS=[
  {id:'pod4050',name:'Подушка 40×50 см',price:21490,photos:6,rating:'4,9',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],d:['stroke','cns','hyper'],r:112},
  {id:'pod5070',name:'Подушка 50×70 см',price:29490,photos:6,rating:'4,8',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],d:['stroke','cns','hyper'],r:112}];
 PRODUCTS.forEach(x=>x.rate=parseFloat(x.rating.replace(',','.')));
-/* Витрина тегов категорий: по карточке на каждую категорию и на каждую пару категорий (10 + 45), чтобы посмотреть все теги и их пересечения.
-   Фото и остальные поля берутся у реальных товаров, поэтому у них реальные названия цены и фото, а имя показывает набор тегов. */
-window.TAG_DEMO=(()=>{const ids=Object.keys(CAT_TAGS),lab=c=>CAT_TAGS[c][0],out=[];let n=0;
- const add=cs=>{const b=PRODUCTS[n++%PRODUCTS.length];out.push({...b,id:b.id,name:'Теги: '+cs.map(lab).join(' + '),med:cs.includes('med')?1:0,c:cs,r:1});};
- ids.forEach(c=>add([c]));ids.forEach((a,i)=>ids.slice(i+1).forEach(b=>add([a,b])));return out;})();
-
 window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0₽';
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */
@@ -38,7 +32,7 @@ window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.
  card.dispatchEvent(new CustomEvent('cart-change',{bubbles:true,detail:{qty:q}}));};
 window.productCardHTML=p=>`<article class="pcard" data-c="Product_Card_Component">
  <div class="pc-photo"><div class="pc-gal">${Array.from({length:p.photos},(_,i)=>`<div class="pc-sl"><img src="${PHOTO_BASE}${p.id}-${i+1}.webp" alt="${i?'':p.name}" loading="lazy"></div>`).join('')}</div>
-  <div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span>${p.c.slice(0,2).map(c=>{const n=CAT_TAGS[c];return `<span class="tag tag-cat" data-cat="${c}">${n[1]?`<span class="long">${n[0]}</span><span class="short">${n[1]}</span>`:n[0]}</span>`;}).join('')}</div>
+  <div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span></div>
   <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное"><i data-icon="heart"></i></button></div>
  <div class="pc-dots" aria-hidden="true">${Array.from({length:p.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
  <div class="pc-body"><div class="pc-text"><b class="pc-price">${fmtPrice(p.price)}</b><a class="pc-name" href="#">${p.name}</a></div>
