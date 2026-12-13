@@ -129,7 +129,7 @@
  </section>
 
  <section class="card">
-  <h3>Карточка товара</h3><div class="nm">Product_Card_Component</div>
+  <h3>Карточка товара, размер L (1 столбец)</h3><div class="nm">Product_Card_Component · L</div>
   <div class="demo" style="max-width:343px"><div id="pcDemo"></div></div>
   <table class="spec">
    <tr><th>Подложка</th><td>Белая, скругление 24. Отступы: у фото сверху и по бокам 8; у текста по бокам и снизу 12</td></tr>
@@ -140,8 +140,23 @@
    <tr><th>Кнопка</th><td>Высота 56, скругление 12, красная; иконка корзины 24 · 12 · «В корзину» 18 / 24 Bold; от названия 16</td></tr>
       <tr><th>Избранное</th><td>Белая круглая кнопка 48×48, иконка сердца 32×32, на фото справа сверху: от краёв фото 12. Выбрано — красное сердце</td></tr>
    <tr><th>Теги</th><td>Слева снизу на фото: от краёв 12, друг под другом через 8. Рейтинг (белый, жёлтая звезда) и «Медицинское изделие» (зелёный; в карточке уже 250 — «Медизделие»)</td></tr>
-   <tr><th>Вид каталога</th><td>Описана карточка для одного столбца. Карточка для двух столбцов будет отличаться; пока в ней старые значения (теги сверху 16, избранное 40×40). В узкой карточке (до 150) отступы 8, шрифт тегов 14, иконка кнопки скрыта</td></tr>
+   <tr><th>Размеры</th><td>L — каталог в 1 столбец. M — каталог в 2 столбца (ниже): мельче отступы, кнопки и теги. Новые правки для другого вида описываем как размер M или L этого компонента</td></tr>
    <tr><th>Пока нет</th><td>Скидка</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Карточка товара, размер M (2 столбца)</h3><div class="nm">Product_Card_Component · M</div>
+  <div class="demo" style="max-width:172px"><div id="pcDemoM"></div></div>
+  <table class="spec">
+   <tr><th>Подложка</th><td>Белая, скругление 16. Отступы: у фото сверху и по бокам 4; у текста по бокам и снизу 8</td></tr>
+   <tr><th>Фото</th><td>3:4, скругление 12; отступы слайдера сверху и снизу 4</td></tr>
+   <tr><th>Слайдер</th><td>Точки 8×8, активная 16×8, между ними 4</td></tr>
+   <tr><th>Цена</th><td>24 / 28, Bold; до названия 4</td></tr>
+   <tr><th>Название</th><td>16 / 20, Regular; до кнопки 12</td></tr>
+   <tr><th>Кнопка</th><td>Высота 48, скругление 8; иконка 20 · 8 · «В корзину» 16 / 24 Bold</td></tr>
+   <tr><th>Избранное</th><td>Круглая 40×40, иконка 24×24, от краёв фото 8</td></tr>
+   <tr><th>Теги</th><td>Слева снизу, от краёв 8, между ними 4. Иконка 16 · 4 · текст 14 / 20 Medium; отступы сверху и снизу 4, слева 8 с иконкой и 12 без, справа 12. «Медизделие»</td></tr>
   </table>
  </section>
 
@@ -187,6 +202,7 @@ hydrateIcons();
 initViewSwitch(document.getElementById('vsDemo'));
 initQuickFilters(document.getElementById('qfDemo'));
 window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCardHTML(PRODUCTS[0]);hydrateIcons(document.getElementById('pcDemo'));initProductCards(document.getElementById('pcDemo'));
+const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);
 initFilterCards(document.getElementById('fcs'));
 document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');
 </script>

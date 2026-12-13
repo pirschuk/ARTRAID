@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ── Product_Card_Component: белая карточка r24. Фото 3:4 (r16, отступ 4 сверху и по бокам) · 4 · точки 8 · 12 · цена 28/32 bold · 8 · название 18/24 · 16 · кнопка 56 (r12).
    Текст: по бокам и снизу 12 ── */
-.pcard{container-type:inline-size;display:flex;flex-direction:column;background:var(--c-surface);border-radius:var(--r-xl);padding:var(--s-2) 0 0;overflow:hidden}
+.pcard{display:flex;flex-direction:column;background:var(--c-surface);border-radius:var(--r-xl);padding:var(--s-2) 0 0;overflow:hidden}
 .pc-photo{position:relative;margin-inline:var(--s-2);aspect-ratio:3/4;border-radius:var(--r-l);background:#fff}
 .pc-gal{display:flex;height:100%;border-radius:var(--r-l);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pc-gal::-webkit-scrollbar{display:none}
@@ -99,15 +99,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc-price{font:700 28px/32px var(--font);color:var(--c-ink)}
 .pc-name{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink);text-decoration:none}
 .pc-buy{display:flex;align-items:center;justify-content:center;gap:var(--s-3);height:56px;padding:0;border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff;font:700 var(--fs-l)/24px var(--font);white-space:nowrap}
-@container (max-width:150px){.pc-buy .ico{display:none}}
-.cards[data-cols="2"] .pcard{border-radius:var(--r-xl)}
 /* ── Tag_Component: тег-пилюля. Иконка 20 · 8 · текст 16/20 medium; отступы сверху и снизу 8, слева 12 с иконкой / 16 без, справа 16 ── */
 .tag{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);border-radius:999px;background:var(--c-surface);color:var(--c-ink);font:500 var(--fs-m)/20px var(--font);white-space:nowrap}
 .tag:has(>.ico:first-child){padding-left:var(--s-3)}
 .tag-rating .ico{color:#F5B301}.tag-rating .ico svg{fill:currentColor}
 .tag-med{background:#1F8A4C;color:#fff}
 .tag-med .short{display:none}
-@container (max-width:250px){.tag-med .long{display:none}.tag-med .short{display:inline}}
 /* ── в карточке (1 столбец): теги слева снизу (12, между ними 8), избранное справа сверху (12) ── */
 .pc-tags{position:absolute;bottom:var(--s-3);left:var(--s-3);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
 /* ── Favorite_Button_Component: белая круглая 48×48, иконка 32×32; в избранном — красное сердце ── */
@@ -115,12 +112,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc-fav svg{width:32px;height:32px}
 .pc-fav[aria-pressed=true]{color:var(--c-accent)}
 .pc-fav[aria-pressed=true] svg{fill:currentColor}
-/* 2 столбца (временно, вариант ещё будет отличаться): теги слева сверху 16, избранное 40×40 с иконкой 24, отступ 16 */
-.cards[data-cols="2"] .pc-tags{top:var(--s-4);bottom:auto;left:var(--s-4)}
-.cards[data-cols="2"] .pc-fav{top:var(--s-4);right:var(--s-4);width:40px;height:40px}
-.cards[data-cols="2"] .pc-fav svg{width:24px;height:24px}
-/* узкая карточка (2 столбца на 320): отступы 8, теги внизу слева, шрифт тегов 14, боковые отступы 12 */
-@container (max-width:150px){.cards[data-cols="2"] .pc-tags{top:auto;bottom:var(--s-2);left:var(--s-2)}.cards[data-cols="2"] .pc-fav{top:var(--s-2);right:var(--s-2)}.tag{padding:var(--s-2) var(--s-3);font-size:var(--fs-s)}.tag:has(>.ico:first-child){padding-left:var(--s-2)}}
+/* ── Product_Card_Component, размер M (каталог в 2 столбца): всё мельче, чем в L (1 столбец).
+   Подложка r16, фото r12 (отступ 4), точки 8 (активная 16) с отступами 4, текст по бокам и снизу 8;
+   цена 24/28, название 16/20, кнопка высотой 48 (r8, иконка 20 · 8 · 16/24 bold), избранное 40 (иконка 24, отступ 8),
+   теги 14/20 (иконка 16, отступы 4 и 8/12), отступ от краёв 8, между тегами 4 ── */
+.pcard.m{border-radius:var(--r-l);padding-top:var(--s-1)}
+.pcard.m .pc-photo{margin-inline:var(--s-1);border-radius:var(--r-m)}
+.pcard.m .pc-gal{border-radius:var(--r-m)}
+.pcard.m .pc-dots{margin-inline:var(--s-1);margin-block:var(--s-1);gap:var(--s-1)}
+.pcard.m .pc-dots i.on{width:16px}
+.pcard.m .pc-body{gap:var(--s-3);padding:0 var(--s-2) var(--s-2)}
+.pcard.m .pc-text{gap:var(--s-1)}
+.pcard.m .pc-price{font:700 24px/28px var(--font)}
+.pcard.m .pc-name{font:400 var(--fs-m)/20px var(--font)}
+.pcard.m .pc-buy{height:48px;border-radius:var(--s-2);gap:var(--s-2);font:700 var(--fs-m)/24px var(--font)}
+.pcard.m .pc-buy svg{width:20px;height:20px}
+.pcard.m .pc-fav{top:var(--s-2);right:var(--s-2);width:40px;height:40px}
+.pcard.m .pc-fav svg{width:24px;height:24px}
+.pcard.m .pc-tags{bottom:var(--s-2);left:var(--s-2);gap:var(--s-1)}
+.pcard.m .tag{gap:var(--s-1);padding:var(--s-1) var(--s-3) var(--s-1) var(--s-3);font-size:var(--fs-s)}
+.pcard.m .tag:has(>.ico:first-child){padding-left:var(--s-2)}
+.pcard.m .tag .ico svg{width:16px;height:16px}
+.pcard.m .tag-med .long{display:none}.pcard.m .tag-med .short{display:inline}
 /* ── Main: контейнеры страницы ── */
 .main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
 .filters{display:flex;flex-direction:column;gap:var(--s-4)}

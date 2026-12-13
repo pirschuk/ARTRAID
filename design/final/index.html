@@ -68,4 +68,4 @@
 </footer>
 </div><script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script>initFilterCards(document.getElementById('fcs'));initQuickFilters(document.getElementById('qf'));
 window.PHOTO_BASE='../catalog/photo/';const cs=document.querySelector('.cards');cs.innerHTML=PRODUCTS.map(productCardHTML).join('');hydrateIcons(cs);initProductCards(cs);
-initViewSwitch(document.getElementById('vs'),n=>{document.querySelector('.cards').dataset.cols=n})</script></body></html>
+initViewSwitch(document.getElementById('vs'),n=>{const c=document.querySelector('.cards');c.dataset.cols=n;c.querySelectorAll('.pcard').forEach(e=>e.classList.toggle('m',n==2))})</script></body></html>
