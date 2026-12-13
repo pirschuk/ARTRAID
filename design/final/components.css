@@ -306,11 +306,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sec-head{display:flex;flex-direction:column;gap:var(--s-1)}
 .sec-head .sec-sub{margin:0;font:400 var(--fs-m)/24px var(--font);color:var(--c-ink)}
 /* Mini_Product_Component (mini-product.js) */
-.mini-prod{position:fixed;left:0;right:0;top:var(--hh,0);z-index:25;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) var(--s-4);background:var(--c-surface);border-radius:0 0 var(--r-xl) var(--r-xl);box-shadow:0 6px 24px #486cf014;transition:transform .25s ease,top .25s ease}
+.mini-prod{position:fixed;left:var(--s-4);right:var(--s-4);top:calc(var(--hh,0px) + var(--s-2));z-index:25;max-width:448px;margin:0 auto;display:flex;align-items:center;gap:var(--s-4);padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 6px 24px #486cf026;transition:transform .25s ease,top .25s ease}
 .mini-prod{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mini-prod:focus-visible{outline:2px solid var(--c-primary);outline-offset:-2px}
-.mini-prod.off{transform:translateY(-130%);pointer-events:none}
-.hdr-hid .mini-prod{top:0}
+.mini-prod.off{transform:translateY(calc(-100% - var(--hh,0px) - var(--s-4)));pointer-events:none}
+.hdr-hid .mini-prod{top:var(--s-2)}
 .mini-prod img{width:48px;height:64px;flex:none;object-fit:cover;border-radius:var(--r-s);background:var(--c-bg)}
 .mp-t{min-width:0;display:flex;flex-direction:column;gap:var(--s-1)}
 .mp-name{font:500 16px/24px var(--font);color:var(--c-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -328,7 +328,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:359px){.buy-bar .btn{--bf:700 var(--fs-m)/24px var(--font);--bg:var(--s-2)}}
 /* Mini_Product_Component — крупнее: фото 64×84, название 18/24, рейтинг 16/24, цена 20/28 */
 .mini-prod{gap:var(--s-4)}
-.mini-prod img{width:64px;height:84px}
+.mini-prod img{width:64px;height:84px;border-radius:var(--r-l)}
 .mp-name{font:500 18px/24px var(--font)}
 .mp-rate{font:500 16px/24px var(--font)}
 .mp-price{font:700 20px/28px var(--font)}
