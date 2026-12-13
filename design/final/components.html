@@ -133,6 +133,39 @@
  </section>
 
  <section class="card">
+  <h3>Блок заказа звонка</h3><div class="nm">Call_Block_Component</div>
+  <div class="demo" style="max-width:343px"><div id="cbDemo" style="display:grid"></div></div>
+  <table class="spec">
+   <tr><th>Ширина</th><td>Всегда на всю ширину контейнера, в том числе при каталоге в 2 столбца</td></tr>
+   <tr><th>Подложка</th><td>Белая, скругление 24, отступы со всех сторон 16</td></tr>
+   <tr><th>Состав</th><td>Заголовок · 12 · два тега L · 12 · две кнопки L</td></tr>
+   <tr><th>Заголовок</th><td>«Расскажите, что беспокоит, — подберём изделие и размер», 24 / 32 Bold</td></tr>
+   <tr><th>Теги</th><td>Tag_Component размера L, светлый вариант: светло-синий фон, синий текст. «Ежедневно 8:00–21:00» (иконка часов) и «Звонок бесплатный» (иконка телефона), в строку, перенос на следующую, между ними 8</td></tr>
+   <tr><th>Кнопки</th><td>Друг под другом через 8, высота 56, скругление 12, текст 18 / 24 Bold. «Заказать звонок» — синяя (#486CF0, белый текст); «Позвонить» — светло-синяя с иконкой телефона 24 · 12, ведёт на tel:88003331660. Нажатие: цвет темнее, кнопка 98 %</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Кнопка «Показать ещё»</h3><div class="nm">More_Button_Component</div>
+  <div class="demo" style="max-width:343px"><button class="more-btn" type="button">Показать ещё<i data-icon="chevron-down"></i></button></div>
+  <table class="spec">
+   <tr><th>Размер</th><td>На всю ширину контейнера (в 2 столбца тоже), высота 56, скругление 12</td></tr>
+   <tr><th>Вид</th><td>Белая, текст 18 / 24 Bold синий, шеврон вниз 24 через 8. Нажатие: светло-синяя подложка, 98 %</td></tr>
+   <tr><th>Поведение</th><td>Добавляет ещё столько же карточек (4 или 8), блок звонка не повторяется. Когда карточки кончились, кнопка исчезает</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Порядок каталога</h3><div class="nm">Catalog (контейнер Cards)</div>
+  <table class="spec">
+   <tr><th>1 столбец</th><td>4 карточки L · блок звонка · 4 карточки · «Показать ещё»</td></tr>
+   <tr><th>2 столбца</th><td>8 карточек M · блок звонка · 8 карточек · «Показать ещё»</td></tr>
+   <tr><th>Переключение вида</th><td>Карточки не пересоздаются: избранное и корзина сохраняются</td></tr>
+   <tr><th>Демо</th><td>На странице 16 товаров из прототипа, повторяются, чтобы хватило на «Показать ещё»</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Кнопка «В корзину»: состояния</h3><div class="nm">Cart_Button (внутри Product_Card_Component)</div>
   <p class="lead">Для каждого состояния сначала размер L (1 столбец, высота 56, ширина 319), под ним M (2 столбца, высота 44, ширина 152). Работает по нажатию: нажмите красную кнопку.</p>
   <div class="demo cb-demo"><div class="cb-grid" id="cbStates"></div></div>
@@ -214,7 +247,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="catalog.js"></script>
 <script>
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
@@ -230,6 +263,8 @@ window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCa
  const live=document.createElement('div');live.className='cap';live.textContent='Живая: нажмите';g.appendChild(live);
  for(const m of [0,1]){const c=document.createElement('div');c.className='pcard'+(m?' m':'');c.innerHTML='<div class="pc-act" data-qty="0">'+pcBuyHTML(0)+'</div>';g.appendChild(c);hydrateIcons(c);}
  initProductCards(g);})();
+const cbd=document.getElementById('cbDemo');cbd.innerHTML=callBlockHTML();hydrateIcons(cbd);
+hydrateIcons(document);
 const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);
 initFilterCards(document.getElementById('fcs'));
 document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');

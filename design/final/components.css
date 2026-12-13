@@ -153,6 +153,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pcard.m .tag:has(>.ico:first-child){padding-left:var(--s-2)}
 .pcard.m .tag .ico svg{width:16px;height:16px}
 .pcard.m .tag-med .long{display:none}.pcard.m .tag-med .short{display:inline}
+/* ── Tag_Component, вариант «светлый» (на белой подложке) ── */
+.tag-soft{background:var(--c-primary-soft);color:var(--c-primary)}
+/* ── Button_Component размера L: высота 56, скругление 12, текст 18/24 Bold, иконка 24 · 12 ── */
+.btn-l{display:flex;align-items:center;justify-content:center;gap:var(--s-3);width:100%;height:56px;padding:0 var(--s-4);border:0;border-radius:var(--s-3);font:700 var(--fs-l)/24px var(--font);text-decoration:none;white-space:nowrap;transition:background .12s,transform .12s}
+.btn-main{background:var(--c-primary);color:#fff}.btn-main:active{background:var(--c-primary-press);transform:scale(.98)}
+.btn-soft{background:var(--c-primary-soft);color:var(--c-primary)}.btn-soft:active{background:var(--c-primary-soft-press);transform:scale(.98)}
+.btn-l:focus-visible,.more-btn:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+/* ── Call_Block_Component: блок заказа звонка. Всегда на всю ширину контейнера (в 2 столбца тоже).
+   Белая подложка r24, отступы 16; заголовок 24/32 Bold · 12 · два тега (L) через 8 · 16 · две кнопки L друг под другом через 8 ── */
+.call-block{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.cbl-title{margin:0;font:700 24px/32px var(--font);color:var(--c-ink)}
+.cbl-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cbl-btns{display:flex;flex-direction:column;gap:var(--s-2);margin-top:var(--s-1)}
+/* ── More_Button_Component: «Показать ещё», на всю ширину, высота 56, белая, синий текст ── */
+.more-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:var(--s-2);width:100%;height:56px;padding:0 var(--s-4);border:0;border-radius:var(--s-3);background:var(--c-surface);color:var(--c-primary);font:700 var(--fs-l)/24px var(--font);transition:background .12s,transform .12s}
+.more-btn:active{background:var(--c-primary-soft);transform:scale(.98)}
 /* ── Main: контейнеры страницы ── */
 .main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
 .filters{display:flex;flex-direction:column;gap:var(--s-4)}

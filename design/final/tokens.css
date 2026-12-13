@@ -4,6 +4,8 @@
   color-scheme:light;
   /* цвет */
   --c-primary:#486CF0;--c-primary-soft:#DFE6FF;
+  --c-primary-press:#3A5AD0;
+  --c-primary-soft-press:#C9D5FF;
   --c-accent:#ED5454;
   --c-accent-press:#D63F3F;
   --c-ok:#1F8A4C;

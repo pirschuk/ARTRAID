@@ -4,7 +4,19 @@ window.PRODUCTS=[
  {id:'pod32',name:'Подушка 32×32 см',price:7390,photos:6,rating:'4,9',med:1},
  {id:'maska',name:'Маска для сна',price:3930,photos:6,rating:'4,8',med:1},
  {id:'tapki',name:'Тапки',price:7800,photos:6,rating:'4,8'},
- {id:'poyas',name:'Пояс поясничный',price:5500,photos:6,rating:'4,7'}];
+ {id:'poyas',name:'Пояс поясничный',price:5500,photos:6,rating:'4,7'},
+ {id:'povyazka',name:'Универсальная повязка',price:9960,photos:6,rating:'4,8',med:1},
+ {id:'boty',name:'Тапки-боты',price:8700,photos:6,rating:'4,7'},
+ {id:'shapka',name:'Шапка',price:6900,photos:6,rating:'4,7'},
+ {id:'matras',name:'Матрас двуспальный',price:89700,photos:6,rating:'4,9'},
+ {id:'zhilet',name:'Жилет',price:12890,photos:6,rating:'4,7'},
+ {id:'s1',name:'Повязка на ногу S1',price:9960,photos:6,rating:'4,7',med:1},
+ {id:'sidushka',name:'Подушка-сидушка',price:7390,photos:5,rating:'4,8',med:1},
+ {id:'bandazh',name:'Шейный бандаж',price:3590,photos:6,rating:'4,6'},
+ {id:'nakolennik',name:'Наколенник',price:5890,photos:6,rating:'4,6'},
+ {id:'stelki',name:'Стельки',price:2490,photos:6,rating:'4,5'},
+ {id:'pod4050',name:'Подушка 40×50 см',price:21490,photos:6,rating:'4,9',med:1},
+ {id:'pod5070',name:'Подушка 50×70 см',price:29490,photos:6,rating:'4,8',med:1}];
 window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0₽';
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */
