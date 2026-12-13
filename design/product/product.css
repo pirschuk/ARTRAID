@@ -60,7 +60,7 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 
 /* Название, рейтинг, цена */
 .pp-rate{display:flex;align-items:center;gap:var(--s-2);font:500 var(--fs-m)/24px var(--font);color:var(--c-ink)}
-.pp-rate .ico:first-child{color:var(--c-star)}.pp-rate .ico:first-child svg{fill:currentColor}
+.pp-rate .ico:first-child{color:var(--c-star,#F5B301)}.pp-rate .ico:first-child svg{fill:currentColor}
 .pp-rate a{color:var(--c-primary);text-decoration:none}
 .pp-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s-3)}
 .pp-price b{font:700 32px/40px var(--font);color:var(--c-accent-press)}
@@ -146,11 +146,11 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .pp-rbig{display:flex;flex-direction:column;align-items:center}
 .pp-rbig b{font:800 48px/56px var(--font)}
 .pp-rbig>span:last-child{font:400 var(--fs-s)/20px var(--font);color:var(--c-ink-3)}
-.pp-stars{display:flex;gap:2px;color:var(--c-star)}.pp-stars svg{fill:currentColor}
+.pp-stars{display:flex;gap:2px;color:var(--c-star,#F5B301)}.pp-stars svg{fill:currentColor}
 .pp-bars{display:flex;flex-direction:column;gap:var(--s-1);font:400 var(--fs-s)/20px var(--font);color:var(--c-ink-3)}
 .pp-bars div{display:grid;grid-template-columns:12px 1fr;gap:var(--s-2);align-items:center}
 .pp-bars i{display:block;height:8px;border-radius:999px;background:var(--c-bg);overflow:hidden}
-.pp-bars i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c-star)}
+.pp-bars i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c-star,#F5B301)}
 .pp-rev{width:280px;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-3);border-radius:var(--r-xl);background:var(--c-surface)}
 .pp-list .pp-rev{width:auto;padding:0;border-radius:0;background:none}
 .pp-list{display:flex;flex-direction:column;gap:var(--s-4)}
