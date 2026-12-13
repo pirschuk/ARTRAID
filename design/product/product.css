@@ -208,3 +208,13 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .pp-more{width:100%}
 .pp-more .btn{justify-content:center}
 .product-sheet .pc-dots{margin-block:var(--s-2) var(--s-4)}
+/* Описание изделия в шторке: крупнее ритм, разделы разделены линиями */
+.pp-full{display:flex;flex-direction:column;gap:var(--s-6)}
+.pp-full>section{display:flex;flex-direction:column;gap:var(--s-3)}
+.pp-full>section+section{padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.pp-full .pp-h3{font:700 20px/24px var(--font)}
+.pp-full .pp-lead{font-weight:500}
+.pp-full .pp-ul{gap:var(--s-4)}
+.pp-full .pp-ul li::before{top:10px}
+.pp-full .pp-steps{gap:var(--s-4)}
+.pp-full .pp-note{margin-top:var(--s-1)}

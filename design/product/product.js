@@ -175,7 +175,7 @@ const BLOCKS={
 };
 
 /* Шторка раздела (Sheet_Component без «Сбросить» и «Применить») */
-function openSheet(k){if(k==='full')return sheet('Описание изделия',`<p class="pp-p">${P.lead2}</p><h3 class="pp-h3">Что это за изделие</h3>${D.what()}<h3 class="pp-h3">Кому подойдёт и как применять</h3>${D.who()}<h3 class="pp-h3">Как работает</h3>${D.how()}<h3 class="pp-h3">Характеристики и комплектация</h3>${D.specs()}<h3 class="pp-h3">Как использовать и как ухаживать</h3>${D.use()}${D.disc()}`);
+function openSheet(k){if(k==='full'){const sec=(t,h)=>`<section><h3 class="pp-h3">${t}</h3>${h}</section>`;return sheet('Описание изделия',`<div class="pp-full"><section><p class="pp-p pp-lead">${P.lead2}</p></section>${sec('Что это за изделие',D.what())}${sec('Кому подойдёт и как применять',D.who())}${sec('Как работает',D.how())}${sec('Характеристики и комплектация',D.specs())}${sec('Как использовать и как ухаживать',D.use())}<section>${D.disc()}</section></div>`)}
  const s=SECTIONS.find(x=>x[0]===k);return sheet(s[1],(k==='how'?D.how():D[k]())+(k==='what'?D.who()+D.disc():''));}
 function sheet(title,html){const t=document.createElement('div');
  t.innerHTML=`<div class="sheet-overlay"><div class="sheet pp-sheet" role="dialog" aria-modal="true" aria-labelledby="ppT"><header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад">${ic('arrow-left')}</button><h2 class="sheet-title" id="ppT">${title}</h2></header><div class="sheet-body">${html}</div></div></div>`;
