@@ -145,7 +145,7 @@ const BLOCKS={
  'tech':()=>`<section class="pp-tech" data-c="Tech_Steps"><h2 class="pp-h2">Как работает технология микросфер</h2><ol class="pp-tech-l">${P.tech.map(([t,d],i)=>`<li><img src="img/how-${i+1}.webp" alt="${t}" loading="lazy"><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>`,
  'clinic':()=>`<section class="pp-sec"><div class="sec-head"><h2 class="pp-h2">Проведены <span class="pp-bl">клинические испытания</span></h2><p class="sec-sub">В аккредитованных Росздравнадзором лечебно-профилактических учреждениях</p></div>${P.clinic.map(([im,title,text])=>imageCardHTML({img:'img/'+im,title,text})).join('')}</section>`,
  'docs':()=>`<section class="content-sheet" data-c="Content_Sheet_Component"><h2 class="cs-title">Документы и <span>научная деятельность</span></h2><div class="pp-hs">${P.docs.map((t,i)=>`<a class="pp-doc" href="img/doc-${i+1}.webp"><img src="img/doc-${i+1}.webp" alt="" loading="lazy"><span>${t}</span></a>`).join('')}</div></section>`,
- 'bar-buy':()=>`<div class="pp-bar two" data-c="Buy_Bar">${actHTML()}${oneClick()}</div>`,
+ 'bar-buy':()=>`<div class="pp-bar two" data-c="Buy_Bar">${oneClick()}${actHTML()}</div>`,
  'about':()=>`<section class="pp-card"><h2 class="pp-h2">О товаре</h2><p class="pp-p pp-clamp">${P.lead} ${P.what}</p><button class="pp-link" type="button" data-sheet="what">Читать полностью${ic('chevron-right',20)}</button></section>`,
  'specs-short':()=>`<section class="pp-card"><h2 class="pp-h2">Характеристики</h2><dl class="pp-specs">${P.specs.slice(0,4).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><button class="btn btn-secondary m" type="button" data-sheet="specs">Все характеристики</button></section>`,
  'who-list':()=>`<section class="pp-card"><h2 class="pp-h2">Кому подойдёт</h2>${D.who()}</section>`,
@@ -186,6 +186,13 @@ window.renderProduct=list=>{
  const page=document.querySelector('.page');
  page.innerHTML=HDR+`<main class="main" id="main">${list.filter(k=>!k.startsWith('bar')).map(k=>BLOCKS[k]()).join('')}</main>`+FTR;
  const bar=list.find(k=>k.startsWith('bar'));if(bar){page.insertAdjacentHTML('beforeend',BLOCKS[bar]());document.body.classList.add('has-bar');}
+ if(list.includes('hero-final')){page.insertAdjacentHTML('beforeend',miniProductHTML({img:'photo/p32-1.webp',name:P.name,rating:P.rating,price:P.price,old:P.old}));
+  const mini=page.querySelector('.mini-prod'),ph=page.querySelector('.product-sheet .pc-photo'),hdr=page.querySelector('.hdr'),root=document.documentElement;
+  const setH=()=>root.style.setProperty('--hh',hdr.offsetHeight+'px');setH();addEventListener('resize',setH);
+  /* шапка прячется при прокрутке вниз и возвращается при прокрутке вверх (как в каталоге) */
+  let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)>=6){const hide=y>lastY&&y>hdr.offsetHeight;hdr.classList.toggle('hid',hide);root.classList.toggle('hdr-hid',hide);lastY=y;}hdr.classList.toggle('lift',y>0);},{passive:true});
+  /* мини-блок появляется, когда блок с фото ушёл за верх экрана */
+  new IntersectionObserver(([en])=>{const gone=!en.isIntersecting&&en.boundingClientRect.top<0;mini.classList.toggle('off',!gone);mini.setAttribute('aria-hidden',!gone);}).observe(ph);}
  hydrateIcons(document);
  page.querySelectorAll('.product-sheet').forEach(initProductCards);
  initReviewCards(page);

@@ -305,3 +305,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* заголовок раздела с подзаголовком: подзаголовок через 4, синий */
 .sec-head{display:flex;flex-direction:column;gap:var(--s-1)}
 .sec-head .sec-sub{margin:0;font:400 var(--fs-m)/24px var(--font);color:var(--c-ink)}
+/* Mini_Product_Component (mini-product.js) */
+.mini-prod{position:fixed;left:0;right:0;top:var(--hh,0);z-index:25;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) var(--s-4);background:var(--c-surface);border-radius:0 0 var(--r-xl) var(--r-xl);box-shadow:0 6px 24px #486cf014;transition:transform .25s ease,top .25s ease}
+.mini-prod.off{transform:translateY(-130%);pointer-events:none}
+.hdr-hid .mini-prod{top:0}
+.mini-prod img{width:48px;height:64px;flex:none;object-fit:cover;border-radius:var(--r-s);background:var(--c-bg)}
+.mp-t{min-width:0;display:flex;flex-direction:column;gap:var(--s-1)}
+.mp-name{font:500 16px/24px var(--font);color:var(--c-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-row{display:flex;align-items:center;gap:var(--s-3)}
+.mp-rate{display:inline-flex;align-items:center;gap:var(--s-1);font:500 14px/20px var(--font);color:var(--c-ink)}
+.mp-rate .ico{color:#F5B301}.mp-rate .ico svg{fill:currentColor}
+.mp-price{font:700 18px/24px var(--font);color:var(--c-ink)}
+.mp-price.sale{color:var(--c-accent-press)}
+@media (prefers-reduced-motion:reduce){.mini-prod{transition:none}}
