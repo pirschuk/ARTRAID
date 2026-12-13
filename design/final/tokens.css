@@ -5,6 +5,10 @@
   /* цвет */
   --c-primary:#486CF0;--c-primary-soft:#DFE6FF;
   --c-accent:#ED5454;
+  --c-accent-press:#D63F3F;
+  --c-ok:#1F8A4C;
+  --c-ok-soft:#E3F4EA;
+  --c-ok-press:#C9E8D5;
   --c-ink:#343843;--c-ink-2:#7A8193;--c-ink-3:#75798B;
   --c-line:#D6DBEF;
   --c-bg:#E4E8F7;--c-surface:#fff;

@@ -98,7 +98,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc-text{display:flex;flex-direction:column;gap:var(--s-2)}
 .pc-price{font:700 28px/32px var(--font);color:var(--c-ink)}
 .pc-name{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink);text-decoration:none}
-.pc-buy{display:flex;align-items:center;justify-content:center;gap:var(--s-3);height:56px;padding:0;border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff;font:700 var(--fs-l)/24px var(--font);white-space:nowrap}
+/* ── Cart_Button (в Product_Card): кнопка «В корзину» и её состояния. Размеры L: 56, M: 44.
+   Обычная — красная; нажатая (:active) — темнее и чуть меньше; после нажатия — счётчик зелёного цвета; фокус с клавиатуры — синяя обводка ── */
+.pc-buy{display:flex;align-items:center;justify-content:center;gap:var(--s-3);width:100%;height:56px;padding:0;border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff;font:700 var(--fs-l)/24px var(--font);white-space:nowrap;transition:background .12s,transform .12s}
+.pc-buy:active,.pc-buy.is-pressed{background:var(--c-accent-press);transform:scale(.98)}
+.pc-step{display:flex;align-items:center;justify-content:space-between;height:56px;padding:var(--s-1);border-radius:var(--s-3);background:var(--c-ok-soft);color:var(--c-ok)}
+.pc-step.grow{animation:pc-grow .2s ease-out}
+@keyframes pc-grow{from{transform:scale(.96);opacity:.6}to{transform:none;opacity:1}}
+.pc-step button{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:var(--s-2);background:#fff;color:var(--c-ok);transition:background .12s,transform .12s}
+.pc-step button:active,.pc-step button.is-pressed{background:var(--c-ok-press);transform:scale(.94)}
+.pc-step button:disabled{opacity:.4;transform:none}
+.pc-step-t{flex:1;min-width:0;padding:0 var(--s-2);text-align:center;font:700 var(--fs-l)/24px var(--font)}
+.pc-step-t b{font-weight:700;white-space:nowrap}
+.pc-buy:focus-visible,.pc-step button:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pc-step.grow{animation:none}.pc-buy,.pc-step button{transition:none}}
 /* ── Tag_Component: тег-пилюля. Иконка 20 · 8 · текст 16/20 medium; отступы сверху и снизу 8, слева 12 с иконкой / 16 без, справа 16 ── */
 .tag{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);border-radius:999px;background:var(--c-surface);color:var(--c-ink);font:500 var(--fs-m)/20px var(--font);white-space:nowrap}
 .tag:has(>.ico:first-child){padding-left:var(--s-3)}
@@ -125,7 +138,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pcard.m .pc-text{gap:var(--s-1)}
 .pcard.m .pc-price{font:700 18px/24px var(--font)}
 .pcard.m .pc-name{font:400 var(--fs-m)/20px var(--font)}
-.pcard.m .pc-buy{height:44px;border-radius:var(--s-2);gap:var(--s-2);font:700 var(--fs-m)/24px var(--font)}
+.pcard.m .pc-buy,.pcard.m .pc-step{height:44px}
+.pcard.m .pc-step{border-radius:var(--s-2)}
+.pcard.m .pc-step button{width:36px;height:36px;border-radius:var(--s-1)}
+.pcard.m .pc-step button svg{width:20px;height:20px}
+.pcard.m .pc-step-l{display:none}
+.pcard.m .pc-step-t{padding:0;font:700 var(--fs-s)/20px var(--font)}
+.pcard.m .pc-buy{border-radius:var(--s-2);gap:var(--s-2);font:700 var(--fs-m)/24px var(--font)}
 .pcard.m .pc-buy svg{width:20px;height:20px}
 .pcard.m .pc-fav{top:var(--s-2);right:var(--s-2);width:32px;height:32px}
 .pcard.m .pc-fav svg{width:20px;height:20px}
