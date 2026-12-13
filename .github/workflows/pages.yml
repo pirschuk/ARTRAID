@@ -1,10 +1,10 @@
-# Публикация для заказчика на GitHub Pages: только прототип каталога и презентация багов.
+# Публикация для заказчика на GitHub Pages: прототип каталога, итоговая страница (мобайл, /app/) и презентация багов.
 # Исследования, метрики и бриф в публикацию не попадают.
 name: Pages
 on:
   push:
     branches: [claude/pensive-carson-uaarik]
-    paths: ['design/catalog/**', 'docs/audit/bugs/**', '.github/workflows/pages.yml']
+    paths: ['design/catalog/**', 'design/final/**', 'docs/audit/bugs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,11 +23,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Собрать сайт
         run: |
-          mkdir -p _site/catalog _site/bugs
+          mkdir -p _site/catalog _site/bugs _site/app
           cd design/catalog
           cp catalog.html ../../_site/catalog/index.html
           cp ui.css ui.js ../../_site/catalog/
           cp -r photo site ../../_site/catalog/
+          cd ../final
+          cp tokens.css components.css *.js ../../_site/app/
+          rm -f ../../_site/app/viewer.js
+          sed 's|\.\./catalog/site/|site/|g;s|\.\./catalog/photo/|photo/|g' index.html > ../../_site/app/index.html
+          cp -r ../catalog/photo ../catalog/site ../../_site/app/
           cd ../../docs/audit/bugs
           cp -r index.html img ../../../_site/bugs/
           cd ../../..
