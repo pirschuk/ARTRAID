@@ -188,8 +188,8 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .pp-clin span{font:400 var(--fs-m)/24px var(--font);color:var(--c-ink-3)}
 
 /* Документы: лента */
-.pp-doc{width:160px;display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-2);border-radius:var(--r-l);background:var(--c-surface);color:var(--c-ink);text-decoration:none}
-.pp-doc img{width:100%;aspect-ratio:449/640;object-fit:cover;border-radius:var(--r-s);background:var(--c-bg)}
+.pp-doc{width:160px;display:flex;flex-direction:column;gap:var(--s-2);color:var(--c-ink);text-decoration:none}
+.pp-doc img{width:100%;aspect-ratio:449/640;object-fit:cover;border-radius:var(--r-s)}
 .pp-doc span{font:500 var(--fs-s)/20px var(--font)}
 .pp-hero .pp-gal-cnt{display:none}
 

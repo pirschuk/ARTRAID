@@ -304,4 +304,4 @@ button{font:inherit;color:inherit;cursor:pointer}
 .img-card span{margin-top:var(--s-1);font:400 16px/24px var(--font);color:var(--c-ink-3)}
 /* заголовок раздела с подзаголовком: подзаголовок через 4, синий */
 .sec-head{display:flex;flex-direction:column;gap:var(--s-1)}
-.sec-head .sec-sub{margin:0;font:400 var(--fs-m)/24px var(--font);color:var(--c-primary)}
+.sec-head .sec-sub{margin:0;font:400 var(--fs-m)/24px var(--font);color:var(--c-ink)}
