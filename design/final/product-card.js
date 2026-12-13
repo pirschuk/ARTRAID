@@ -19,6 +19,12 @@ window.PRODUCTS=[
  {id:'pod4050',name:'Подушка 40×50 см',price:21490,photos:6,rating:'4,9',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],d:['stroke','cns','hyper'],r:112},
  {id:'pod5070',name:'Подушка 50×70 см',price:29490,photos:6,rating:'4,8',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],d:['stroke','cns','hyper'],r:112}];
 PRODUCTS.forEach(x=>x.rate=parseFloat(x.rating.replace(',','.')));
+/* Витрина тегов категорий: по карточке на каждую категорию и на каждую пару категорий (10 + 45), чтобы посмотреть все теги и их пересечения.
+   Фото и остальные поля берутся у реальных товаров, поэтому у них реальные названия цены и фото, а имя показывает набор тегов. */
+window.TAG_DEMO=(()=>{const ids=Object.keys(CAT_TAGS),lab=c=>CAT_TAGS[c][0],out=[];let n=0;
+ const add=cs=>{const b=PRODUCTS[n++%PRODUCTS.length];out.push({...b,id:b.id,name:'Теги: '+cs.map(lab).join(' + '),med:cs.includes('med')?1:0,c:cs,r:1});};
+ ids.forEach(c=>add([c]));ids.forEach((a,i)=>ids.slice(i+1).forEach(b=>add([a,b])));return out;})();
+
 window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0₽';
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */
