@@ -23,7 +23,7 @@ window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0�
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */
 window.PC_MAX=99;
-window.pcBuyHTML=q=>q<1?'<button class="btn btn-primary block pc-buy" type="button"><i data-icon="cart"></i>В корзину</button>'
+window.pcBuyHTML=q=>q<1?'<button class="btn btn-primary accent block pc-buy" type="button"><i data-icon="cart"></i>В корзину</button>'
  :`<div class="pc-step" role="group" aria-label="Количество в корзине"><button type="button" data-d="-1" aria-label="${q===1?'Убрать из корзины':'Убрать одну'}"><i data-icon="minus"></i></button><span class="pc-step-t" aria-live="polite"><span class="pc-step-l">В корзине: </span><b>${q}&nbsp;шт.</b></span><button type="button" data-d="1" aria-label="Добавить ещё"${q>=PC_MAX?' disabled':''}><i data-icon="plus"></i></button></div>`;
 window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.qty;a.dataset.qty=q;a.innerHTML=pcBuyHTML(q);hydrateIcons(a);
  if(was===0&&q>0)a.firstElementChild.classList.add('grow');

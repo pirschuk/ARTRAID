@@ -9,7 +9,7 @@ window.callBlockHTML=()=>`<section class="call-block" data-c="Call_Block_Compone
 window.initCatalog=(root,list,state)=>{
  const holder=document.createElement('div');holder.innerHTML=list.map(productCardHTML).join('');
  const cards=[...holder.children];
- holder.innerHTML=callBlockHTML()+'<button class="btn btn-secondary block more-btn" type="button">Показать ещё<i data-icon="chevron-down"></i></button><div class="cat-empty" hidden><h2>Ничего не нашлось</h2><p>Попробуйте убрать часть фильтров.</p><button class="btn btn-secondary block" type="button">Сбросить фильтры</button></div>';
+ holder.innerHTML=callBlockHTML()+'<button class="btn btn-secondary white block more-btn" type="button">Показать ещё<i data-icon="chevron-down"></i></button><div class="cat-empty" hidden><h2>Ничего не нашлось</h2><p>Попробуйте убрать часть фильтров.</p><button class="btn btn-secondary block" type="button">Сбросить фильтры</button></div>';
  const call=holder.children[0],more=holder.children[1],empty=holder.children[2];
  hydrateIcons(holder);cards.forEach(c=>hydrateIcons(c));
  let cols=1,extra=0,vis=cards.map((_,i)=>i);const batch=()=>cols===2?8:4;

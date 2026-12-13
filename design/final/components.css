@@ -199,17 +199,21 @@ button{font:inherit;color:inherit;cursor:pointer}
  display:inline-flex;align-items:center;justify-content:center;gap:var(--bg);height:var(--bh);padding:0 var(--bp);border:0;border-radius:var(--br);font:var(--bf);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,transform .12s}
 .btn.m,.pcard.m .btn{--bh:44px;--br:var(--s-2);--bg:var(--s-2);--bp:var(--s-3);--bf:700 var(--fs-m)/24px var(--font);--bi:20px}
 .btn svg{width:var(--bi);height:var(--bi)}
-.btn.block{display:flex;width:100%}
+.btn.block{display:flex;width:100%;padding:0}
 .btn.icon{width:var(--bh);padding:0}
-.btn-primary{background:var(--c-accent);color:#fff}
-.btn-secondary{background:none;color:var(--c-primary);box-shadow:inset 0 0 0 2px var(--c-primary)}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-primary.accent{background:var(--c-accent)}
+.btn-secondary{background:var(--c-primary-soft);color:var(--c-primary)}
+.btn-secondary.white{background:var(--c-surface)}
 .btn-text{background:none;color:var(--c-primary)}
 .btn:active,.btn.is-pressed{transform:scale(.98)}
-.btn-primary:active,.btn-primary.is-pressed{background:var(--c-accent-press)}
+.btn-primary:active,.btn-primary.is-pressed{background:var(--c-primary-press)}
+.btn-primary.accent:active,.btn-primary.accent.is-pressed{background:var(--c-accent-press)}
 .btn-secondary:active,.btn-secondary.is-pressed{background:var(--c-primary-soft-press)}
+.btn-secondary.white:active,.btn-secondary.white.is-pressed{background:var(--c-primary-soft)}
 .btn-text:active,.btn-text.is-pressed{background:var(--c-primary-soft)}
 .btn:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
-.btn:disabled{background:var(--c-line);color:var(--c-ink-3);box-shadow:none;transform:none;cursor:default}
+.btn:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none;cursor:default}
 .btn-text:disabled{background:none;opacity:.5}
 .popup .btn:focus-visible{outline-color:#fff}
 .popup-close{position:absolute;top:-12px;right:-12px}
