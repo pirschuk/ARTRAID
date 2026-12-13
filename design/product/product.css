@@ -164,3 +164,31 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 
 /* Похожие: карточки каталога размера M в ленте */
 .pp-hs .pcard{width:172px}
+
+/* Buy_Bar: две кнопки в одну линию, всегда внизу экрана */
+.pp-bar.two>*{flex:1 1 0;min-width:0}
+.pp-bar .pc-step-l{display:none}
+.pp-bar .btn{--bf:700 var(--fs-l)/24px var(--font)}
+@media (max-width:359px){.pp-bar .btn{--bf:700 var(--fs-m)/24px var(--font);--bg:var(--s-2)}}
+
+/* Tech_Steps: «Как работает технология микросфер» — синий блок, 4 шага с рисунками сайта */
+.pp-tech{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-primary);color:#fff}
+.pp-tech .pp-h2{color:#fff}
+.pp-tech-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s-6);counter-reset:t}
+.pp-tech-l li{display:flex;flex-direction:column;gap:var(--s-2);counter-increment:t}
+.pp-tech-l img{width:100%;aspect-ratio:584/241;object-fit:cover;border-radius:var(--r-l);background:#fff}
+.pp-tech-l b{font:700 var(--fs-l)/24px var(--font)}
+.pp-tech-l b::before{content:counter(t) ". "}
+.pp-tech-l span{font:400 var(--fs-m)/24px var(--font)}
+
+/* Клинические испытания */
+.pp-clin{display:grid;grid-template-columns:72px 1fr;gap:var(--s-3);align-items:start;padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.pp-clin img{width:72px;height:72px;border-radius:var(--r-l)}
+.pp-clin b{display:block;font:700 var(--fs-m)/24px var(--font)}
+.pp-clin span{font:400 var(--fs-m)/24px var(--font);color:var(--c-ink-3)}
+
+/* Документы: лента */
+.pp-doc{width:160px;display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-2);border-radius:var(--r-l);background:var(--c-surface);color:var(--c-ink);text-decoration:none}
+.pp-doc img{width:100%;aspect-ratio:449/640;object-fit:cover;border-radius:var(--r-s);background:var(--c-bg)}
+.pp-doc span{font:500 var(--fs-s)/20px var(--font)}
+.pp-hero .pp-gal-cnt{display:none}

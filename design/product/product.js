@@ -22,7 +22,7 @@ Object.assign(window.ICONS,{
 
 const P={
  name:'Подушка из микросфер 32×32 см Artraid',price:10590,old:11331,rating:'5,0',reviews:112,photos:6,
- crumbs:['Главная','Каталог','Подушки'],
+ crumbs:['Главная','Каталог'],
  lead:'Компактная подушка Артрейд 32×32 см — для отдыха шеи, поясницы и ног и для поездок. Мягко подстраивается под тело, помогает расслабить мышцы шеи и спины.',
  what:'Подушка состоит из модуля с функциональным наполнителем из полых стеклянных микросфер и диоксида кремния (Ковелос®) и съёмного чехла. Наполнитель сыпучий: подушка принимает форму той части тела, под которую её положили, и равномерно распределяет нагрузку. Не пружинит.',
  who:[['armchair','Шея и голова','При напряжении мышц шеи, тяжести в затылке, когда трудно расслабиться перед сном.'],
@@ -50,6 +50,15 @@ const P={
   ['Покупательница из Краснодара','Универсальная повязка','Я живу в Краснодаре и месяц пользуюсь изделиями с микросферами. С универсальной повязкой за ночь прошла многомесячная заложенность носа, улучшился сон, появилась энергия. А после капсулы кожа стала упругой и разгладились морщины.'],
   ['Татьяна, 59 лет','Универсальная повязка','Меня зовут Татьяна, мне 59 лет, микросферами пользуюсь больше 5 лет. Первой купила универсальную повязку из-за варикоза и отёков: постепенно ушли отёки, в течение полугода ушли вены. Изделия поднимают настроение, успокаивают и помогают жить.'],
   ['Покупатель','Подушка','У меня болела левая нога: тянуло от бедра и до конца стопы. Поездил с подушкой больше часа, и уже через 10–15 минут боль ушла, появилось облегчение. Сейчас эта подушка — зона моего комфорта.']],
+ lead2:'Компактная подушка Артрейд 32×32 см – для отдыха шеи, поясницы и ног и для поездок. Мягко подстраивается под тело, помогает расслабить мышцы шеи и спины и уменьшить боль при напряжении. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.',
+ tiles:[['wallet','Оплата при получении','После того как вы проверите посылку'],['truck','Доставка 1–7 дней','По всей России: СДЭК или Почтой России'],['shield','Гарантия 1 год','Заменим, если повредится. Вернём деньги в течение года'],['hourglass','Служит 5 лет','Нашими изделиями пользуются с 2013 года']],
+ tech:[['Отражение тепла организма','Ваше тело излучает инфракрасное тепло, как маленькое солнце и микросферы в аппликаторе поглощают это тепло и возвращают его обратно в ваше тело.'],
+  ['Повышение температуры тканей','Возвращенное тепло повышает температуру внутренних тканей и органов примерно на 1-2 градуса на глубину до 7 см. Это похоже на легкое прогревание.'],
+  ['Улучшение кровообращения','Тепло помогает расширить кровеносные сосуды, улучшая кровоснабжение. Ваша кровь начинает циркулировать лучше, что помогает доставлять больше кислорода и питательных веществ к клеткам.'],
+  ['Ускорение восстановления','Улучшенное кровообращение также помогает быстрее выводить продукты распада клеток. Это ускоряет процесс восстановления тканей и органов, которые были повреждены или воспалены.']],
+ clinic:[['clinic-1.png','Тверской Государственный Медицинский Университет','Клинические испытания по воздействию продукции Artraid при варикозном расширении вен.'],
+  ['clinic-2.png','Областной клинический лечебно-реабилитационный центр Тверской области','Клинические испытания по воздействию медицинских изделий «Матрас» и «Подушка» бренда “Artraid” при реабилитации после инсульта.']],
+ docs:['Результат исследования на физическом факультете МГУ им. Ломоносова','Регистрационное удостоверение на медицинское изделие','Свидетельство на ноу-хау','Свидетельство на товарный знак','Патент на изобретение','Выписка из Государственного реестра медицинских изделий','Декларация о соответствии. Мягкие модули','Декларация о соответствии. Маты напольные'],
  together:[{id:'nakolennik',name:'Наколенник',price:5890,photos:6,rating:'4,6'}],
  similar:[{id:'pod32',name:'Подушка 32×32 см, наполнение 1/2',price:7390,photos:6,rating:'4,9'},{id:'pod4050',name:'Медицинское изделие: подушка для реабилитации',price:21300,photos:6,rating:'4,9'},{id:'pod5070',name:'Подушка 50×70 см',price:26900,photos:6,rating:'4,9'}]
 };
@@ -122,6 +131,15 @@ const BLOCKS={
  'hero-trust':()=>hero({gal:'dots',buy:'stack',trust:1}),
  'hero-row':()=>hero({gal:'dots',buy:'row',chips:1}),
  'lead-more':()=>`<section class="pp-card"><p class="pp-p">${P.lead}</p><button class="pp-link" type="button" data-sheet="what">Подробнее${ic('chevron-right',20)}</button></section>`,
+ /* Сборка по правкам: только блоки сайта */
+ 'hero-final':()=>`<section class="pp-hero" data-c="Product_Hero">${galHTML('dots')}<div class="pp-hero-b">${priceHTML()}<h1 class="pp-h1">${P.name}</h1>${rateHTML()}
+  <p class="pp-p pp-clamp">${P.lead2}</p><button class="btn btn-secondary m" type="button" data-sheet="full">Подробнее</button></div></section>`,
+ 'faq-sheet':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые вопросы</h2><div class="pp-rows">${P.faq.map(([q],i)=>`<button class="pp-rowbtn" type="button" data-faq="${i}"><span>${q}</span>${ic('chevron-right')}</button>`).join('')}</div></section>`,
+ 'deliv-4':()=>`<section class="pp-sec"><h2 class="pp-h2">Заказ, доставка и гарантия</h2><div class="pp-tiles">${P.tiles.map(([i,t,d])=>`<div class="pp-tile"><span class="pp-ic">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>${D.disc()}</section>`,
+ 'tech':()=>`<section class="pp-tech" data-c="Tech_Steps"><h2 class="pp-h2">Как работает технология микросфер</h2><ol class="pp-tech-l">${P.tech.map(([t,d],i)=>`<li><img src="img/how-${i+1}.webp" alt="${t}" loading="lazy"><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>`,
+ 'clinic':()=>`<section class="pp-sec"><h2 class="pp-h2">Проведены клинические испытания</h2><p class="pp-s">В аккредитованных Росздравнадзором лечебно-профилактических учреждениях</p>${P.clinic.map(([im,t,d])=>`<div class="pp-clin"><img src="img/${im}" alt="" width="72" height="72" loading="lazy"><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</section>`,
+ 'docs':()=>`<section class="pp-sec"><h2 class="pp-h2">Документы и научная деятельность</h2><div class="pp-hs">${P.docs.map((t,i)=>`<a class="pp-doc" href="img/doc-${i+1}.webp"><img src="img/doc-${i+1}.webp" alt="" loading="lazy"><span>${t}</span></a>`).join('')}</div></section>`,
+ 'bar-buy':()=>`<div class="pp-bar two" data-c="Buy_Bar">${actHTML()}${oneClick()}</div>`,
  'about':()=>`<section class="pp-card"><h2 class="pp-h2">О товаре</h2><p class="pp-p pp-clamp">${P.lead} ${P.what}</p><button class="pp-link" type="button" data-sheet="what">Читать полностью${ic('chevron-right',20)}</button></section>`,
  'specs-short':()=>`<section class="pp-card"><h2 class="pp-h2">Характеристики</h2><dl class="pp-specs">${P.specs.slice(0,4).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><button class="btn btn-secondary m" type="button" data-sheet="specs">Все характеристики</button></section>`,
  'who-list':()=>`<section class="pp-card"><h2 class="pp-h2">Кому подойдёт</h2>${D.who()}</section>`,
@@ -149,8 +167,10 @@ const BLOCKS={
 };
 
 /* Шторка раздела (Sheet_Component без «Сбросить» и «Применить») */
-function openSheet(k){const s=SECTIONS.find(x=>x[0]===k);const t=document.createElement('div');
- t.innerHTML=`<div class="sheet-overlay"><div class="sheet pp-sheet" role="dialog" aria-modal="true" aria-labelledby="ppT"><header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад">${ic('arrow-left')}</button><h2 class="sheet-title" id="ppT">${s[1]}</h2></header><div class="sheet-body">${k==='how'?D.how():D[k]()}${k==='what'?D.who()+D.disc():''}</div></div></div>`;
+function openSheet(k){if(k==='full')return sheet('Описание изделия',`<p class="pp-p">${P.lead2}</p><h3 class="pp-h3">Что это за изделие</h3>${D.what()}<h3 class="pp-h3">Кому подойдёт и как применять</h3>${D.who()}<h3 class="pp-h3">Как работает</h3>${D.how()}<h3 class="pp-h3">Характеристики и комплектация</h3>${D.specs()}<h3 class="pp-h3">Как использовать и как ухаживать</h3>${D.use()}${D.disc()}`);
+ const s=SECTIONS.find(x=>x[0]===k);return sheet(s[1],(k==='how'?D.how():D[k]())+(k==='what'?D.who()+D.disc():''));}
+function sheet(title,html){const t=document.createElement('div');
+ t.innerHTML=`<div class="sheet-overlay"><div class="sheet pp-sheet" role="dialog" aria-modal="true" aria-labelledby="ppT"><header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад">${ic('arrow-left')}</button><h2 class="sheet-title" id="ppT">${title}</h2></header><div class="sheet-body">${html}</div></div></div>`;
  const ov=t.firstElementChild;document.body.append(ov);hydrateIcons(ov);document.body.style.overflow='hidden';
  const close=()=>{ov.classList.add('closing');document.body.style.overflow='';setTimeout(()=>ov.remove(),200);};
  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.sheet-back'))close();});
@@ -165,6 +185,7 @@ window.renderProduct=list=>{
  page.addEventListener('click',e=>{
   const act=e.target.closest('.pp-act');
   if(act){const buy=e.target.closest('[data-buy]'),st=e.target.closest('.pc-step button');if(buy||st){QTY=buy?1:Math.min(99,Math.max(0,QTY+ +st.dataset.d));syncAct();}return;}
+  const fq=e.target.closest('[data-faq]');if(fq){const [q,a]=P.faq[fq.dataset.faq];return sheet(q,`<p class="pp-p">${a}</p>`);}
   const sh=e.target.closest('[data-sheet]');if(sh)return openSheet(sh.dataset.sheet);
   const tb=e.target.closest('[data-tabs] [role=tab]');if(tb){const r=tb.closest('[data-tabs]');r.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));r.querySelectorAll('.pp-tab').forEach((p,i)=>p.hidden=i!=tb.dataset.t);return;}
   const th=e.target.closest('.pp-thumbs button');if(th){const g=th.closest('.pp-gal').querySelector('.pp-gal-track');g.scrollTo({left:g.clientWidth*th.dataset.i,behavior:'smooth'});return;}
