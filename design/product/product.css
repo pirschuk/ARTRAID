@@ -207,3 +207,11 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .pp-full .pp-steps{gap:var(--s-4)}
 .pp-full .pp-note{margin-top:var(--s-1)}
 .pp-bl{color:var(--c-primary)}
+/* Карточки «С этим покупают» и «Похожие изделия»: каждая на своей белой подложке, как в варианте 1 каталога (M: подложка r16, отступ 8, фото r8 = 16 − 8) */
+.pp-hs .pcard{background:var(--c-surface);border-radius:var(--r-l);padding-top:var(--s-2);overflow:hidden}
+.pp-hs .pcard .pc-photo{margin-inline:var(--s-2);border-radius:var(--r-s)}
+.pp-hs .pcard .pc-gal{border-radius:var(--r-s)}
+.pp-hs .pcard .pc-dots{margin-inline:var(--s-2)}
+.pp-hs .pcard .pc-body{padding:0 var(--s-2) var(--s-2)}
+.pp-hs .pcard .pc-body{flex:1}
+.pp-hs .pcard .pc-act{margin-top:auto}

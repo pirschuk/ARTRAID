@@ -165,8 +165,8 @@ const BLOCKS={
  'faq':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые вопросы</h2><div class="pp-accs">${accs(P.faq.map(([q,a])=>[q,`<p class="pp-p">${a}</p>`]))}</div></section>`,
  'rev-cards':()=>`<section class="pp-sec" id="reviews"><div class="pp-row"><h2 class="pp-h2">Отзывы <span class="pp-bl">на изделие</span></h2><span class="tag tag-rating">${ic('star',20)}${P.rating}</span></div><div class="pp-hs">${PREVS().slice(0,3).map(revCard).join('')}</div><button class="btn btn-secondary white" type="button" data-rv-all>Все отзывы${ic('chevron-right')}</button></section>`,
  'rev-list':()=>`<section class="pp-card" id="reviews"><h2 class="pp-h2">Отзывы</h2>${revSum()}<div class="pp-list">${PREVS().slice(0,3).map(revCard).join('')}</div>${revNote}<button class="btn btn-secondary" type="button">Все отзывы · ${P.reviews}</button></section>`,
- 'together':()=>`<section class="pp-sec"><h2 class="pp-h2">С этим покупают</h2>${cards(P.together)}</section>`,
- 'similar':()=>`<section class="pp-sec"><h2 class="pp-h2">Похожие изделия</h2>${cards(P.similar)}</section>`,
+ 'together':()=>`<section class="pp-sec"><h2 class="pp-h2">С этим <span class="pp-bl">покупают</span></h2>${cards(P.together)}</section>`,
+ 'similar':()=>`<section class="pp-sec"><h2 class="pp-h2">Похожие <span class="pp-bl">изделия</span></h2>${cards(P.similar)}</section>`,
  'call':()=>callBlockHTML(),
  'bar':()=>`<div class="pp-bar" data-c="Sticky_Buy_Bar"><div class="pp-bar-pr"><b>${fmtPrice(P.price)}</b><s><span class="sr">Старая цена </span>${fmtPrice(P.old)}</s></div>${actHTML()}</div>`,
  'bar-late':()=>BLOCKS.bar().replace('class="pp-bar"','class="pp-bar off" data-late')
