@@ -194,13 +194,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes sh-up{from{transform:translateY(100%)}}
 @keyframes sh-fade{from{opacity:0}}
 .sheet-head{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-4) var(--s-4) var(--s-2) var(--s-2);flex:none}
-/* Button_Component: тип (primary / secondary / text) × размер (L / M) × состояние. Все размеры, отступы и скругления — из переменных размера */
-.btn{--bh:56px;--br:var(--s-3);--bg:var(--s-3);--bp:var(--s-4);--bf:700 var(--fs-l)/24px var(--font);--bi:24px;
- display:inline-flex;align-items:center;justify-content:center;gap:var(--bg);height:var(--bh);padding:0 var(--bp);border:0;border-radius:var(--br);font:var(--bf);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,transform .12s}
-.btn.m,.pcard.m .btn{--bh:44px;--br:var(--s-2);--bg:var(--s-2);--bp:var(--s-3);--bf:700 var(--fs-m)/24px var(--font);--bi:20px}
+/* Button_Component: тип (primary / secondary / text) × размер (L / M) × состояние. Как у «В корзину»: без внутренних отступов, ширину задаёт контейнер */
+.btn{--bh:56px;--br:var(--s-3);--bg:var(--s-3);--bf:700 var(--fs-l)/24px var(--font);--bi:24px;
+ display:flex;align-items:center;justify-content:center;gap:var(--bg);width:100%;height:var(--bh);padding:0;border:0;border-radius:var(--br);font:var(--bf);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,transform .12s}
+.btn.m,.pcard.m .btn{--bh:44px;--br:var(--s-2);--bg:var(--s-2);--bf:700 var(--fs-m)/24px var(--font);--bi:20px}
 .btn svg{width:var(--bi);height:var(--bi)}
-.btn.block{display:flex;width:100%;padding:0}
-.btn.icon{width:var(--bh);padding:0}
 .btn-primary{background:var(--c-primary);color:#fff}
 .btn-primary.accent{background:var(--c-accent)}
 .btn-secondary{background:var(--c-primary-soft);color:var(--c-primary)}
@@ -216,8 +214,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none;cursor:default}
 .btn-text:disabled{background:none;opacity:.5}
 .popup .btn:focus-visible{outline-color:#fff}
-.popup-close{position:absolute;top:-12px;right:-12px}
+.popup-close{position:absolute;top:-12px;right:-12px;width:44px}
 .more-btn{grid-column:1/-1}
+.sheet-reset{width:96px;flex:none}
 .sheet-back{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--s-3);background:none;color:var(--c-ink)}
 .sheet-title{flex:1;min-width:0;margin:0;font:700 24px/32px var(--font)}
 .sheet-body{flex:1;min-height:0;overflow-y:auto;padding:var(--s-2) var(--s-4) var(--s-4);display:flex;flex-direction:column;gap:var(--s-6);overscroll-behavior:contain}

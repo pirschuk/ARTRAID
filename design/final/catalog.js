@@ -5,11 +5,11 @@ window.PHONE_TEXT='8 800 333-16-60';window.PHONE_TEL='tel:88003331660';
 window.callBlockHTML=()=>`<section class="call-block" data-c="Call_Block_Component" aria-labelledby="cbT">
  <h2 class="cbl-title" id="cbT">Поможем выбрать изделие</h2>
  <div class="cbl-tags"><span class="tag tag-soft"><i data-icon="clock" data-size="20"></i>Ежедневно 8:00–21:00</span><span class="tag tag-soft"><i data-icon="phone-call" data-size="20"></i>Звонок бесплатный</span></div>
- <div class="cbl-btns"><button class="btn btn-primary block" type="button" data-callback>Заказать звонок</button><a class="btn btn-secondary block" href="${PHONE_TEL}"><i data-icon="phone"></i>Позвонить</a></div></section>`;
+ <div class="cbl-btns"><button class="btn btn-primary" type="button" data-callback>Заказать звонок</button><a class="btn btn-secondary" href="${PHONE_TEL}"><i data-icon="phone"></i>Позвонить</a></div></section>`;
 window.initCatalog=(root,list,state)=>{
  const holder=document.createElement('div');holder.innerHTML=list.map(productCardHTML).join('');
  const cards=[...holder.children];
- holder.innerHTML=callBlockHTML()+'<button class="btn btn-secondary white block more-btn" type="button">Показать ещё<i data-icon="chevron-down"></i></button><div class="cat-empty" hidden><h2>Ничего не нашлось</h2><p>Попробуйте убрать часть фильтров.</p><button class="btn btn-secondary block" type="button">Сбросить фильтры</button></div>';
+ holder.innerHTML=callBlockHTML()+'<button class="btn btn-secondary white more-btn" type="button">Показать ещё<i data-icon="chevron-down"></i></button><div class="cat-empty" hidden><h2>Ничего не нашлось</h2><p>Попробуйте убрать часть фильтров.</p><button class="btn btn-secondary" type="button">Сбросить фильтры</button></div>';
  const call=holder.children[0],more=holder.children[1],empty=holder.children[2];
  hydrateIcons(holder);cards.forEach(c=>hydrateIcons(c));
  let cols=1,extra=0,vis=cards.map((_,i)=>i);const batch=()=>cols===2?8:4;

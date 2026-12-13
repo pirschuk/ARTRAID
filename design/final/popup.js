@@ -5,7 +5,7 @@
  const fmt=v=>{let d=v.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);d=d.slice(0,10);
   let r='+7';if(d.length)r+=' ('+d.slice(0,3);if(d.length>=3)r+=')';if(d.length>3)r+=' '+d.slice(3,6);if(d.length>6)r+='-'+d.slice(6,8);if(d.length>8)r+='-'+d.slice(8,10);return d.length?r:''};
  const html=`<div class="popup-overlay" role="presentation"><div class="popup" role="dialog" aria-modal="true" aria-labelledby="puT">
-  <button class="btn btn-primary accent m icon popup-close" type="button" aria-label="Закрыть"><i data-icon="close"></i></button>
+  <button class="btn btn-primary accent m popup-close" type="button" aria-label="Закрыть"><i data-icon="close"></i></button>
   <form class="popup-form" novalidate>
    <h2 class="popup-title" id="puT">Заказать звонок</h2>
    <div class="popup-fields">
@@ -16,9 +16,9 @@
     <div><label class="popup-check"><input type="checkbox" name="pd" required><span>Даю <a href="#">согласие</a> на обработку персональных данных</span></label><p class="popup-err" data-e="pd" hidden>Без согласия мы не сможем перезвонить</p></div>
     <label class="popup-check"><input type="checkbox" name="ads"><span>Даю <a href="#">согласие</a> на получение рекламных и информационных рассылок от компании</span></label>
    </div>
-   <button class="btn btn-primary accent block" type="submit">Заказать звонок</button>
+   <button class="btn btn-primary accent" type="submit">Заказать звонок</button>
   </form>
-  <div class="popup-done" hidden><h2 class="popup-title">Спасибо!</h2><p class="popup-text">Перезвоним в течение 15 минут. Звонок бесплатный.</p><button class="btn btn-primary accent block" type="button" data-close>Закрыть</button></div>
+  <div class="popup-done" hidden><h2 class="popup-title">Спасибо!</h2><p class="popup-text">Перезвоним в течение 15 минут. Звонок бесплатный.</p><button class="btn btn-primary accent" type="button" data-close>Закрыть</button></div>
  </div></div>`;
  let ov=null,opener=null;
  const close=()=>{if(!ov)return;ov.remove();ov=null;document.documentElement.style.overflow='';document.removeEventListener('keydown',key);opener&&opener.focus&&opener.focus();};
