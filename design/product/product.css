@@ -206,3 +206,4 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .pp-full .pp-ul li::before{top:10px}
 .pp-full .pp-steps{gap:var(--s-4)}
 .pp-full .pp-note{margin-top:var(--s-1)}
+.pp-bl{color:var(--c-primary)}
