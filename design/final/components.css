@@ -200,7 +200,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .xl-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 /* ── Sheet_Component: шторка снизу. Белая, скругление сверху 24, ширина до 480, высота до 90 % экрана.
    Шапка: стрелка назад 44×44 · заголовок 24/32 Bold · «Сбросить» (18/24 Medium синий). Тело прокручивается: заголовки групп 18/24 Bold, теги через 8, группы через 24.
-   Низ: кнопка L «Применить» с бейджем (белый кружок с числом найденных товаров); 0 — кнопка неактивна ── */
+   Низ: кнопка L «Применить» с красным бейджем (число найденных товаров), показывается только при выбранном; 0 — кнопка неактивна ── */
 .sheet-overlay{position:fixed;inset:0;z-index:900;display:flex;align-items:flex-end;justify-content:center;background:rgba(52,56,67,.5);animation:sh-fade .2s ease-out}
 .sheet-overlay.closing{opacity:0;transition:opacity .2s}
 .sheet{display:flex;flex-direction:column;width:100%;max-width:480px;max-height:90vh;max-height:90dvh;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-surface);color:var(--c-ink);font-family:var(--font);animation:sh-up .25s cubic-bezier(.2,.8,.2,1)}
@@ -217,8 +217,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet-foot{flex:none;padding:var(--s-3) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--c-line)}
 .sheet-apply{gap:var(--s-2)}
 .sheet-apply:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none}
-.badge-w{background:#fff;color:var(--c-primary)}
-.sheet-apply:disabled .badge-w{color:var(--c-ink-3)}
+.sheet-foot[hidden]{display:none}
+.sheet.no-foot .sheet-body{padding-bottom:calc(var(--s-4) + env(safe-area-inset-bottom))}
 .sheet-back:focus-visible,.sheet-reset:focus-visible,.sheet-apply:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet-overlay{animation:none}}
 /* пустой каталог */

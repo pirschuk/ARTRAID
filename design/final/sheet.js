@@ -2,9 +2,10 @@
    · «Фильтры» (kind='all') — все четыре группы подряд;
    · одна группа (kind='zone' | 'purpose' | 'type' | 'price') — открывается из быстрого фильтра;
    · «Сортировка» (kind='sort') — один вариант из списка.
-   Сверху: стрелка назад и заголовок слева, справа текстовая кнопка «Сбросить». Ниже теги XL: белые с обводкой, выбранный — синяя обводка и синий текст.
-   Внизу кнопка «Применить» с бейджем — сколько нашлось товаров; если 0 — кнопка неактивна, бейдж «0».
-   Выбор в шторке — черновик: в каталог он попадает по «Применить», стрелка назад закрывает без изменений. */
+   Сверху: стрелка назад и заголовок слева, справа текстовая кнопка «Сбросить» — только если в этой шторке уже есть применённые фильтры;
+   нажатие сбрасывает их сразу. Ниже теги XL: белые с обводкой, выбранный — синяя обводка и синий текст.
+   Внизу кнопка «Применить» с красным бейджем — сколько нашлось товаров. Кнопка есть только когда в шторке что-то выбрано;
+   если товаров 0 — кнопка неактивна, бейдж «0». Выбор в шторке — черновик: в каталог он попадает по «Применить», стрелка назад закрывает без изменений. */
 (()=>{
  let ov=null,opener=null;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -24,22 +25,28 @@
    :keys.map(k=>`<section class="sheet-sec">${kind==='all'?`<h3 class="sheet-h">${FILTER_GROUPS[k].title}</h3>`:''}<div class="xl-tags" data-g="${k}">${tags(k,draft[k])}</div></section>`).join('');
   const t=document.createElement('div');
   t.innerHTML=`<div class="sheet-overlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
-   <header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад"><i data-icon="arrow-left"></i></button><h2 class="sheet-title" id="shT">${title}</h2><button class="sheet-reset" type="button">Сбросить</button></header>
+   <header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад"><i data-icon="arrow-left"></i></button><h2 class="sheet-title" id="shT">${title}</h2><button class="sheet-reset" type="button" hidden>Сбросить</button></header>
    <div class="sheet-body">${body}</div>
-   <footer class="sheet-foot"><button class="btn-l btn-main sheet-apply" type="button">Применить<span class="badge badge-w" hidden></span></button></footer></div></div>`;
+   <footer class="sheet-foot"><button class="btn-l btn-main sheet-apply" type="button">Применить<span class="badge red" hidden></span></button></footer></div></div>`;
   ov=t.firstElementChild;document.body.appendChild(ov);hydrateIcons(ov);
   document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
-  const apply=ov.querySelector('.sheet-apply'),bd=apply.querySelector('.badge');
-  const refresh=()=>{if(sort){return;}const n=state.matching(draft);bd.hidden=false;bd.textContent=n;apply.disabled=n===0;apply.setAttribute('aria-label','Применить, найдено '+n);};
+  const apply=ov.querySelector('.sheet-apply'),bd=apply.querySelector('.badge'),foot=ov.querySelector('.sheet-foot'),reset=ov.querySelector('.sheet-reset'),sheet=ov.querySelector('.sheet');
+  const appliedAny=()=>sort?state.sort!=='pop':keys.some(k=>state.sel[k].length);
+  const refresh=()=>{
+   reset.hidden=!appliedAny();
+   if(sort){foot.hidden=dSort===state.sort;sheet.classList.toggle('no-foot',foot.hidden);return;}
+   const picked=keys.some(k=>draft[k].length);foot.hidden=!picked;sheet.classList.toggle('no-foot',!picked);
+   const n=state.matching(draft);bd.hidden=false;bd.textContent=n;apply.disabled=n===0;apply.setAttribute('aria-label','Применить, найдено '+n);};
   refresh();
   ov.addEventListener('mousedown',e=>{if(e.target===ov)close();});
   ov.querySelector('.sheet-back').addEventListener('click',close);
-  ov.querySelector('.sheet-reset').addEventListener('click',()=>{
-   if(sort){dSort='pop';}else keys.forEach(k=>{draft[k]=[];});
+  reset.addEventListener('click',()=>{
+   if(sort){dSort='pop';state.setSort('pop');}
+   else{const sel={zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],price:[...state.sel.price]};keys.forEach(k=>{sel[k]=[];draft[k]=[];});state.apply(sel);}
    ov.querySelectorAll('.tag-xl').forEach(b=>{const on=sort?b.dataset.sort===dSort:false;b.setAttribute('aria-pressed',on);if(sort)b.setAttribute('aria-checked',on);});refresh();});
   ov.querySelector('.sheet-body').addEventListener('click',e=>{
    const b=e.target.closest('.tag-xl');if(!b)return;
-   if(sort){dSort=b.dataset.sort;ov.querySelectorAll('.tag-xl').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.setAttribute('aria-checked',on);});return;}
+   if(sort){dSort=b.dataset.sort;ov.querySelectorAll('.tag-xl').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.setAttribute('aria-checked',on);});refresh();return;}
    const a=draft[b.dataset.k],id=b.dataset.id,i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);b.setAttribute('aria-pressed',i<0);refresh();});
   apply.addEventListener('click',()=>{if(apply.disabled)return;if(sort)state.setSort(dSort);else state.apply(draft);close();});
   setTimeout(()=>ov&&ov.querySelector('.sheet-back').focus(),0);
