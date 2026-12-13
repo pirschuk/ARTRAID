@@ -26,7 +26,7 @@ window.initCatalog=(root,list,state)=>{
   extra=0;layout();
  };
  empty.querySelector('button').addEventListener('click',()=>FILTER_KEYS.forEach(k=>state.clear(k)));
- more.addEventListener('click',()=>{const was=root.querySelectorAll('.pcard').length;extra+=batch();layout();const f=root.querySelectorAll('.pcard')[was];if(f)f.querySelector('.pc-buy,.pc-step button,.pc-name')?.focus({preventScroll:false});});
+ more.addEventListener('click',()=>{const was=root.querySelectorAll('.pcard').length;extra+=batch();layout();const f=root.querySelectorAll('.pcard')[was];if(f)f.querySelector('[data-buy],.pc-step button,.pc-name')?.focus({preventScroll:false});});
  initProductCards(root);state.on(refresh);refresh();
  return {setCols:n=>{cols=n;layout();}};
 };

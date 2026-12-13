@@ -23,11 +23,11 @@ window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0�
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */
 window.PC_MAX=99;
-window.pcBuyHTML=q=>q<1?'<button class="btn btn-primary accent pc-buy" type="button"><i data-icon="cart"></i>В корзину</button>'
- :`<div class="pc-step" role="group" aria-label="Количество в корзине"><button type="button" data-d="-1" aria-label="${q===1?'Убрать из корзины':'Убрать одну'}"><i data-icon="minus"></i></button><span class="pc-step-t" aria-live="polite"><span class="pc-step-l">В корзине: </span><b>${q}&nbsp;шт.</b></span><button type="button" data-d="1" aria-label="Добавить ещё"${q>=PC_MAX?' disabled':''}><i data-icon="plus"></i></button></div>`;
+window.pcBuyHTML=q=>q<1?'<button class="btn btn-primary accent" data-buy type="button"><i data-icon="cart"></i>В корзину</button>'
+ :`<div class="pc-step" role="group" aria-label="Количество в корзине"><button class="btn btn-secondary white ok" type="button" data-d="-1" aria-label="${q===1?'Убрать из корзины':'Убрать одну'}"><i data-icon="minus"></i></button><span class="pc-step-t" aria-live="polite"><span class="pc-step-l">В корзине: </span><b>${q}&nbsp;шт.</b></span><button class="btn btn-secondary white ok" type="button" data-d="1" aria-label="Добавить ещё"${q>=PC_MAX?' disabled':''}><i data-icon="plus"></i></button></div>`;
 window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.qty;a.dataset.qty=q;a.innerHTML=pcBuyHTML(q);hydrateIcons(a);
  if(was===0&&q>0)a.firstElementChild.classList.add('grow');
- const keep=q>0?(was>q?a.querySelector('[data-d="-1"]'):a.querySelector('[data-d="1"]:not(:disabled)')||a.querySelector('[data-d="-1"]')):a.querySelector('.pc-buy');
+ const keep=q>0?(was>q?a.querySelector('[data-d="-1"]'):a.querySelector('[data-d="1"]:not(:disabled)')||a.querySelector('[data-d="-1"]')):a.querySelector('[data-buy]');
  if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
  card.dispatchEvent(new CustomEvent('cart-change',{bubbles:true,detail:{qty:q}}));};
 window.productCardHTML=p=>`<article class="pcard" data-c="Product_Card_Component">
@@ -37,7 +37,7 @@ window.productCardHTML=p=>`<article class="pcard" data-c="Product_Card_Component
  <div class="pc-dots" aria-hidden="true">${Array.from({length:p.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
  <div class="pc-body"><div class="pc-text"><b class="pc-price">${fmtPrice(p.price)}</b><a class="pc-name" href="#">${p.name}</a></div>
  <div class="pc-act" data-qty="0">${pcBuyHTML(0)}</div></div></article>`;
-window.initProductCards=root=>{root.addEventListener('click',e=>{const buy=e.target.closest('.pc-buy'),st=e.target.closest('.pc-step button');if(buy||st){const c=(buy||st).closest('.pcard'),q=+c.querySelector('.pc-act').dataset.qty;pcSetQty(c,buy?1:Math.min(PC_MAX,Math.max(0,q+ +st.dataset.d)));return;}
+window.initProductCards=root=>{root.addEventListener('click',e=>{const buy=e.target.closest('[data-buy]'),st=e.target.closest('.pc-step button');if(buy||st){const c=(buy||st).closest('.pcard'),q=+c.querySelector('.pc-act').dataset.qty;pcSetQty(c,buy?1:Math.min(PC_MAX,Math.max(0,q+ +st.dataset.d)));return;}
   const b=e.target.closest('.pc-fav');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');});
  root.addEventListener('scroll',e=>{
  const g=e.target;if(!g.classList||!g.classList.contains('pc-gal'))return;

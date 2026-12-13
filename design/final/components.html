@@ -217,7 +217,7 @@
  </section>
 
  <section class="card">
-  <h3>Кнопка «В корзину»: состояния</h3><div class="nm">Cart_Button (внутри Product_Card_Component)</div>
+  <h3>«В корзину»: состояния</h3><div class="nm">Не отдельный компонент: Button_Component (Primary accent, L / M) + счётчик из Button (Secondary white, зелёная)</div>
   <p class="lead">Для каждого состояния сначала размер L (1 столбец, высота 56, ширина 319), под ним M (2 столбца, высота 44, ширина 152). Работает по нажатию: нажмите красную кнопку.</p>
   <div class="demo cb-demo"><div class="cb-grid" id="cbStates"></div></div>
   <table class="spec">
@@ -319,9 +319,8 @@ hydrateIcons();
 initViewSwitch(document.getElementById('vsDemo'));
 
 window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCardHTML(PRODUCTS[0]);hydrateIcons(document.getElementById('pcDemo'));initProductCards(document.getElementById('pcDemo'));
-(()=>{const A=(q,f)=>{const b=pcBuyHTML(q).replace(f?'pc-buy"':'§','pc-buy is-pressed"');return b};
- const st=[['1. Обычная',0],['2. Нажатие',0,1],['3. В корзине: 1 шт.',1],['4. «+» нажата',2,2],['5. 12 шт.',12],['6. Максимум',99]];
- let h='';st.forEach(s=>{h+='<div class="cap" style="grid-column:1/-1">'+s[0]+'</div>';for(const m of [0,1]){let b=pcBuyHTML(s[1]);if(s[2]===1)b=b.replace('pc-buy"','pc-buy is-pressed"');if(s[2]===2)b=b.replace('data-d="1"','data-d="1" class="is-pressed"');h+='<div class="pcard'+(m?' m':'')+'"><div class="pc-act">'+b+'</div></div>';}});
+(()=>{ const st=[['1. Обычная',0],['2. Нажатие',0,1],['3. В корзине: 1 шт.',1],['4. «+» нажата',2,2],['5. 12 шт.',12],['6. Максимум',99]];
+ let h='';st.forEach(s=>{h+='<div class="cap" style="grid-column:1/-1">'+s[0]+'</div>';for(const m of [0,1]){let b=pcBuyHTML(s[1]);if(s[2]===1)b=b.replace('btn-primary accent"','btn-primary accent is-pressed"');if(s[2]===2)b=b.replace('ok" type="button" data-d="1"','ok is-pressed" type="button" data-d="1"');h+='<div class="pcard'+(m?' m':'')+'"><div class="pc-act">'+b+'</div></div>';}});
  const g=document.getElementById('cbStates');g.innerHTML=h;hydrateIcons(g);
  const live=document.createElement('div');live.className='cap';live.textContent='Живая: нажмите';g.appendChild(live);
  for(const m of [0,1]){const c=document.createElement('div');c.className='pcard'+(m?' m':'');c.innerHTML='<div class="pc-act" data-qty="0">'+pcBuyHTML(0)+'</div>';g.appendChild(c);hydrateIcons(c);}
