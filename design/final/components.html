@@ -246,7 +246,19 @@
       <tr><th>Избранное</th><td>Белая круглая кнопка 48×48, иконка сердца 24×24, на фото справа сверху: от краёв фото 12. Выбрано — красное сердце</td></tr>
    <tr><th>Теги</th><td>Слева снизу на фото: от краёв 12, друг под другом через 8. Рейтинг (белый, жёлтая звезда) и «Медицинское изделие» (зелёный; в карточке уже 250 — «Медизделие»)</td></tr>
    <tr><th>Размеры</th><td>L — каталог в 1 столбец. M — каталог в 2 столбца (ниже): мельче отступы, кнопки и теги. Новые правки для другого вида описываем как размер M или L этого компонента</td></tr>
-   <tr><th>Пока нет</th><td>Скидка</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Цена со скидкой</h3><div class="nm">Price (внутри Product_Card_Component)</div>
+  <div class="demo" style="max-width:343px"><div id="pcSaleL"></div></div>
+  <div class="demo" style="max-width:172px"><div id="pcSaleM"></div></div>
+  <table class="spec">
+   <tr><th>Состав</th><td>Текущая цена · 8 · старая цена в одну строку по базовой линии; если не помещается, старая переносится под текущую</td></tr>
+   <tr><th>L</th><td>Текущая 28 / 32 Bold, красная (#D63F3F). Старая 18 / 24 Regular, серая (#75798B), зачёркнута</td></tr>
+   <tr><th>M</th><td>Текущая 18 / 24 Bold, красная. Старая 14 / 20 Regular, серая, зачёркнута; между ними 4</td></tr>
+   <tr><th>Без скидки</th><td>Только текущая цена, тёмная (#343843)</td></tr>
+   <tr><th>Правила</th><td>Без процента скидки и без срока акции. Старая цена — только реальная цена, по которой изделие продавалось до скидки (юридические рамки). Скринридеру читается «Старая цена …». Скидки в демо (маска, пояс, повязка S1) — пример</td></tr>
   </table>
  </section>
 
@@ -327,7 +339,7 @@ window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCa
  initProductCards(g);})();
 const cbd=document.getElementById('cbDemo');cbd.innerHTML=callBlockHTML();hydrateIcons(cbd);
 hydrateIcons(document);
-const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);
+['pcSaleL','pcSaleM'].forEach((id,i)=>{const e=document.getElementById(id);e.innerHTML=productCardHTML(PRODUCTS[1]);if(i)e.firstElementChild.classList.add('m');hydrateIcons(e);initProductCards(e);});const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);
 const fst=createFiltersState(Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length]));initFilterCards(document.getElementById('fcs'),fst);
 document.getElementById('shAll').onclick=e=>openSheet('all',fst,e.currentTarget);document.getElementById('shZone').onclick=e=>openSheet('purpose',fst,e.currentTarget);document.getElementById('shSort').onclick=e=>openSheet('sort',fst,e.currentTarget);initQuickFilters(document.getElementById('qfDemo'),fst);
 document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');

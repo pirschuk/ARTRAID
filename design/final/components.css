@@ -93,7 +93,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc-dots i.on{width:24px;background:var(--c-primary)}
 .pc-body{display:flex;flex-direction:column;gap:var(--s-4);padding:0 var(--s-3) var(--s-3)}
 .pc-text{display:flex;flex-direction:column;gap:var(--s-2)}
+.pc-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s-2)}
 .pc-price{font:700 28px/32px var(--font);color:var(--c-ink)}
+.pc-price.sale{color:var(--c-accent-press)}
+.pc-old{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink-3);text-decoration:line-through}
+.pc-old .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pc-name{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink);text-decoration:none}
 /* ── Cart_Button (в Product_Card): кнопка «В корзину» и её состояния. Размеры L: 56, M: 44.
    Обычная — красная; нажатая (:active) — темнее и чуть меньше; после нажатия — счётчик зелёного цвета; фокус с клавиатуры — синяя обводка ── */
@@ -130,6 +134,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pcard.m .pc-body{gap:var(--s-3);padding:0 var(--s-2) var(--s-2)}
 .pcard.m .pc-text{gap:var(--s-1)}
 .pcard.m .pc-price{font:700 18px/24px var(--font)}
+.pcard.m .pc-pr{column-gap:var(--s-1)}
+.pcard.m .pc-old{font:400 var(--fs-s)/20px var(--font)}
 .pcard.m .pc-name{font:400 var(--fs-m)/20px var(--font)}
 .pcard.m .pc-step{height:44px;border-radius:var(--s-2)}
 .pcard.m .pc-step-l{display:none}
