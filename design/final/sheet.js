@@ -18,7 +18,7 @@
  const tags=(k,sel)=>FILTER_GROUPS[k].opts.map(([id,n])=>`<button class="tag-xl" type="button" data-k="${k}" data-id="${id}" aria-pressed="${sel.includes(id)}">${esc(n)}</button>`).join('');
  window.openSheet=(kind,state,from)=>{
   if(ov)return;opener=from||document.activeElement;
-  const sort=kind==='sort',keys=kind==='all'?FILTER_KEYS:sort?[]:[kind];
+  const sort=kind==='sort',keys=kind==='all'?FILTER_ALL:sort?[]:[kind];
   const mk=()=>({zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],category:[...state.sel.category],disease:[...state.sel.disease]}),draft=mk();let dSort=state.sort;
   const title=kind==='all'?'Фильтры':sort?'Сортировка':FILTER_GROUPS[kind].title;
   const body=sort?`<div class="xl-tags" role="radiogroup" aria-label="Сортировка">${SORTS.map(s=>`<button class="tag-xl" type="button" role="radio" data-sort="${s.id}" aria-checked="${s.id===dSort}" aria-pressed="${s.id===dSort}">${esc(s.name)}</button>`).join('')}</div>`
