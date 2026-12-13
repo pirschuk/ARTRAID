@@ -34,9 +34,7 @@
   /* место под кнопки занято всегда: скрытая кнопка невидима и недоступна, но не двигает остальное */
     const appliedAny=()=>sort?state.sort!=='pop':keys.some(k=>state.sel[k].length);
   const refresh=()=>{
-   reset.disabled=!appliedAny();
-   if(sort){apply.disabled=dSort===state.sort;return;}
-      apply.disabled=!keys.some(k=>draft[k].length)||state.matching(draft)===0;};
+   reset.disabled=!appliedAny();};
   refresh();
   ov.addEventListener('mousedown',e=>{if(e.target===ov)close();});
   ov.querySelector('.sheet-back').addEventListener('click',close);
@@ -48,7 +46,7 @@
    const b=e.target.closest('.tag-xl');if(!b)return;
    if(sort){dSort=b.dataset.sort;ov.querySelectorAll('.tag-xl').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.setAttribute('aria-checked',on);});refresh();return;}
    const a=draft[b.dataset.k],id=b.dataset.id,i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);b.setAttribute('aria-pressed',i<0);refresh();});
-  apply.addEventListener('click',()=>{if(apply.disabled)return;if(sort)state.setSort(dSort);else state.apply(draft);close();});
+  apply.addEventListener('click',()=>{if(sort)state.setSort(dSort);else state.apply(draft);close();});
   setTimeout(()=>ov&&ov.querySelector('.sheet-back').focus(),0);
  };
  /* чип сортировки: открывает шторку и показывает выбранный вариант */
