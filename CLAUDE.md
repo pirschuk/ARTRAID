@@ -49,6 +49,7 @@
 - Баги: https://claude.ai/artifact/YVgYANaJPtvQu7hQiuGAuk — публикуется с `root: docs/audit/bugs` и `files` для `img/`
 - Путь к покупке у конкурентов: https://claude.ai/artifact/T8JCvy7JXVUEKSoji8GQ5J
 - Цвета сайта: https://claude.ai/artifact/HgvCGvJszYGjxrxsauFMU8
+- Компоненты и иконки: https://claude.ai/artifact/3dRrp7Jwvm8S5i9GQd5jQq — `design/final/components.html`, публикуется из той же плоской копии, что и страница
 - Итоговая страница (мобайл): https://claude.ai/artifact/XesMgfxHgYUqvsiTRM2XGU — публикуется из плоской копии (`index.html`, css, `site/`), пути `../catalog/site/` заменить на `site/`
 - Вайрфрейм отступов: https://claude.ai/artifact/ENMHLCNN7kVpX5UoXCPT6k — `design/wireframe/wireframe.html`, пересобирать `gen.js`
 - Прототипы каталога: https://claude.ai/artifact/D7R2SxpT3xL3MD4LthHqA8 — публикуется с `root: design/catalog` и `files` (catalog.html, ui.*, photo/, site/, shots/, v1/)
@@ -89,4 +90,5 @@
   - Блок звонка: заголовок + теги «Ежедневно 8:00–21:00», «Звонок бесплатный». Без пошагового подбора и «цена от».
 - Итоговая страница (`design/final/`): собираем компоненты и токены, начали с Header и Footer — дубль сайта на нашей шкале (только мобайл, адаптив 320–480 px, без знаков «Сколково» и «Запатентовано»), контент — серые заглушки для проверки отступов. Радиусы сайта 20 заменены на шкальные: шапка 24, подвал 32. Десктоп — потом, масштабированием.
 - Каркас `design/final/` (main): отступы сверху и снизу 24, по бокам 16, между контейнерами 24. Контейнеры: Title (крошки + заголовок, внутри 24), Filter_Card (большие фильтры, 8; лента на всю ширину экрана), Filters (панель + быстрые фильтры, 16), Cards (карточки: 1 столбец — 12, 2 столбца — 8). Между хедером и main, main и футером — только отступы main.
+- Компоненты (`design/final/components.html`, `icons.js`): имена в стиле Name_Component, даёт Claude по описанию пользователя; иконки 24×24 (штрих 2) копятся в `icons.js`. Готовы: Breadcrumbs_Component (14/20, слово·4·иконка 20×20·4·слово, последнее жирное без ссылки), Heading_Component (32/40, «изделий» синим), Title_Component (крошки + заголовок, 24). Каждый новый компонент — в библиотеку и в страницу.
 - Открытый вопрос: добавлять ли в баги самооткрывающийся чат.

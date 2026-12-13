@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Компоненты ARTRAID</title>
+<meta name="claude:search" content="Библиотека компонентов мобильного каталога: список иконок 24×24 и компоненты с живым примером и спецификацией размеров, шрифтов и отступов. Названия в стиле Name_Component. Пополняется по мере сборки страницы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>
+.lib{max-width:720px;margin:0 auto;padding:var(--s-6) var(--s-4) var(--s-12)}
+.lib h1{font-size:28px;line-height:36px;margin:0 0 var(--s-2);font-weight:800}
+.lib .lead{margin:0 0 var(--s-8);color:var(--c-ink-2)}
+.lib h2{font-size:20px;line-height:28px;margin:var(--s-8) 0 var(--s-4);font-weight:800}
+.card{background:#fff;border-radius:var(--r-xl);padding:var(--s-4);margin-bottom:var(--s-4)}
+.card h3{margin:0 0 var(--s-1);font-size:18px;line-height:24px;font-weight:800}
+.card .nm{font:600 14px/20px ui-monospace,Menlo,monospace;color:var(--c-primary)}
+.demo{background:var(--c-bg);border-radius:var(--r-l);padding:var(--s-4);margin:var(--s-4) 0}
+.spec{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.spec th,.spec td{text-align:left;padding:var(--s-2) 0;border-top:1px solid var(--c-line);vertical-align:top}
+.spec th{font-weight:400;color:var(--c-ink-2);width:40%;padding-right:var(--s-3)}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--s-2)}
+.icons figure{margin:0;background:#fff;border-radius:var(--r-l);padding:var(--s-4) var(--s-2) var(--s-3);display:flex;flex-direction:column;align-items:center;gap:var(--s-3)}
+.icons .box{width:24px;height:24px;outline:1px dashed var(--c-line)}
+.icons figcaption{font:500 12px/16px ui-monospace,Menlo,monospace;color:var(--c-ink-2);text-align:center;overflow-wrap:anywhere}
+.sizes{display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap}
+</style></head><body>
+<div class="lib">
+ <h1>Компоненты</h1>
+ <p class="lead">Всё, что используем повторно. Названия — Name_Component. Размеры в px.</p>
+
+ <h2>Иконки 24×24</h2>
+ <div class="icons" id="icons"></div>
+ <p class="lead" style="margin-top:var(--s-3);font-size:14px;line-height:20px">Штрих 2, цвет — текущий цвет текста. В интерфейсе масштабируются: например, шеврон в крошках 20×20.</p>
+
+ <h2>Компоненты</h2>
+
+ <section class="card">
+  <h3>Крошки</h3><div class="nm">Breadcrumbs_Component</div>
+  <div class="demo"><nav class="breadcrumbs" aria-label="Пример"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><a href="#">Каталог</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Подушки</b></nav></div>
+  <table class="spec">
+   <tr><th>Шрифт</th><td>14 / высота строки 20</td></tr>
+   <tr><th>Состав</th><td>Слово · 4 · Иконка · 4 · Слово</td></tr>
+   <tr><th>Иконка</th><td>Icon_ChevronRight 20×20, цвет вторичный</td></tr>
+   <tr><th>Все слова, кроме последнего</th><td>Regular (400), ссылки на свои страницы</td></tr>
+   <tr><th>Последнее слово</th><td>Bold (700), не ссылка, цвет основной</td></tr>
+   <tr><th>Длинная цепочка</th><td>Переносится на следующую строку</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Заголовок страницы</h3><div class="nm">Heading_Component</div>
+  <div class="demo"><h1 class="heading">Каталог <span>изделий</span></h1></div>
+  <table class="spec">
+   <tr><th>Шрифт</th><td>32 / высота строки 40, ExtraBold (800)</td></tr>
+   <tr><th>Акцент</th><td>Слово «изделий» синим #486CF0</td></tr>
+   <tr><th>Текст на странице</th><td>Каталог изделий</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Блок заголовка</h3><div class="nm">Title_Component</div>
+  <div class="demo"><section class="title"><nav class="breadcrumbs" aria-label="Пример"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Каталог</b></nav><h1 class="heading">Каталог <span>изделий</span></h1></section></div>
+  <table class="spec">
+   <tr><th>Состав</th><td>Breadcrumbs_Component · 24 · Heading_Component</td></tr>
+   <tr><th>Отступ между элементами</th><td>24</td></tr>
+   <tr><th>Место на странице</th><td>Первый контейнер в Main, под хедером</td></tr>
+  </table>
+ </section>
+</div>
+<script src="icons.js"></script>
+<script>
+document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
+hydrateIcons();
+</script>
+</body></html>

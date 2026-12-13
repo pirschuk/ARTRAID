@@ -40,9 +40,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ftr-bot{padding:var(--s-6) var(--s-1) var(--s-8);font-size:var(--fs-s);color:var(--c-ink-2)}
 .ftr-bot p{margin:0 0 var(--s-2)}
 
- /* ── Main: контейнеры страницы ── */
-.main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
+ /* ── Breadcrumbs_Component: слово (4) иконка (4) слово; последнее — жирное, не ссылка ── */
+.ico{display:inline-flex;flex:none;line-height:0}
+.breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1);font-size:var(--fs-crumb);line-height:var(--lh-crumb);font-weight:400;color:var(--c-ink-2)}
+.breadcrumbs a{color:var(--c-ink-2)}
+.breadcrumbs b{font-weight:700;color:var(--c-ink)}
+.breadcrumbs .ico{color:var(--c-ink-2)}
+/* ── Heading_Component: 32 / 40, акцент синим ── */
+.heading{margin:0;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:800;letter-spacing:-.02em;color:var(--c-ink)}
+.heading span{color:var(--c-primary)}
+/* ── Title_Component: крошки + заголовок, внутри 24 ── */
 .title{display:flex;flex-direction:column;gap:var(--s-6)}
+
+/* ── Main: контейнеры страницы ── */
+.main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
 .filter-card{display:flex;gap:var(--s-2);margin-inline:calc(-1*var(--mp));padding-inline:var(--mp);overflow-x:auto;scrollbar-width:none}
 .filters{display:flex;flex-direction:column;gap:var(--s-4)}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3)}
