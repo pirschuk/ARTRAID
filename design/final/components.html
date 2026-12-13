@@ -14,6 +14,7 @@
 .card h3{margin:0 0 var(--s-1);font-size:18px;line-height:24px;font-weight:800}
 .card .nm{font:600 14px/20px ui-monospace,Menlo,monospace;color:var(--c-primary)}
 .demo{overflow-x:auto;background:var(--c-bg);border-radius:var(--r-l);padding:var(--s-4);margin:var(--s-4) 0}
+.demo.white{background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line)}
 .spec{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
 .spec th,.spec td{text-align:left;padding:var(--s-2) 0;border-top:1px solid var(--c-line);vertical-align:top}
 .spec th{font-weight:400;color:var(--c-ink-2);width:40%;padding-right:var(--s-3)}
@@ -302,7 +303,7 @@
  <section class="card">
   <h3>«В корзину»: состояния</h3><div class="nm">Не отдельный компонент: Button_Component (Primary accent, L / M) + счётчик из Button (Secondary white, зелёная)</div>
   <p class="lead">Для каждого состояния сначала размер L (1 столбец, высота 56, ширина 319), под ним M (2 столбца, высота 44, ширина 152). Работает по нажатию: нажмите красную кнопку.</p>
-  <div class="demo cb-demo"><div class="cb-grid" id="cbStates"></div></div>
+  <div class="demo white cb-demo"><div class="cb-grid" id="cbStates"></div></div>
   <table class="spec">
    <tr><th>1. Обычная</th><td>Красная (#ED5454), белый текст «В корзину» 18/24 Bold и иконка корзины 24 через 12 (M: 16/24, иконка 20 через 8). Высота 56 (M: 44), скругление 12 (M: 8), на всю ширину текстовой области</td></tr>
    <tr><th>2. Нажатие</th><td>Пока палец на кнопке: фон темнее (#D63F3F), кнопка чуть меньше (98 %), 0,12 с</td></tr>
@@ -318,7 +319,7 @@
 
  <section class="card">
   <h3>Карточка товара, размер L (1 столбец)</h3><div class="nm">Product_Card_Component · L</div>
-  <div class="demo" style="max-width:343px"><div id="pcDemo"></div></div>
+  <div class="demo white" style="max-width:343px"><div id="pcDemo"></div></div>
   <table class="spec">
    <tr><th>Подложка</th><td>Нет: фото, точки, текст и кнопка лежат прямо на белой подложке каталога, без фона и отступов вокруг. Между карточками 20</td></tr>
    <tr><th>Фото</th><td>Пропорции 3:4, скругление 16, листается</td></tr>
@@ -334,8 +335,8 @@
 
  <section class="card">
   <h3>Цена со скидкой</h3><div class="nm">Price (внутри Product_Card_Component)</div>
-  <div class="demo" style="max-width:343px"><div id="pcSaleL"></div></div>
-  <div class="demo" style="max-width:172px"><div id="pcSaleM"></div></div>
+  <div class="demo white" style="max-width:343px"><div id="pcSaleL"></div></div>
+  <div class="demo white" style="max-width:172px"><div id="pcSaleM"></div></div>
   <table class="spec">
    <tr><th>Состав</th><td>Текущая цена · 8 · старая цена в одну строку по базовой линии; если не помещается, старая переносится под текущую</td></tr>
    <tr><th>L</th><td>Текущая 28 / 32 Bold, красная (#D63F3F). Старая 18 / 24 Regular, серая (#75798B), зачёркнута</td></tr>
@@ -347,7 +348,7 @@
 
  <section class="card">
   <h3>Карточка товара, размер M (2 столбца)</h3><div class="nm">Product_Card_Component · M</div>
-  <div class="demo" style="max-width:172px"><div id="pcDemoM"></div></div>
+  <div class="demo white" style="max-width:172px"><div id="pcDemoM"></div></div>
   <table class="spec">
    <tr><th>Подложка</th><td>Нет, как у размера L. Между карточками: по вертикали 20, по горизонтали 8</td></tr>
    <tr><th>Фото</th><td>3:4, скругление 12; отступы слайдера сверху и снизу 4</td></tr>
