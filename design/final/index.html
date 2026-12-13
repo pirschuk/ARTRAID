@@ -39,7 +39,7 @@
    <button class="chip" type="button" aria-label="Сортировка: популярные"><i data-icon="sort"></i><span>Популярные</span></button>
    <div class="view-switch" id="vs" role="group" aria-label="Вид каталога"><button type="button" data-cols="1" aria-pressed="true" aria-label="Одна карточка в ряд"><i data-icon="view-1"></i></button><button type="button" data-cols="2" aria-pressed="false" aria-label="Две карточки в ряд"><i data-icon="view-2"></i></button></div>
   </div>
-  <div class="stub l chips">быстрые фильтры · 44</div>
+  <div class="quick-filters" id="qf" data-c="Quick_Filters_Component" aria-label="Быстрые фильтры"></div>
  </section>
  <section class="cards" data-c="Cards" data-cols="1">
   <div class="stub">карточка 1</div><div class="stub">карточка 2</div><div class="stub">карточка 3</div><div class="stub">карточка 4</div>
@@ -66,4 +66,5 @@
  </div>
  <div class="ftr-bot"><p>ООО НПО Технологии и Продукты Здоровья © 2018–2026</p><a href="#">Политика конфиденциальности</a></div>
 </footer>
-</div><script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script>initFilterCards(document.getElementById('fcs'));initViewSwitch(document.getElementById('vs'),n=>{document.querySelector('.cards').dataset.cols=n})</script></body></html>
+</div><script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script>initFilterCards(document.getElementById('fcs'));initQuickFilters(document.getElementById('qf'));
+initViewSwitch(document.getElementById('vs'),n=>{document.querySelector('.cards').dataset.cols=n})</script></body></html>
