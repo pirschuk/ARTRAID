@@ -13,9 +13,8 @@
   /* радиусы: контрол 12 (внутри 8), кнопка 16, карточка и блок 24, большой блок 32, на десктопе 48 */
   --r-s:8px;--r-m:12px;--r-l:16px;--r-xl:24px;--r-2xl:32px;--r-3xl:48px;
   /* размеры */
-  --tap:44px;--tap-l:56px;--gut:16px;--page:1174px;--content:1046px;
+  --tap:44px;--tap-l:56px;--gut:16px;
   /* шрифт */
   --font:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fs-s:14px;--fs-m:16px;--fs-l:18px;--fs-xl:30px;
 }
-@media (min-width:1024px){:root{--gut:64px}}
