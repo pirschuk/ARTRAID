@@ -128,7 +128,7 @@ const hero=o=>`<section class="pp-hero" data-c="Product_Hero">${galHTML(o.gal)}<
 
 /* Блоки страницы. Ключ — имя варианта блока */
 const BLOCKS={
- 'title':()=>`<nav class="breadcrumbs" aria-label="Хлебные крошки">${P.crumbs.map(c=>`<a href="#">${c}</a>${ic('chevron-right',20)}`).join('')}<b aria-current="page">Подушка 32×32 см</b></nav>`,
+ 'title':()=>breadcrumbsHTML([...P.crumbs.map(c=>[c,'#']),[P.name]]),
  /* Product_Hero: фото, цена, название, рейтинг и покупка — одна белая карточка, как на маркетплейсах.
     gal: dots | thumbs; lead: короткое описание + «Подробнее»; chips: гарантии тегами; buy: stack | row | none (покупка в панели снизу) */
  'hero':()=>hero({gal:'dots',lead:1,buy:'stack'}),
@@ -139,7 +139,7 @@ const BLOCKS={
  /* Сборка по правкам: только блоки сайта */
  /* Product_Sheet_Component — final/product-sheet.js */
  'hero-final':()=>productSheetHTML({name:P.name,price:P.price,old:P.old,desc:P.lead2,photos:P.photos,photoBase:'photo/p32',rating:P.rating,reviews:P.reviews}),
- 'title-rev':()=>`<nav class="breadcrumbs" aria-label="Хлебные крошки">${P.crumbs.map(c=>`<a href="#">${c}</a>${ic('chevron-right',20)}`).join('')}<a href="page.html">Подушка 32×32 см</a>${ic('chevron-right',20)}<b aria-current="page">Отзывы</b></nav>`,
+ 'title-rev':()=>breadcrumbsHTML([...P.crumbs.map(c=>[c,'#']),[P.name,'page.html'],['Отзывы']]),
  'rev-all':()=>`<section class="pp-sec" id="reviews"><div class="pp-row"><h1 class="pp-h2">Отзывы <span class="pp-bl">на изделие</span></h1><span class="tag tag-rating">${ic('star',20)}${P.rating}</span></div>${PREVS().map(r=>reviewCardHTML(r,{page:true})).join('')}</section>`,
  'faq-sheet':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые <span class="pp-bl">вопросы</span></h2><div class="pp-rows">${P.faq.map(([q],i)=>`<button class="pp-rowbtn" type="button" data-faq="${i}"><span>${q}</span>${ic('chevron-right')}</button>`).join('')}</div></section>`,
  'deliv-sheet':()=>`<section class="content-sheet" data-c="Content_Sheet_Component"><h2 class="cs-title">Доставка и <span>гарантии</span></h2><div class="info-grid">${P.tiles.map(([icon,title,text])=>infoCardHTML({icon,title,text})).join('')}</div></section>`,
@@ -199,6 +199,7 @@ window.renderProduct=list=>{
  hydrateIcons(document);
  page.querySelectorAll('.product-sheet').forEach(initProductCards);
  initReviewCards(page);
+ initBreadcrumbs(page);
  page.querySelectorAll('.pp-hs').forEach(h=>{if(h.querySelector('.pcard'))initProductCards(h)});
  page.addEventListener('click',e=>{
   const act=e.target.closest('.pp-act');

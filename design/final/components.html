@@ -42,7 +42,7 @@
 
  <section class="card">
   <h3>Крошки</h3><div class="nm">Breadcrumbs_Component</div>
-  <div class="demo"><nav class="breadcrumbs" aria-label="Пример"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><a href="#">Каталог изделий</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Подушки</b></nav></div>
+  <div class="demo"><div id="bcLong" style="margin-top:12px"></div><nav class="breadcrumbs" aria-label="Пример"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><a href="#">Каталог изделий</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Подушки</b></nav></div>
   <table class="spec">
    <tr><th>Шрифт</th><td>14 / высота строки 20</td></tr>
    <tr><th>Состав</th><td>Слово · 4 · Иконка · 4 · Слово</td></tr>
@@ -50,7 +50,8 @@
    <tr><th>Слова</th><td>Повторяют названия страниц: «Главная», «Каталог изделий», … Последнее слово — название текущей страницы, то есть её заголовок</td></tr>
    <tr><th>Все слова, кроме последнего</th><td>Regular (400), синие #486CF0, ссылки на свои страницы</td></tr>
    <tr><th>Последнее слово</th><td>Bold (700), не ссылка, цвет основной</td></tr>
-   <tr><th>Длинная цепочка</th><td>Переносится на следующую строку</td></tr>
+   <tr><th>Длинная цепочка</th><td>Все крошки занимают максимум 2 строки. Не влезло — сокращаем: Главная · иконка · «…» · иконка · предыдущая страница · иконка · текущая (одной строкой); длинные названия обрезаются «…». Если скрывать нечего (3 крошки), длинное название обрезается «…» на второй строке</td></tr>
+   <tr><th>Название</th><td>Последняя крошка повторяет название страницы или товара полностью (breadcrumbsHTML([[текст, ссылка], …, [текущая]]) + initBreadcrumbs)</td></tr>
   </table>
  </section>
 
@@ -392,7 +393,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="buy-bar.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="buy-bar.js"></script><script src="breadcrumbs.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 (()=>{const root=document.getElementById('btnMatrix');
  const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text']];
@@ -412,6 +413,7 @@
 document.getElementById('imgDemo').innerHTML=imageCardHTML({img:'../product/img/clinic-1.png',title:'Тверской Государственный Медицинский Университет',text:'Клинические испытания по воздействию продукции Artraid при варикозном расширении вен.'});
 {const e=document.getElementById('miniDemo');e.innerHTML=miniProductHTML({img:'../catalog/photo/pod32-1.webp',name:'Подушка из микросфер 32×32 см Artraid',rating:'5,0',price:10590,old:11331});const m=e.firstElementChild;m.classList.remove('off');m.style.position='absolute';m.style.top='8px';hydrateIcons(e);}
 {const e=document.getElementById('barDemo');e.innerHTML=buyBarHTML(0);const b=e.firstElementChild;b.style.position='absolute';b.style.borderRadius='0';hydrateIcons(e);}
+{const e=document.getElementById('bcLong');e.innerHTML=breadcrumbsHTML([['Главная','#'],['Каталог','#'],['Подушка из микросфер 32×32 см Artraid','#'],['Отзывы']]);e.style.maxWidth='320px';initBreadcrumbs(e);}
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
 document.getElementById('chipStates').innerHTML=[chip('','Назначение'),chip('sort','Популярные'),chip('','Категория',0,0,1),chip('','Тип изделия',2,'close',1),chip('','Назначение',12,'close',1)].join('');
