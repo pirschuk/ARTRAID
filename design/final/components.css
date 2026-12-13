@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  /* ── Breadcrumbs_Component: слово (4) иконка (4) слово; ссылки синие, последнее — жирное, не ссылка; текст = название страницы ── */
 .ico{display:inline-flex;flex:none;line-height:0}
+[data-icon="star"]{color:var(--c-star)}[data-icon="star"] svg{fill:currentColor}
 .breadcrumbs{display:block;font-size:var(--fs-crumb);line-height:var(--lh-crumb);font-weight:400;color:var(--c-ink-2)}
 .breadcrumbs a{color:var(--c-primary)}
 .breadcrumbs b{font-weight:700;color:var(--c-ink)}
