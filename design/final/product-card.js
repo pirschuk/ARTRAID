@@ -1,22 +1,24 @@
 /* Product_Card_Component: карточка товара в каталоге. productCardHTML(p) → строка; initProductCards(root) — синхронизация точек с листанием.
    p = {id,name,price,photos:n}. Путь к фото — window.PHOTO_BASE. */
+/* z — части тела, t — назначение, g — тип изделия, r — число отзывов (для «Популярные») */
 window.PRODUCTS=[
- {id:'pod32',name:'Подушка 32×32 см',price:7390,photos:6,rating:'4,9',med:1},
- {id:'maska',name:'Маска для сна',price:3930,photos:6,rating:'4,8',med:1},
- {id:'tapki',name:'Тапки',price:7800,photos:6,rating:'4,8'},
- {id:'poyas',name:'Пояс поясничный',price:5500,photos:6,rating:'4,7'},
- {id:'povyazka',name:'Универсальная повязка',price:9960,photos:6,rating:'4,8',med:1},
- {id:'boty',name:'Тапки-боты',price:8700,photos:6,rating:'4,7'},
- {id:'shapka',name:'Шапка',price:6900,photos:6,rating:'4,7'},
- {id:'matras',name:'Матрас двуспальный',price:89700,photos:6,rating:'4,9'},
- {id:'zhilet',name:'Жилет',price:12890,photos:6,rating:'4,7'},
- {id:'s1',name:'Повязка на ногу S1',price:9960,photos:6,rating:'4,7',med:1},
- {id:'sidushka',name:'Подушка-сидушка',price:7390,photos:5,rating:'4,8',med:1},
- {id:'bandazh',name:'Шейный бандаж',price:3590,photos:6,rating:'4,6'},
- {id:'nakolennik',name:'Наколенник',price:5890,photos:6,rating:'4,6'},
- {id:'stelki',name:'Стельки',price:2490,photos:6,rating:'4,5'},
- {id:'pod4050',name:'Подушка 40×50 см',price:21490,photos:6,rating:'4,9',med:1},
- {id:'pod5070',name:'Подушка 50×70 см',price:29490,photos:6,rating:'4,8',med:1}];
+ {id:'pod32',name:'Подушка 32×32 см',price:7390,photos:6,rating:'4,9',med:1,z:['body','head','sleep'],t:['sleep','joints','care'],g:'pillow',r:112},
+ {id:'maska',name:'Маска для сна',price:3930,photos:6,rating:'4,8',med:1,z:['head','sleep'],t:['sleep'],g:'sleep',r:95},
+ {id:'tapki',name:'Тапки',price:7800,photos:6,rating:'4,8',z:['legs'],t:['warm','veins'],g:'shoes',r:68},
+ {id:'poyas',name:'Пояс поясничный',price:5500,photos:6,rating:'4,7',z:['body'],t:['warm','joints'],g:'wear',r:45},
+ {id:'povyazka',name:'Универсальная повязка',price:9960,photos:6,rating:'4,8',med:1,z:['body','arms','legs'],t:['joints','warm','care'],g:'wear',r:86},
+ {id:'boty',name:'Тапки-боты',price:8700,photos:6,rating:'4,7',z:['legs'],t:['warm','veins'],g:'shoes',r:68},
+ {id:'shapka',name:'Шапка',price:6900,photos:6,rating:'4,7',z:['head','sleep'],t:['warm','sleep'],g:'clothes',r:62},
+ {id:'matras',name:'Матрас двуспальный',price:89700,photos:6,rating:'4,9',z:['body','head','legs','sleep'],t:['care','sleep'],g:'sleep',r:39},
+ {id:'zhilet',name:'Жилет',price:12890,photos:6,rating:'4,7',z:['body'],t:['warm'],g:'clothes',r:27},
+ {id:'s1',name:'Повязка на ногу S1',price:9960,photos:6,rating:'4,7',med:1,z:['legs'],t:['veins','warm'],g:'wear',r:24},
+ {id:'sidushka',name:'Подушка-сидушка',price:7390,photos:5,rating:'4,8',med:1,z:['body'],t:['care','joints'],g:'pillow',r:23},
+ {id:'bandazh',name:'Шейный бандаж',price:3590,photos:6,rating:'4,6',z:['body'],t:['warm','joints'],g:'wear',r:22},
+ {id:'nakolennik',name:'Наколенник',price:5890,photos:6,rating:'4,6',z:['legs'],t:['joints','warm'],g:'wear',r:13},
+ {id:'stelki',name:'Стельки',price:2490,photos:6,rating:'4,5',z:['legs'],t:['warm'],g:'shoes',r:10},
+ {id:'pod4050',name:'Подушка 40×50 см',price:21490,photos:6,rating:'4,9',med:1,z:['head','body','sleep'],t:['sleep'],g:'pillow',r:112},
+ {id:'pod5070',name:'Подушка 50×70 см',price:29490,photos:6,rating:'4,8',med:1,z:['head','body','sleep'],t:['sleep'],g:'pillow',r:112}];
+PRODUCTS.forEach(x=>x.rate=parseFloat(x.rating.replace(',','.')));
 window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0₽';
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */

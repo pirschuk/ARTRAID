@@ -111,13 +111,40 @@
  </section>
 
  <section class="card">
+  <h3>Тег размера XL</h3><div class="nm">Tag_Component · XL</div>
+  <div class="demo"><div class="xl-tags"><button class="tag-xl" type="button" aria-pressed="false">Подушки</button><button class="tag-xl" type="button" aria-pressed="true">Обувь и стельки</button></div></div>
+  <table class="spec">
+   <tr><th>Размер</th><td>Высота 48, пилюля, по бокам 20, текст 18 / 24 Regular. Между тегами 8</td></tr>
+   <tr><th>Обычный</th><td>Белый, серая обводка 2 (#D6DBEF), тёмный текст</td></tr>
+   <tr><th>Выбран</th><td>Синяя обводка 2, синий текст. Нажатие переключает</td></tr>
+   <tr><th>Где используется</th><td>Варианты в шторках фильтров и сортировки</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Шторка</h3><div class="nm">Sheet_Component</div>
+  <div class="demo"><div class="sizes"><button class="btn-l btn-soft" style="width:auto" type="button" id="shAll">Фильтры</button><button class="btn-l btn-soft" style="width:auto" type="button" id="shZone">Часть тела</button><button class="btn-l btn-soft" style="width:auto" type="button" id="shSort">Сортировка</button></div></div>
+  <table class="spec">
+   <tr><th>Открывается</th><td>Снизу по нажатию на кнопку фильтров (все группы подряд), на любой быстрый фильтр (одна его группа) и на сортировку</td></tr>
+   <tr><th>Подложка</th><td>Белая, скругление сверху 24, ширина до 480, высота до 90 % экрана; тело прокручивается, шапка и кнопка остаются на месте. Фон затемнён</td></tr>
+   <tr><th>Шапка</th><td>Слева стрелка назад (44×44, иконка 24) и заголовок 24 / 32 Bold; справа текстовая кнопка «Сбросить» (18 / 24 Medium, синяя)</td></tr>
+   <tr><th>Содержимое</th><td>Теги XL. В шторке «Фильтры» четыре группы: Часть тела, Назначение, Тип изделия, Цена (заголовок группы 18 / 24 Bold, до тегов 12, между группами 24). Внутри группы выбор «или», между группами «и». В шторке сортировки — один вариант из четырёх</td></tr>
+   <tr><th>Кнопка</th><td>«Применить» (L, синяя) с бейджем — белый кружок с числом найденных товаров. Если при выбранном ничего нет: кнопка неактивна (серая), бейдж «0». В сортировке бейджа нет</td></tr>
+   <tr><th>Сбросить</th><td>Очищает выбор в шторке (в сортировке возвращает «Популярные»), шторка остаётся открытой</td></tr>
+   <tr><th>Черновик</th><td>Выбор в шторке попадает в каталог по «Применить». Стрелка назад, клик по фону и Esc закрывают без изменений</td></tr>
+   <tr><th>Связь</th><td>«Часть тела» в шторке — те же карточки частей тела на странице; выбор в одном месте виден в другом. На счётчик товаров и каталог влияют все фильтры</td></tr>
+   <tr><th>Закрытие</th><td>Фокус возвращается на кнопку, с которой открыли; Tab не выходит из шторки</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Быстрые фильтры</h3><div class="nm">Quick_Filters_Component</div>
   <div class="demo"><div class="quick-filters" id="qfDemo"></div></div>
   <table class="spec">
    <tr><th>Состав</th><td>Filter_Button_Component · 8 · Chip_Component × 4 (Часть тела, Назначение, Тип изделия, Цена)</td></tr>
    <tr><th>Чип</th><td>Текст · шеврон вниз. Выбран: синяя обводка, текст · красный бейдж · крестик (вместо шеврона)</td></tr>
    <tr><th>Поведение</th><td>Горизонтальная прокрутка на всю ширину экрана. Кнопка всех фильтров всегда первая и не двигается; выбранные чипы встают влево сразу за ней в порядке выбора (новый — после уже выбранных), остальные в исходном порядке, снятый возвращается на место. Крестик сбрасывает фильтр, бейдж на кнопке = сумма выбранного. «Часть тела» связан с карточками частей тела: выбор там добавляет бейдж и крестик здесь, и наоборот</td></tr>
-   <tr><th>Демо</th><td>Клик по чипу добавляет вариант (в боевой версии — шторка), клик по крестику сбрасывает</td></tr>
+   <tr><th>Клик</th><td>По чипу или по кнопке фильтров — открывается шторка (Sheet_Component), по крестику — фильтр сбрасывается</td></tr>
   </table>
  </section>
 
@@ -264,7 +291,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="catalog.js"></script><script src="popup.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
@@ -283,7 +310,8 @@ window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCa
 const cbd=document.getElementById('cbDemo');cbd.innerHTML=callBlockHTML();hydrateIcons(cbd);
 hydrateIcons(document);
 const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);
-const fst=createFiltersState();initFilterCards(document.getElementById('fcs'),fst);initQuickFilters(document.getElementById('qfDemo'),fst);
+const fst=createFiltersState(Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length]));initFilterCards(document.getElementById('fcs'),fst);
+document.getElementById('shAll').onclick=e=>openSheet('all',fst,e.currentTarget);document.getElementById('shZone').onclick=e=>openSheet('zone',fst,e.currentTarget);document.getElementById('shSort').onclick=e=>openSheet('sort',fst,e.currentTarget);initQuickFilters(document.getElementById('qfDemo'),fst);
 document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');
 </script>
 </body></html>

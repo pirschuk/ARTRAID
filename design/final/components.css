@@ -192,6 +192,38 @@ button{font:inherit;color:inherit;cursor:pointer}
 .popup-submit{display:flex;align-items:center;justify-content:center;width:100%;height:56px;padding:0 var(--s-4);border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff;font:700 var(--fs-l)/24px var(--font);transition:background .12s,transform .12s}
 .popup-submit:active{background:var(--c-accent-press);transform:scale(.98)}
 .popup-close:focus-visible,.popup-submit:focus-visible,.popup-check input:focus-visible,.popup-check a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* ── Tag_Component размера XL: выбор в шторках. Высота 48, пилюля, отступы 12 и 20, текст 18/24 Regular.
+   Обычный — белый с серой обводкой 2; выбранный — синяя обводка 2 и синий текст ── */
+.tag-xl{display:inline-flex;align-items:center;height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);color:var(--c-ink);font:400 var(--fs-l)/24px var(--font);white-space:nowrap;transition:box-shadow .12s,color .12s}
+.tag-xl[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+.tag-xl:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.xl-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+/* ── Sheet_Component: шторка снизу. Белая, скругление сверху 24, ширина до 480, высота до 90 % экрана.
+   Шапка: стрелка назад 44×44 · заголовок 24/32 Bold · «Сбросить» (18/24 Medium синий). Тело прокручивается: заголовки групп 18/24 Bold, теги через 8, группы через 24.
+   Низ: кнопка L «Применить» с бейджем (белый кружок с числом найденных товаров); 0 — кнопка неактивна ── */
+.sheet-overlay{position:fixed;inset:0;z-index:900;display:flex;align-items:flex-end;justify-content:center;background:rgba(52,56,67,.5);animation:sh-fade .2s ease-out}
+.sheet-overlay.closing{opacity:0;transition:opacity .2s}
+.sheet{display:flex;flex-direction:column;width:100%;max-width:480px;max-height:90vh;max-height:90dvh;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-surface);color:var(--c-ink);font-family:var(--font);animation:sh-up .25s cubic-bezier(.2,.8,.2,1)}
+.sheet-overlay.closing .sheet{transform:translateY(40px);transition:transform .2s}
+@keyframes sh-up{from{transform:translateY(100%)}}
+@keyframes sh-fade{from{opacity:0}}
+.sheet-head{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-4) var(--s-4) var(--s-2) var(--s-2);flex:none}
+.sheet-back{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--s-3);background:none;color:var(--c-ink)}
+.sheet-title{flex:1;min-width:0;margin:0;font:700 24px/32px var(--font)}
+.sheet-reset{flex:none;height:44px;padding:0 var(--s-2);border:0;background:none;color:var(--c-primary);font:500 var(--fs-l)/24px var(--font)}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;padding:var(--s-2) var(--s-4) var(--s-4);display:flex;flex-direction:column;gap:var(--s-6);overscroll-behavior:contain}
+.sheet-sec{display:flex;flex-direction:column;gap:var(--s-3)}
+.sheet-h{margin:0;font:700 var(--fs-l)/24px var(--font)}
+.sheet-foot{flex:none;padding:var(--s-3) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--c-line)}
+.sheet-apply{gap:var(--s-2)}
+.sheet-apply:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none}
+.badge-w{background:#fff;color:var(--c-primary)}
+.sheet-apply:disabled .badge-w{color:var(--c-ink-3)}
+.sheet-back:focus-visible,.sheet-reset:focus-visible,.sheet-apply:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet-overlay{animation:none}}
+/* пустой каталог */
+.cat-empty{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.cat-empty h2{margin:0;font:700 24px/32px var(--font)}.cat-empty p{margin:0;font:400 var(--fs-l)/24px var(--font);color:var(--c-ink-2)}
 /* ── Main: контейнеры страницы ── */
 .main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
 .filters{--mp:var(--s-4);position:sticky;top:var(--hh,0px);z-index:20;display:flex;flex-direction:column;gap:var(--s-4);margin:calc(-1*var(--s-3)) calc(-1*var(--mp));padding:var(--s-3) var(--mp);transition:top .25s ease,background .2s,box-shadow .2s}

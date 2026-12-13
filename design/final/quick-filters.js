@@ -2,8 +2,8 @@
    Выбранный чип: синяя обводка, красный бейдж, крестик вместо шеврона. Выбранные чипы встают влево сразу за кнопкой фильтров
    в порядке выбора (новый — после уже выбранных), остальные в исходном порядке; снятый возвращается на место.
    «Часть тела» связана с карточками частей тела (общее состояние, filters-state.js). Бейдж на кнопке фильтров = сумма выбранного.
-   Демо: клик по чипу добавляет вариант (в боевой версии — шторка), клик по крестику сбрасывает. */
-window.QUICK_FILTERS=[['zone','Часть тела'],['purpose','Назначение'],['type','Тип изделия'],['price','Цена']];
+   Клик по чипу или по кнопке фильтров открывает шторку (sheet.js), клик по крестику сбрасывает фильтр. */
+window.QUICK_FILTERS=FILTER_KEYS.map(k=>[k,FILTER_GROUPS[k].title]);
 window.initQuickFilters=(root,state)=>{
  state=state||createFiltersState();
  const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,8 +29,9 @@ window.initQuickFilters=(root,state)=>{
  };
  root.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;
-  if(state.count(k)&&e.target.closest('.ico:last-child'))state.clear(k);else state.bump(k);
+  if(state.count(k)&&e.target.closest('.ico:last-child'))state.clear(k);else openSheet(k,state,c);
  });
+ btn.addEventListener('click',()=>openSheet('all',state,btn));
  state.on(render);render();
  return state;
 };
