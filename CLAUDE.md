@@ -51,7 +51,7 @@
 - Баги: https://claude.ai/artifact/YVgYANaJPtvQu7hQiuGAuk — публикуется с `root: docs/audit/bugs` и `files` для `img/`
 - Путь к покупке у конкурентов: https://claude.ai/artifact/T8JCvy7JXVUEKSoji8GQ5J
 - Цвета сайта: https://claude.ai/artifact/HgvCGvJszYGjxrxsauFMU8
-- Компоненты и иконки: https://claude.ai/artifact/3dRrp7Jwvm8S5i9GQd5jQq — `design/final/components.html`, публикуется из той же плоской копии, что и страница
+- Компоненты и иконки: https://claude.ai/artifact/3dRrp7Jwvm8S5i9GQd5jQq — `design/final/components.html`; публикуется **своей** плоской копией, где `components.html` → `index.html` (копия каталога с `viewer.html` → `index.html` для библиотеки не подходит: на её URL окажется каталог, а не компоненты)
 - Каталог, **вариант 2** (с белой подложкой; бывшая «итоговая страница», мобайл): https://claude.ai/artifact/XesMgfxHgYUqvsiTRM2XGU — открывается во вьюпорте с выбором модели телефона (`design/final/viewer.html`). Публикуется из плоской копии: `viewer.html` → `index.html`, сама страница `design/final/index.html` → `page.html` (пути `../catalog/site/` → `site/`, `../catalog/photo/` → `photo/`), плюс css/js, `site/`, `photo/`
 - Страница товара, черновики: https://claude.ai/artifact/Enw3QHgGzNWMtXk5AnMkAU — открывается во вьюпорте с выбором телефона (`design/product/viewer.html` → `index.html`, показывает `page.html`; обзор `index.html` → `overview.html`). Плоская копия `design/product/` (пути `../final/` → корень, `../catalog/site/` → `site/`, `../catalog/photo/` → `cphoto/`)
 - Каталог, **вариант 1** (карточки на фоне, без белой подложки): https://claude.ai/artifact/EXkKb7rHSf8LXvrg4NzkKk — плоская копия `design/final-v1/` (как итоговая страница: viewer → `index.html`, страница → `page.html`)
