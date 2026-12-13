@@ -132,8 +132,16 @@ const BLOCKS={
  'hero-row':()=>hero({gal:'dots',buy:'row',chips:1}),
  'lead-more':()=>`<section class="pp-card"><p class="pp-p">${P.lead}</p><button class="pp-link" type="button" data-sheet="what">Подробнее${ic('chevron-right',20)}</button></section>`,
  /* Сборка по правкам: только блоки сайта */
- 'hero-final':()=>`<section class="pp-hero" data-c="Product_Hero">${galHTML('dots')}<div class="pp-hero-b">${priceHTML()}<h1 class="pp-h1">${P.name}</h1>${rateHTML()}
-  <p class="pp-p pp-clamp">${P.lead2}</p><button class="btn btn-secondary m" type="button" data-sheet="full">Подробнее</button></div></section>`,
+ /* Product_Sheet: белая подложка (как Catalog_Sheet) с карточкой товара размера L из каталога: фото 3:4 r16 · точки · цена 28/32 · название 18/24 · описание · кнопка L через 16.
+    Части и отступы — компоненты каталога (.pc-photo, .pc-gal, .pc-tags, .pc-fav, .pc-dots, .pc-body, .pc-text, .pc-pr) */
+ 'hero-final':()=>`<section class="product-sheet" data-c="Product_Sheet"><article class="pcard" data-c="Product_Card_Component · L">
+  <div class="pc-photo"><div class="pc-gal">${Array.from({length:P.photos},(_,i)=>`<div class="pc-sl"><img src="photo/p32-${i+1}.webp" alt="${i?'':P.name}"${i?' loading="lazy"':''}></div>`).join('')}</div>
+   <div class="pc-tags"><a class="tag tag-rating" href="#reviews" aria-label="Рейтинг ${P.rating}, ${P.reviews} отзывов">${ic('star',20)}${P.rating}</a></div>
+   <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное">${ic('heart')}</button></div>
+  <div class="pc-dots" aria-hidden="true">${Array.from({length:P.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
+  <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price sale">${fmtPrice(P.price)}</b><s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(P.old)}</s></div>
+   <h1 class="pc-name">${P.name}</h1><p class="pp-desc">${P.lead2}</p></div>
+   <button class="btn btn-secondary" type="button" data-sheet="full">Подробнее</button></div></article></section>`,
  'faq-sheet':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые вопросы</h2><div class="pp-rows">${P.faq.map(([q],i)=>`<button class="pp-rowbtn" type="button" data-faq="${i}"><span>${q}</span>${ic('chevron-right')}</button>`).join('')}</div></section>`,
  'deliv-4':()=>`<section class="pp-sec"><h2 class="pp-h2">Заказ, доставка и гарантия</h2><div class="pp-tiles">${P.tiles.map(([i,t,d])=>`<div class="pp-tile"><span class="pp-ic">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>${D.disc()}</section>`,
  'tech':()=>`<section class="pp-tech" data-c="Tech_Steps"><h2 class="pp-h2">Как работает технология микросфер</h2><ol class="pp-tech-l">${P.tech.map(([t,d],i)=>`<li><img src="img/how-${i+1}.webp" alt="${t}" loading="lazy"><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>`,
@@ -181,6 +189,7 @@ window.renderProduct=list=>{
  page.innerHTML=HDR+`<main class="main" id="main">${list.filter(k=>!k.startsWith('bar')).map(k=>BLOCKS[k]()).join('')}</main>`+FTR;
  const bar=list.find(k=>k.startsWith('bar'));if(bar){page.insertAdjacentHTML('beforeend',BLOCKS[bar]());document.body.classList.add('has-bar');}
  hydrateIcons(document);
+ page.querySelectorAll('.product-sheet').forEach(initProductCards);
  page.querySelectorAll('.pp-hs').forEach(h=>{if(h.querySelector('.pcard'))initProductCards(h)});
  page.addEventListener('click',e=>{
   const act=e.target.closest('.pp-act');
