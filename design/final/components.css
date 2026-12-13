@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc-fav[aria-pressed=true] svg{fill:currentColor}
 /* ── Product_Card_Component, размер M (каталог в 2 столбца): всё мельче, чем в L (1 столбец).
    Подложка r16, фото r8 (отступ 8), точки 8 (активная 12) с отступами 4, текст по бокам и снизу 8;
-   цена 18/24, название 16/20, кнопка высотой 44 (r8, иконка 20 · 8 · 16/24 bold), избранное 32 (иконка 24, отступ 8),
+   цена 18/24, название 16/20, кнопка высотой 44 (r8, иконка 20 · 8 · 16/24 bold), избранное 32 (иконка 20, отступ 8),
    теги 12/16 (иконка 16, отступы 4 и 8/12), отступ от краёв 8, между тегами 4 ── */
 .pcard.m{border-radius:var(--r-l);padding-top:var(--s-2)}
 .pcard.m .pc-photo{margin-inline:var(--s-2);border-radius:var(--r-s)}
@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pcard.m .pc-buy{height:44px;border-radius:var(--s-2);gap:var(--s-2);font:700 var(--fs-m)/24px var(--font)}
 .pcard.m .pc-buy svg{width:20px;height:20px}
 .pcard.m .pc-fav{top:var(--s-2);right:var(--s-2);width:32px;height:32px}
-.pcard.m .pc-fav svg{width:24px;height:24px}
+.pcard.m .pc-fav svg{width:20px;height:20px}
 .pcard.m .pc-tags{bottom:var(--s-2);left:var(--s-2);gap:var(--s-1)}
 .pcard.m .tag{gap:var(--s-1);padding:var(--s-1) var(--s-3) var(--s-1) var(--s-3);font:500 12px/16px var(--font)}
 .pcard.m .tag:has(>.ico:first-child){padding-left:var(--s-2)}
