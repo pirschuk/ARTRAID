@@ -196,18 +196,6 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 /* Call_Block на белой подложке: белые теги и кнопка «Позвонить» читаются по обводке */
 .call-block .tag,.call-block .btn-secondary.white{box-shadow:inset 0 0 0 2px var(--c-line)}
 
-/* Product_Sheet: белая подложка под карточкой товара — как Catalog_Sheet: на всю ширину экрана, скругление 32; фото без отступов (на всю ширину, сверху вплотную), скругление фото 32 — как у подложки,
-   текст с отступом 16 от края экрана, внутри между элементами 12. Цена 32/40 (как заголовок каталога) · название 20/24 Medium · описание 18/28 Regular · кнопка «Подробнее» — Text */
-.product-sheet{margin:0 calc(-1*var(--s-4));padding:var(--s-1) var(--s-1) var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);overflow:hidden}
-.product-sheet .pc-photo,.product-sheet .pc-gal{border-radius:28px}
-.product-sheet .pc-body{gap:var(--s-3);padding:0 var(--s-3)}
-.product-sheet .pc-text{gap:var(--s-3)}
-.product-sheet .pc-price{font:700 var(--fs-h1)/var(--lh-h1) var(--font);letter-spacing:-.02em}
-.product-sheet .pc-name{margin:0;font:500 20px/24px var(--font)}
-.pp-desc{margin:0;font:400 var(--fs-l)/28px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.pp-more{width:100%}
-.pp-more .btn{justify-content:center}
-.product-sheet .pc-dots{margin-block:var(--s-2) var(--s-4)}
 /* Описание изделия в шторке: крупнее ритм, разделы разделены линиями */
 .pp-full{display:flex;flex-direction:column;gap:var(--s-6)}
 .pp-full>section{display:flex;flex-direction:column;gap:var(--s-3)}

@@ -191,6 +191,20 @@
  </section>
 
  <section class="card">
+  <h3>Подложка страницы товара</h3><div class="nm">Product_Sheet_Component</div>
+  <div class="demo" style="max-width:375px;padding:16px;overflow:hidden"><div id="psDemo"></div></div>
+  <table class="spec">
+   <tr><th>Состав</th><td>Одна карточка товара размера L из каталога (Product_Card_Component: фото 3:4, рейтинг, ♡, точки, цена, название) + описание и кнопка «Подробнее»</td></tr>
+   <tr><th>Подложка</th><td>Белая, на всю ширину экрана, скругление 32; отступ от подложки до фото 4 (по бокам и сверху), снизу 16</td></tr>
+   <tr><th>Фото</th><td>Скругление 28 (= 32 − 4: вложенный радиус = внешний − отступ), на всю ширину подложки за вычетом отступов</td></tr>
+   <tr><th>Текст</th><td>16 от края экрана (12 внутри подложки + её отступ 4); от точек до цены 16; цена, название, описание и кнопка через 12</td></tr>
+   <tr><th>Шрифты</th><td>Цена 32/40 Bold (красная при скидке + старая зачёркнутая) · название 20/24 Medium · описание 18/28 Regular, 4 строки</td></tr>
+   <tr><th>Кнопка</th><td>«Подробнее» — Button Text, по центру, открывает шторку с полным описанием (data-sheet)</td></tr>
+   <tr><th>Вызов</th><td>productSheetHTML({name, price, old, desc, photos, photoBase, rating, reviews, more}) → строка; затем hydrateIcons и initProductCards</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Блок заказа звонка</h3><div class="nm">Call_Block_Component</div>
   <div class="demo" style="max-width:343px"><div id="cbDemo" style="display:grid"></div></div>
   <table class="spec">
@@ -321,7 +335,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 (()=>{const root=document.getElementById('btnMatrix');
  const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text']];
@@ -335,6 +349,7 @@
    h+='</div>';}}
  root.innerHTML=h;hydrateIcons(root);})();
 
+{const e=document.getElementById('psDemo');e.innerHTML=productSheetHTML({name:'Подушка из микросфер 32×32 см Artraid',price:7390,old:8100,desc:'Компактная подушка Артрейд 32×32 см — для отдыха шеи, поясницы и ног и для поездок. Мягко подстраивается под тело и помогает расслабить мышцы.',photos:6,photoBase:'../catalog/photo/pod32',rating:'5,0',reviews:112});hydrateIcons(e);initProductCards(e);}
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
 document.getElementById('chipStates').innerHTML=[chip('','Назначение'),chip('sort','Популярные'),chip('','Категория',0,0,1),chip('','Тип изделия',2,'close',1),chip('','Назначение',12,'close',1)].join('');

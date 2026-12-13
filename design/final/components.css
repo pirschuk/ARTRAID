@@ -263,3 +263,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* адаптив: узкие и широкие телефоны */
 @media (max-width:359px){.ftr{margin-inline:var(--s-3)}.ftr-card{padding:var(--s-8) var(--s-4) var(--s-4)}.hdr{padding-inline:var(--s-2)}}
 @media (max-width:399px){.f-pay div{grid-template-columns:1fr 1fr;gap:var(--s-4) var(--s-2)}}
+/* Product_Sheet_Component (product-sheet.js): белая подложка, как Catalog_Sheet: на всю ширину экрана, скругление 32, отступ 4 по бокам и сверху; фото r28 (= 32 − 4); текст 16 от края экрана (12 + 4); точки→цена 16, цена · название · описание · «Подробнее» через 12, до низа 16. Цена 32/40 · название 20/24 Medium · описание 18/28 Regular (4 строки) · «Подробнее» — Button Text по центру */
+.product-sheet{margin:0 calc(-1*var(--s-4));padding:var(--s-1) var(--s-1) var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);overflow:hidden}
+.product-sheet .pc-photo,.product-sheet .pc-gal{border-radius:28px}
+.product-sheet .pc-body{gap:var(--s-3);padding:0 var(--s-3)}
+.product-sheet .pc-text{gap:var(--s-3)}
+.product-sheet .pc-price{font:700 var(--fs-h1)/var(--lh-h1) var(--font);letter-spacing:-.02em}
+.product-sheet .pc-name{margin:0;font:500 20px/24px var(--font)}
+.ps-desc{margin:0;font:400 var(--fs-l)/28px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ps-more{width:100%}
+.ps-more .btn{justify-content:center}
+.product-sheet .pc-dots{margin-block:var(--s-2) var(--s-4)}
