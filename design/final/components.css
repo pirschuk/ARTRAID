@@ -87,16 +87,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ── Product_Card_Component: белая карточка r24. Фото 3:4 (r16, отступ 4 сверху и по бокам) · 4 · точки 8 · 12 · цена 28/32 bold · 8 · название 18/24 · 16 · кнопка 56 (r12).
    Текст: по бокам и снизу 12 ── */
-.pcard{display:flex;flex-direction:column;background:var(--c-surface);border-radius:var(--r-xl);padding:var(--s-2) 0 0;overflow:hidden}
-.pc-photo{position:relative;margin-inline:var(--s-2);aspect-ratio:3/4;border-radius:var(--r-l);background:#fff}
+.pcard{display:flex;flex-direction:column}
+.pc-photo{position:relative;aspect-ratio:3/4;border-radius:var(--r-l);background:#fff}
 .pc-gal{display:flex;height:100%;border-radius:var(--r-l);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pc-gal::-webkit-scrollbar{display:none}
 .pc-sl{flex:0 0 100%;scroll-snap-align:start}
 .pc-sl img{width:100%;height:100%;object-fit:cover;display:block}
-.pc-dots{display:flex;margin-inline:var(--s-2);justify-content:center;gap:var(--s-2);margin-block:var(--s-2)}
+.pc-dots{display:flex;justify-content:center;gap:var(--s-2);margin-block:var(--s-2)}
 .pc-dots i{width:8px;height:8px;border-radius:4px;background:var(--c-primary-soft);transition:width .2s,background .2s}
 .pc-dots i.on{width:24px;background:var(--c-primary)}
-.pc-body{display:flex;flex-direction:column;gap:var(--s-4);padding:0 var(--s-3) var(--s-3)}
+.pc-body{display:flex;flex-direction:column;gap:var(--s-4)}
 .pc-text{display:flex;flex-direction:column;gap:var(--s-2)}
 .pc-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s-2)}
 .pc-price{font:700 28px/32px var(--font);color:var(--c-ink)}
@@ -131,12 +131,11 @@ button{font:inherit;color:inherit;cursor:pointer}
    Подложка r16, фото r8 (отступ 8), точки 8 (активная 12) с отступами 4, текст по бокам и снизу 8;
    цена 18/24, название 16/20, кнопка высотой 44 (r8, иконка 20 · 8 · 16/24 bold), избранное 32 (иконка 20, отступ 8),
    теги 12/16 (иконка 16, отступы 4 и 8/12), отступ от краёв 8, между тегами 4 ── */
-.pcard.m{border-radius:var(--r-l);padding-top:var(--s-2)}
-.pcard.m .pc-photo{margin-inline:var(--s-2);border-radius:var(--r-s)}
-.pcard.m .pc-gal{border-radius:var(--r-s)}
-.pcard.m .pc-dots{margin-inline:var(--s-2);margin-block:var(--s-1);gap:var(--s-1)}
+.pcard.m .pc-photo{border-radius:var(--r-m)}
+.pcard.m .pc-gal{border-radius:var(--r-m)}
+.pcard.m .pc-dots{margin-block:var(--s-1);gap:var(--s-1)}
 .pcard.m .pc-dots i.on{width:12px}
-.pcard.m .pc-body{gap:var(--s-3);padding:0 var(--s-2) var(--s-2)}
+.pcard.m .pc-body{gap:var(--s-3)}
 .pcard.m .pc-text{gap:var(--s-1)}
 .pcard.m .pc-price{font:700 18px/24px var(--font)}
 .pcard.m .pc-pr{column-gap:var(--s-1)}
@@ -248,10 +247,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .catalog-sheet{--mp:var(--s-4);display:flex;flex-direction:column;gap:var(--s-1);margin:0 calc(-1*var(--s-4));padding:var(--s-3) var(--mp) var(--s-6);border-radius:var(--r-2xl);background:var(--c-surface)}
 .catalog-sheet .filters{margin:0 calc(-1*var(--mp))}
 .catalog-sheet .filters.stuck{background:#ffffffcc}
-.catalog-sheet .chip,.catalog-sheet .filter-btn,.catalog-sheet .view-switch{background:var(--c-bg)}
-.catalog-sheet .pcard,.catalog-sheet .call-block,.catalog-sheet .cat-empty{background:var(--c-bg)}
-.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3)}
-.cards[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}
+.catalog-sheet .chip,.catalog-sheet .filter-btn,.catalog-sheet .view-switch{background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line)}
+.catalog-sheet .chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary)}
+.catalog-sheet .call-block,.catalog-sheet .cat-empty{background:var(--c-bg)}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+.cards[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-2)}
 
 /* ── Stub: серые блоки, чтобы читать отступы ── */
 .stub{background:#D9DCE6;border-radius:var(--r-m);display:flex;align-items:center;justify-content:center;font-size:12px;color:#4a4e57;text-align:center}
