@@ -44,10 +44,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  /* ── Breadcrumbs_Component: слово (4) иконка (4) слово; ссылки синие, последнее — жирное, не ссылка; текст = название страницы ── */
 .ico{display:inline-flex;flex:none;line-height:0}
-.breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1);font-size:var(--fs-crumb);line-height:var(--lh-crumb);font-weight:400;color:var(--c-ink-2)}
+.breadcrumbs{display:block;font-size:var(--fs-crumb);line-height:var(--lh-crumb);font-weight:400;color:var(--c-ink-2)}
 .breadcrumbs a{color:var(--c-primary)}
 .breadcrumbs b{font-weight:700;color:var(--c-ink)}
-.breadcrumbs .ico{color:var(--c-ink-2)}
+.breadcrumbs .ico{display:inline-block;vertical-align:top;margin:0 var(--s-1);color:var(--c-ink-2)}
 /* ── Heading_Component: 32 / 40, акцент синим ── */
 .heading{margin:0;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:800;letter-spacing:-.02em;color:var(--c-ink)}
 .heading span{color:var(--c-primary)}
@@ -335,11 +335,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rv.page{width:auto}
 .rv.page .rv-name,.rv.page .rv-text{display:block;overflow:visible}
 .rv.page .rv-more{display:none}
-/* Breadcrumbs_Component: сокращённый вид (breadcrumbs.js) — максимум 2 строки, длинный текст обрезается «…» */
-.breadcrumbs.bc-clip{max-height:calc(var(--lh-crumb)*2);overflow:hidden}
-.breadcrumbs.bc-clip a,.breadcrumbs.bc-clip b{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Breadcrumbs_Component: сокращённый вид (breadcrumbs.js) — текст течёт как обычный и переносится по словам, максимум 2 строки, дальше «…» */
+.breadcrumbs.bc-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .breadcrumbs .bc-more{color:var(--c-ink-2)}
-.breadcrumbs.bc-short{flex-wrap:nowrap}
-.breadcrumbs.bc-short>*{flex:0 1 auto}
-.breadcrumbs.bc-short>.ico,.breadcrumbs.bc-short>i,.breadcrumbs.bc-short>.bc-more,.breadcrumbs.bc-short>a:first-child{flex:none}
-.breadcrumbs.bc-short>b{flex:none;max-width:50%}
