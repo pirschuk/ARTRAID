@@ -108,14 +108,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tag-med{background:#1F8A4C;color:#fff}
 .tag-med .short{display:none}
 @container (max-width:250px){.tag-med .long{display:none}.tag-med .short{display:inline}}
-/* ── в карточке: теги слева сверху (отступ 16, между ними 8), избранное справа сверху (16) ── */
-.pc-tags{position:absolute;top:var(--s-4);left:var(--s-4);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
-/* ── Favorite_Button_Component: белая круглая 40×40, иконка 24×24; в избранном — красное сердце ── */
-.pc-fav{position:absolute;top:var(--s-4);right:var(--s-4);display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--c-ink)}
+/* ── в карточке (1 столбец): теги слева снизу (12, между ними 8), избранное справа сверху (12) ── */
+.pc-tags{position:absolute;bottom:var(--s-3);left:var(--s-3);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
+/* ── Favorite_Button_Component: белая круглая 48×48, иконка 32×32; в избранном — красное сердце ── */
+.pc-fav{position:absolute;top:var(--s-3);right:var(--s-3);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--c-ink)}
+.pc-fav svg{width:32px;height:32px}
 .pc-fav[aria-pressed=true]{color:var(--c-accent)}
 .pc-fav[aria-pressed=true] svg{fill:currentColor}
-/* узкая карточка (2 столбца на 320): отступы 8, теги переезжают вниз слева, шрифт тегов 14/20, боковые отступы 12 */
-@container (max-width:150px){.pc-tags{top:auto;bottom:var(--s-2);left:var(--s-2)}.pc-fav{top:var(--s-2);right:var(--s-2)}.tag{padding:var(--s-2) var(--s-3);font-size:var(--fs-s)}.tag:has(>.ico:first-child){padding-left:var(--s-2)}}
+/* 2 столбца (временно, вариант ещё будет отличаться): теги слева сверху 16, избранное 40×40 с иконкой 24, отступ 16 */
+.cards[data-cols="2"] .pc-tags{top:var(--s-4);bottom:auto;left:var(--s-4)}
+.cards[data-cols="2"] .pc-fav{top:var(--s-4);right:var(--s-4);width:40px;height:40px}
+.cards[data-cols="2"] .pc-fav svg{width:24px;height:24px}
+/* узкая карточка (2 столбца на 320): отступы 8, теги внизу слева, шрифт тегов 14, боковые отступы 12 */
+@container (max-width:150px){.cards[data-cols="2"] .pc-tags{top:auto;bottom:var(--s-2);left:var(--s-2)}.cards[data-cols="2"] .pc-fav{top:var(--s-2);right:var(--s-2)}.tag{padding:var(--s-2) var(--s-3);font-size:var(--fs-s)}.tag:has(>.ico:first-child){padding-left:var(--s-2)}}
 /* ── Main: контейнеры страницы ── */
 .main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
 .filters{display:flex;flex-direction:column;gap:var(--s-4)}
