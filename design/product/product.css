@@ -154,7 +154,7 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .pp-rev{width:280px;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-3);border-radius:var(--r-xl);background:var(--c-surface)}
 .pp-list .pp-rev{width:auto;padding:0;border-radius:0;background:none}
 .pp-list{display:flex;flex-direction:column;gap:var(--s-4)}
-.pp-list .pp-rev+.pp-rev{padding-top:var(--s-4);border-top:1px solid var(--c-line)}
+.pp-list .rv+.rv{padding-top:var(--s-4);border-top:1px solid var(--c-line)}
 .pp-vid{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:var(--r-l);background:linear-gradient(135deg,#c9d3f7,#f3d3da);color:#fff}
 .pp-vid span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(52,56,67,.6)}
 .pp-vid svg{fill:currentColor}

@@ -103,9 +103,11 @@ const D={
 };
 const SECTIONS=[['what','Что это за изделие','sparkles','Состав и устройство'],['who','Кому подойдёт','user','Шея, спина, ноги, дорога'],['how','Как работает','info','Микросферы и тепло тела'],['specs','Характеристики','ruler','32×32 см, наполнение 2/3'],['use','Как использовать и ухаживать','check','Применение и стирка чехла'],['deliv','Доставка, оплата, гарантия','truck','Оплата при получении'],['faq','Частые вопросы','message','3 вопроса']];
 
-const revCard=([n,p,t])=>`<article class="pp-rev"><div class="pp-vid">${'<span>'+ic('play')+'</span>'}</div><div class="pp-rev-h"><span>${n}</span>${stars()}</div><span class="pp-rev-m">${p}</span><p>${t}</p><button class="pp-link" type="button">Читать полностью</button></article>`;
+/* Отзывы товара: только на подушку, независимо от размера (на сайте общая лента отзывов — берём те, что про подушку) */
+const PREVS=()=>P.revs.filter(r=>r[1]==='Подушка').map(([name,,text],idx)=>({name,text,idx}));
+const revCard=r=>reviewCardHTML(r);
 const revSum=()=>`<div class="pp-rsum"><div class="pp-rbig"><b>${P.rating}</b>${stars()}<span>${P.reviews} отзывов</span></div><p class="pp-s">Средняя оценка покупателей. Есть видеоотзывы.</p></div>`;
-const revNote=`<p class="pp-s">Все отзывы отражают индивидуальный опыт покупателей.</p>`;
+const revNote='';
 const cards=list=>`<div class="pp-hs">${list.map(p=>productCardHTML(p).replace('class="pcard"','class="pcard m"')).join('')}</div>`;
 
 const galHTML=kind=>{const imgs=Array.from({length:P.photos},(_,i)=>`<img src="photo/p32-${i+1}.webp" alt="${i?'':P.name}"${i?' loading="lazy"':''}>`).join('');
@@ -157,8 +159,8 @@ const BLOCKS={
  'deliv-list':()=>`<section class="pp-card"><h2 class="pp-h2">Заказ, доставка и гарантия</h2>${D.deliv()}</section>`,
  'deliv-tiles':()=>`<section class="pp-sec"><h2 class="pp-h2">Заказ, доставка и гарантия</h2><div class="pp-tiles">${P.deliv.slice(0,4).map(([i,t,d])=>`<div class="pp-tile"><span class="pp-ic">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>`,
  'faq':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые вопросы</h2><div class="pp-accs">${accs(P.faq.map(([q,a])=>[q,`<p class="pp-p">${a}</p>`]))}</div></section>`,
- 'rev-cards':()=>`<section class="pp-sec" id="reviews"><div class="pp-row"><h2 class="pp-h2">Отзывы</h2><span class="tag tag-rating">${ic('star',20)}${P.rating}</span></div><div class="pp-hs">${P.revs.map(revCard).join('')}</div>${revNote}<button class="btn btn-secondary white" type="button">Все отзывы · ${P.reviews}</button></section>`,
- 'rev-list':()=>`<section class="pp-card" id="reviews"><h2 class="pp-h2">Отзывы</h2>${revSum()}<div class="pp-list">${P.revs.slice(0,3).map(revCard).join('')}</div>${revNote}<button class="btn btn-secondary" type="button">Все отзывы · ${P.reviews}</button></section>`,
+ 'rev-cards':()=>`<section class="pp-sec" id="reviews"><div class="pp-row"><h2 class="pp-h2">Отзывы</h2><span class="tag tag-rating">${ic('star',20)}${P.rating}</span></div><div class="pp-hs">${PREVS().map(revCard).join('')}</div><button class="btn btn-secondary white" type="button" data-rv-all>Все отзывы${ic('chevron-right')}</button></section>`,
+ 'rev-list':()=>`<section class="pp-card" id="reviews"><h2 class="pp-h2">Отзывы</h2>${revSum()}<div class="pp-list">${PREVS().slice(0,3).map(revCard).join('')}</div>${revNote}<button class="btn btn-secondary" type="button">Все отзывы · ${P.reviews}</button></section>`,
  'together':()=>`<section class="pp-sec"><h2 class="pp-h2">С этим покупают</h2>${cards(P.together)}</section>`,
  'similar':()=>`<section class="pp-sec"><h2 class="pp-h2">Похожие изделия</h2>${cards(P.similar)}</section>`,
  'call':()=>callBlockHTML(),
@@ -182,10 +184,13 @@ window.renderProduct=list=>{
  const bar=list.find(k=>k.startsWith('bar'));if(bar){page.insertAdjacentHTML('beforeend',BLOCKS[bar]());document.body.classList.add('has-bar');}
  hydrateIcons(document);
  page.querySelectorAll('.product-sheet').forEach(initProductCards);
+ initReviewCards(page);
  page.querySelectorAll('.pp-hs').forEach(h=>{if(h.querySelector('.pcard'))initProductCards(h)});
  page.addEventListener('click',e=>{
   const act=e.target.closest('.pp-act');
   if(act){const buy=e.target.closest('[data-buy]'),st=e.target.closest('.pc-step button');if(buy||st){QTY=buy?1:Math.min(99,Math.max(0,QTY+ +st.dataset.d));syncAct();}return;}
+  const rf=e.target.closest('[data-rv-full]');if(rf)return sheet('Отзыв',reviewCardHTML(PREVS()[rf.dataset.rvFull],{full:true}));
+  if(e.target.closest('[data-rv-all]'))return sheet('Все отзывы',`<div class="pp-list">${PREVS().map(r=>reviewCardHTML(r,{full:true})).join('')}</div>`);
   const fq=e.target.closest('[data-faq]');if(fq){const [q,a]=P.faq[fq.dataset.faq];return sheet(q,`<p class="pp-p">${a}</p>`);}
   const sh=e.target.closest('[data-sheet]');if(sh)return openSheet(sh.dataset.sheet);
   const tb=e.target.closest('[data-tabs] [role=tab]');if(tb){const r=tb.closest('[data-tabs]');r.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));r.querySelectorAll('.pp-tab').forEach((p,i)=>p.hidden=i!=tb.dataset.t);return;}

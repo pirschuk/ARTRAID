@@ -274,3 +274,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ps-more{width:100%}
 .ps-more .btn{justify-content:center}
 .product-sheet .pc-dots{margin-block:var(--s-2) var(--s-4)}
+/* Review_Card_Component (review-card.js): белая карточка r24, отступы 12; видео r12 (24 − 12) · 12 · звёзды · 12 · имя до 2 строк · 8 · сообщение до 4 строк · 8 · «Читать полностью» (Button Text M, слева, только если текст не поместился) */
+.rv{width:280px;flex:none;display:flex;flex-direction:column;padding:var(--s-3);border-radius:var(--r-xl);background:var(--c-surface)}
+.rv-vid{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:var(--r-m);background:linear-gradient(135deg,#c9d3f7,#f3d3da);color:#fff}
+.rv-vid span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(52,56,67,.6)}
+.rv-vid svg{fill:currentColor}
+.rv-stars{display:flex;gap:2px;margin-top:var(--s-3);color:#F5B301}.rv-stars svg{fill:currentColor}
+.rv-name{margin:var(--s-3) 0 0;font:700 16px/24px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-text{margin:var(--s-2) 0 0;font:400 16px/24px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-more{width:auto;align-self:flex-start;margin-top:var(--s-2)}
+.rv-more[hidden]{display:none}
+.rv.full{width:auto;padding:0;border-radius:0;background:none}
+.rv.full .rv-name,.rv.full .rv-text{display:block;overflow:visible}
+.rv.full .rv-more{display:none}
