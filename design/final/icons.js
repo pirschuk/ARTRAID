@@ -10,6 +10,7 @@ window.ICONS={
  'view-1':'<rect x="5" y="5" width="14" height="14" rx="3"/>',
  'view-2':'<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>',
  'filters':'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ 'cart':'<path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
  'search':'<circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/>'
 };
 window.hydrateIcons=(root=document)=>root.querySelectorAll('[data-icon]').forEach(el=>{

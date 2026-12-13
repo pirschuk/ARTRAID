@@ -83,6 +83,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ── Sort_View_Component: 1 уровень Filters — сортировка слева, вид справа ── */
 .sort-view{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
 
+/* ── Product_Card_Component: белая карточка r24. Фото 3:4 (r16, отступ 4 сверху и по бокам) · 4 · точки 8 · 12 · цена 28/32 bold · 8 · название 18/24 · 16 · кнопка 56 (r12).
+   Текст: по бокам и снизу 12 ── */
+.pcard{container-type:inline-size;display:flex;flex-direction:column;background:var(--c-surface);border-radius:var(--r-xl);padding:var(--s-1) 0 0;overflow:hidden}
+.pc-photo{margin-inline:var(--s-1);aspect-ratio:3/4;border-radius:var(--r-l);overflow:hidden;background:#fff}
+.pc-gal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pc-gal::-webkit-scrollbar{display:none}
+.pc-sl{flex:0 0 100%;scroll-snap-align:start}
+.pc-sl img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-dots{display:flex;margin-inline:var(--s-1);justify-content:center;gap:var(--s-2);margin-top:var(--s-1)}
+.pc-dots i{width:8px;height:8px;border-radius:4px;background:#34384333;transition:width .2s,background .2s}
+.pc-dots i.on{width:24px;background:var(--c-ink)}
+.pc-body{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-3) var(--s-3) var(--s-3)}
+.pc-text{display:flex;flex-direction:column;gap:var(--s-2)}
+.pc-price{font:700 28px/32px var(--font);color:var(--c-ink)}
+.pc-name{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink);text-decoration:none}
+.pc-buy{display:flex;align-items:center;justify-content:center;gap:var(--s-3);height:56px;padding:0;border:0;border-radius:var(--s-3);background:var(--c-accent);color:#fff;font:700 var(--fs-l)/24px var(--font);white-space:nowrap}
+@container (max-width:150px){.pc-buy .ico{display:none}}
+.cards[data-cols="2"] .pcard{border-radius:var(--r-xl)}
 /* ── Main: контейнеры страницы ── */
 .main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
 .filters{display:flex;flex-direction:column;gap:var(--s-4)}

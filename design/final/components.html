@@ -118,6 +118,21 @@
  </section>
 
  <section class="card">
+  <h3>Карточка товара</h3><div class="nm">Product_Card_Component</div>
+  <div class="demo" style="max-width:343px"><div id="pcDemo"></div></div>
+  <table class="spec">
+   <tr><th>Подложка</th><td>Белая, скругление 24. Отступы: у фото сверху и по бокам 4; у текста по бокам и снизу 12</td></tr>
+   <tr><th>Фото</th><td>Пропорции 3:4, скругление 16, листается; отступ до точек 4</td></tr>
+   <tr><th>Слайдер</th><td>Точки 8×8, активная 24×8, между ними 8, как в прототипе; до цены 12</td></tr>
+   <tr><th>Цена</th><td>28 / 32, Bold</td></tr>
+   <tr><th>Название</th><td>18 / 24, Regular; от цены 8</td></tr>
+   <tr><th>Кнопка</th><td>Высота 56, скругление 12, красная; иконка корзины 24 · 12 · «В корзину» 18 / 24 Bold; от названия 16</td></tr>
+   <tr><th>Узкая карточка</th><td>В 2 столбца при ширине карточки до 150 иконка в кнопке скрывается, чтобы текст не переносился</td></tr>
+   <tr><th>Пока нет</th><td>Рейтинг, «Медицинское изделие», избранное, скидка</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Смена вида каталога</h3><div class="nm">View_Switch_Component</div>
   <div class="demo"><div class="view-switch" id="vsDemo"><button type="button" data-cols="1" aria-pressed="true" aria-label="1"><i data-icon="view-1"></i></button><button type="button" data-cols="2" aria-pressed="false" aria-label="2"><i data-icon="view-2"></i></button></div></div>
   <table class="spec">
@@ -150,7 +165,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script>
 <script>
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
@@ -158,6 +173,7 @@ document.getElementById('chipStates').innerHTML=[chip('','Назначение')
 hydrateIcons();
 initViewSwitch(document.getElementById('vsDemo'));
 initQuickFilters(document.getElementById('qfDemo'));
+window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCardHTML(PRODUCTS[0]);hydrateIcons(document.getElementById('pcDemo'));initProductCards(document.getElementById('pcDemo'));
 initFilterCards(document.getElementById('fcs'));
 document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');
 </script>
