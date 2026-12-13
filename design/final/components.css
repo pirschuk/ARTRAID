@@ -62,16 +62,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .filter-cards{--mp:var(--s-4);display:flex;gap:var(--s-2);margin-inline:calc(-1*var(--mp));padding-inline:var(--mp);overflow-x:auto;scrollbar-width:none}
 .filter-cards::-webkit-scrollbar{display:none}
 
-/* ── Chip_Component: кнопка (радиус 4) (сортировка, быстрые фильтры). Высота 52, отступы сверху/снизу 12,
+/* ── Chip_Component: кнопка (радиус 12) (сортировка, быстрые фильтры). Высота 52, отступы сверху/снизу 12,
    по бокам 20, а у края с иконкой 16. Состав: иконка 24 · 8 · текст 18/28 · 8 · бейдж · 8 · иконка 24 ── */
-.chip{display:inline-flex;align-items:center;gap:var(--s-2);flex:none;height:52px;padding:var(--s-3) 20px;border:0;border-radius:var(--s-1);background:var(--c-surface);color:var(--c-ink);font:400 var(--fs-l)/28px var(--font);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:var(--s-2);flex:none;height:52px;padding:var(--s-3) 20px;border:0;border-radius:var(--s-3);background:var(--c-surface);color:var(--c-ink);font:400 var(--fs-l)/28px var(--font);white-space:nowrap}
 .chip:has(>.ico:first-child){padding-left:var(--s-4)}
 .chip:has(>.ico:last-child){padding-right:var(--s-4)}
 .chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
 .badge{min-width:24px;height:24px;padding:0 var(--s-1);border-radius:var(--s-3);background:var(--c-primary);color:#fff;font:500 var(--fs-s)/24px var(--font);text-align:center}
 /* ── View_Switch_Component: смена вида каталога, высота как у Chip_Component ── */
-.view-switch{display:inline-flex;flex:none;gap:0;height:52px;padding:2px;border-radius:var(--s-1);background:var(--c-surface)}
-.view-switch button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:2px;background:none;color:var(--c-ink)}
+.view-switch{display:inline-flex;flex:none;gap:0;height:52px;padding:2px;border-radius:var(--s-3);background:var(--c-surface)}
+.view-switch button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:var(--s-2);background:none;color:var(--c-ink)}
 .view-switch button[aria-pressed=true]{background:var(--c-primary-soft);color:var(--c-primary)}
 /* ── Sort_View_Component: 1 уровень Filters — сортировка слева, вид справа ── */
 .sort-view{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
