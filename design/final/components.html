@@ -126,16 +126,16 @@
 
  <section class="card">
   <h3>Шторка</h3><div class="nm">Sheet_Component</div>
-  <div class="demo"><div class="bgrid"><button class="btn btn-secondary" type="button" id="shAll">Фильтры</button><button class="btn btn-secondary" type="button" id="shZone">Часть тела</button><button class="btn btn-secondary" type="button" id="shSort">Сортировка</button></div></div>
+  <div class="demo"><div class="bgrid"><button class="btn btn-secondary" type="button" id="shAll">Фильтры</button><button class="btn btn-secondary" type="button" id="shZone">Назначение</button><button class="btn btn-secondary" type="button" id="shSort">Сортировка</button></div></div>
   <table class="spec">
    <tr><th>Открывается</th><td>Снизу по нажатию на кнопку фильтров (все группы подряд), на любой быстрый фильтр (одна его группа) и на сортировку</td></tr>
    <tr><th>Подложка</th><td>Белая, скругление сверху 24, ширина до 480, высота до 90 % экрана; тело прокручивается, шапка и кнопка остаются на месте. Фон затемнён</td></tr>
    <tr><th>Шапка</th><td>Слева стрелка назад (44×44, иконка 24) и заголовок 24 / 32 Bold; справа текстовая кнопка «Сбросить» (18 / 24 Medium, синяя; неактивна, когда сбрасывать нечего, см. ниже)</td></tr>
-   <tr><th>Содержимое</th><td>Теги XL. В шторке «Фильтры» четыре группы: Часть тела, Назначение, Тип изделия, Цена (заголовок группы 18 / 24 Bold, до тегов 12, между группами 24). Внутри группы выбор «или», между группами «и». В шторке сортировки — один вариант из четырёх</td></tr>
+   <tr><th>Содержимое</th><td>Теги XL. В шторке «Фильтры» четыре группы с формулировками как на npotpz.ru: Назначение (8), Тип изделия (9), Категория (10), Заболевания (8) (заголовок группы 18 / 24 Bold, до тегов 12, между группами 24). Внутри группы выбор «или», между группами «и». В шторке сортировки — один вариант из четырёх</td></tr>
    <tr><th>Применить</th><td>Кнопка L, синяя, без бейджа, видна и активна всегда. Записывает выбор в каталог и закрывает шторку</td></tr>
    <tr><th>Сбросить</th><td>Активна только если в этой шторке уже есть применённые фильтры (в сортировке — выбрана не «Популярные»), иначе серая и неактивная. Нажатие сразу сбрасывает их в каталоге, шторка остаётся открытой, кнопка становится неактивной</td></tr>
    <tr><th>Черновик</th><td>Выбор в шторке попадает в каталог по «Применить». Стрелка назад, клик по фону и Esc закрывают без изменений</td></tr>
-   <tr><th>Связь</th><td>«Часть тела» в шторке — те же карточки частей тела на странице; выбор в одном месте виден в другом. На счётчик товаров и каталог влияют все фильтры</td></tr>
+   <tr><th>Связь</th><td>Части тела выбираются только карточками на странице, в шторках их нет. На счётчик товаров и каталог влияют и карточки, и шторки</td></tr>
    <tr><th>Закрытие</th><td>Фокус возвращается на кнопку, с которой открыли; Tab не выходит из шторки</td></tr>
   </table>
  </section>
@@ -144,7 +144,7 @@
   <h3>Быстрые фильтры</h3><div class="nm">Quick_Filters_Component</div>
   <div class="demo"><div class="quick-filters" id="qfDemo"></div></div>
   <table class="spec">
-   <tr><th>Состав</th><td>Filter_Button_Component · 8 · Chip_Component × 4 (Часть тела, Назначение, Тип изделия, Цена)</td></tr>
+   <tr><th>Состав</th><td>Filter_Button_Component · 8 · Chip_Component × 4 (Назначение, Тип изделия, Категория, Заболевания). «Часть тела» и «Цена» в быстрых фильтрах нет</td></tr>
    <tr><th>Чип</th><td>Текст · шеврон вниз. Выбран: синяя обводка, текст · красный бейдж · крестик (вместо шеврона)</td></tr>
    <tr><th>Поведение</th><td>Горизонтальная прокрутка на всю ширину экрана. Кнопка всех фильтров всегда первая и не двигается; выбранные чипы встают влево сразу за ней в порядке выбора (новый — после уже выбранных), остальные в исходном порядке, снятый возвращается на место. Крестик сбрасывает фильтр, бейдж на кнопке = сумма выбранного. «Часть тела» связан с карточками частей тела: выбор там добавляет бейдж и крестик здесь, и наоборот</td></tr>
    <tr><th>Клик</th><td>По чипу или по кнопке фильтров — открывается шторка (Sheet_Component), по крестику — фильтр сбрасывается</td></tr>
@@ -153,12 +153,12 @@
 
  <section class="card">
   <h3>Тег</h3><div class="nm">Tag_Component</div>
-  <div class="demo"><div class="sizes"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>4,9</span><span class="tag tag-med"><span class="long">Медицинское изделие</span></span></div></div>
+  <div class="demo"><div class="sizes"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>4,9</span><span class="tag tag-cat" data-cat="med">Медицинское изделие</span><span class="tag tag-cat" data-cat="sleep">Для сна</span><span class="tag tag-cat" data-cat="head">Для головы</span><span class="tag tag-cat" data-cat="neckback">Шея и спина</span><span class="tag tag-cat" data-cat="arms">Для рук</span><span class="tag tag-cat" data-cat="legs">Для ног</span><span class="tag tag-cat" data-cat="pelvis">Малый таз</span><span class="tag tag-cat" data-cat="lumbar">Поясница</span><span class="tag tag-cat" data-cat="feet">Для стоп</span><span class="tag tag-cat" data-cat="neck">Шея</span></div></div>
   <table class="spec">
    <tr><th>Форма</th><td>Пилюля (скругление максимальное)</td></tr>
    <tr><th>Состав</th><td>Иконка 20×20 · 8 · текст 16 / 20 Medium. Иконка необязательная</td></tr>
    <tr><th>Отступы</th><td>Сверху и снизу 8; слева 12 с иконкой и 16 без; справа 16</td></tr>
-   <tr><th>Варианты</th><td>Рейтинг — белый, жёлтая звезда; Медицинское изделие — зелёный, белый текст</td></tr>
+   <tr><th>Варианты</th><td>Рейтинг — белый, жёлтая звезда. Категории — цветные, белый текст, у каждой категории свой цвет (контраст не ниже 4,5): Медицинское изделие #1B7F45, Для сна #5B4BC4, Для головы #0A7390, Шея и спина #A5530A, Для рук #B02E6B, Для ног #2A66B0, Малый таз #8A3FB0, Поясница #7E6000, Для стоп #2B7A66, Шея #566878. Названия сокращены относительно фильтра; в размере M «Медицинское изделие» → «Медизделие». На карточке: рейтинг и до двух категорий товара</td></tr>
   </table>
  </section>
 
@@ -314,7 +314,7 @@
 
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
-document.getElementById('chipStates').innerHTML=[chip('','Назначение'),chip('sort','Популярные'),chip('','Цена',0,0,1),chip('','Тип изделия',2,'close',1),chip('','Назначение',12,'close',1)].join('');
+document.getElementById('chipStates').innerHTML=[chip('','Назначение'),chip('sort','Популярные'),chip('','Категория',0,0,1),chip('','Тип изделия',2,'close',1),chip('','Назначение',12,'close',1)].join('');
 hydrateIcons();
 initViewSwitch(document.getElementById('vsDemo'));
 
@@ -329,7 +329,7 @@ const cbd=document.getElementById('cbDemo');cbd.innerHTML=callBlockHTML();hydrat
 hydrateIcons(document);
 const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);
 const fst=createFiltersState(Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length]));initFilterCards(document.getElementById('fcs'),fst);
-document.getElementById('shAll').onclick=e=>openSheet('all',fst,e.currentTarget);document.getElementById('shZone').onclick=e=>openSheet('zone',fst,e.currentTarget);document.getElementById('shSort').onclick=e=>openSheet('sort',fst,e.currentTarget);initQuickFilters(document.getElementById('qfDemo'),fst);
+document.getElementById('shAll').onclick=e=>openSheet('all',fst,e.currentTarget);document.getElementById('shZone').onclick=e=>openSheet('purpose',fst,e.currentTarget);document.getElementById('shSort').onclick=e=>openSheet('sort',fst,e.currentTarget);initQuickFilters(document.getElementById('qfDemo'),fst);
 document.getElementById('fcStates').innerHTML=['false','true'].map(s=>`<button class="filter-card" aria-pressed="${s}"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${BODY_ICONS.head}</svg></span><span class="fc-name">Голова</span></button>`).join('');
 </script>
 </body></html>

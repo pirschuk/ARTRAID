@@ -1,6 +1,6 @@
 /* Sheet_Component: шторка снизу. Три вида:
    · «Фильтры» (kind='all') — все четыре группы подряд;
-   · одна группа (kind='zone' | 'purpose' | 'type' | 'price') — открывается из быстрого фильтра;
+   · одна группа (kind='purpose' | 'type' | 'category' | 'disease') — открывается из быстрого фильтра;
    · «Сортировка» (kind='sort') — один вариант из списка.
    Сверху: стрелка назад и заголовок слева, справа текстовая кнопка «Сбросить» — только если в этой шторке уже есть применённые фильтры;
    нажатие сбрасывает их сразу. Ниже теги XL: белые с обводкой, выбранный — синяя обводка и синий текст.
@@ -19,7 +19,7 @@
  window.openSheet=(kind,state,from)=>{
   if(ov)return;opener=from||document.activeElement;
   const sort=kind==='sort',keys=kind==='all'?FILTER_KEYS:sort?[]:[kind];
-  const draft={zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],price:[...state.sel.price]};let dSort=state.sort;
+  const mk=()=>({zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],category:[...state.sel.category],disease:[...state.sel.disease]}),draft=mk();let dSort=state.sort;
   const title=kind==='all'?'Фильтры':sort?'Сортировка':FILTER_GROUPS[kind].title;
   const body=sort?`<div class="xl-tags" role="radiogroup" aria-label="Сортировка">${SORTS.map(s=>`<button class="tag-xl" type="button" role="radio" data-sort="${s.id}" aria-checked="${s.id===dSort}" aria-pressed="${s.id===dSort}">${esc(s.name)}</button>`).join('')}</div>`
    :keys.map(k=>`<section class="sheet-sec">${kind==='all'?`<h3 class="sheet-h">${FILTER_GROUPS[k].title}</h3>`:''}<div class="xl-tags" data-g="${k}">${tags(k,draft[k])}</div></section>`).join('');
@@ -40,7 +40,7 @@
   ov.querySelector('.sheet-back').addEventListener('click',close);
   reset.addEventListener('click',()=>{
    if(sort){dSort='pop';state.setSort('pop');}
-   else{const sel={zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],price:[...state.sel.price]};keys.forEach(k=>{sel[k]=[];draft[k]=[];});state.apply(sel);}
+   else{const sel=mk();keys.forEach(k=>{sel[k]=[];draft[k]=[];});state.apply(sel);}
    ov.querySelectorAll('.tag-xl').forEach(b=>{const on=sort?b.dataset.sort===dSort:false;b.setAttribute('aria-pressed',on);if(sort)b.setAttribute('aria-checked',on);});refresh();});
   ov.querySelector('.sheet-body').addEventListener('click',e=>{
    const b=e.target.closest('.tag-xl');if(!b)return;
