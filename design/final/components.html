@@ -219,6 +219,17 @@
  </section>
 
  <section class="card">
+  <h3>Подложка раздела и карточка с иконкой</h3><div class="nm">Content_Sheet_Component · Info_Card_Component</div>
+  <div class="demo" style="max-width:375px;padding:16px;overflow:hidden"><div id="isDemo"></div></div>
+  <table class="spec">
+   <tr><th>Подложка</th><td>Content_Sheet: белая, на всю ширину экрана, скругление 32, отступы 24 сверху и снизу, 16 по бокам; заголовок 24/32 Bold (акцентное слово синим), под ним 16</td></tr>
+   <tr><th>Карточка</th><td>Info_Card: цвет фона страницы (#E4E8F7), скругление 16 (= 32 − 16), отступы 16; в сетке 2 столбца через 8</td></tr>
+   <tr><th>Состав</th><td>Белая плашка 48 (r12) с синей иконкой 24 · 8 · заголовок 18/24 Bold · 4 · текст 14/20 серым</td></tr>
+   <tr><th>Вызов</th><td>infoCardHTML({icon, title, text}) → строка; затем hydrateIcons. Сетка — класс .info-grid</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Блок заказа звонка</h3><div class="nm">Call_Block_Component</div>
   <div class="demo" style="max-width:343px"><div id="cbDemo" style="display:grid"></div></div>
   <table class="spec">
@@ -349,7 +360,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 (()=>{const root=document.getElementById('btnMatrix');
  const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text']];
@@ -365,6 +376,7 @@
 
 {const e=document.getElementById('psDemo');e.innerHTML=productSheetHTML({name:'Подушка из микросфер 32×32 см Artraid',price:7390,old:8100,desc:'Компактная подушка Артрейд 32×32 см — для отдыха шеи, поясницы и ног и для поездок. Мягко подстраивается под тело и помогает расслабить мышцы.',photos:6,photoBase:'../catalog/photo/pod32',rating:'5,0',reviews:112});hydrateIcons(e);initProductCards(e);}
 {const e=document.getElementById('rvDemo');e.innerHTML=reviewCardHTML({name:'Покупатель',idx:0,text:'У меня болела левая нога: тянуло от бедра и до конца стопы. Поездил с подушкой больше часа, и уже через 10–15 минут боль ушла, появилось облегчение. Сейчас эта подушка — зона моего комфорта.'})+reviewCardHTML({name:'Светлана',idx:1,text:'Подушка удобная.'});e.querySelectorAll('.rv').forEach(c=>c.style.width='auto');hydrateIcons(e);initReviewCards(e);}
+{const e=document.getElementById('isDemo');e.innerHTML='<section class="content-sheet"><h2 class="cs-title">Доставка и <span>гарантии</span></h2><div class="info-grid">'+[['wallet','Оплата при получении','После того как вы проверите посылку'],['truck','Доставка 1–7 дней','По всей России: СДЭК или Почтой России'],['shield','Гарантия 1 год','Заменим, если повредится'],['hourglass','Служит 5 лет','Пользуются с 2013 года']].map(([icon,title,text])=>infoCardHTML({icon,title,text})).join('')+'</div></section>';hydrateIcons(e);}
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
 document.getElementById('chipStates').innerHTML=[chip('','Назначение'),chip('sort','Популярные'),chip('','Категория',0,0,1),chip('','Тип изделия',2,'close',1),chip('','Назначение',12,'close',1)].join('');

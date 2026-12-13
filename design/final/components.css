@@ -287,3 +287,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rv.full{width:auto;padding:0;border-radius:0;background:none}
 .rv.full .rv-name,.rv.full .rv-text{display:block;overflow:visible}
 .rv.full .rv-more{display:none}
+/* Content_Sheet_Component: белая подложка раздела страницы (как Product_Sheet и Catalog_Sheet): на всю ширину экрана, скругление 32, отступы 24 сверху и снизу, 16 по бокам; заголовок 24/32 Bold, под ним 16 */
+.content-sheet{margin:0 calc(-1*var(--s-4));padding:var(--s-6) var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);display:flex;flex-direction:column;gap:var(--s-4)}
+.content-sheet .cs-title{margin:0;font:700 24px/32px var(--font);color:var(--c-ink)}
+.content-sheet .cs-title span{color:var(--c-primary)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
+/* Info_Card_Component (info-card.js) */
+.info-card{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-4);border-radius:var(--r-l);background:var(--c-bg)}
+.info-card .ic-box{display:grid;place-items:center;width:48px;height:48px;margin-bottom:var(--s-2);border-radius:var(--r-m);background:var(--c-surface);color:var(--c-primary)}
+.info-card b{font:700 var(--fs-l)/24px var(--font);color:var(--c-ink)}
+.info-card .ic-text{font:400 14px/20px var(--font);color:var(--c-ink-3)}
