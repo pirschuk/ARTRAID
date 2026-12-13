@@ -318,3 +318,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mp-price{font:700 18px/24px var(--font);color:var(--c-ink)}
 .mp-price.sale{color:var(--c-accent-press)}
 @media (prefers-reduced-motion:reduce){.mini-prod{transition:none}}
+/* Buy_Bar_Component (buy-bar.js) */
+.buy-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-surface);box-shadow:0 -4px 24px rgba(52,56,67,.12)}
+.buy-bar>*{flex:1 1 0;min-width:0}
+.buy-bar .pc-step-l{display:none}
+.buy-bar .btn{--bf:700 var(--fs-l)/24px var(--font)}
+@media (max-width:359px){.buy-bar .btn{--bf:700 var(--fs-m)/24px var(--font);--bg:var(--s-2)}}
+/* Mini_Product_Component — крупнее: фото 64×84, название 18/24, рейтинг 16/24, цена 20/28 */
+.mini-prod{gap:var(--s-4)}
+.mini-prod img{width:64px;height:84px}
+.mp-name{font:500 18px/24px var(--font)}
+.mp-rate{font:500 16px/24px var(--font)}
+.mp-price{font:700 20px/28px var(--font)}

@@ -242,12 +242,22 @@
 
  <section class="card">
   <h3>Мини-блок товара</h3><div class="nm">Mini_Product_Component</div>
-  <div class="demo" style="max-width:375px;padding:0;overflow:hidden"><div id="miniDemo" style="position:relative;height:80px"></div></div>
+  <div class="demo" style="max-width:375px;padding:0;overflow:hidden"><div id="miniDemo" style="position:relative;height:100px"></div></div>
   <table class="spec">
-   <tr><th>Состав</th><td>Слева фото 48×64 (3:4, r8), справа название (16/24 Medium, 1 строка, дальше «…»), под ним звезда с рейтингом (14/20) и цена (18/24 Bold, красная при скидке) через 12; между фото и текстом 12</td></tr>
+   <tr><th>Состав</th><td>Слева фото 64×84 (3:4, r8), справа название (18/24 Medium, 1 строка, дальше «…»), под ним звезда с рейтингом (16/24) и цена (20/28 Bold, красная при скидке) через 12; между фото и текстом 16</td></tr>
    <tr><th>Подложка</th><td>Белая на всю ширину, отступы 8 / 16, скругление снизу 24, лёгкая тень</td></tr>
    <tr><th>Поведение</th><td>Появляется (выезжает сверху), когда блок с фото ушёл за верх экрана; стоит под шапкой, а когда шапка спрятана при прокрутке вниз — у самого верха; исчезает, когда фото снова видно</td></tr>
    <tr><th>Вызов</th><td>miniProductHTML({img, name, rating, price, old}) → строка (класс .off прячет)</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
+  <h3>Нижняя панель покупки</h3><div class="nm">Buy_Bar_Component</div>
+  <div class="demo" style="max-width:375px;padding:0;overflow:hidden"><div id="barDemo" style="position:relative;height:80px"></div></div>
+  <table class="spec">
+   <tr><th>Состав</th><td>Две кнопки Button L в одну линию, равной ширины, через 12: слева «Купить в 1 клик» (Secondary), справа «В корзину» (Primary accent, после нажатия — счётчик)</td></tr>
+   <tr><th>Подложка</th><td>Белая, на всю ширину, закреплена внизу экрана, скругление сверху 24, отступы 12 / 16 (+ safe-area), тень</td></tr>
+   <tr><th>Вызов</th><td>buyBarHTML(qty) → строка; «Купить в 1 клик» открывает Callback_Popup (data-callback)</td></tr>
   </table>
  </section>
 
@@ -382,7 +392,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="buy-bar.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 (()=>{const root=document.getElementById('btnMatrix');
  const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text']];
@@ -401,6 +411,7 @@
 {const e=document.getElementById('isDemo');e.innerHTML='<section class="content-sheet"><h2 class="cs-title">Доставка и <span>гарантии</span></h2><div class="info-grid">'+[['wallet','Оплата при получении','После того как вы проверите посылку'],['truck','Доставка 1–7 дней','По всей России: СДЭК или Почтой России'],['shield','Гарантия 1 год','Заменим, если повредится'],['hourglass','Служит 5 лет','Пользуются с 2013 года']].map(([icon,title,text])=>infoCardHTML({icon,title,text})).join('')+'</div></section>';hydrateIcons(e);}
 document.getElementById('imgDemo').innerHTML=imageCardHTML({img:'../product/img/clinic-1.png',title:'Тверской Государственный Медицинский Университет',text:'Клинические испытания по воздействию продукции Artraid при варикозном расширении вен.'});
 {const e=document.getElementById('miniDemo');e.innerHTML=miniProductHTML({img:'../catalog/photo/pod32-1.webp',name:'Подушка из микросфер 32×32 см Artraid',rating:'5,0',price:10590,old:11331});const m=e.firstElementChild;m.classList.remove('off');m.style.position='absolute';m.style.top='0';m.style.borderRadius='0';hydrateIcons(e);}
+{const e=document.getElementById('barDemo');e.innerHTML=buyBarHTML(0);const b=e.firstElementChild;b.style.position='absolute';b.style.borderRadius='0';hydrateIcons(e);}
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
 document.getElementById('chipStates').innerHTML=[chip('','Назначение'),chip('sort','Популярные'),chip('','Категория',0,0,1),chip('','Тип изделия',2,'close',1),chip('','Назначение',12,'close',1)].join('');
