@@ -133,15 +133,32 @@
  </section>
 
  <section class="card">
+  <h3>Поп-ап «Заказать звонок»</h3><div class="nm">Callback_Popup_Component</div>
+  <div class="demo"><button class="btn-l btn-main" type="button" data-callback style="max-width:320px">Открыть поп-ап</button></div>
+  <table class="spec">
+   <tr><th>Основа</th><td>Как «Заказ в 1 клик» на странице товара npotpz.ru: синяя карточка, имя, телефон, два согласия, красная кнопка, красный крестик на углу</td></tr>
+   <tr><th>Карточка</th><td>Синяя (#486CF0), скругление 24, отступы 24, ширина до 400, по бокам от экрана 16. Фон затемнён с размытием</td></tr>
+   <tr><th>Заголовок</th><td>«Заказать звонок», 24 / 32 Bold, белый; до полей 24</td></tr>
+   <tr><th>Поля</th><td>Имя и телефон: высота 56, скругление 12, белые, иконка справа 24, между ними 12, текст 18 / 24. Телефон форматируется «+7 (912) 345-67-89». Имя необязательное</td></tr>
+   <tr><th>Согласия</th><td>Два чекбокса 24×24 (скругление 8, белая обводка), текст 14 / 20 белый, «согласие» подчёркнуто; между ними 12. Первое (персональные данные) обязательное, второе (рассылки) нет</td></tr>
+   <tr><th>Кнопка</th><td>«Заказать звонок», красная, L (56, скругление 12). Нажатие темнее и 98 %</td></tr>
+   <tr><th>Ошибки</th><td>Неполный номер: красная обводка поля и подпись «Введите номер полностью». Нет согласия: подпись «Без согласия мы не сможем перезвонить»</td></tr>
+   <tr><th>Готово</th><td>Заголовок «Спасибо!», текст «Перезвоним в течение 15 минут. Звонок бесплатный.», кнопка «Закрыть»</td></tr>
+   <tr><th>Закрытие</th><td>Крестик 44×44 (красный, скругление 12) на правом верхнем углу, клик по фону или Esc. Фокус возвращается на кнопку, с которой открыли; по Tab фокус не выходит из окна</td></tr>
+   <tr><th>Открывает</th><td>Любой элемент с data-callback: «Заказать звонок» в блоке звонка</td></tr>
+  </table>
+ </section>
+
+ <section class="card">
   <h3>Блок заказа звонка</h3><div class="nm">Call_Block_Component</div>
   <div class="demo" style="max-width:343px"><div id="cbDemo" style="display:grid"></div></div>
   <table class="spec">
    <tr><th>Ширина</th><td>Всегда на всю ширину контейнера, в том числе при каталоге в 2 столбца</td></tr>
    <tr><th>Подложка</th><td>Белая, скругление 24, отступы со всех сторон 16</td></tr>
-   <tr><th>Состав</th><td>Заголовок · 16 · два тега L · 24 · две кнопки L</td></tr>
+   <tr><th>Состав</th><td>Заголовок · 12 · два тега L · 24 · две кнопки L</td></tr>
    <tr><th>Заголовок</th><td>«Поможем выбрать изделие», 24 / 32 Bold</td></tr>
    <tr><th>Теги</th><td>Tag_Component размера L, светлый вариант: светло-синий фон, синий текст. «Ежедневно 8:00–21:00» (иконка часов) и «Звонок бесплатный» (иконка телефона), в строку, перенос на следующую, между ними 8</td></tr>
-   <tr><th>Кнопки</th><td>Друг под другом через 12, высота 56, скругление 12, текст 18 / 24 Bold. «Заказать звонок» — синяя (#486CF0, белый текст); «Позвонить» — светло-синяя с иконкой телефона 24 · 12, ведёт на tel:88003331660. Нажатие: цвет темнее, кнопка 98 %</td></tr>
+   <tr><th>Кнопки</th><td>Друг под другом через 12, высота 56, скругление 12, текст 18 / 24 Bold. «Заказать звонок» — синяя (#486CF0, белый текст); «Позвонить» — светло-синяя с иконкой телефона 24 · 12, ссылка tel:88003331660: на телефоне открывается набор номера с уже вставленным номером поддержки. «Заказать звонок» открывает поп-ап (ниже). Нажатие: цвет темнее, кнопка 98 %</td></tr>
   </table>
  </section>
 
@@ -247,7 +264,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="catalog.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="catalog.js"></script><script src="popup.js"></script>
 <script>
 document.getElementById('icons').innerHTML=Object.keys(ICONS).map(n=>`<figure><span class="box"><i data-icon="${n}"></i></span><figcaption>Icon_${n.replace(/(^|-)(\w)/g,(m,a,b)=>b.toUpperCase())}</figcaption></figure>`).join('');
 const chip=(l,t,b,r,on)=>`<button class="chip" type="button" aria-pressed="${!!on}">${l?'<i data-icon="'+l+'"></i>':''}<span>${t}</span>${b?'<span class="badge">'+b+'</span>':''}${r?'<i data-icon="'+r+'"></i>':''}</button>`;
