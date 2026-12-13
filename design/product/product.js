@@ -139,7 +139,7 @@ const BLOCKS={
  /* Сборка по правкам: только блоки сайта */
  /* Product_Sheet_Component — final/product-sheet.js */
  'hero-final':()=>productSheetHTML({name:P.name,price:P.price,old:P.old,desc:P.lead2,photos:P.photos,photoBase:'photo/p32',rating:P.rating,reviews:P.reviews}),
- 'faq-sheet':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые вопросы</h2><div class="pp-rows">${P.faq.map(([q],i)=>`<button class="pp-rowbtn" type="button" data-faq="${i}"><span>${q}</span>${ic('chevron-right')}</button>`).join('')}</div></section>`,
+ 'faq-sheet':()=>`<section class="pp-sec"><h2 class="pp-h2">Частые <span class="pp-bl">вопросы</span></h2><div class="pp-rows">${P.faq.map(([q],i)=>`<button class="pp-rowbtn" type="button" data-faq="${i}"><span>${q}</span>${ic('chevron-right')}</button>`).join('')}</div></section>`,
  'deliv-sheet':()=>`<section class="content-sheet" data-c="Content_Sheet_Component"><h2 class="cs-title">Доставка и <span>гарантии</span></h2><div class="info-grid">${P.tiles.map(([icon,title,text])=>infoCardHTML({icon,title,text})).join('')}</div></section>`,
  'deliv-4':()=>`<section class="pp-sec"><h2 class="pp-h2">Заказ, доставка и гарантия</h2><div class="pp-tiles">${P.tiles.map(([i,t,d])=>`<div class="pp-tile"><span class="pp-ic">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>${D.disc()}</section>`,
  'tech':()=>`<section class="pp-tech" data-c="Tech_Steps"><h2 class="pp-h2">Как работает технология микросфер</h2><ol class="pp-tech-l">${P.tech.map(([t,d],i)=>`<li><img src="img/how-${i+1}.webp" alt="${t}" loading="lazy"><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>`,

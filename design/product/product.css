@@ -172,7 +172,7 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 @media (max-width:359px){.pp-bar .btn{--bf:700 var(--fs-m)/24px var(--font);--bg:var(--s-2)}}
 
 /* Tech_Steps: «Как работает технология микросфер» — синий блок, 4 шага с рисунками сайта */
-.pp-tech{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-primary);color:#fff}
+.pp-tech{display:flex;flex-direction:column;gap:var(--s-4);margin:0 calc(-1*var(--s-4));padding:var(--s-6) var(--s-4);border-radius:var(--r-2xl);background:var(--c-primary);color:#fff}
 .pp-tech .pp-h2{color:#fff}
 .pp-tech-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s-6);counter-reset:t}
 .pp-tech-l li{display:flex;flex-direction:column;gap:var(--s-2);counter-increment:t}
