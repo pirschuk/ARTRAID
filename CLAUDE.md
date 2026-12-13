@@ -52,7 +52,7 @@
 - Цвета сайта: https://claude.ai/artifact/HgvCGvJszYGjxrxsauFMU8
 - Компоненты и иконки: https://claude.ai/artifact/3dRrp7Jwvm8S5i9GQd5jQq — `design/final/components.html`, публикуется из той же плоской копии, что и страница
 - Итоговая страница (мобайл): https://claude.ai/artifact/XesMgfxHgYUqvsiTRM2XGU — открывается во вьюпорте с выбором модели телефона (`design/final/viewer.html`). Публикуется из плоской копии: `viewer.html` → `index.html`, сама страница `design/final/index.html` → `page.html` (пути `../catalog/site/` → `site/`, `../catalog/photo/` → `photo/`), плюс css/js, `site/`, `photo/`
-- Страница товара, черновики: https://claude.ai/artifact/Enw3QHgGzNWMtXk5AnMkAU — плоская копия `design/product/` (пути `../final/` → корень, `../catalog/site/` → `site/`, `../catalog/photo/` → `cphoto/`)
+- Страница товара, черновики: https://claude.ai/artifact/Enw3QHgGzNWMtXk5AnMkAU — открывается во вьюпорте с выбором телефона (`design/product/viewer.html` → `index.html`, показывает `page.html`; обзор `index.html` → `overview.html`). Плоская копия `design/product/` (пути `../final/` → корень, `../catalog/site/` → `site/`, `../catalog/photo/` → `cphoto/`)
 - Вайрфрейм отступов: https://claude.ai/artifact/ENMHLCNN7kVpX5UoXCPT6k — `design/wireframe/wireframe.html`, пересобирать `gen.js`
 - Прототипы каталога: https://claude.ai/artifact/D7R2SxpT3xL3MD4LthHqA8 — публикуется с `root: design/catalog` и `files` (catalog.html, ui.*, photo/, site/, shots/, v1/)
 
