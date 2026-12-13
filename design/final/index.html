@@ -28,15 +28,31 @@
 </header>
 
 <!-- Заглушки контента: серые блоки в реальных отступах -->
-<main class="main">
- <div class="stub" style="height:24px;width:160px;margin-top:var(--s-4)">крошки · 24</div>
- <div class="stub" style="height:36px;width:240px;margin-top:var(--s-2)">заголовок · 36</div>
- <div class="zones-s"><div class="stub">часть тела<br>120×120 · r24</div><div class="stub">часть тела</div><div class="stub">часть тела</div></div>
- <div class="stub l" style="height:44px;margin-top:var(--s-4);border-radius:var(--r-m)">панель: вид · сортировка · фильтры · 44</div>
- <div class="stub l" style="height:44px;margin-top:var(--s-2);border-radius:999px">чипы · 44</div>
- <div class="stub" style="height:420px;margin-top:var(--s-4);border-radius:var(--r-xl)">карточка товара · r24 · отступ 8</div>
- <div class="stub" style="height:420px;margin-top:var(--s-4);border-radius:var(--r-xl)">карточка товара</div>
+<main class="main" id="main">
+ <section class="title" data-c="Title">
+  <div class="stub" style="height:24px;width:160px">крошки · 24</div>
+  <div class="stub" style="height:36px;width:240px">заголовок · 36</div>
+ </section>
+ <section class="filter-card" data-c="Filter_Card" aria-label="Большие фильтры">
+  <div class="stub">часть тела<br>120×120</div><div class="stub">часть тела</div><div class="stub">часть тела</div><div class="stub">часть тела</div>
+ </section>
+ <section class="filters" data-c="Filters">
+  <div class="stub l bar">
+   <div class="seg" role="group" aria-label="Вид"><button data-cols="1" aria-pressed="true">1</button><button data-cols="2" aria-pressed="false">2</button></div>
+   <span>сортировка</span><span>фильтры</span>
+  </div>
+  <div class="stub l chips">быстрые фильтры · 44</div>
+ </section>
+ <section class="cards" data-c="Cards" data-cols="1">
+  <div class="stub">карточка 1</div><div class="stub">карточка 2</div><div class="stub">карточка 3</div><div class="stub">карточка 4</div>
+ </section>
 </main>
+<script>
+{const m=document.getElementById('main');
+m.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ m.querySelector('.cards').dataset.cols=b.dataset.cols;
+ m.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));});}
+</script>
 
 <!-- Footer: копия сайта -->
 <footer class="ftr">
