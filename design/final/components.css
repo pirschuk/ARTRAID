@@ -242,6 +242,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hdr.hid{transform:translateY(-110%)}
 .hdr.lift{box-shadow:0 6px 24px #486cf014}
 @media (prefers-reduced-motion:reduce){.hdr,.filters{transition:none}}
+/* ── Catalog_Sheet: белая подложка под фильтрами и карточками, на всю ширину экрана, скругление сверху и снизу 32.
+   Внутри: отступы 16 по бокам, сверху 12 (+12 у Filters = 24), снизу 24; Filters и Cards через 4. Карточки, блок звонка, чипы и кнопка фильтров — цвета фона страницы (#E4E8F7),
+   чтобы читались на белом; при прокрутке экран становится белым с карточками, а Filters прилипают наверху с белой размытой подложкой ── */
+.catalog-sheet{--mp:var(--s-4);display:flex;flex-direction:column;gap:var(--s-1);margin:0 calc(-1*var(--s-4));padding:var(--s-3) var(--mp) var(--s-6);border-radius:var(--r-2xl);background:var(--c-surface)}
+.catalog-sheet .filters{margin:0 calc(-1*var(--mp))}
+.catalog-sheet .filters.stuck{background:#ffffffcc}
+.catalog-sheet .chip,.catalog-sheet .filter-btn,.catalog-sheet .view-switch{background:var(--c-bg)}
+.catalog-sheet .pcard,.catalog-sheet .call-block,.catalog-sheet .cat-empty{background:var(--c-bg)}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3)}
 .cards[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}
 
