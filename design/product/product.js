@@ -169,7 +169,7 @@ const BLOCKS={
  'rev-list':()=>`<section class="pp-card" id="reviews"><h2 class="pp-h2">Отзывы</h2>${revSum()}<div class="pp-list">${PREVS().slice(0,3).map(revCard).join('')}</div>${revNote}<button class="btn btn-secondary" type="button">Все отзывы · ${P.reviews}</button></section>`,
  'together':()=>`<section class="pp-sec"><h2 class="pp-h2">С этим <span class="pp-bl">покупают</span></h2>${cards(P.together)}</section>`,
  'similar':()=>`<section class="pp-sec"><h2 class="pp-h2">Похожие <span class="pp-bl">изделия</span></h2>${cards(P.similar)}</section>`,
- 'call':()=>callBlockHTML(),
+ 'call':()=>callBlockHTML(true),
  'bar':()=>`<div class="pp-bar" data-c="Sticky_Buy_Bar"><div class="pp-bar-pr"><b>${fmtPrice(P.price)}</b><s><span class="sr">Старая цена </span>${fmtPrice(P.old)}</s></div>${actHTML()}</div>`,
  'bar-late':()=>BLOCKS.bar().replace('class="pp-bar"','class="pp-bar off" data-late')
 };

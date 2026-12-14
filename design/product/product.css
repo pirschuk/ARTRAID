@@ -194,7 +194,6 @@ a.pp-rate .ico:last-child{color:var(--c-primary)}
 .pp-hero .pp-gal-cnt{display:none}
 
 /* Call_Block на белой подложке: белые теги и кнопка «Позвонить» читаются по обводке */
-.call-block .tag,.call-block .btn-secondary.white{box-shadow:inset 0 0 0 2px var(--c-line)}
 
 /* Описание изделия в шторке: крупнее ритм, разделы разделены линиями */
 .pp-full{display:flex;flex-direction:column;gap:var(--s-6)}

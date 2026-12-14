@@ -159,6 +159,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    Белая подложка r24, отступы 16; заголовок 24/32 Bold · 12 · два тега (L) через 8 · 24 · две кнопки L друг под другом через 12 ── */
 .call-block{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
 .cbl-title{margin:0;font:700 24px/32px var(--font);color:var(--c-ink)}
+.call-block .tag .ico{color:var(--c-primary)}
 .cbl-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .cbl-btns{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-3)}
 /* ── More_Button_Component: «Показать ещё», на всю ширину, высота 56, белая, синий текст ── */

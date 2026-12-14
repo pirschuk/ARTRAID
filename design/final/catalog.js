@@ -2,10 +2,10 @@
    N = 4 в один столбец и 8 в два. «Показать ещё» добавляет ещё N карточек (без блока звонка), пока не кончатся.
    Блок звонка и кнопка занимают всю ширину контейнера, и в два столбца тоже. Карточки не пересоздаются: их состояние (избранное, корзина) сохраняется. */
 window.PHONE_TEXT='8 800 333-16-60';window.PHONE_TEL='tel:88003331660';
-window.callBlockHTML=()=>`<section class="call-block" data-c="Call_Block_Component" aria-labelledby="cbT">
+window.callBlockHTML=(soft)=>`<section class="call-block" data-c="Call_Block_Component" aria-labelledby="cbT">
  <h2 class="cbl-title" id="cbT">Поможем выбрать изделие</h2>
- <div class="cbl-tags"><span class="tag"><i data-icon="clock" data-size="20"></i>Ежедневно 8:00–21:00</span><span class="tag"><i data-icon="phone-call" data-size="20"></i>Звонок бесплатный</span></div>
- <div class="cbl-btns"><button class="btn btn-primary" type="button" data-callback>Заказать звонок</button><a class="btn btn-secondary white" href="${PHONE_TEL}">Позвонить</a></div></section>`;
+ <div class="cbl-tags"><span class="tag${soft?' tag-soft':''}"><i data-icon="clock" data-size="20"></i>Ежедневно 8:00–21:00</span><span class="tag${soft?' tag-soft':''}"><i data-icon="phone-call" data-size="20"></i>Звонок бесплатный</span></div>
+ <div class="cbl-btns"><button class="btn btn-primary" type="button" data-callback>Заказать звонок</button><a class="btn btn-secondary${soft?'':' white'}" href="${PHONE_TEL}">Позвонить</a></div></section>`;
 window.initCatalog=(root,list,state)=>{
  const holder=document.createElement('div');holder.innerHTML=list.map(productCardHTML).join('');
  const cards=[...holder.children];
