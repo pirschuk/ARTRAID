@@ -282,7 +282,13 @@
   </table>
  </section>
 
- <section class="card">
+  <section class="card">
+  <h3>Рекламные баннеры</h3><div class="nm">Promo_Banners_Component</div>
+  <p class="lead">Карусель вверху каталога, сразу под шапкой. Баннер на всю ширину минус 24 (виден край следующего), 16 от края экрана, зазор 8, высота от 168, скругление 24, внутри 16. Типы: Primary (синий, акция, «1+1» 48/56 800, тег «Акция», фото справа 104×139 r16), Soft (светло-синий) и White (с обводкой 2). Заголовок 24/32 bold синий (у Primary 48/56 белый), подпись 18/24. Точки как у фото в карточке (8, активная 24) под каруселью. Автопрокрутки нет, листается пальцем. Баннер целиком ссылка. Данные — <code>PROMO_BANNERS</code> в <code>promo-banners.js</code>.</p>
+  <div class="demo" style="max-width:390px;overflow:hidden"><div id="promoDemo" style="padding:16px 0"></div></div>
+ </section>
+
+<section class="card">
   <h3>Блок заказа звонка</h3><div class="nm">Call_Block_Component</div>
   <div class="demo" style="max-width:343px"><div id="cbDemo" style="display:grid"></div></div>
   <table class="spec">
@@ -413,7 +419,7 @@
   </table>
  </section>
 </div>
-<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="buy-bar.js"></script><script src="breadcrumbs.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
+<script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="buy-bar.js"></script><script src="breadcrumbs.js"></script><script src="promo-banners.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 (()=>{const root=document.getElementById('btnMatrix');
  const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text']];
@@ -447,6 +453,7 @@ window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCa
  const live=document.createElement('div');live.className='cap';live.textContent='Живая: нажмите';g.appendChild(live);
  for(const m of [0,1]){const c=document.createElement('div');c.className='pcard'+(m?' m':'');c.innerHTML='<div class="pc-act" data-qty="0">'+pcBuyHTML(0)+'</div>';g.appendChild(c);hydrateIcons(c);}
  initProductCards(g);})();
+{const e=document.getElementById('promoDemo');e.innerHTML=promoBannersHTML(PROMO_BANNERS,'../catalog/photo/');initPromoBanners(e)}
 const cbd=document.getElementById('cbDemo');cbd.innerHTML=callBlockHTML();hydrateIcons(cbd);
 hydrateIcons(document);
 ['pcSaleL','pcSaleM'].forEach((id,i)=>{const e=document.getElementById(id);e.innerHTML=productCardHTML(PRODUCTS[1]);if(i)e.firstElementChild.classList.add('m');hydrateIcons(e);initProductCards(e);});const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);

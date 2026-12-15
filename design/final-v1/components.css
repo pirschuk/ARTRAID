@@ -25,6 +25,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tel{display:flex;flex-direction:column;line-height:1}
 .tel b{font-size:clamp(24px,8vw,32px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .tel span{font-size:13px;color:var(--c-ink-2);margin-top:var(--s-1)}
+/* ── Promo_Banners_Component ── */
+.promo{--mp:var(--s-4);margin-inline:calc(-1*var(--mp))}
+.promo-track{display:flex;gap:var(--s-2);padding-inline:var(--mp);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--mp);scrollbar-width:none}
+.promo-track::-webkit-scrollbar{display:none}
+.promo-dots{margin-block:var(--s-3) 0}
+.promo-dots i{background:var(--c-surface)}
+.promo-dots i.on{background:var(--c-primary)}
+.promo-b{position:relative;flex:0 0 calc(100% - var(--s-6) - var(--s-2));max-width:480px;min-height:168px;scroll-snap-align:start;display:flex;align-items:stretch;justify-content:space-between;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);overflow:hidden;text-decoration:none;color:var(--c-ink);background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line)}
+.promo-b.primary{background:var(--c-primary);color:#fff;box-shadow:none}
+.promo-b.soft{background:var(--c-primary-soft);box-shadow:none}
+.pb-text{display:flex;flex-direction:column;justify-content:center;gap:var(--s-1);min-width:0}
+.pb-tag{align-self:flex-start;padding:var(--s-1) var(--s-3);border-radius:999px;background:var(--c-surface);color:var(--c-primary);font:500 14px/20px var(--font);margin-bottom:var(--s-1)}
+.pb-title{font:800 32px/40px var(--font)}
+.promo-b.primary .pb-title{font-size:48px;line-height:56px}
+.pb-sub{font:400 18px/24px var(--font)}
+.promo-b:not(.primary) .pb-title{font:700 24px/32px var(--font);color:var(--c-primary)}
+.pb-img{flex:none;align-self:center;width:104px;height:139px;object-fit:cover;border-radius:var(--r-l);background:var(--c-bg)}
+.promo-b:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 /* ── Footer ── */
 .ftr{margin:0}
 .ftr-card{background:var(--c-surface);border-radius:var(--r-2xl);padding:var(--s-10) var(--s-6) var(--s-6);display:flex;flex-direction:column;gap:var(--s-4);font-size:var(--fs-m)}
