@@ -2,12 +2,12 @@
    Баннер = картинка 12:5 шириной с карточку (экран − 32), между баннерами 8, края соседних видны. Точек и стрелок нет.
    PROMO_BANNERS: [{img:'путь к картинке 720×300', alt, href}] — без img показывается серая заглушка «место под баннер». */
 window.PROMO_BANNERS=[
- {alt:'Акция 1+1',label:'Баннер 1 · Акция 1+1',href:'#'},
+ {img:'banner-rating.svg',alt:'Акция 1+1. При покупке одного товара второй в подарок',href:'#'},
  {alt:'Баннер 2',label:'Баннер 2',href:'#'},
  {alt:'Баннер 3',label:'Баннер 3',href:'#'}
 ];
 window.promoBannersHTML=(list=window.PROMO_BANNERS)=>{
- const one=(b,i,c)=>`<a class="promo-b${c?' cl':''}" href="${b.href||'#'}" aria-label="${b.alt||''}"${c?' tabindex="-1" aria-hidden="true"':''}>${b.img?`<img src="${b.img}" alt="" loading="${i?'lazy':'eager'}">`:`<span class="stub promo-stub">${b.label||'Место под баннер'}<small>720×300 px · 12:5</small></span>`}</a>`;
+ const one=(b,i,c)=>`<a class="promo-b${c?' cl':''}" href="${b.href||'#'}" aria-label="${b.alt||''}"${c?' tabindex="-1" aria-hidden="true"':''}>${b.img?`<img src="${/^(https?:|\/|\.)/.test(b.img)?b.img:(window.PHOTO_BASE||'')+b.img}" alt="" loading="${i?'lazy':'eager'}">`:`<span class="stub promo-stub">${b.label||'Место под баннер'}<small>720×300 px · 12:5</small></span>`}</a>`;
  return `<section class="promo" data-c="Promo_Banners_Component" aria-label="Акции и предложения"><div class="promo-track">${[0,1,2].map(k=>list.map((b,i)=>one(b,i,k!==1)).join('')).join('')}</div></section>`;};
 window.initPromoBanners=(root=document)=>root.querySelectorAll('.promo').forEach(p=>{
  const tr=p.querySelector('.promo-track'),n=tr.children.length/3;

@@ -453,7 +453,7 @@ window.PHOTO_BASE='photo/';document.getElementById('pcDemo').innerHTML=productCa
  const live=document.createElement('div');live.className='cap';live.textContent='Живая: нажмите';g.appendChild(live);
  for(const m of [0,1]){const c=document.createElement('div');c.className='pcard'+(m?' m':'');c.innerHTML='<div class="pc-act" data-qty="0">'+pcBuyHTML(0)+'</div>';g.appendChild(c);hydrateIcons(c);}
  initProductCards(g);})();
-{const e=document.getElementById('promoDemo');e.innerHTML=promoBannersHTML(PROMO_BANNERS);initPromoBanners(e)}
+{window.PHOTO_BASE='photo/';const e=document.getElementById('promoDemo');e.innerHTML=promoBannersHTML(PROMO_BANNERS);initPromoBanners(e)}
 const cbd=document.getElementById('cbDemo');cbd.innerHTML=callBlockHTML();hydrateIcons(cbd);
 hydrateIcons(document);
 ['pcSaleL','pcSaleM'].forEach((id,i)=>{const e=document.getElementById(id);e.innerHTML=productCardHTML(PRODUCTS[1]);if(i)e.firstElementChild.classList.add('m');hydrateIcons(e);initProductCards(e);});const dm=document.getElementById('pcDemoM');dm.innerHTML=productCardHTML(PRODUCTS[0]);dm.firstElementChild.classList.add('m');hydrateIcons(dm);initProductCards(dm);
