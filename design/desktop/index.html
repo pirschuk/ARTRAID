@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог ARTRAID · десктоп</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../final/tokens.css"><link rel="stylesheet" href="../final/components.css"><link rel="stylesheet" href="desktop.css">
+</head><body class="d">
+<div class="bgfx" aria-hidden="true"></div>
+<div class="dpage">
+
+<header class="dhdr">
+ <div class="dwrap"><div class="dhdr-in">
+  <a class="dlogo" href="#" aria-label="ARTRAID — на главную"><img src="../catalog/site/logo-artraid-full.svg" alt="ARTRAID" width="152" height="36"></a>
+  <button class="btn btn-secondary dcat-btn" type="button"><i data-icon="filters"></i>Каталог<i data-icon="chevron-down" data-size="20"></i></button>
+  <nav class="dnav" aria-label="Основное меню"><a href="#">О компании</a><a href="#">Доставка и оплата</a><a href="#">Отзывы</a><a href="#">Контакты</a></nav>
+  <div class="dhdr-r">
+   <a href="#" aria-label="Telegram"><img src="../catalog/site/tg.svg" alt="" width="40" height="40"></a>
+   <a href="#" aria-label="WhatsApp"><img src="../catalog/site/wa.svg" alt="" width="40" height="40"></a>
+   <a class="dtel" href="tel:88003331660"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a>
+   <button class="dsq" aria-label="Избранное"><img src="../catalog/site/heart-2.svg" alt="" width="20" height="18"></button>
+   <button class="dsq" aria-label="Поиск"><i data-icon="search"></i></button>
+   <button class="dsq red" aria-label="Корзина"><i data-icon="cart"></i></button>
+  </div>
+ </div></div>
+</header>
+
+<main class="dwrap dmain" id="main">
+ <section class="dtitle" data-c="Title_Component">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Каталог изделий</b></nav>
+  <div id="promo"></div>
+  <h1 class="heading dh1">Каталог <span>изделий</span></h1>
+ </section>
+ <section class="filter-cards dfc" id="fcs" data-c="Filter_Cards_Component" aria-label="Часть тела"></section>
+
+ <div class="dlayout">
+  <aside class="dside" aria-label="Фильтры"><div class="dside-in" id="dside"></div></aside>
+  <section class="dsheet" data-c="Catalog_Sheet">
+   <div class="dbar">
+    <div class="dsel" id="dsel" aria-live="polite"></div>
+    <div class="dsort" id="dsort"></div>
+   </div>
+   <div class="dcards" id="dcards"></div>
+  </section>
+ </div>
+</main>
+
+<footer class="dftr">
+ <div class="dwrap dftr-in">
+  <div class="dftr-col dftr-c1">
+   <a href="#"><img src="../catalog/site/logo-artraid-full.svg" alt="ARTRAID" width="152" height="36"></a>
+   <p>ООО НПО «Технологии и продукты здоровья». Изделия с полыми стеклянными микросферами.</p>
+   <a class="btn btn-primary accent dftr-btn" href="#" data-callback><i data-icon="phone-call"></i>Получить консультацию</a>
+  </div>
+  <div class="dftr-col"><h3>Покупателям</h3><a href="#">Каталог изделий</a><a href="#">Доставка и оплата</a><a href="#">Гарантия и возврат</a><a href="#">Отзывы</a><a href="#">Вопросы и ответы</a></div>
+  <div class="dftr-col"><h3>О компании</h3><a href="#">О нас</a><a href="#">Технология микросфер</a><a href="#">Документы</a><a href="#">Клинические испытания</a><a href="#">Контакты</a></div>
+  <div class="dftr-col dftr-c4"><h3>Контакты</h3>
+   <a class="dftr-big" href="tel:88003331660">8 800 333 16 60</a>
+   <span class="dmut">Звонок бесплатный, ежедневно 8:00–21:00</span>
+   <a href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a>
+   <h3>Способы оплаты</h3>
+   <div class="dpay"><span><img src="../catalog/site/card.svg" alt="" height="24">Картой</span><span><img src="../catalog/site/cash.svg" alt="" height="24">При получении</span></div>
+  </div>
+ </div>
+ <div class="dwrap dftr-bot"><span>ООО НПО Технологии и Продукты Здоровья © 2018–2026</span><a href="#">Политика конфиденциальности</a></div>
+</footer>
+</div>
+<script src="../final/icons.js"></script><script src="../final/body-icons.js"></script><script src="../final/filters-state.js"></script><script src="../final/filter-cards.js"></script><script src="../final/product-card.js"></script><script src="../final/promo-banners.js"></script><script src="../final/catalog.js"></script><script src="../final/popup.js"></script><script src="desktop.js"></script>
+</body></html>
