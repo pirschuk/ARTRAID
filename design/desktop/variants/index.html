@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Каталог ARTRAID, 6 вариантов</title>
+<meta name="claude:search" content="Шесть кликабельных черновиков десктоп-каталога ARTRAID: фильтры слева, строка фильтров, витрина, вкладки, коллекции, выбор по части тела. Переключатель варианта и ширины экрана (компьютер, планшет, телефон), под ним идея варианта и референсы.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#23262F;color:#fff;font:400 16px/24px "Inter Tight",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #8FA6FF;outline-offset:2px}
+.top{flex:none;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:10px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.vs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1 1 640px}
+.vs button,.dv button{flex:none;height:44px;padding:0 14px;border-radius:12px;font-weight:500;color:#B9BFCE}
+.vs button:hover,.dv button:hover{color:#fff}
+.vs [aria-pressed=true]{background:#fff;color:#23262F!important}
+.dv{display:flex;gap:4px}.dv [aria-pressed=true]{background:#3A3F4D;color:#fff}
+.note{flex:none;padding:8px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));color:#B9BFCE;max-width:1200px}
+.note b{color:#fff;font-weight:500}.note a{color:#A9BBFF}
+#st{flex:1;overflow:hidden;position:relative;display:flex;justify-content:center}
+iframe{border:0;background:#fff;transform-origin:0 0;position:absolute;top:0}
+@media(max-width:700px){.dv{display:none}.vs{flex-basis:100%}.note{font-size:14px;line-height:20px}.note .x{display:none}}
+</style></head><body>
+<div class="top"><div class="vs" id="vs" role="group" aria-label="Вариант"></div><div class="dv" id="dv" role="group" aria-label="Экран"></div></div>
+<div class="note" id="note"></div><div id="st"><iframe id="f" title="Вариант каталога"></iframe></div>
+<script>
+{
+const M='https://mobbin.com/screens/',B='https://baymard.com/blog/';
+const VS=[
+['Фильтры слева','Самый привычный каталог: фильтры всегда видны и едут вместе со страницей.','фильтры уходят в шторку, 2 карточки в ряд',[['Klarna',M+'2ff7fdaf-9702-4d37-9d3a-72eb63cf463c'],['Selfridges',M+'97e038fa-5fd3-4e29-a891-d8d5d40034f0'],['Baymard',B+'horizontal-filtering-sorting-design']]],
+['Строка фильтров','Фильтры в одну строку, вся ширина отдана трём крупным карточкам.','строка листается вбок, 1 карточка в ряд',[['Urban Outfitters',M+'e8ee6ca4-90fe-44bf-aba3-77beb7195f37'],['Going',M+'a4e7e8b1-8d6b-4a19-bde1-5a5d41283c50']]],
+['Витрина','Одна кнопка «Фильтры» открывает все группы сразу. Первый товар подан крупно, как в фирменном магазине.','первый товар во всю ширину, дальше по 2',[['Gentle Monster',M+'25c0cef1-1401-45d7-a67b-d0469adb10cf']]],
+['Вкладки','Тип изделия выбирают вкладками, остальное в боковой панели. Сетка от края до края.','вкладки листаются, сетка по 2',[['H&M',M+'65efe5fc-054c-4684-b6e8-dc18ee88abc6'],['adidas',M+'5dc82ef9-9354-4101-82b0-60ad4486934d']]],
+['Коллекции','Каталог разбит на разделы. Слева оглавление, оно подсвечивает раздел при прокрутке.','оглавление сверху, товары раздела листаются вбок',[['Uber Eats',M+'f579da44-c9d4-4ff0-90c4-8b432678efb8'],['Shop',M+'602deefb-c7a4-4c44-88f7-ad6b7b7b8048']]],
+['По части тела','Начинаем с вопроса покупателя. При прокрутке плитки сжимаются в строку фильтров.','плитки листаются вбок, карточки строкой',[['Etsy',M+'fa2137f9-550d-4a6f-83a5-9c96fea357c2'],['Hers',M+'69c7adba-e805-42d7-a3aa-43038ebcb5ae']]]];
+const DS=[['Компьютер',1440],['Планшет',820],['Телефон',390]],$=i=>document.getElementById(i),f=$('f'),st=$('st');
+let v=Math.min(6,Math.max(1,+(location.hash.match(/^#v(\d)$/)||[])[1]||1)),d=0;
+$('vs').innerHTML=VS.map((x,i)=>`<button type="button" data-v="${i+1}">${i+1}. ${x[0]}</button>`).join('');
+$('dv').innerHTML=DS.map((x,i)=>`<button type="button" data-d="${i}">${x[0]}</button>`).join('');
+const fit=()=>{const W=st.clientWidth,H=st.clientHeight,w=innerWidth<=700?W:d===0?Math.max(DS[0][1],W):DS[d][1],k=Math.min(1,W/w);
+ f.style.width=w+'px';f.style.height=H/k+'px';f.style.transform=`scale(${k})`;f.style.left=Math.max(0,(W-w*k)/2)+'px';};
+const show=load=>{const x=VS[v-1];if(load)f.src=`v${v}.html`;
+ $('note').innerHTML=`<b>${x[1]}</b> <span class="x">На телефоне: ${x[2]}. Референсы: ${x[3].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}.</span>`;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));fit();};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-d]');if(!b)return;if(b.dataset.v){v=+b.dataset.v;history.replaceState(null,'','#v'+v);b.scrollIntoView({inline:'nearest',block:'nearest'});show(1);}else{d=+b.dataset.d;show();}});
+new ResizeObserver(fit).observe(st);show(1);
+}
+</script></body></html>
