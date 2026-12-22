@@ -75,7 +75,7 @@ const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab
 addEventListener('resize',fit);
 vs.addEventListener('click',()=>{if(wide.matches){mode='';fit();}});
 /* блок звонка занял целый ряд → низкая полоса (strip), одну ячейку → узкий вид (slim) */
-const strip=()=>{const c=$('.call-block',cards),n=+mode;if(c&&!$('.cbl-man',c))c.insertAdjacentHTML('beforeend',`<img class="cbl-man w" src="${PHOTO_BASE}consultant.webp" alt="">`);if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
+const strip=()=>{const c=$('.call-block',cards),n=+mode;if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
 /* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.

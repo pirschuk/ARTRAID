@@ -72,7 +72,7 @@ html{scroll-padding-top:120px}
 .pc-step{border-radius:20px}.pc-step .btn:not(.m){--bh:48px;--br:var(--r-l);flex:none;width:48px}
 .chip{height:48px;border-radius:var(--r-l)}
 
-/* блок звонка: фирменный синий, стеклянные микросферы (spheres.svg), консультант с сайта выходит за верхний край. Стоит внутри каталога: полосой после 2-го ряда, при коротком списке — в свободных ячейках ряда */
+/* блок звонка: фирменный синий, стеклянные микросферы (spheres.svg). Стоит внутри каталога: полосой после 2-го ряда, при коротком списке — в свободных ячейках ряда */
 .cards .call-block{position:relative;grid-column:span var(--rest,1);gap:var(--s-4);padding:var(--s-10);min-height:360px;border-radius:var(--r-2xl);background:var(--c-primary) url(spheres.svg) right center/cover no-repeat}
 .cbl-title{position:relative;z-index:1;color:#fff;font-size:clamp(32px,3.2vw,44px);line-height:1.05;letter-spacing:-.03em;max-width:7em}
 .cbl-tags{position:relative;z-index:1}
@@ -80,10 +80,8 @@ html{scroll-padding-top:120px}
 .cbl-btns{position:relative;z-index:1;flex-flow:column;align-items:flex-start;margin-top:auto}.cbl-btns .btn{width:240px;max-width:100%}
 /* на синем фоне: главное действие — красное, как «В корзину» (Primary accent), второе — белое (Secondary white) */
 .call-block .btn-primary{background:var(--c-accent)}.call-block .btn-primary:active{background:var(--c-accent-press)}
-.cbl-man{position:absolute;right:var(--s-8);bottom:0;height:calc(100% - 24px);max-width:58%;object-fit:contain;object-position:right bottom;pointer-events:none}
-.call-block:not(.strip,.slim) .cbl-tags{flex-flow:column;align-items:flex-start}.call-block:not(.strip,.slim) .cbl-btns .btn{width:208px}.call-block:not(.strip,.slim) .cbl-man{right:var(--s-2);height:auto;width:min(51%,340px);max-width:none}
-.cards .call-block.strip{min-height:248px;margin-block:var(--s-10) var(--s-2);padding:var(--s-8) var(--s-10)}.strip .cbl-title{max-width:none}.strip .cbl-btns{flex-flow:row wrap}
-.strip .cbl-man{right:7%;height:calc(100% + 48px)}
+.call-block:not(.strip,.slim) .cbl-tags{flex-flow:column;align-items:flex-start}.call-block:not(.strip,.slim) .cbl-btns .btn{width:208px}
+.cards .call-block.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-4) var(--s-8);min-height:0;margin-block:var(--s-2);padding:var(--s-10)}.strip .cbl-title{max-width:none}.strip .cbl-btns{grid-area:1/2/3;margin:0}.strip .cbl-btns .btn{width:216px}
 .cat-empty{padding:var(--s-8)}.cat-empty .btn{max-width:280px}
 
 /* панель: сортировка и чипы */
@@ -170,9 +168,7 @@ html{scroll-padding-top:120px}
 }
 /* карточка около 250: в счётчике только «1 шт.»; блок звонка в одну ячейку — компактный */
 @media(min-width:1000px){.d-a .pc-step-l{display:none}
-.cards .call-block.slim{padding:var(--s-6) var(--s-4) var(--s-4);overflow:hidden;background-size:auto 100%;background-position:78% 0}.slim .cbl-title{font-size:28px;line-height:32px;letter-spacing:-.02em}.slim .tag{font-size:14px;padding-inline:var(--s-2) var(--s-3);gap:var(--s-1)}.slim .cbl-btns{gap:var(--s-2)}.slim .cbl-btns .btn{width:100%}
-.slim .cbl-man{right:50%;translate:50% 0;top:220px;bottom:auto;height:auto;width:212px;max-width:none}
-.slim::after{content:"";position:absolute;inset:auto 0 0;height:184px;border-radius:inherit;background:linear-gradient(transparent,#3F61DE 45%)}}
+.cards .call-block.slim{padding:var(--s-6) var(--s-4) var(--s-4);overflow:hidden;background-size:auto 100%;background-position:78% 0}.slim .cbl-title{font-size:28px;line-height:32px;letter-spacing:-.02em}.slim .tag{font-size:14px;padding-inline:var(--s-2) var(--s-3);gap:var(--s-1)}.slim .cbl-btns{gap:var(--s-2)}.slim .cbl-btns .btn{width:100%}}
 /* 5 равных колонок: фильтры + 4 карточки */
 @media(min-width:1240px){.d-a .catalog-sheet{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:768px) and (max-width:999px){.side{display:none}.d-a .filter-cards{--mp:0px}.d-a .filter-card{flex:1;width:auto}.d-b .filter-cards{gap:var(--s-2)}.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
@@ -184,6 +180,7 @@ html{scroll-padding-top:120px}
 .filters .chip{height:44px;border-radius:var(--s-3)}.filters .filter-btn{display:grid}
 .filters .quick-filters{--mp:var(--px);order:1;flex:none;margin-inline:calc(-1*var(--px))}.quick-filters .chip[data-k]{order:0}}
 @media(min-width:1000px) and (max-width:1199px){.d-b .filters .chip:not(.zchip){padding-inline:var(--s-3)}.d-b .quick-filters{gap:var(--s-1)}}
+@media(min-width:1200px){.strip .cbl-btns{flex-flow:row}}
 @media(min-width:768px) and (max-width:1199px){
 .ftr-card{padding:var(--s-10);gap:var(--s-10) var(--s-6)}.ftr-bot{padding-inline:var(--s-10)}
 }
