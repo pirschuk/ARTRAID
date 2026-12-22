@@ -33,6 +33,7 @@ for v, name in (('a', 'фильтры слева'), ('b', 'по части те�
     s = rep(s, ' <section class="cards"', ' <div class="picked w" aria-live="polite"></div>\n <section class="cards"')
     s = rep(s, '<!-- Footer: копия сайта -->', FACTS + '<!-- Footer: копия сайта -->')
     s = rep(s, '</script></body>', '</script><script src="wide.js"></script></body>')
+    s = rep(s, "window.PHOTO_BASE='../../catalog/photo/';", "window.PHOTO_BASE='../../catalog/photo/';PROMO_BANNERS[0].wide='banner-rating-wide.svg';")
     # 16 настоящих изделий без повторов (в мобилке список удлинён для проверки «Показать ещё»)
     s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS')
     (here / f'{v}.html').write_text(s)
