@@ -17,19 +17,19 @@ const reset=()=>fst.apply(Object.fromEntries(FILTER_ALL.map(k=>[k,[]])));
 /* A: колонка */
 const side=$('.side');
 if(side){side.innerHTML=FILTER_ALL.map((k,i)=>`<details${i<2?' open':''}><summary>${FILTER_GROUPS[k].title}<span class="badge red" data-n="${k}" hidden></span><i class="chev" data-icon="chevron-down"></i></summary><div class="in">${rows(k)}</div></details>`).join('');hydrateIcons(side);}
-/* B: один фильтр «Часть тела», появляется, когда плитки ушли вверх */
+/* B и планшет: один фильтр «Часть тела», появляется, когда плитки ушли вверх */
 const seg=$('.zchip');
 if(seg){seg.addEventListener('click',e=>{if(fst.count('zone')&&e.target.closest('.ico:last-child'))fst.clear('zone');else openSheet('zone',fst,seg);});
  seg.addEventListener('transitionend',()=>place());}
 
-/* выпадающий список вместо шторки (от 1000 px; на планшете шторки, как в мобилке) */
+/* выпадающий список вместо шторки (от 768 px) */
 let pop=null,from=null;
 const shut=f=>{if(!pop)return;pop.remove();pop=null;from.setAttribute('aria-expanded',false);if(f)from.focus();};
 /* список держится у своего чипа, даже если строка фильтров сдвинулась */
-const place=()=>{if(!pop)return;const f=flt.getBoundingClientRect(),b=from.getBoundingClientRect(),max=b.right-pop.offsetWidth,left=b.left+pop.offsetWidth>document.documentElement.clientWidth-24?max:b.left;pop.style.left=left-f.left+'px';};
+const place=()=>{if(!pop)return;const f=flt.getBoundingClientRect(),b=from.getBoundingClientRect(),max=b.right-pop.offsetWidth,left=b.left+pop.offsetWidth>document.documentElement.clientWidth-24?max:b.left;pop.style.left=left-f.left+'px';pop.style.top=b.bottom-f.top+8+'px';};
 const sheet=window.openSheet;
 window.openSheet=(kind,state,btn)=>{
- if(innerWidth<1000||kind==='all')return sheet(kind,state,btn);
+ if(!wide.matches||kind==='all')return sheet(kind,state,btn);
  const same=pop&&from===btn;shut();if(same)return;
  from=btn;btn.setAttribute('aria-expanded',true);
  pop=document.createElement('div');pop.className='pop';
@@ -67,15 +67,15 @@ const arrows=c=>{if(c.querySelector('.pc-nav'))return;const g=$('.pc-gal',c);
 
 /* колонки по ширине; на телефоне — вид, выбранный переключателем */
 let mode='';
-/* планшет: переключатель вида — крупнее (2 в ряд) или мельче (3 в ряд) */
+/* планшет: переключатель вида — 2 или 4 карточки в ряд */
 const vs=$('#vs'),names=$$('button',vs).map(b=>b.ariaLabel);
-const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols+1:A?(w>=1240?4:3):(w>=1200?4:3);$$('button',vs).forEach((b,i)=>b.ariaLabel=tab?['Карточки крупнее, две в ряд','Карточки мельче, три в ряд'][i]:names[i]);const m=n+'';if(m===mode)return;mode=m;shut();
+const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols*2:A?(w>=1240?4:3):(w>=1200?4:3);$$('button',vs).forEach((b,i)=>{b.ariaLabel=tab?['Две карточки в ряд','Четыре карточки в ряд'][i]:names[i];b.firstElementChild.dataset.icon=tab?['cols-2','cols-4'][i]:['view-1','view-2'][i];});hydrateIcons(vs);const m=n+(tab?'.0':'');if(m===mode)return;mode=m;shut();if(A)tab?cards.before(picked):flt.prepend(picked);
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);
 vs.addEventListener('click',()=>{if(wide.matches){mode='';fit();}});
 /* блок звонка занял целый ряд → низкая полоса (strip), одну ячейку → узкий вид (slim) */
-const strip=()=>{const c=$('.call-block',cards),n=+mode;if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
+const strip=()=>{const c=$('.call-block',cards),n=+mode;if(n)$$('.pcard',cards).forEach(p=>p.classList.toggle('m',n===4&&innerWidth<1000));if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
 /* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.

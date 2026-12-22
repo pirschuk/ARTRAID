@@ -41,12 +41,13 @@ for v, name in (('a', 'фильтры слева'), ('b', 'по части те�
     s = rep(s, ' <div class="hdr-contact">', f' {DHDR}\n <div class="hdr-contact">')
     s = rep(s, '<div id="promo"></div>', '<div id="promo"></div>\n  <div class="mcar w" id="mcar"></div>')
     picked = '<div class="picked w" aria-live="polite"></div>'
+    zchip = '<button class="chip zchip w" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>'
     if v == 'b':
-        s = rep(s, '<div class="filters" data-c="Filters">', '<div class="filters" data-c="Filters">\n  <button class="chip zchip w" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>')
+        s = rep(s, '<div class="filters" data-c="Filters">', '<div class="filters" data-c="Filters">\n  ' + zchip)
         s = rep(s, ' <section class="cards"', f' {picked}\n <section class="cards"')
     else:
         # col — правая колонка (на телефоне display:contents); выбранное и сортировка в одной прилипающей строке
-        s = rep(s, ' <div class="filters" data-c="Filters">', f' <aside class="side w" aria-label="Фильтры"></aside>\n <div class="col">\n <div class="filters" data-c="Filters">\n  {picked}')
+        s = rep(s, ' <div class="filters" data-c="Filters">', f' <aside class="side w" aria-label="Фильтры"></aside>\n <div class="col">\n <div class="filters" data-c="Filters">\n  {picked}\n  {zchip}')
         s = rep(s, ' </section>\n </section>\n</main>', ' </section>\n </div>\n </section>\n</main>')
     s = rep(s, '<!-- Footer: копия сайта -->', '<div class="end">\n<!-- Footer: копия сайта -->')
     s = rep(s, '</footer>', '</footer></div>')

@@ -11,7 +11,6 @@ body{background:var(--c-surface)}
 @media(max-width:767px){
 .bgfx{height:1100px}
 .catalog-sheet{background:none;border-radius:0;padding-block:0}
-.catalog-sheet .filters.stuck{background:rgb(255 255 255/.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .end{padding-top:72px}
 }
 @media(min-width:768px){
@@ -146,7 +145,7 @@ html{scroll-padding-top:120px}
 
 /* A от 1000: колонка фильтров, строка «выбранное + сортировка» прилипает над карточками */
 @media(min-width:1000px){
-.d-a .filter-cards,.d-a .quick-filters{display:none}
+.d-a .filter-cards,.d-a .quick-filters,.d-a .zchip{display:none}
 .d-a .catalog-sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6)}
 .d-a .side summary{padding-top:0}.d-a .side details+details{padding-top:var(--s-5,20px)}
 .d-a .side{position:sticky;top:calc(var(--hh,80px) + 8px);align-self:start;max-height:calc(100dvh - var(--hh,80px) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:-4px;padding:4px 4px var(--s-10);-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent);transition:top .25s ease}
@@ -171,14 +170,17 @@ html{scroll-padding-top:120px}
 .cards .call-block.slim{padding:var(--s-6) var(--s-4) var(--s-4);overflow:hidden;background-size:auto 100%;background-position:78% 0}.slim .cbl-title{font-size:28px;line-height:32px;letter-spacing:-.02em}.slim .tag{font-size:14px;padding-inline:var(--s-2) var(--s-3);gap:var(--s-1)}.slim .cbl-btns{gap:var(--s-2)}.slim .cbl-btns .btn{width:100%}}
 /* 5 равных колонок: фильтры + 4 карточки */
 @media(min-width:1240px){.d-a .catalog-sheet{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(min-width:768px) and (max-width:999px){.side{display:none}.d-a .filter-cards{--mp:0px}.d-a .filter-card{flex:1;width:auto}.d-b .filter-cards{gap:var(--s-2)}.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
-/* планшет: фильтры один в один как в мобилке — сортировка и вид, ниже кнопка всех фильтров и лента чипов; выбор в шторках */
-.zchip,.picked{display:none!important}
-.catalog-sheet .filters{flex-flow:column nowrap;align-items:stretch;gap:var(--s-4);margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
-.catalog-sheet .filters.stuck{background:rgb(255 255 255/.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.filters .sort-view{order:0}.filters .view-switch{display:inline-flex}
-.filters .chip{height:44px;border-radius:var(--s-3)}.filters .filter-btn{display:grid}
-.filters .quick-filters{--mp:var(--px);order:1;flex:none;margin-inline:calc(-1*var(--px))}.quick-filters .chip[data-k]{order:0}}
+@media(min-width:768px) and (max-width:999px){.side{display:none}.d-a .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.d-a .filter-card{width:auto}.filter-cards{gap:var(--s-2)!important}.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
+/* планшет: логика как на компьютере. Строка 1 — сортировка и сетка (2 или 4 в ряд), строка 2 — фильтры; «Часть тела» появляется, когда плитки ушли вверх; значения — в выпадающем списке у чипа */
+.catalog-sheet .filters{flex-flow:row wrap;align-items:center;gap:var(--s-3) 6px;margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
+.filters .sort-view{order:0;flex:0 0 100%}.filters .view-switch{display:inline-flex;height:48px;border-radius:var(--r-l)}.view-switch button{width:44px;height:40px;border-radius:var(--r-m)}
+.filters .filter-btn{display:none}
+.filters .zchip{order:1;margin-right:-6px}.seg-on .zchip{margin-right:0;padding-inline:var(--s-3) var(--s-2)!important}
+.filters .quick-filters{--mp:0px;display:flex;order:2;flex:1;min-width:0;gap:6px;margin-inline:0}
+.zchip,.filters .quick-filters .chip{gap:var(--s-1);padding-inline:var(--s-3) var(--s-2);font-size:var(--fs-m)}
+.d-a .filters .picked{display:none}
+.cards[data-cols="4"]{gap:var(--s-8) var(--s-4)}
+.cards[data-cols="4"] .slim{padding:var(--s-4) var(--s-3) var(--s-3)}.cards[data-cols="4"] .slim .cbl-title{font-size:24px;line-height:28px}.cards[data-cols="4"] .slim .tag{height:auto;padding:0;background:none;white-space:normal;text-wrap:balance}.cards[data-cols="4"] .slim .tag .ico{display:none}.cards[data-cols="4"] .slim .btn{font-size:var(--fs-m)}}
 @media(min-width:1000px) and (max-width:1199px){.d-b .filters .chip:not(.zchip){padding-inline:var(--s-3)}.d-b .quick-filters{gap:var(--s-1)}}
 @media(min-width:1200px){.strip .cbl-btns{flex-flow:row}}
 @media(min-width:768px) and (max-width:1199px){
