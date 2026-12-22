@@ -22,14 +22,14 @@ const seg=$('.zchip');
 if(seg){seg.addEventListener('click',e=>{if(fst.count('zone')&&e.target.closest('.ico:last-child'))fst.clear('zone');else openSheet('zone',fst,seg);});
  seg.addEventListener('transitionend',()=>place());}
 
-/* выпадающий список вместо шторки (кроме «все фильтры» на планшете) */
+/* выпадающий список вместо шторки (от 1000 px; на планшете шторки, как в мобилке) */
 let pop=null,from=null;
 const shut=f=>{if(!pop)return;pop.remove();pop=null;from.setAttribute('aria-expanded',false);if(f)from.focus();};
 /* список держится у своего чипа, даже если строка фильтров сдвинулась */
 const place=()=>{if(!pop)return;const f=flt.getBoundingClientRect(),b=from.getBoundingClientRect(),max=b.right-pop.offsetWidth,left=b.left+pop.offsetWidth>document.documentElement.clientWidth-24?max:b.left;pop.style.left=left-f.left+'px';};
 const sheet=window.openSheet;
 window.openSheet=(kind,state,btn)=>{
- if(!wide.matches||kind==='all')return sheet(kind,state,btn);
+ if(innerWidth<1000||kind==='all')return sheet(kind,state,btn);
  const same=pop&&from===btn;shut();if(same)return;
  from=btn;btn.setAttribute('aria-expanded',true);
  pop=document.createElement('div');pop.className='pop';
@@ -55,7 +55,7 @@ function sync(){
 let first=true;
 fst.on(()=>{sync();if(first||!wide.matches)return;
  /* если список уехал вверх — вернуть его начало под шапку */
- const bar=flt.offsetHeight,t=(!A&&picked.firstChild?picked:cards).getBoundingClientRect().top;
+ const bar=flt.offsetHeight,t=(!A&&picked.offsetHeight?picked:cards).getBoundingClientRect().top;
  if(t<bar)scrollTo({top:scrollY+t-$('.hdr').offsetHeight-bar-8,behavior:'instant'});});
 
 /* стрелки на фото: для мыши */
@@ -67,10 +67,13 @@ const arrows=c=>{if(c.querySelector('.pc-nav'))return;const g=$('.pc-gal',c);
 
 /* колонки по ширине; на телефоне — вид, выбранный переключателем */
 let mode='';
-const fit=()=>{const w=innerWidth,n=!wide.matches?0:A?(w>=1240?4:w>=1000?3:2):(w>=1200?4:w>=960?3:2),m=n+'';if(m===mode)return;mode=m;shut();
+/* планшет: переключатель вида — крупнее (2 в ряд) или мельче (3 в ряд) */
+const vs=$('#vs'),names=$$('button',vs).map(b=>b.ariaLabel);
+const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols+1:A?(w>=1240?4:3):(w>=1200?4:3);$$('button',vs).forEach((b,i)=>b.ariaLabel=tab?['Карточки крупнее, две в ряд','Карточки мельче, три в ряд'][i]:names[i]);const m=n+'';if(m===mode)return;mode=m;shut();
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);
+vs.addEventListener('click',()=>{if(wide.matches){mode='';fit();}});
 /* блок звонка занял целый ряд → низкая полоса (strip), одну ячейку → узкий вид (slim) */
 const strip=()=>{const c=$('.call-block',cards),n=+mode;if(c&&!$('.cbl-man',c))c.insertAdjacentHTML('beforeend',`<img class="cbl-man w" src="${PHOTO_BASE}consultant.webp" alt="">`);if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});

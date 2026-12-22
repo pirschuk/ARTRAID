@@ -176,10 +176,13 @@ html{scroll-padding-top:120px}
 /* 5 равных колонок: фильтры + 4 карточки */
 @media(min-width:1240px){.d-a .catalog-sheet{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:768px) and (max-width:999px){.side{display:none}.d-a .filter-cards{--mp:0px}.d-a .filter-card{flex:1;width:auto}.d-b .filter-cards{gap:var(--s-2)}.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
-/* планшет: одна общая кнопка «Фильтры» (шторка со всеми группами, как в мобилке), без быстрых фильтров */
-.zchip,.quick-filters .chip{display:none}.quick-filters{overflow:visible}
-.filters .filter-btn{display:inline-flex!important;align-items:center;gap:var(--s-2);width:auto;height:48px;padding:0 var(--s-5,20px) 0 var(--s-4);border-radius:var(--r-l);font:400 var(--fs-l)/28px var(--font)}
-.filter-btn::after{content:"Фильтры"}.filter-btn .badge{position:static;order:1}}
+/* планшет: фильтры один в один как в мобилке — сортировка и вид, ниже кнопка всех фильтров и лента чипов; выбор в шторках */
+.zchip,.picked{display:none!important}
+.catalog-sheet .filters{flex-flow:column nowrap;align-items:stretch;gap:var(--s-4);margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
+.catalog-sheet .filters.stuck{background:rgb(255 255 255/.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.filters .sort-view{order:0}.filters .view-switch{display:inline-flex}
+.filters .chip{height:44px;border-radius:var(--s-3)}.filters .filter-btn{display:grid}
+.filters .quick-filters{--mp:var(--px);order:1;flex:none;margin-inline:calc(-1*var(--px))}.quick-filters .chip[data-k]{order:0}}
 @media(min-width:1000px) and (max-width:1199px){.d-b .filters .chip:not(.zchip){padding-inline:var(--s-3)}.d-b .quick-filters{gap:var(--s-1)}}
 @media(min-width:768px) and (max-width:1199px){
 .ftr-card{padding:var(--s-10);gap:var(--s-10) var(--s-6)}.ftr-bot{padding-inline:var(--s-10)}
