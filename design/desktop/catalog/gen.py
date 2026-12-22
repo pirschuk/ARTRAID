@@ -51,7 +51,7 @@ for v, name in (('a', 'фильтры слева'), ('b', 'по части те�
         s = rep(s, ' </section>\n </section>\n</main>', ' </section>\n </div>\n </section>\n</main>')
     s = rep(s, '<!-- Footer: копия сайта -->', '<div class="end">\n<!-- Footer: копия сайта -->')
     s = rep(s, '</footer>', '</footer></div>')
-    s = rep(s, '<script>const items=', "<script>CARD_PLAIN=true;SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
+    s = rep(s, '<script>const items=', "<script>CARD_PLAIN=MED_TOGGLE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
     # пока готов один баннер — он же во всех местах карусели
     s = rep(s, "document.getElementById('promo').outerHTML", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);document.getElementById('promo').outerHTML")
     # 16 настоящих изделий без повторов (в мобилке список удлинён для проверки «Показать ещё»)

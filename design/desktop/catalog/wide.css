@@ -95,6 +95,10 @@ html{scroll-padding-top:120px}
 .opt:has(:focus-visible){outline:2px solid var(--c-primary);outline-offset:2px}
 .opt.off{color:var(--c-ink-3);background:color-mix(in srgb,var(--c-surface) 40%,transparent)}
 .pop,.side .in{flex-wrap:wrap;gap:var(--s-2)}.side .in{display:flex}
+/* тоггл «Только медицинские»: в колонке — строкой, в строке фильтров — белой плашкой, как чип */
+.med-tg.off{color:var(--c-ink-3)}.med-tg:hover{color:var(--c-primary)}
+.mt .med-tg{width:auto;height:48px;padding:0 var(--s-3) 0 var(--s-4);border-radius:var(--r-l);background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);font-weight:400;white-space:nowrap}
+.side .med-tg{margin-bottom:var(--s-4);padding-bottom:var(--s-4);border-bottom:1px solid var(--c-line)}
 .picked{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
 .picked:empty{display:none}
 .picked .chip{background:var(--c-primary-soft)!important;box-shadow:none!important;color:var(--c-primary)}
@@ -145,7 +149,7 @@ html{scroll-padding-top:120px}
 
 /* A от 1000: колонка фильтров, строка «выбранное + сортировка» прилипает над карточками */
 @media(min-width:1000px){
-.d-a .filter-cards,.d-a .quick-filters,.d-a .zchip{display:none}
+.d-a .filter-cards,.d-a .quick-filters,.d-a .zchip,.d-a .mt{display:none}
 .d-a .catalog-sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6)}
 .d-a .side summary{padding-top:0}.d-a .side details+details{padding-top:var(--s-5,20px)}
 .d-a .side{position:sticky;top:calc(var(--hh,80px) + 8px);align-self:start;max-height:calc(100dvh - var(--hh,80px) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:-4px;padding:4px 4px var(--s-10);-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent);transition:top .25s ease}
@@ -181,6 +185,10 @@ html{scroll-padding-top:120px}
 .d-a .filters .picked{display:none}
 .cards[data-cols="4"]{gap:var(--s-8) var(--s-4)}
 .cards[data-cols="4"] .slim{padding:var(--s-4) var(--s-3) var(--s-3)}.cards[data-cols="4"] .slim .cbl-title{font-size:24px;line-height:28px}.cards[data-cols="4"] .slim .tag{height:auto;padding:0;background:none;white-space:normal;text-wrap:balance}.cards[data-cols="4"] .slim .tag .ico{display:none}.cards[data-cols="4"] .slim .btn{font-size:var(--fs-m)}}
+/* B: до 1360 тоггл и сортировка — отдельной строкой над фильтрами, шире — справа в той же строке */
+.d-b .mt{order:-1}
+@media(min-width:768px) and (max-width:1359px){.d-b .mt{order:0}.mt{margin-right:auto}}
+@media(min-width:1000px) and (max-width:1359px){.d-b .filters{flex-wrap:wrap;row-gap:var(--s-3)}.d-b .sort-view{order:0;flex:0 0 100%}}
 @media(min-width:1000px) and (max-width:1199px){.d-b .filters .chip:not(.zchip){padding-inline:var(--s-3)}.d-b .quick-filters{gap:var(--s-1)}}
 @media(min-width:1200px){.strip .cbl-btns{flex-flow:row}}
 @media(min-width:768px) and (max-width:1199px){

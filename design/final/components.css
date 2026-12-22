@@ -352,3 +352,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Breadcrumbs_Component: сокращённый вид (breadcrumbs.js) — текст течёт как обычный и переносится по словам, максимум 2 строки, дальше «…» */
 .breadcrumbs.bc-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .breadcrumbs .bc-more{color:var(--c-ink-2)}
+
+/* Med_Toggle_Component: строка-переключатель «Только медицинские» (role=switch), дорожка 48×28, ручка 24 */
+.med-tg{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--c-ink);font:500 var(--fs-l)/24px var(--font);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sw{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--c-ink-3) 45%,var(--c-surface));transition:background .2s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--c-surface);box-shadow:0 1px 3px #0003;transition:translate .2s cubic-bezier(.2,.8,.2,1)}
+.med-tg[aria-checked=true] .sw{background:var(--c-primary)}.med-tg[aria-checked=true] .sw::after{translate:20px 0}
+@media(prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
