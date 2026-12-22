@@ -2,7 +2,7 @@
    Состояние — то же fst из filters-state.js, поэтому выбор сохраняется при переходе телефон ↔ компьютер. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const A=document.body.classList.contains('d-a'),wide=matchMedia('(min-width:768px)'),flt=$('.filters'),cards=$('.cards'),picked=$('.picked');
+const wide=matchMedia('(min-width:768px)'),flt=$('.filters'),cards=$('.cards'),picked=$('.picked');
 const has=(k,id)=>fst.items.some(p=>matchProduct(p,{...fst.sel,[k]:[id]}));
 /* короткие подписи: заголовок группы уже говорит «Назначение», поэтому без «При болях в…»; полная формулировка с сайта — в подсказке. Всё в одну строку */
 const SHORT={purpose:{varicose:'Варикоз и отёки',joints:'Суставы',spine:'Спина и шея',stroke:'После инсульта',bedsores:'Пролежни',insomnia:'Сон и стресс',hyper:'Давление',headache:'Головная боль'},
@@ -14,13 +14,15 @@ const rows=k=>FILTER_GROUPS[k].opts.map(([id,n])=>`<label class="opt" title="${n
 const set=(k,id)=>{const s={};FILTER_ALL.forEach(g=>s[g]=[...fst.sel[g]]);const i=s[k].indexOf(id);i<0?s[k].push(id):s[k].splice(i,1);fst.apply(s);};
 const reset=()=>fst.apply({...Object.fromEntries(FILTER_ALL.map(k=>[k,[]])),med:false});
 
-/* A: колонка */
-const side=$('.side');
-if(side){side.innerHTML=medToggleHTML()+FILTER_ALL.map((k,i)=>`<details${i<2?' open':''}><summary>${FILTER_GROUPS[k].title}<span class="badge red" data-n="${k}" hidden></span><i class="chev" data-icon="chevron-down"></i></summary><div class="in">${rows(k)}</div></details>`).join('');hydrateIcons(side);}
-/* тоггл «Только медицинские»: A — первым в колонке, B и планшет — рядом с сортировкой, телефон — первым в шторке «Фильтры» */
-$('.sort-view').insertBefore(Object.assign(document.createElement('div'),{className:'mt w',innerHTML:medToggleHTML()}),$('#vs'));
-document.addEventListener('click',e=>{if(!e.target.closest('.sheet')&&e.target.closest('[data-med]'))fst.setMed(!fst.sel.med);});
-/* B и планшет: один фильтр «Часть тела», появляется, когда плитки ушли вверх */
+/* тоггл «Только медицинские»: последний в ленте фильтров; на телефоне он внизу шторки «Фильтры» */
+const lane=$('.quick-filters');
+lane.append(Object.assign(document.createElement('div'),{className:'mt w',innerHTML:medToggleHTML()}));
+const med=$('[data-med]',lane);med.addEventListener('click',()=>fst.setMed(!fst.sel.med));
+/* края ленты растворяются там, где есть что листать */
+const fade=()=>{const l=lane.scrollLeft,r=lane.scrollWidth-lane.clientWidth-l;lane.classList.toggle('fl',wide.matches&&l>4);lane.classList.toggle('fr',wide.matches&&r>4);};
+lane.addEventListener('scroll',()=>{fade();place();},{passive:true});new ResizeObserver(fade).observe(lane);
+lane.addEventListener('click',e=>{if(wide.matches)e.target.closest('.chip,.med-tg')?.scrollIntoView({block:'nearest',inline:'nearest'});});
+/* один фильтр «Часть тела», появляется, когда плитки ушли вверх */
 const seg=$('.zchip');
 if(seg){seg.addEventListener('click',e=>{if(fst.count('zone')&&e.target.closest('.ico:last-child'))fst.clear('zone');else openSheet('zone',fst,seg);});
  seg.addEventListener('transitionend',()=>place());}
@@ -49,18 +51,16 @@ picked.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
 
 function sync(){
  $$('input[data-f]').forEach(i=>{const k=i.dataset.f;i.checked=fst.sel[k].includes(i.value);i.closest('.opt').classList.toggle('off',!i.checked&&!has(k,i.value));});
- $$('.mt [data-med],.side [data-med]').forEach(b=>{b.setAttribute('aria-checked',fst.sel.med);b.classList.toggle('off',!fst.sel.med&&!fst.items.some(p=>matchProduct(p,{...fst.sel,med:true})));});
- $$('[data-n]').forEach(b=>{const n=fst.count(b.dataset.n);b.textContent=n;b.hidden=!n;});
+ med.setAttribute('aria-checked',fst.sel.med);med.classList.toggle('off',!fst.sel.med&&!fst.items.some(p=>matchProduct(p,{...fst.sel,med:true})));fade();
  if(seg){const n=fst.count('zone');seg.setAttribute('aria-pressed',n>0);$('.badge',seg)?.remove();if(n)seg.lastElementChild.insertAdjacentHTML('beforebegin',`<span class="badge red">${n}</span>`);
   const ic=seg.lastElementChild,want=n?'close':'chevron-down';if(ic.dataset.icon!==want){ic.dataset.icon=want;hydrateIcons(seg);}}
  const h=FILTER_ALL.flatMap(k=>fst.sel[k].map(id=>`<button class="chip" type="button" data-u="${k}:${id}"><span>${label(k,id)}</span><i data-icon="close"></i></button>`));
- /* тоггл виден сам, чипа для него нет; в колонке A он включает «Сбросить всё» */
- picked.innerHTML=h.length||A&&fst.sel.med&&innerWidth>=1000?h.join('')+'<button class="btn btn-text m" type="button">Сбросить всё</button>':'';hydrateIcons(picked);place();
+ picked.innerHTML=h.length?h.join('')+'<button class="btn btn-text m" type="button">Сбросить всё</button>':'';hydrateIcons(picked);place();
 }
 let first=true;
 fst.on(()=>{sync();if(first||!wide.matches)return;
  /* если список уехал вверх — вернуть его начало под шапку */
- const bar=flt.offsetHeight,t=(!A&&picked.offsetHeight?picked:cards).getBoundingClientRect().top;
+ const bar=flt.offsetHeight,t=(picked.offsetHeight?picked:cards).getBoundingClientRect().top;
  if(t<bar)scrollTo({top:scrollY+t-$('.hdr').offsetHeight-bar-8,behavior:'instant'});});
 
 /* стрелки на фото: для мыши */
@@ -74,7 +74,7 @@ const arrows=c=>{if(c.querySelector('.pc-nav'))return;const g=$('.pc-gal',c);
 let mode='';
 /* планшет: переключатель вида — 2 или 4 карточки в ряд */
 const vs=$('#vs'),names=$$('button',vs).map(b=>b.ariaLabel);
-const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols*2:A?(w>=1240?4:3):(w>=1200?4:3);$$('button',vs).forEach((b,i)=>{b.ariaLabel=tab?['Две карточки в ряд','Четыре карточки в ряд'][i]:names[i];b.firstElementChild.dataset.icon=tab?['cols-2','cols-4'][i]:['view-1','view-2'][i];});hydrateIcons(vs);const m=n+(tab?'.0':'');if(m===mode)return;mode=m;shut();if(A)tab?cards.before(picked):flt.prepend(picked);if(!first)sync();
+const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols*2:w>=1200?4:3;$$('button',vs).forEach((b,i)=>{b.ariaLabel=tab?['Две карточки в ряд','Четыре карточки в ряд'][i]:names[i];b.firstElementChild.dataset.icon=tab?['cols-2','cols-4'][i]:['view-1','view-2'][i];});hydrateIcons(vs);const m=n+(tab?'.0':'');if(m===mode)return;mode=m;shut();
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);
@@ -121,7 +121,7 @@ if(car){
 }
 
 const onS=()=>{if(!wide.matches)return;if(!still.matches&&scrollY<1400)document.documentElement.style.setProperty('--sy',scrollY);
- if(seg)flt.classList.toggle('seg-on',$('.filter-cards').getBoundingClientRect().bottom<$('.hdr').offsetHeight);};
+ flt.classList.toggle('seg-on',$('.filter-cards').getBoundingClientRect().bottom<$('.hdr').offsetHeight);};
 addEventListener('scroll',()=>requestAnimationFrame(onS),{passive:true});
 sync();fit();onS();first=false;
 }

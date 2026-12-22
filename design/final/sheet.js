@@ -22,7 +22,7 @@
   const mk=()=>({zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],category:[...state.sel.category],disease:[...state.sel.disease],med:state.sel.med}),draft=mk();let dSort=state.sort;
   const title=kind==='all'?'Фильтры':sort?'Сортировка':FILTER_GROUPS[kind].title;
   const body=sort?`<div class="xl-tags" role="radiogroup" aria-label="Сортировка">${SORTS.map(s=>`<button class="tag-xl" type="button" role="radio" data-sort="${s.id}" aria-checked="${s.id===dSort}" aria-pressed="${s.id===dSort}">${esc(s.name)}</button>`).join('')}</div>`
-   :(kind==='all'&&window.MED_TOGGLE?medToggleHTML():'')+keys.map(k=>`<section class="sheet-sec">${kind==='all'?`<h3 class="sheet-h">${FILTER_GROUPS[k].title}</h3>`:''}<div class="xl-tags" data-g="${k}">${tags(k,draft[k])}</div></section>`).join('');
+   :keys.map(k=>`<section class="sheet-sec">${kind==='all'?`<h3 class="sheet-h">${FILTER_GROUPS[k].title}</h3>`:''}<div class="xl-tags" data-g="${k}">${tags(k,draft[k])}</div></section>`).join('')+(kind==='all'&&window.MED_TOGGLE?medToggleHTML():'');
   const t=document.createElement('div');
   t.innerHTML=`<div class="sheet-overlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
    <header class="sheet-head"><button class="sheet-back" type="button" aria-label="Назад"><i data-icon="arrow-left"></i></button><h2 class="sheet-title" id="shT">${title}</h2><button class="btn btn-text m sheet-reset" type="button" disabled>Сбросить</button></header>

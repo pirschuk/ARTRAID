@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Собирает a.html и b.html из утверждённой мобильной страницы ../../final/index.html.
+"""Собирает catalog.html («По части тела») из утверждённой мобильной страницы ../../final/index.html.
 Разметка мобилки сохраняется, добавляются элементы для широкого экрана (класс w — на телефоне скрыты).
 Отличие от мобилки на всех ширинах: нет избранного и рейтинга. Запуск: python3 design/desktop/catalog/gen.py"""
 import re, pathlib
@@ -29,32 +29,26 @@ DHDR = f'''<div class="dh w">
    <div class="dh-sub"><a href="#">Отзывы</a><i data-icon="chevron-down" data-size="20"></i><div class="dh-pop"><div>{links(REV)}</div></div></div>
    {links('О компании|Документы|Статьи|Контакты|Вопрос/ответ|Доставка и оплата')}</nav>
  </div>'''
-for v, name in (('a', 'фильтры слева'), ('b', 'по части тела')):
-    s = src
-    s = re.sub(r'<title>.*?</title>', f'<title>Каталог ARTRAID · {name}</title>', s)
-    s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)
-    s = rep(s, '<body>', f'<body class="d-{v}">')
-    s = s.replace('"../catalog/', '"../../catalog/').replace("'../catalog/", "'../../catalog/")
-    s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', r'\1="../../final/\2"', s)
-    s = rep(s, 'components.css">', 'components.css"><link rel="stylesheet" href="wide.css">')
-    s, n = re.subn(r'\n[^\n]*aria-label="Избранное"[^\n]*', '', s); assert n == 1, n
-    s = rep(s, ' <div class="hdr-contact">', f' {DHDR}\n <div class="hdr-contact">')
-    s = rep(s, '<div id="promo"></div>', '<div id="promo"></div>\n  <div class="mcar w" id="mcar"></div>')
-    picked = '<div class="picked w" aria-live="polite"></div>'
-    zchip = '<button class="chip zchip w" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>'
-    if v == 'b':
-        s = rep(s, '<div class="filters" data-c="Filters">', '<div class="filters" data-c="Filters">\n  ' + zchip)
-        s = rep(s, ' <section class="cards"', f' {picked}\n <section class="cards"')
-    else:
-        # col — правая колонка (на телефоне display:contents); выбранное и сортировка в одной прилипающей строке
-        s = rep(s, ' <div class="filters" data-c="Filters">', f' <aside class="side w" aria-label="Фильтры"></aside>\n <div class="col">\n <div class="filters" data-c="Filters">\n  {picked}\n  {zchip}')
-        s = rep(s, ' </section>\n </section>\n</main>', ' </section>\n </div>\n </section>\n</main>')
-    s = rep(s, '<!-- Footer: копия сайта -->', '<div class="end">\n<!-- Footer: копия сайта -->')
-    s = rep(s, '</footer>', '</footer></div>')
-    s = rep(s, '<script>const items=', "<script>CARD_PLAIN=MED_TOGGLE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
-    # пока готов один баннер — он же во всех местах карусели
-    s = rep(s, "document.getElementById('promo').outerHTML", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);document.getElementById('promo').outerHTML")
-    # 16 настоящих изделий без повторов (в мобилке список удлинён для проверки «Показать ещё»)
-    s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS')
-    s = rep(s, '</script></body>', '</script><script src="wide.js"></script></body>')
-    (here / f'{v}.html').write_text(s)
+s = src
+s = re.sub(r'<title>.*?</title>', '<title>Каталог ARTRAID</title>', s)
+s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)
+s = rep(s, '<body>', '<body class="d-b">')
+s = s.replace('"../catalog/', '"../../catalog/').replace("'../catalog/", "'../../catalog/")
+s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', r'\1="../../final/\2"', s)
+s = rep(s, 'components.css">', 'components.css"><link rel="stylesheet" href="wide.css">')
+s, n = re.subn(r'\n[^\n]*aria-label="Избранное"[^\n]*', '', s); assert n == 1, n
+s = rep(s, ' <div class="hdr-contact">', f' {DHDR}\n <div class="hdr-contact">')
+s = rep(s, '<div id="promo"></div>', '<div id="promo"></div>\n  <div class="mcar w" id="mcar"></div>')
+picked = '<div class="picked w" aria-live="polite"></div>'
+zchip = '<button class="chip zchip w" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>'
+s = rep(s, '<div class="filters" data-c="Filters">', '<div class="filters" data-c="Filters">\n  ' + zchip)
+s = rep(s, ' <section class="cards"', f' {picked}\n <section class="cards"')
+s = rep(s, '<!-- Footer: копия сайта -->', '<div class="end">\n<!-- Footer: копия сайта -->')
+s = rep(s, '</footer>', '</footer></div>')
+s = rep(s, '<script>const items=', "<script>CARD_PLAIN=MED_TOGGLE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
+# пока готов один баннер — он же во всех местах карусели
+s = rep(s, "document.getElementById('promo').outerHTML", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);document.getElementById('promo').outerHTML")
+# 16 настоящих изделий без повторов (в мобилке список удлинён для проверки «Показать ещё»)
+s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS')
+s = rep(s, '</script></body>', '</script><script src="wide.js"></script></body>')
+(here / 'catalog.html').write_text(s)
