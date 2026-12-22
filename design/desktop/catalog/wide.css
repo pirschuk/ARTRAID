@@ -1,9 +1,21 @@
-/* Каталог на широком экране: слой поверх утверждённой мобильной страницы (../../final). До 768 px не меняет ничего.
+/* Каталог на широком экране: слой поверх утверждённой мобильной страницы (../../final). До 768 px меняет только фон: вместо белой подложки каталога — градиент, растворяется в белый.
    body.d-a — фильтры слева, body.d-b — выбор по части тела. Белой подложки нет: градиент растворяется в белый.
    Шкала, цвета, шрифт, кнопки, чипы и карточки — токены и компоненты мобилки. */
 @media(max-width:767px){.w{display:none!important}.col{display:contents}}
+/* фон на всех экранах: градиент вверху растворяется в белый и возвращается у подвала */
+:root{--glow-r:237 84 84;--glow-b:72 108 240}
+body{background:var(--c-surface)}
+.bgfx{background:var(--c-bg);-webkit-mask-image:linear-gradient(#000 30%,transparent 88%);mask-image:linear-gradient(#000 30%,transparent 88%)}
+.end{position:relative;background:linear-gradient(transparent 45%,var(--c-bg) 90%),radial-gradient(50% 60% at 0 35%,rgb(var(--glow-r)/.26),transparent),radial-gradient(55% 70% at 100% 30%,rgb(var(--glow-b)/.4),transparent),var(--c-bg)}
+.end{-webkit-mask-image:linear-gradient(transparent,#000 140px);mask-image:linear-gradient(transparent,#000 140px)}
+@media(max-width:767px){
+.bgfx{height:1100px}
+.catalog-sheet{background:none;border-radius:0;padding-block:0}
+.catalog-sheet .filters.stuck{background:rgb(255 255 255/.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.end{padding-top:72px}
+}
 @media(min-width:768px){
-:root{--px:max(clamp(24px,3.4vw,48px),calc((100vw - 1344px)/2));--glow-r:237 84 84;--glow-b:72 108 240}
+:root{--px:max(clamp(24px,3.4vw,48px),calc((100vw - 1344px)/2))}
 .page{max-width:none}
 html{scroll-padding-top:120px}
 
@@ -12,8 +24,6 @@ html{scroll-padding-top:120px}
 .bgfx::before,.bgfx::after{filter:none;opacity:1;top:0;width:75%;height:100%;will-change:transform}
 .bgfx::before{left:-22%;right:auto;background:radial-gradient(closest-side,rgb(var(--glow-r)/.3),rgb(var(--glow-r)/.2) 32%,rgb(var(--glow-r)/.07) 68%,transparent);transform:translate(calc(var(--sy,0)*.28px),calc(var(--sy,0)*.12px))}
 .bgfx::after{right:-24%;background:radial-gradient(closest-side,rgb(var(--glow-b)/.48),rgb(var(--glow-b)/.32) 32%,rgb(var(--glow-b)/.11) 68%,transparent);transform:translate(calc(var(--sy,0)*-.28px),calc(var(--sy,0)*.12px))}
-body{background:var(--c-surface)}
-.bgfx{background:var(--c-bg);-webkit-mask-image:linear-gradient(#000 30%,transparent 88%);mask-image:linear-gradient(#000 30%,transparent 88%)}
 
 /* шапка: белая карточка с npotpz.ru. От 1200 — две строки (.dh), 768–1199 — одна строка из мобильных элементов */
 .hdr{margin-inline:calc(var(--px) - var(--s-6));padding:var(--s-4) var(--s-6);border-radius:0 0 36px 36px}
@@ -114,8 +124,6 @@ body{background:var(--c-surface)}
 .seg-on .zchip{max-width:240px;padding-inline:var(--s-4) var(--s-3)!important;margin-right:0;opacity:1;visibility:visible}
 
 /* низ страницы: градиент возвращается; подвал — белая карточка с npotpz.ru */
-.end{position:relative;background:linear-gradient(transparent 45%,var(--c-bg) 90%),radial-gradient(50% 60% at 0 35%,rgb(var(--glow-r)/.26),transparent),radial-gradient(55% 70% at 100% 30%,rgb(var(--glow-b)/.4),transparent),var(--c-bg)}
-.end{-webkit-mask-image:linear-gradient(transparent,#000 140px);mask-image:linear-gradient(transparent,#000 140px)}
 .end{padding-top:140px}
 .ftr{padding-inline:calc(var(--px) - var(--s-6))}
 .ftr-card{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2.4fr) minmax(0,5.6fr);gap:var(--s-12) var(--s-10);padding:var(--s-16);border-radius:var(--r-3xl)}
@@ -167,7 +175,12 @@ body{background:var(--c-surface)}
 .slim::after{content:"";position:absolute;inset:auto 0 0;height:184px;border-radius:inherit;background:linear-gradient(transparent,#3F61DE 45%)}}
 /* 5 равных колонок: фильтры + 4 карточки */
 @media(min-width:1240px){.d-a .catalog-sheet{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(min-width:768px) and (max-width:999px){.side{display:none}.d-a .filter-cards{--mp:0px}.d-a .filter-card{flex:1;width:auto}.d-b .filter-cards{gap:var(--s-2)}.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}.filters .filter-btn{display:grid!important;width:48px;height:48px;border-radius:var(--r-l)}}
+@media(min-width:768px) and (max-width:999px){.side{display:none}.d-a .filter-cards{--mp:0px}.d-a .filter-card{flex:1;width:auto}.d-b .filter-cards{gap:var(--s-2)}.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
+/* планшет: одна общая кнопка «Фильтры» (шторка со всеми группами, как в мобилке), без быстрых фильтров */
+.zchip,.quick-filters .chip{display:none}.quick-filters{overflow:visible}
+.filters .filter-btn{display:inline-flex!important;align-items:center;gap:var(--s-2);width:auto;height:48px;padding:0 var(--s-5,20px) 0 var(--s-4);border-radius:var(--r-l);font:400 var(--fs-l)/28px var(--font)}
+.filter-btn::after{content:"Фильтры"}.filter-btn .badge{position:static;order:1}}
+@media(min-width:1000px) and (max-width:1199px){.d-b .filters .chip:not(.zchip){padding-inline:var(--s-3)}.d-b .quick-filters{gap:var(--s-1)}}
 @media(min-width:768px) and (max-width:1199px){
 .ftr-card{padding:var(--s-10);gap:var(--s-10) var(--s-6)}.ftr-bot{padding-inline:var(--s-10)}
 }
