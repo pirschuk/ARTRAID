@@ -185,11 +185,13 @@ html{scroll-padding-top:120px}
 .d-a .filters .picked{display:none}
 .cards[data-cols="4"]{gap:var(--s-8) var(--s-4)}
 .cards[data-cols="4"] .slim{padding:var(--s-4) var(--s-3) var(--s-3)}.cards[data-cols="4"] .slim .cbl-title{font-size:24px;line-height:28px}.cards[data-cols="4"] .slim .tag{height:auto;padding:0;background:none;white-space:normal;text-wrap:balance}.cards[data-cols="4"] .slim .tag .ico{display:none}.cards[data-cols="4"] .slim .btn{font-size:var(--fs-m)}}
-/* B: до 1360 тоггл и сортировка — отдельной строкой над фильтрами, шире — справа в той же строке */
+/* B на компьютере и ноутбуке: всегда одна строка — фильтры слева, тоггл и сортировка справа. До 1400 чипы компактнее, до 1200 сортировка — иконкой */
 .d-b .mt{order:-1}
-@media(min-width:768px) and (max-width:1359px){.d-b .mt{order:0}.mt{margin-right:auto}}
-@media(min-width:1000px) and (max-width:1359px){.d-b .filters{flex-wrap:wrap;row-gap:var(--s-3)}.d-b .sort-view{order:0;flex:0 0 100%}}
-@media(min-width:1000px) and (max-width:1199px){.d-b .filters .chip:not(.zchip){padding-inline:var(--s-3)}.d-b .quick-filters{gap:var(--s-1)}}
+@media(min-width:768px) and (max-width:999px){.d-b .mt{order:0}.mt{margin-right:auto}}
+@media(min-width:1000px){.d-b .filters{flex-wrap:nowrap}.d-b .sort-view{flex:none}}
+@media(min-width:1000px) and (max-width:1399px){.d-b .filters,.d-b .quick-filters,.d-b .sort-view{gap:6px}.d-b .zchip{margin-right:-6px}.d-b .seg-on .zchip{margin-right:0;padding-inline:var(--s-3) var(--s-2)!important}
+.d-b .filters .chip{gap:var(--s-1);padding-inline:var(--s-3) var(--s-2);font-size:var(--fs-m)}.d-b #sortChip{padding-inline:var(--s-3)}.d-b .mt .med-tg{gap:var(--s-2);padding-inline:var(--s-3) 10px;font-size:var(--fs-m)}}
+@media(min-width:1000px) and (max-width:1199px){.d-b #sortChip span,.mt .tg-x{display:none}.mt .med-tg>span{display:inline-block}.mt .med-tg>span::first-letter{text-transform:uppercase}.d-b .filters .chip{padding-inline:10px 6px;gap:2px}.d-b #sortChip{padding-inline:var(--s-3)}}
 @media(min-width:1200px){.strip .cbl-btns{flex-flow:row}}
 @media(min-width:768px) and (max-width:1199px){
 .ftr-card{padding:var(--s-10);gap:var(--s-10) var(--s-6)}.ftr-bot{padding-inline:var(--s-10)}
