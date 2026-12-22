@@ -18,9 +18,9 @@ REV = 'Все отзывы|При болях в суставах и спине|�
 S = '../../catalog/site/'
 DHDR = f'''<div class="dh w">
   <div class="dh-top">
-   <a class="dh-logo" href="#" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="208"><span>Производитель изделий с микросферами</span></a>
+   <a class="dh-logo" href="#" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="184"><span>Производитель изделий с микросферами</span></a>
    <span class="dh-del"><img src="{S}delivery.svg" alt="" width="36" height="22">Доставка по<br>всей России</span>
-   <div class="dh-tel"><a href="#" aria-label="Telegram"><img src="{S}tg.svg" alt="" width="40" height="40"></a><a href="#" aria-label="WhatsApp"><img src="{S}wa.svg" alt="" width="40" height="40"></a><a class="tel" href="tel:88003331660"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a></div>
+   <div class="dh-tel"><a href="#" aria-label="Telegram"><img src="{S}tg.svg" alt="" width="36" height="36"></a><a href="#" aria-label="WhatsApp"><img src="{S}wa.svg" alt="" width="36" height="36"></a><a class="tel" href="tel:88003331660"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a></div>
    <button class="dh-btn" type="button"><i data-icon="search"></i>Поиск по симптомам</button>
    <a class="dh-btn" href="#"><img src="{S}cart.svg" alt="" width="24" height="22">Корзина</a>
   </div>
@@ -58,6 +58,8 @@ for v, name in (('a', 'фильтры слева'), ('b', 'по части те�
     s = rep(s, '<!-- Footer: копия сайта -->', FACTS + '<!-- Footer: копия сайта -->')
     s = rep(s, '</footer>', '</footer></div>')
     s = rep(s, '<script>const items=', "<script>CARD_PLAIN=true;SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
+    # пока готов один баннер — он же во всех местах карусели
+    s = rep(s, "document.getElementById('promo').outerHTML", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);document.getElementById('promo').outerHTML")
     # 16 настоящих изделий без повторов (в мобилке список удлинён для проверки «Показать ещё»)
     s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS')
     s = rep(s, '</script></body>', '</script><script src="wide.js"></script></body>')

@@ -61,40 +61,48 @@ const arrows=c=>{if(c.querySelector('.pc-nav'))return;const g=$('.pc-gal',c);
 
 /* колонки по ширине; на телефоне — вид, выбранный переключателем */
 let mode='';
-const fit=()=>{const w=innerWidth,n=!wide.matches?0:A?(w>=1240?3:2):(w>=960?3:2),m=n+'';if(m===mode)return;mode=m;shut();
+const fit=()=>{const w=innerWidth,n=!wide.matches?0:A?(w>=1240?3:2):(w>=1200?4:w>=960?3:2),m=n+'';if(m===mode)return;mode=m;shut();
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
- else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);};
+ else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);
-fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);});
+/* блок звонка занял целый ряд → низкая полоса: заголовок слева, кнопки справа */
+const strip=()=>{const c=$('.call-block',cards),n=+mode;if(c)c.classList.toggle('strip',n>0&&$$('.pcard',cards).length%n===0);};
+fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
-/* Карусель баннеров по Material 3 (multi-browse). pos — дробный номер крупного баннера; место 0 — крупный, 1 — средний, 2 — узкий.
-   Лента зациклена: баннеры удвоены, уходящий сужается до нуля слева, новый вырастает справа. Тянуть мышью или пальцем, нажать на соседний, колесо вбок, ← →. */
+/* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.
+   Лента зациклена: баннеры удвоены, уходящий сужается до нуля слева, новый вырастает справа. Листается сама раз в 5 с; пауза — курсор или фокус на карусели,
+   карусель не видна, вкладка скрыта; при «меньше движения» автопрокрутки нет. Вручную: тянуть, нажать на соседний, колесо вбок, ← →. */
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const car=$('#mcar');
 if(car){
- const B=PROMO_BANNERS,WIDE=['banner-rating-wide.svg'],n=B.length*2,G=8;
+ const B=PROMO_BANNERS,n=B.length*2,G=8,SRC=()=>PHOTO_BASE+(innerWidth>=1000?'banner-rating-wide.svg':'banner-rating-mid.svg');
  car.setAttribute('role','region');car.setAttribute('aria-label','Акции и предложения');
- car.innerHTML=[...B,...B].map((b,i)=>{const k=i%B.length;return `<a class="mc-i s${k}" href="${b.href||'#'}" draggable="false" aria-label="${b.alt}">${WIDE[k]?`<img src="${PHOTO_BASE}${WIDE[k]}" alt="" draggable="false">`:`<span class="mc-stub">${b.label}<small>Место под баннер</small></span>`}<span class="promo-tag">реклама</span></a>`;}).join('');
+ car.innerHTML=[...B,...B].map(b=>`<a class="mc-i" href="${b.href||'#'}" draggable="false" aria-label="${b.alt}"><img alt="" draggable="false"><span class="promo-tag">реклама</span></a>`).join('');
  const it=$$('.mc-i',car);let pos=0,key=[],L=0,raf=0;
  const mod=(a,m)=>((a%m)+m)%m,mix=(a,b,t)=>a+(b-a)*t;
- const draw=()=>{let x=0;
-  it.map((e,i)=>{let s=mod(i-pos,n);if(s>n-1)s-=n;return{e,i,s};}).sort((a,b)=>a.s-b.s).forEach(({e,s})=>{
+ const norm=s=>{s=mod(s,n);return s>=n/2?s-n:s;};
+ const draw=()=>{let x=0;const[Lg,S]=key;
+  it.map((e,i)=>({e,s:norm(i-pos)})).sort((a,b)=>a.s-b.s).forEach(({e,s})=>{
    /* входящий справа занимает остаток строки, поэтому промежутки всегда 8 */
-   const w=s<=-1||s>=3?0:s<0?mix(key[0],0,-s):s<2?mix(key[Math.floor(s)],key[Math.floor(s)+1],s%1):Math.max(0,car.clientWidth-x);
-   const g=Math.min(1,w/40);e.style.visibility=w<1?'hidden':'visible';e.style.width=w+'px';e.style.transform=`translateX(${x}px)`;
-   e.tabIndex=Math.abs(s-Math.round(s))<.01&&s>-.5&&s<2.5?0:-1;
-   const c=e.querySelector('.mc-stub'),t=e.querySelector('.promo-tag');if(c)c.style.opacity=Math.max(0,Math.min(1,(w-160)/80));t.style.opacity=Math.max(0,Math.min(1,(w-90)/40));
+   const w=s<=-2||s>=2?0:s<-1?S*(s+2):s<0?mix(S,Lg,s+1):s<=1?mix(Lg,S,s):Math.max(0,car.clientWidth-x),g=Math.min(1,w/40);
+   e.style.visibility=w<1?'hidden':'visible';e.style.width=w+'px';e.style.transform=`translateX(${x}px)`;
+   e.tabIndex=Math.abs(s)<1.01&&w>1?0:-1;e.querySelector('.promo-tag').style.opacity=Math.max(0,Math.min(1,(w-80)/30));
    if(w>0)x+=w+G*g;});};
- const size=()=>{const W=car.clientWidth;if(!W)return;const S=W>1000?72:48,M=Math.round(W*(W>1000?.24:.18));L=W-S-M-2*G;key=[L,M,S,0];car.style.height=Math.round(L*310/900)+'px';$$('img',car).forEach(i=>i.style.width=L+'px');draw();};
+ const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,S=big?120:48;L=W-2*S-2*G;key=[L,S];car.style.height=Math.round(big?Math.min(168,L*160/1088):L*150/640)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
  const go=to=>{cancelAnimationFrame(raf);const a=pos,t0=performance.now(),d=still.matches?1:480;const f=t=>{const k=Math.min(1,(t-t0)/d),q=1-Math.pow(1-k,4);pos=mix(a,to,q);if(k<1)raf=requestAnimationFrame(f);else pos=mod(Math.round(to),n);draw();};raf=requestAnimationFrame(f);};
  let d=null,moved=false;
  car.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);d={x:e.clientX,p:pos,v:0,l:e.clientX};moved=false;});
- addEventListener('pointermove',e=>{if(!d)return;if(!moved&&Math.abs(e.clientX-d.x)>6){moved=true;car.classList.add('drag');}if(moved){d.v=e.clientX-d.l;d.l=e.clientX;pos=d.p-(e.clientX-d.x)/L*1.4;draw();}});
+ addEventListener('pointermove',e=>{if(!d)return;if(!moved&&Math.abs(e.clientX-d.x)>6){moved=true;car.classList.add('drag');}if(moved){d.v=e.clientX-d.l;d.l=e.clientX;pos=d.p-(e.clientX-d.x)/L*1.2;draw();}});
  const up=()=>{if(!d)return;const q=d;d=null;car.classList.remove('drag');if(moved){const m=pos-q.p;go(Math.abs(m)<.08?Math.round(q.p):m>0?Math.ceil(q.p-.01+Math.max(m-.5,0)+.02):Math.floor(q.p+.01+Math.min(m+.5,0)-.02));}else if(pos%1)go(Math.round(pos));};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
- car.addEventListener('click',e=>{if(moved){e.preventDefault();return;}const i=it.indexOf(e.target.closest('.mc-i'));if(i<0)return;const s=mod(i-Math.round(pos),n);if(s){e.preventDefault();go(Math.round(pos)+s);}else if(it[i].getAttribute('href')==='#')e.preventDefault();});
+ car.addEventListener('click',e=>{if(moved){e.preventDefault();return;}const i=it.indexOf(e.target.closest('.mc-i'));if(i<0)return;const s=norm(i-Math.round(pos));if(s){e.preventDefault();go(Math.round(pos)+s);}else if(it[i].getAttribute('href')==='#')e.preventDefault();});
  let lock=0;car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(e.timeStamp<lock||Math.abs(e.deltaX)<8)return;lock=e.timeStamp+600;go(Math.round(pos)+Math.sign(e.deltaX));},{passive:false});
  car.addEventListener('keydown',e=>{const s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!s)return;e.preventDefault();const to=Math.round(pos)+s;go(to);it[mod(to,n)].focus({preventScroll:true});});
+ let over=false,seen=true;
+ car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true;});car.addEventListener('pointerleave',()=>over=false);
+ new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.5}).observe(car);
+ let last=performance.now();car.addEventListener('pointerdown',()=>last=performance.now());
+ setInterval(()=>{const t=performance.now();if(over||d||!seen||document.hidden||still.matches||!wide.matches||car.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){last=t;return;}if(t-last>=5000){last=t;go(Math.round(pos)+1);}},250);
  new ResizeObserver(size).observe(car);size();
 }
 
