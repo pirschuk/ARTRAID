@@ -30,10 +30,11 @@ window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.
  const keep=q>0?(was>q?a.querySelector('[data-d="-1"]'):a.querySelector('[data-d="1"]:not(:disabled)')||a.querySelector('[data-d="-1"]')):a.querySelector('[data-buy]');
  if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
  card.dispatchEvent(new CustomEvent('cart-change',{bubbles:true,detail:{qty:q}}));};
+/* CARD_PLAIN=true — карточка без рейтинга и избранного (десктоп-каталог) */
 window.productCardHTML=p=>`<article class="pcard" data-c="Product_Card_Component">
  <div class="pc-photo"><div class="pc-gal">${Array.from({length:p.photos},(_,i)=>`<div class="pc-sl"><img src="${PHOTO_BASE}${p.id}-${i+1}.webp" alt="${i?'':p.name}" loading="lazy"></div>`).join('')}</div>
-  <div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span></div>
-  <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное"><i data-icon="heart"></i></button></div>
+  ${window.CARD_PLAIN?'':`<div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span></div>
+  <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное"><i data-icon="heart"></i></button>`}</div>
  <div class="pc-dots" aria-hidden="true">${Array.from({length:p.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
  <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price${p.old?' sale':''}">${fmtPrice(p.price)}</b>${p.old?`<s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(p.old)}</s>`:''}</div><a class="pc-name" href="#">${p.name}</a></div>
  <div class="pc-act" data-qty="0">${pcBuyHTML(0)}</div></div></article>`;
