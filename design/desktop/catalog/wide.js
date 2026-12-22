@@ -4,7 +4,13 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const A=document.body.classList.contains('d-a'),wide=matchMedia('(min-width:768px)'),flt=$('.filters'),cards=$('.cards'),picked=$('.picked');
 const has=(k,id)=>fst.items.some(p=>matchProduct(p,{...fst.sel,[k]:[id]}));
-const rows=k=>FILTER_GROUPS[k].opts.map(([id,n])=>`<label class="opt"><input type="checkbox" data-f="${k}" value="${id}"><span>${n}</span></label>`).join('');
+/* короткие подписи: заголовок группы уже говорит «Назначение», поэтому без «При болях в…»; полная формулировка с сайта — в подсказке. Всё в одну строку */
+const SHORT={purpose:{varicose:'Варикоз и отёки',joints:'Суставы',spine:'Спина и шея',stroke:'После инсульта',bedsores:'Пролежни',insomnia:'Сон и стресс',hyper:'Давление',headache:'Головная боль'},
+ type:{wrap:'Повязки',pillow:'Подушки',mattress:'Матрасы',shoes:'Обувь',hats:'Шапки и маски',vests:'Жилеты и шорты',capsules:'Капсулы',covers:'Чехлы',pets:'Для животных'},
+ category:{med:'Медицинские',sleep:'Сон',head:'Голова',neckback:'Шея и спина',arms:'Руки',legs:'Ноги',pelvis:'Малый таз',lumbar:'Поясница',feet:'Стопы',neck:'Шея'},
+ disease:{hyper:'Гипертония',stroke:'Инсульты',cns:'Травмы ЦНС',care:'Уход за лежачими'}};
+const label=(k,id)=>SHORT[k]?.[id]||FILTER_GROUPS[k].opts.find(o=>o[0]===id)[1];
+const rows=k=>FILTER_GROUPS[k].opts.map(([id,n])=>`<label class="opt" title="${n}"><input type="checkbox" data-f="${k}" value="${id}"><span>${label(k,id)}</span></label>`).join('');
 const set=(k,id)=>{const s={};FILTER_ALL.forEach(g=>s[g]=[...fst.sel[g]]);const i=s[k].indexOf(id);i<0?s[k].push(id):s[k].splice(i,1);fst.apply(s);};
 const reset=()=>fst.apply(Object.fromEntries(FILTER_ALL.map(k=>[k,[]])));
 
@@ -43,7 +49,7 @@ function sync(){
  $$('[data-n]').forEach(b=>{const n=fst.count(b.dataset.n);b.textContent=n;b.hidden=!n;});
  if(seg){const n=fst.count('zone');seg.setAttribute('aria-pressed',n>0);$('.badge',seg)?.remove();if(n)seg.lastElementChild.insertAdjacentHTML('beforebegin',`<span class="badge red">${n}</span>`);
   const ic=seg.lastElementChild,want=n?'close':'chevron-down';if(ic.dataset.icon!==want){ic.dataset.icon=want;hydrateIcons(seg);}}
- const h=FILTER_ALL.flatMap(k=>fst.sel[k].map(id=>`<button class="chip" type="button" data-u="${k}:${id}"><span>${FILTER_GROUPS[k].opts.find(o=>o[0]===id)[1]}</span><i data-icon="close"></i></button>`));
+ const h=FILTER_ALL.flatMap(k=>fst.sel[k].map(id=>`<button class="chip" type="button" data-u="${k}:${id}"><span>${label(k,id)}</span><i data-icon="close"></i></button>`));
  picked.innerHTML=h.length?h.join('')+'<button class="btn btn-text m" type="button">Сбросить всё</button>':'';hydrateIcons(picked);place();
 }
 let first=true;
@@ -65,8 +71,8 @@ const fit=()=>{const w=innerWidth,n=!wide.matches?0:A?(w>=1240?4:w>=1000?3:2):(w
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);
-/* блок звонка занял целый ряд → низкая полоса: заголовок слева, кнопки справа */
-const strip=()=>{const c=$('.call-block',cards),n=+mode;if(c&&!$('.cbl-man',c))c.insertAdjacentHTML('beforeend',`<img class="cbl-man w" src="${PHOTO_BASE}consultant.webp" alt="">`);if(!c)return;const k=n?$$('.pcard',cards).length%n:-1;c.classList.toggle('strip',k===0);c.classList.toggle('slim',n>2&&k===n-1);};
+/* блок звонка занял целый ряд → низкая полоса (strip), одну ячейку → узкий вид (slim) */
+const strip=()=>{const c=$('.call-block',cards),n=+mode;if(c&&!$('.cbl-man',c))c.insertAdjacentHTML('beforeend',`<img class="cbl-man w" src="${PHOTO_BASE}consultant.webp" alt="">`);if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
 /* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.

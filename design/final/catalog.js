@@ -18,7 +18,10 @@ window.initCatalog=(root,list,state)=>{
   const n=batch(),shown=Math.min(vis.length,2*n+extra),frag=document.createDocumentFragment(),show=vis.slice(0,shown).map(i=>cards[i]);
   cards.forEach(c=>c.classList.toggle('m',cols===2&&!wide));
   if(!vis.length){frag.append(empty);empty.hidden=false;}
-  else if(wide){vis.forEach(i=>frag.append(cards[i]));frag.append(call);root.style.setProperty('--rest',cols-vis.length%cols);}
+  else if(wide){/* блок звонка — внутри каталога: полосой после 2-го ряда; товаров не больше двух рядов — в свободных ячейках последнего ряда */
+   const L=vis.length,band=L>2*cols||L%cols===0,at=L>2*cols?2*cols:band&&L>cols?cols:L;
+   vis.forEach((i,k)=>{if(k===at)frag.append(call);frag.append(cards[i]);});if(at===L)frag.append(call);
+   root.style.setProperty('--rest',band?cols:cols-L%cols);}
   else{show.slice(0,n).forEach(c=>frag.append(c));frag.append(call);show.slice(n).forEach(c=>frag.append(c));if(shown<vis.length)frag.append(more);}
   root.replaceChildren(frag);root.dataset.cols=cols;
  };

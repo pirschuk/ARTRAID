@@ -62,16 +62,17 @@ body{background:var(--c-surface)}
 .pc-step{border-radius:20px}.pc-step .btn:not(.m){--bh:48px;--br:var(--r-l);flex:none;width:48px}
 .chip{height:48px;border-radius:var(--r-l)}
 
-/* блок звонка: фирменный синий, стеклянные микросферы (spheres.svg), консультант с сайта выходит за верхний край. Закрывает последний ряд */
+/* блок звонка: фирменный синий, стеклянные микросферы (spheres.svg), консультант с сайта выходит за верхний край. Стоит внутри каталога: полосой после 2-го ряда, при коротком списке — в свободных ячейках ряда */
 .cards .call-block{position:relative;grid-column:span var(--rest,1);gap:var(--s-4);padding:var(--s-10);min-height:360px;border-radius:var(--r-2xl);background:var(--c-primary) url(spheres.svg) right center/cover no-repeat}
 .cbl-title{position:relative;z-index:1;color:#fff;font-size:clamp(32px,3.2vw,44px);line-height:1.05;letter-spacing:-.03em;max-width:7em}
 .cbl-tags{position:relative;z-index:1}
 .call-block .tag{background:rgb(255 255 255/.16);color:#fff}.call-block .tag .ico{color:#fff}
 .cbl-btns{position:relative;z-index:1;flex-flow:column;align-items:flex-start;margin-top:auto}.cbl-btns .btn{width:240px;max-width:100%}
-.call-block .btn-primary{background:#fff;color:var(--c-primary)}.call-block .btn-secondary{background:color-mix(in srgb,var(--c-primary-press) 82%,#000);color:#fff}
+/* на синем фоне: главное действие — красное, как «В корзину» (Primary accent), второе — белое (Secondary white) */
+.call-block .btn-primary{background:var(--c-accent)}.call-block .btn-primary:active{background:var(--c-accent-press)}
 .cbl-man{position:absolute;right:var(--s-8);bottom:0;height:calc(100% - 24px);max-width:58%;object-fit:contain;object-position:right bottom;pointer-events:none}
 .call-block:not(.strip,.slim) .cbl-tags{flex-flow:column;align-items:flex-start}.call-block:not(.strip,.slim) .cbl-btns .btn{width:208px}.call-block:not(.strip,.slim) .cbl-man{right:var(--s-2);height:auto;width:min(51%,340px);max-width:none}
-.cards .call-block.strip{min-height:248px;margin-top:var(--s-10);padding:var(--s-8) var(--s-10)}.strip .cbl-title{max-width:none}.strip .cbl-btns{flex-flow:row wrap}
+.cards .call-block.strip{min-height:248px;margin-block:var(--s-10) var(--s-2);padding:var(--s-8) var(--s-10)}.strip .cbl-title{max-width:none}.strip .cbl-btns{flex-flow:row wrap}
 .strip .cbl-man{right:7%;height:calc(100% + 48px)}
 .cat-empty{padding:var(--s-8)}.cat-empty .btn{max-width:280px}
 
@@ -141,15 +142,17 @@ body{background:var(--c-surface)}
 @media(min-width:1000px){
 .d-a .filter-cards,.d-a .quick-filters{display:none}
 .d-a .catalog-sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6)}
+.d-a .side summary{padding-top:0}.d-a .side details+details{padding-top:var(--s-5,20px)}
 .d-a .side{position:sticky;top:calc(var(--hh,80px) + 8px);align-self:start;max-height:calc(100dvh - var(--hh,80px) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:-4px;padding:4px 4px var(--s-10);-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent);transition:top .25s ease}
 .hdr-hid .d-a .side{top:16px;max-height:calc(100dvh - 32px)}
-.d-a .col{grid-column:2/-1;display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+/* сортировка и «Сбросить всё» стоят в строке заголовка страницы, первый ряд карточек — вровень с первым фильтром */
+.d-a .col{grid-column:2/-1;display:flex;flex-direction:column;gap:var(--s-2);min-width:0;margin-top:-64px}
 /* строка без фона: выбранное и сортировка — белые чипы, карточки проходят под ними */
 .d-a .filters,.d-a .filters.stuck{flex-wrap:nowrap;align-items:flex-start;margin:-8px -8px 0;padding:8px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
 .d-a .filters>*>*,.d-a .pop{pointer-events:auto}
 .d-a .filters.stuck :is(.chip,.picked .btn){box-shadow:0 0 0 1px var(--c-line),0 8px 24px rgb(var(--glow-b)/.2)!important}
 .d-a .picked .btn{--bh:48px;--br:var(--r-l);background:var(--c-surface);padding-inline:var(--s-4)}
-.d-a .picked{order:0;flex:1;width:auto;min-height:48px}.d-a .sort-view{margin-left:auto}
+.d-a .picked{order:0;flex:1;width:auto;min-height:48px;justify-content:flex-end}.d-a .picked .chip{display:none}/* выбранное видно в колонке, сверху только «Сбросить всё» */.d-a .side .opt{white-space:nowrap;padding-inline:14px}.d-a .sort-view{margin-left:auto}
 .side details{border-bottom:1px solid var(--c-line)}.side details:last-child{border:0}
 .side summary{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) 0;font:700 20px/28px var(--font);cursor:pointer;list-style:none;transition:color .15s}
 .side summary::-webkit-details-marker{display:none}
