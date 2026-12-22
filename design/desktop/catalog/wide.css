@@ -145,7 +145,7 @@ html{scroll-padding-top:120px}
 .hdr-hid .d-a .side{top:16px}
 .d-a .picked{grid-column:2;grid-row:1}
 .d-a .filters{grid-column:3;grid-row:1;position:relative;top:auto!important;align-self:start;margin:0;padding:0;background:none!important}
-.d-a .cards{grid-column:2/4}
+.d-a .cards{grid-column:2/4;align-content:start}
 .side details{border-bottom:1px solid var(--c-line)}.side details:last-child{border:0}
 .side summary{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-4) 0;font:700 20px/28px var(--font);cursor:pointer;list-style:none;transition:color .15s}
 .side summary::-webkit-details-marker{display:none}
