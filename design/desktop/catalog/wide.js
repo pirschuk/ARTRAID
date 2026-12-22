@@ -61,12 +61,12 @@ const arrows=c=>{if(c.querySelector('.pc-nav'))return;const g=$('.pc-gal',c);
 
 /* колонки по ширине; на телефоне — вид, выбранный переключателем */
 let mode='';
-const fit=()=>{const w=innerWidth,n=!wide.matches?0:A?(w>=1240?3:2):(w>=1200?4:w>=960?3:2),m=n+'';if(m===mode)return;mode=m;shut();
+const fit=()=>{const w=innerWidth,n=!wide.matches?0:A?(w>=1240?4:w>=1000?3:2):(w>=1200?4:w>=960?3:2),m=n+'';if(m===mode)return;mode=m;shut();
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);
 /* блок звонка занял целый ряд → низкая полоса: заголовок слева, кнопки справа */
-const strip=()=>{const c=$('.call-block',cards),n=+mode;if(c)c.classList.toggle('strip',n>0&&$$('.pcard',cards).length%n===0);};
+const strip=()=>{const c=$('.call-block',cards),n=+mode;if(!c)return;const k=n?$$('.pcard',cards).length%n:-1;c.classList.toggle('strip',k===0);c.classList.toggle('slim',n>2&&k===n-1);};
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
 /* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.

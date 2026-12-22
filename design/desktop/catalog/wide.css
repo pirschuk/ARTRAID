@@ -1,5 +1,5 @@
 /* Каталог на широком экране: слой поверх утверждённой мобильной страницы (../../final). До 768 px не меняет ничего.
-   body.d-a — фильтры слева, белая подложка как в мобилке. body.d-b — выбор по части тела, без подложки: градиент растворяется в белый.
+   body.d-a — фильтры слева, body.d-b — выбор по части тела. Белой подложки нет: градиент растворяется в белый.
    Шкала, цвета, шрифт, кнопки, чипы и карточки — токены и компоненты мобилки. */
 @media(max-width:767px){.w{display:none!important}.col{display:contents}}
 @media(min-width:768px){
@@ -12,8 +12,8 @@ html{scroll-padding-top:120px}
 .bgfx::before,.bgfx::after{filter:none;opacity:1;top:0;width:75%;height:100%;will-change:transform}
 .bgfx::before{left:-22%;right:auto;background:radial-gradient(closest-side,rgb(var(--glow-r)/.3),rgb(var(--glow-r)/.2) 32%,rgb(var(--glow-r)/.07) 68%,transparent);transform:translate(calc(var(--sy,0)*.28px),calc(var(--sy,0)*.12px))}
 .bgfx::after{right:-24%;background:radial-gradient(closest-side,rgb(var(--glow-b)/.48),rgb(var(--glow-b)/.32) 32%,rgb(var(--glow-b)/.11) 68%,transparent);transform:translate(calc(var(--sy,0)*-.28px),calc(var(--sy,0)*.12px))}
-.d-b{background:var(--c-surface)}
-.d-b .bgfx{background:var(--c-bg);-webkit-mask-image:linear-gradient(#000 30%,transparent 88%);mask-image:linear-gradient(#000 30%,transparent 88%)}
+body{background:var(--c-surface)}
+.bgfx{background:var(--c-bg);-webkit-mask-image:linear-gradient(#000 30%,transparent 88%);mask-image:linear-gradient(#000 30%,transparent 88%)}
 
 /* шапка: белая карточка с npotpz.ru. От 1200 — две строки (.dh), 768–1199 — одна строка из мобильных элементов */
 .hdr{margin-inline:calc(var(--px) - var(--s-6));padding:var(--s-4) var(--s-6);border-radius:0 0 36px 36px}
@@ -41,8 +41,8 @@ html{scroll-padding-top:120px}
 .mc-i:focus-visible{outline-offset:-4px!important}
 
 /* подложка каталога */
-.catalog-sheet{margin-inline:calc(-1*var(--px));padding:var(--s-8) var(--px) var(--s-16);border-radius:var(--r-3xl);gap:var(--s-4)}
-.d-b .catalog-sheet{background:none;padding-block:0 var(--s-16)}
+.catalog-sheet{margin-inline:calc(-1*var(--px));padding:0 var(--px) var(--s-16);border-radius:0;gap:var(--s-4);background:none}
+
 .view-switch{display:none}
 .cards[data-cols]{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--s-10) var(--s-6)}
 
@@ -74,14 +74,15 @@ html{scroll-padding-top:120px}
 /* панель: сортировка и чипы */
 .chip,.filter-card,.btn{transition:background .15s,box-shadow .15s,color .15s,transform .12s}
 .filters .chip[aria-expanded=true]{background:var(--c-primary-soft)}
-.pop{position:absolute;z-index:5;top:calc(100% - 4px);width:max-content;max-width:400px;max-height:min(560px,calc(100dvh - 180px));overflow-y:auto;overscroll-behavior:contain;padding:var(--s-3) var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 0 0 1px var(--c-line),0 16px 48px rgb(var(--glow-b)/.18);animation:pop .18s ease-out}
+.pop{display:flex;position:absolute;z-index:5;top:calc(100% - 4px);width:max-content;max-width:560px;max-height:min(560px,calc(100dvh - 180px));overflow-y:auto;overscroll-behavior:contain;padding:var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:0 0 0 1px var(--c-line),0 16px 48px rgb(var(--glow-b)/.18);animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;translate:0 -8px}}
-.opt{display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-2) 0;font:400 var(--fs-l)/28px var(--font);cursor:pointer;transition:color .15s}
-.opt input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid color-mix(in srgb,var(--c-ink-2) 60%,#fff);border-radius:var(--r-s);background:var(--c-surface) center/16px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
-.opt input[type=radio]{border-radius:50%}
-.opt input:checked{border-color:var(--c-primary);background-color:var(--c-primary);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
-.opt:has(:checked){color:var(--c-primary)}
-.opt.off{color:color-mix(in srgb,var(--c-ink-2) 72%,#fff)}.opt.off input{border-color:var(--c-line)}
+/* варианты — баблы, как теги в шторках мобилки (.tag-xl); внутри настоящий чекбокс или радио, скрыт визуально */
+.opt{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:var(--s-2) var(--s-4);border-radius:22px;background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);font:400 var(--fs-l)/24px var(--font);cursor:pointer;transition:box-shadow .15s,color .15s,background .15s}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt:has(:checked){box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+.opt:has(:focus-visible){outline:2px solid var(--c-primary);outline-offset:2px}
+.opt.off{color:var(--c-ink-3);background:color-mix(in srgb,var(--c-surface) 40%,transparent)}
+.pop,.side .in{flex-wrap:wrap;gap:var(--s-2)}.side .in{display:flex}
 .picked{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
 .picked:empty{display:none}
 .picked .chip{background:var(--c-primary-soft)!important;box-shadow:none!important;color:var(--c-primary)}
@@ -91,7 +92,6 @@ html{scroll-padding-top:120px}
 .d-a .quick-filters{--mp:0px;margin-inline:0;flex:1;min-width:0}
 .d-a .filters{flex-direction:row;flex-wrap:wrap;margin-inline:calc(-1*var(--px));padding-inline:var(--px)}
 .d-a .sort-view{order:2}.d-a .picked{order:3;width:100%}
-.d-a .filters.stuck{background:var(--c-surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 
 /* B: плитки частей тела → при прокрутке сворачиваются в один фильтр «Часть тела» */
 .d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-4);overflow:visible}
@@ -110,10 +110,8 @@ html{scroll-padding-top:120px}
 
 /* низ страницы: градиент возвращается, факты без плашек; подвал — белая карточка с npotpz.ru */
 .end{position:relative;background:linear-gradient(transparent 45%,var(--c-bg) 90%),radial-gradient(50% 60% at 0 35%,rgb(var(--glow-r)/.26),transparent),radial-gradient(55% 70% at 100% 30%,rgb(var(--glow-b)/.4),transparent),var(--c-bg)}
-.d-b .end{-webkit-mask-image:linear-gradient(transparent,#000 140px);mask-image:linear-gradient(transparent,#000 140px)}
-.d-a .main{position:relative;z-index:1}.d-a .end{margin-top:-48px}
-.outro{padding:112px var(--px) 80px}
-.d-b .outro{padding-top:120px}
+.end{-webkit-mask-image:linear-gradient(transparent,#000 140px);mask-image:linear-gradient(transparent,#000 140px)}
+.outro{padding:120px var(--px) 80px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-8)}
 .facts b{display:block;font:700 clamp(22px,1.8vw,24px)/1.2 var(--font);letter-spacing:-.015em}
 .facts span{display:block;margin-top:var(--s-2);font:400 var(--fs-l)/28px var(--font);max-width:16em}
@@ -135,25 +133,34 @@ html{scroll-padding-top:120px}
  .sq.red:hover{background:var(--c-accent-press)}
  .d-b .filter-card:not([aria-pressed=true]):hover{color:var(--c-primary)}
 }
-:is(a,button,summary):focus-visible,.opt input:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+:is(a,button,summary):focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 }
 
 /* A от 1000: колонка фильтров, строка «выбранное + сортировка» прилипает над карточками */
 @media(min-width:1000px){
 .d-a .filter-cards,.d-a .quick-filters{display:none}
-.d-a .catalog-sheet{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s-10);padding-top:var(--s-6)}
-.d-a .side{position:sticky;top:calc(var(--hh,80px) + 8px);align-self:start;max-height:calc(100dvh - var(--hh,80px) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:-4px;padding:4px;transition:top .25s ease}
+.d-a .catalog-sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6)}
+.d-a .side{position:sticky;top:calc(var(--hh,80px) + 8px);align-self:start;max-height:calc(100dvh - var(--hh,80px) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:-4px;padding:4px 4px var(--s-10);-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent);transition:top .25s ease}
 .hdr-hid .d-a .side{top:16px;max-height:calc(100dvh - 32px)}
-.d-a .col{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
-.d-a .filters{flex-wrap:nowrap;align-items:flex-start;margin:-8px -8px 0;padding:8px}
+.d-a .col{grid-column:2/-1;display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+/* строка без фона: выбранное и сортировка — белые чипы, карточки проходят под ними */
+.d-a .filters,.d-a .filters.stuck{flex-wrap:nowrap;align-items:flex-start;margin:-8px -8px 0;padding:8px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.d-a .filters>*>*,.d-a .pop{pointer-events:auto}
+.d-a .filters.stuck :is(.chip,.picked .btn){box-shadow:0 0 0 1px var(--c-line),0 8px 24px rgb(var(--glow-b)/.2)!important}
+.d-a .picked .btn{--bh:48px;--br:var(--r-l);background:var(--c-surface);padding-inline:var(--s-4)}
 .d-a .picked{order:0;flex:1;width:auto;min-height:48px}.d-a .sort-view{margin-left:auto}
 .side details{border-bottom:1px solid var(--c-line)}.side details:last-child{border:0}
-.side summary{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-4) 0;font:700 20px/28px var(--font);cursor:pointer;list-style:none;transition:color .15s}
+.side summary{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) 0;font:700 20px/28px var(--font);cursor:pointer;list-style:none;transition:color .15s}
 .side summary::-webkit-details-marker{display:none}
 .side summary:hover{color:var(--c-primary)}
 .side summary .chev{margin-left:auto;transition:rotate .2s}.side [open] .chev{rotate:180deg}
-.side .in{padding-bottom:var(--s-4)}
+.side .in{padding-bottom:var(--s-6)}
 }
+/* карточка около 250: в счётчике только «1 шт.»; блок звонка в одну ячейку — компактный */
+@media(min-width:1000px){.d-a .pc-step-l{display:none}.d-a .strip .cbl-title{font-size:32px}
+.cards .call-block.slim{padding:var(--s-6) var(--s-4)}.slim .cbl-title{font-size:28px;line-height:32px;letter-spacing:-.02em}.slim .tag{font-size:14px;padding-inline:var(--s-2) var(--s-3);gap:var(--s-1)}.slim .cbl-btns .btn{flex:1 1 100%}}
+/* 5 равных колонок: фильтры + 4 карточки */
+@media(min-width:1240px){.d-a .catalog-sheet{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:768px) and (max-width:999px){.side{display:none}.d-a .filter-cards{--mp:0px}.d-a .filter-card{flex:1;width:auto}.d-b .filter-cards{gap:var(--s-2)}.d-b .filter-card{padding:var(--s-4);border-radius:var(--r-xl)}.filters .filter-btn{display:grid!important;width:48px;height:48px;border-radius:var(--r-l)}}
 @media(min-width:768px) and (max-width:1199px){
 .facts{gap:var(--s-6)}.ftr-card{padding:var(--s-10);gap:var(--s-10) var(--s-6)}.ftr-bot{padding-inline:var(--s-10)}
