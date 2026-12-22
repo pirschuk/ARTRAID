@@ -29,13 +29,6 @@ DHDR = f'''<div class="dh w">
    <div class="dh-sub"><a href="#">Отзывы</a><i data-icon="chevron-down" data-size="20"></i><div class="dh-pop"><div>{links(REV)}</div></div></div>
    {links('О компании|Документы|Статьи|Контакты|Вопрос/ответ|Доставка и оплата')}</nav>
  </div>'''
-FACTS = '''<div class="end"><section class="outro w" aria-label="Гарантии"><div class="facts">
-  <div><b>Гарантия 1 год</b><span>Заменим, если повредится. Вернём деньги в течение года</span></div>
-  <div><b>Служит 5 лет</b><span>Нашими изделиями пользуются с 2013 года</span></div>
-  <div><b>Оплата при получении</b><span>После того как вы проверите посылку</span></div>
-  <div><b>Доставка 1–7 дней</b><span>По всей России: СДЭК или Почтой России</span></div>
- </div></section>
-'''
 for v, name in (('a', 'фильтры слева'), ('b', 'по части тела')):
     s = src
     s = re.sub(r'<title>.*?</title>', f'<title>Каталог ARTRAID · {name}</title>', s)
@@ -55,7 +48,7 @@ for v, name in (('a', 'фильтры слева'), ('b', 'по части те�
         # col — правая колонка (на телефоне display:contents); выбранное и сортировка в одной прилипающей строке
         s = rep(s, ' <div class="filters" data-c="Filters">', f' <aside class="side w" aria-label="Фильтры"></aside>\n <div class="col">\n <div class="filters" data-c="Filters">\n  {picked}')
         s = rep(s, ' </section>\n </section>\n</main>', ' </section>\n </div>\n </section>\n</main>')
-    s = rep(s, '<!-- Footer: копия сайта -->', FACTS + '<!-- Footer: копия сайта -->')
+    s = rep(s, '<!-- Footer: копия сайта -->', '<div class="end">\n<!-- Footer: копия сайта -->')
     s = rep(s, '</footer>', '</footer></div>')
     s = rep(s, '<script>const items=', "<script>CARD_PLAIN=true;SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
     # пока готов один баннер — он же во всех местах карусели
