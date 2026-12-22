@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Каталог ARTRAID · по части тела</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../final/tokens.css"><link rel="stylesheet" href="../../final/components.css"><link rel="stylesheet" href="wide.css">
+</head><body class="d-b">
+<div class="bgfx" aria-hidden="true"></div>
+<div class="page">
+
+<!-- Header: копия сайта (мобильная версия) -->
+<header class="hdr">
+ <div class="hdr-top">
+  <a href="#" aria-label="ARTRAID — на главную"><img src="../../catalog/site/logo-artraid-full.svg" alt="ARTRAID" width="152" height="36" class="logo"></a>
+  <div class="hdr-icons">
+   <button class="sq" aria-label="Избранное"><img src="../../catalog/site/heart-2.svg" alt="" width="18" height="16"></button>
+   <button class="sq" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button>
+   <button class="sq" aria-label="Корзина"><img src="../../catalog/site/cart.svg" alt="" width="20" height="18"></button>
+   <button class="sq red" aria-label="Меню"><img src="../../catalog/site/menu.svg" alt="" width="18" height="14"></button>
+  </div>
+ </div>
+ <nav class="hdr-nav w" aria-label="Меню"><a href="#" aria-current="page">Каталог</a><a href="#">О компании</a><a href="#">Отзывы</a><a href="#">Доставка и оплата</a><a href="#">Контакты</a></nav>
+ <div class="hdr-contact">
+  <a href="#" aria-label="Telegram"><img class="ci" src="../../catalog/site/tg.svg" alt="" width="36" height="36"></a>
+  <a href="#" aria-label="WhatsApp"><img class="ci" src="../../catalog/site/wa.svg" alt="" width="36" height="36"></a>
+  <a class="tel" href="tel:88003331660"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a>
+ </div>
+</header>
+
+<!-- Заглушки контента: серые блоки в реальных отступах -->
+<main class="main" id="main">
+ <section class="title" data-c="Title_Component">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Каталог изделий</b></nav>
+  <div id="promo"></div>
+  <h1 class="heading">Каталог <span>изделий</span></h1>
+  <p class="lead w">Изделия с полыми стеклянными микросферами. Гарантия 1&nbsp;год, оплата после проверки посылки.</p>
+ </section>
+ <h2 class="ask w">Где нужна поддержка?</h2>
+ <section class="filter-cards" id="fcs" data-c="Filter_Cards_Component" aria-label="Часть тела"></section>
+ <section class="catalog-sheet" data-c="Catalog_Sheet">
+ <div class="filters" data-c="Filters">
+  <div class="zseg w" role="group" aria-label="Часть тела"></div>
+  <div class="sort-view" data-c="Sort_View_Component">
+   <button class="chip" id="sortChip" type="button" aria-label="Сортировка: Популярные"><i data-icon="sort"></i><span>Популярные</span></button>
+   <div class="view-switch" id="vs" role="group" aria-label="Вид каталога"><button type="button" data-cols="1" aria-pressed="true" aria-label="Одна карточка в ряд"><i data-icon="view-1"></i></button><button type="button" data-cols="2" aria-pressed="false" aria-label="Две карточки в ряд"><i data-icon="view-2"></i></button></div>
+  </div>
+  <div class="quick-filters" id="qf" data-c="Quick_Filters_Component" aria-label="Быстрые фильтры"></div>
+ </div>
+ <div class="picked w" aria-live="polite"></div>
+ <section class="cards" data-c="Cards" data-cols="1">
+  
+ </section>
+ </section>
+</main>
+
+<section class="outro w" aria-label="Гарантии"><div class="facts">
+  <div><b>Гарантия 1 год</b><span>Заменим, если повредится. Вернём деньги в течение года</span></div>
+  <div><b>Служит 5 лет</b><span>Нашими изделиями пользуются с 2013 года</span></div>
+  <div><b>Оплата при получении</b><span>После того как вы проверите посылку</span></div>
+  <div><b>Доставка 1–7 дней</b><span>По всей России: СДЭК или Почтой России</span></div>
+ </div></section>
+<!-- Footer: копия сайта -->
+<footer class="ftr">
+ <div class="ftr-card">
+  <div class="f-info">
+   <p>Производитель: Общество с ограниченной ответственностью НПО Технологии и продукты здоровья</p>
+   <p>127572, г. Москва, Вн. Тер. Г. Муниципальный округ Лианозово, ул. Абрамцевская д. 30, стр. 4 (Прием по записи)</p>
+   <div class="f-row"><span class="f-ic"><img src="../../catalog/site/delivery.svg" alt="" width="29" height="18"></span>Доставка по всей России</div>
+   <div class="f-row"><span class="f-ic"><img src="../../catalog/site/time-2.svg" alt="" width="22" height="22"></span>График работы: с 8:00 до 20:00</div>
+   <div class="f-row f-big"><a href="#" aria-label="Telegram"><img src="../../catalog/site/tg.svg" alt="" width="28" height="28"></a><a href="#" aria-label="WhatsApp"><img src="../../catalog/site/wa.svg" alt="" width="28" height="28"></a><a href="tel:88003331660">8 800 333 16 60</a></div>
+   <div class="f-row f-big"><span class="f-ic"><img src="../../catalog/site/f-phone.svg" alt="" width="28" height="32"></span><a href="tel:+79801488815">8 980 148 88 15</a></div>
+   <div class="f-row f-big"><span class="f-ic"><img src="../../catalog/site/f-email.svg" alt="" width="28" height="21"></span><a href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a></div>
+   <button class="btn btn-primary accent" type="button"><i data-icon="message"></i>Получить консультацию</button>
+  </div>
+  <nav class="f-links" aria-label="О компании"><a href="#">Отзывы</a><a href="#">О компании</a><a href="#">Новости</a><a href="#">Документы</a><a href="#">Статьи</a><a href="#">Контакты</a><a href="#">Вопрос/ответ</a><a href="#">Доставка и оплата</a><a href="#">Кабинет партнёра</a><a href="#">Категории товаров Артрейд</a><a href="#">Политика обработки персональных данных</a></nav>
+  <nav class="f-links cat" aria-label="Категории"><a href="#">Для головы</a><a href="#">Для животных</a><a href="#">Для ног</a><a href="#">Для сна</a><a href="#">Для области малого таза</a><a href="#">Для рук</a><a href="#">Для шейно-грудного отдела и позвоночника</a><a href="#">Капсулы</a><a href="#">Матрасы</a><a href="#">Одеяла</a><a href="#">Подушки</a><a href="#">Универсальные изделия</a><a href="#">Чехлы из ткани Дюспо</a><a href="#">Чехлы из ткани Страйп-Сатин</a></nav>
+  <div class="f-pay"><h3>Способы оплаты:</h3><div><span><img src="../../catalog/site/card.svg" alt="" height="32">Банковской картой</span><span><img src="../../catalog/site/yoomoney.webp" alt="" height="32">Кошельком или картой ЮMoney</span><span><img src="../../catalog/site/sber-pay.webp" alt="" height="32">SberPay</span><span><img src="../../catalog/site/cash.svg" alt="" height="32">Наличными</span></div></div>
+  <button class="btn btn-primary accent" type="button">Каталог<i data-icon="chevron-down"></i></button>
+ </div>
+ <div class="ftr-bot"><p>ООО НПО Технологии и Продукты Здоровья © 2018–2026</p><a href="#">Политика конфиденциальности</a></div>
+</footer>
+</div><script src="../../final/icons.js"></script><script src="../../final/body-icons.js"></script><script src="../../final/filters-state.js"></script><script src="../../final/filter-cards.js"></script><script src="../../final/view-switch.js"></script><script src="../../final/quick-filters.js"></script><script src="../../final/product-card.js"></script><script src="../../final/promo-banners.js"></script><script src="../../final/catalog.js"></script><script src="../../final/popup.js"></script><script src="../../final/sheet.js"></script><script src="../../final/page-scroll.js"></script><script>const items=PRODUCTS;const fst=createFiltersState(items);initFilterCards(document.getElementById('fcs'),fst);initQuickFilters(document.getElementById('qf'),fst);initSortChip(document.getElementById('sortChip'),fst);
+window.PHOTO_BASE='../../catalog/photo/';document.getElementById('promo').outerHTML=promoBannersHTML();initPromoBanners();const cs=document.querySelector('.cards');const cat=initCatalog(cs,items,fst);
+initViewSwitch(document.getElementById('vs'),n=>cat.setCols(n))</script><script src="wide.js"></script></body></html>
