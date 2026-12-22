@@ -1,4 +1,4 @@
-# Публикация для заказчика на GitHub Pages: прототип каталога, страница товара: /product/, каталог (мобайл): /app/ и /v2/ — вариант 2, /v1/ — вариант 1 и презентация багов.
+# Публикация для заказчика на GitHub Pages: прототип каталога, страница товара: /product/, каталог для всех экранов (десктоп, планшет, телефон): /desktop/, каталог (мобайл): /app/ и /v2/ — вариант 2, /v1/ — вариант 1 и презентация багов.
 # Исследования, метрики и бриф в публикацию не попадают.
 name: Pages
 on:
@@ -38,8 +38,9 @@ jobs:
           mkdir -p ../../_site/desktop
           cp tokens.css components.css *.js ../../_site/desktop/
           rm -f ../../_site/desktop/viewer.js
-          cp ../desktop/desktop.css ../desktop/desktop.js ../../_site/desktop/
-          sed 's|\.\./catalog/site/|site/|g;s|\.\./catalog/photo/|photo/|g;s|\.\./final/||g' ../desktop/index.html > ../../_site/desktop/index.html
+          cp ../desktop/catalog/spheres.svg ../../_site/desktop/
+          for f in wide.css wide.js catalog.html; do sed 's|\.\./\.\./catalog/||g;s|\.\./\.\./final/||g' ../desktop/catalog/$f > ../../_site/desktop/$f; done
+          mv ../../_site/desktop/catalog.html ../../_site/desktop/index.html
           cp -r ../catalog/photo ../catalog/site ../../_site/desktop/
           cd ../product
           cp page.html ../../_site/product/index.html
