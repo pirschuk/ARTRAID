@@ -42,8 +42,7 @@
 <main class="main" id="main">
  <section class="title" data-c="Title_Component">
   <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="#">Главная</a><i data-icon="chevron-right" data-size="20"></i><b aria-current="page">Каталог изделий</b></nav>
-  <div id="promo"></div>
-  <div class="mcar w" id="mcar"></div>
+  <div class="mcar" id="mcar"></div>
   <h1 class="heading">Каталог <span>изделий</span></h1>
  </section>
  <section class="filter-cards" id="fcs" data-c="Filter_Cards_Component" aria-label="Часть тела"></section>
@@ -85,5 +84,5 @@
  <div class="ftr-bot"><p>ООО НПО Технологии и Продукты Здоровья © 2018–2026</p><a href="#">Политика конфиденциальности</a></div>
 </footer></div>
 </div><script src="../../final/icons.js"></script><script src="../../final/body-icons.js"></script><script src="../../final/filters-state.js"></script><script src="../../final/filter-cards.js"></script><script src="../../final/view-switch.js"></script><script src="../../final/quick-filters.js"></script><script src="../../final/product-card.js"></script><script src="../../final/promo-banners.js"></script><script src="../../final/catalog.js"></script><script src="../../final/popup.js"></script><script src="../../final/sheet.js"></script><script src="../../final/page-scroll.js"></script><script>CARD_PLAIN=MED_TOGGLE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=PRODUCTS;const fst=createFiltersState(items);initFilterCards(document.getElementById('fcs'),fst);initQuickFilters(document.getElementById('qf'),fst);initSortChip(document.getElementById('sortChip'),fst);
-window.PHOTO_BASE='../../catalog/photo/';PROMO_BANNERS.fill(PROMO_BANNERS[0]);document.getElementById('promo').outerHTML=promoBannersHTML();initPromoBanners();const cs=document.querySelector('.cards');const cat=initCatalog(cs,items,fst);
+window.PHOTO_BASE='../../catalog/photo/';PROMO_BANNERS.fill(PROMO_BANNERS[0]);const cs=document.querySelector('.cards');const cat=initCatalog(cs,items,fst);
 initViewSwitch(document.getElementById('vs'),n=>cat.setCols(n))</script><script src="wide.js"></script></body></html>

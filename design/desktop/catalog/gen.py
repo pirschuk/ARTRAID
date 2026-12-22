@@ -38,7 +38,7 @@ s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', r'\1="../../final/\2"', s)
 s = rep(s, 'components.css">', 'components.css"><link rel="stylesheet" href="wide.css">')
 s, n = re.subn(r'\n[^\n]*aria-label="Избранное"[^\n]*', '', s); assert n == 1, n
 s = rep(s, ' <div class="hdr-contact">', f' {DHDR}\n <div class="hdr-contact">')
-s = rep(s, '<div id="promo"></div>', '<div id="promo"></div>\n  <div class="mcar w" id="mcar"></div>')
+s = rep(s, '<div id="promo"></div>', '<div class="mcar" id="mcar"></div>')
 picked = '<div class="picked w" aria-live="polite"></div>'
 zchip = '<button class="chip zchip w" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>'
 s = rep(s, '<div class="filters" data-c="Filters">', '<div class="filters" data-c="Filters">\n  ' + zchip)
@@ -47,7 +47,7 @@ s = rep(s, '<!-- Footer: копия сайта -->', '<div class="end">\n<!-- Fo
 s = rep(s, '</footer>', '</footer></div>')
 s = rep(s, '<script>const items=', "<script>CARD_PLAIN=MED_TOGGLE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
 # пока готов один баннер — он же во всех местах карусели
-s = rep(s, "document.getElementById('promo').outerHTML", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);document.getElementById('promo').outerHTML")
+s = rep(s, "document.getElementById('promo').outerHTML=promoBannersHTML();initPromoBanners();", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);")
 # 16 настоящих изделий без повторов (в мобилке список удлинён для проверки «Показать ещё»)
 s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS')
 s = rep(s, '</script></body>', '</script><script src="wide.js"></script></body>')

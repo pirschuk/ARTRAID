@@ -17,6 +17,13 @@ body{background:var(--c-surface)}
 .cbl-title{color:#fff}.call-block .tag{background:rgb(255 255 255/.16);color:#fff}.call-block .tag .ico{color:#fff}
 .call-block .btn-primary{background:var(--c-accent)}.call-block .btn-primary:active{background:var(--c-accent-press)}
 }
+/* карусель баннеров — одна на всех экранах (логика в wide.js) */
+.mcar{position:relative;overflow:hidden;border-radius:var(--r-xl);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mcar.drag{cursor:grabbing}
+@media(max-width:767px){.mcar{margin-inline:calc(-1*var(--s-4));border-radius:0}}
+.mc-i{position:absolute;inset:0 auto 0 0;overflow:hidden;border-radius:var(--r-xl);background:var(--c-primary-soft);color:var(--c-primary);will-change:transform,width}
+.mc-i img{position:absolute;top:0;right:0;height:100%;max-width:none;object-fit:cover;pointer-events:none}
+.mc-i:focus-visible{outline-offset:-4px!important}
 @media(min-width:768px){
 :root{--px:max(clamp(24px,3.4vw,48px),calc((100vw - 1344px)/2))}
 .page{max-width:none}
@@ -45,13 +52,7 @@ html{scroll-padding-top:120px}
 .title{gap:var(--s-3)}
 .title .breadcrumbs{font-size:16px;line-height:24px}
 .heading{margin-top:var(--s-3);font-size:clamp(44px,4vw,56px);line-height:1;letter-spacing:-.035em}
-.promo{display:none}
 /* карусель по Material 3: маленький · большой · маленький; ширины меняются вместе со сдвигом, картинка не сжимается, а открывается маской. Ширины и сдвиг ставит wide.js */
-.mcar{position:relative;overflow:hidden;border-radius:var(--r-xl);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.mcar.drag{cursor:grabbing}
-.mc-i{position:absolute;inset:0 auto 0 0;overflow:hidden;border-radius:var(--r-xl);background:var(--c-primary-soft);color:var(--c-primary);will-change:transform,width}
-.mc-i img{position:absolute;top:0;right:0;height:100%;max-width:none;object-fit:cover;pointer-events:none}
-.mc-i:focus-visible{outline-offset:-4px!important}
 
 /* подложка каталога */
 .catalog-sheet{margin-inline:calc(-1*var(--px));padding:0 var(--px) var(--s-16);border-radius:0;gap:var(--s-4);background:none}

@@ -84,25 +84,25 @@ const strip=()=>{const c=$('.call-block',cards),n=+mode;if(n)$$('.pcard',cards).
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
 /* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.
-   Лента зациклена: баннеры удвоены. Картинка всегда в натуральный размер (без масштаба): прежний баннер уезжает влево, новый открывается справа налево, как из-за шторки. Листается сама раз в 5 с; пауза — курсор или фокус на карусели,
+   Телефон: баннер шириной с карточку (экран − 32, 12:5), края соседних видны по 8. Лента зациклена: баннеры удвоены. Картинка всегда в натуральный размер (без масштаба): прежний баннер уезжает влево, новый открывается справа налево, как из-за шторки. Листается сама раз в 5 с; пауза — курсор или фокус на карусели,
    карусель не видна, вкладка скрыта; при «меньше движения» автопрокрутки нет. Вручную: тянуть, нажать на соседний, колесо вбок, ← →. */
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const car=$('#mcar');
 if(car){
- const B=PROMO_BANNERS,n=B.length*2,G=8,SRC=()=>PHOTO_BASE+(innerWidth>=1000?'banner-rating-wide.svg':'banner-rating-mid.svg');
+ const B=PROMO_BANNERS,n=B.length*2,G=8,SRC=()=>PHOTO_BASE+(!wide.matches?'banner-rating.svg':innerWidth>=1000?'banner-rating-wide.svg':'banner-rating-mid.svg');
  car.setAttribute('role','region');car.setAttribute('aria-label','Акции и предложения');
  car.innerHTML=[...B,...B].map(b=>`<a class="mc-i" href="${b.href||'#'}" draggable="false" aria-label="${b.alt}"><img alt="" draggable="false"><span class="promo-tag">реклама</span></a>`).join('');
- const it=$$('.mc-i',car);let pos=0,key=[],L=0,raf=0;
+ const it=$$('.mc-i',car);let pos=0,key=[],L=0,raf=0,O=0;/* O — на телефоне соседние баннеры уходят за край экрана на 16, видно по 8 */
  const mod=(a,m)=>((a%m)+m)%m,mix=(a,b,t)=>a+(b-a)*t;
  const norm=s=>{s=mod(s,n);return s>=n/2?s-n:s;};
- const draw=()=>{let x=0;const[Lg,S]=key;
+ const draw=()=>{let x=-O;const[Lg,S]=key;
   it.map((e,i)=>({e,s:norm(i-pos)})).sort((a,b)=>a.s-b.s).forEach(({e,s})=>{
    /* входящий справа занимает остаток строки, поэтому промежутки всегда 8 */
-   const w=s<=-2||s>=2?0:s<-1?S*(s+2):s<0?mix(S,Lg,s+1):s<=1?mix(Lg,S,s):Math.max(0,car.clientWidth-x),g=Math.min(1,w/40);
+   const w=s<=-2||s>=2?0:s<-1?S*(s+2):s<0?mix(S,Lg,s+1):s<=1?mix(Lg,S,s):Math.max(0,car.clientWidth+O-x),g=Math.min(1,w/24);
    e.style.visibility=w<1?'hidden':'visible';e.style.width=w+'px';e.style.transform=`translateX(${x}px)`;
    e.tabIndex=Math.abs(s)<1.01&&w>1?0:-1;e.querySelector('.promo-tag').style.opacity=Math.max(0,Math.min(1,(w-80)/30));
    if(w>0)x+=w+G*g;});};
- const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,S=big?56:40;L=W-2*S-2*G;key=[L,S];car.style.height=Math.round(big?Math.min(176,L*160/1216):L*150/640)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
+ const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,ph=!wide.matches,S=big?56:ph?24:40;O=ph?16:0;L=W+2*O-2*S-2*G;key=[L,S];car.style.height=Math.round(big?Math.min(176,L*160/1216):ph?L*5/12:L*150/640)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
  const go=to=>{cancelAnimationFrame(raf);const a=pos,t0=performance.now(),d=still.matches?1:900;const f=t=>{const k=Math.min(1,(t-t0)/d),q=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;pos=mix(a,to,q);if(k<1)raf=requestAnimationFrame(f);else pos=mod(Math.round(to),n);draw();};raf=requestAnimationFrame(f);};
  let d=null,moved=false;
  car.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);d={x:e.clientX,p:pos,v:0,l:e.clientX};moved=false;});
@@ -116,7 +116,7 @@ if(car){
  car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true;});car.addEventListener('pointerleave',()=>over=false);
  new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.5}).observe(car);
  let last=performance.now();car.addEventListener('pointerdown',()=>last=performance.now());
- setInterval(()=>{const t=performance.now();if(over||d||!seen||document.hidden||still.matches||!wide.matches||car.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){last=t;return;}if(t-last>=5000){last=t;go(Math.round(pos)+1);}},250);
+ setInterval(()=>{const t=performance.now();if(over||d||!seen||document.hidden||still.matches||car.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){last=t;return;}if(t-last>=5000){last=t;go(Math.round(pos)+1);}},250);
  new ResizeObserver(size).observe(car);size();
 }
 
