@@ -76,7 +76,7 @@ const strip=()=>{const c=$('.call-block',cards),n=+mode;if(c&&!$('.cbl-man',c))c
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
 /* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.
-   Лента зациклена: баннеры удвоены, уходящий сужается до нуля слева, новый вырастает справа. Листается сама раз в 5 с; пауза — курсор или фокус на карусели,
+   Лента зациклена: баннеры удвоены. Картинка всегда в натуральный размер (без масштаба): прежний баннер уезжает влево, новый открывается справа налево, как из-за шторки. Листается сама раз в 5 с; пауза — курсор или фокус на карусели,
    карусель не видна, вкладка скрыта; при «меньше движения» автопрокрутки нет. Вручную: тянуть, нажать на соседний, колесо вбок, ← →. */
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const car=$('#mcar');
@@ -91,11 +91,11 @@ if(car){
   it.map((e,i)=>({e,s:norm(i-pos)})).sort((a,b)=>a.s-b.s).forEach(({e,s})=>{
    /* входящий справа занимает остаток строки, поэтому промежутки всегда 8 */
    const w=s<=-2||s>=2?0:s<-1?S*(s+2):s<0?mix(S,Lg,s+1):s<=1?mix(Lg,S,s):Math.max(0,car.clientWidth-x),g=Math.min(1,w/40);
-   e.style.visibility=w<1?'hidden':'visible';e.style.width=w+'px';e.style.transform=`translateX(${x}px)`;e.firstElementChild.style.transform=`scale(${1+.18*Math.min(1,Math.abs(s))})`;
+   e.style.visibility=w<1?'hidden':'visible';e.style.width=w+'px';e.style.transform=`translateX(${x}px)`;
    e.tabIndex=Math.abs(s)<1.01&&w>1?0:-1;e.querySelector('.promo-tag').style.opacity=Math.max(0,Math.min(1,(w-80)/30));
    if(w>0)x+=w+G*g;});};
  const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,S=big?56:40;L=W-2*S-2*G;key=[L,S];car.style.height=Math.round(big?Math.min(176,L*160/1216):L*150/640)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
- const go=to=>{cancelAnimationFrame(raf);const a=pos,t0=performance.now(),d=still.matches?1:760;const f=t=>{const k=Math.min(1,(t-t0)/d),q=k<.5?8*k*k*k*k:1-Math.pow(2-2*k,4)/2;pos=mix(a,to,q);if(k<1)raf=requestAnimationFrame(f);else pos=mod(Math.round(to),n);draw();};raf=requestAnimationFrame(f);};
+ const go=to=>{cancelAnimationFrame(raf);const a=pos,t0=performance.now(),d=still.matches?1:900;const f=t=>{const k=Math.min(1,(t-t0)/d),q=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;pos=mix(a,to,q);if(k<1)raf=requestAnimationFrame(f);else pos=mod(Math.round(to),n);draw();};raf=requestAnimationFrame(f);};
  let d=null,moved=false;
  car.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);d={x:e.clientX,p:pos,v:0,l:e.clientX};moved=false;});
  addEventListener('pointermove',e=>{if(!d)return;if(!moved&&Math.abs(e.clientX-d.x)>6){moved=true;car.classList.add('drag');}if(moved){d.v=e.clientX-d.l;d.l=e.clientX;pos=d.p-(e.clientX-d.x)/L*1.2;draw();}});
