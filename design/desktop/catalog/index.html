@@ -10,17 +10,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus
 .top{flex:none;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:center;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
 .g{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.g button{flex:none;height:44px;padding:0 14px;border-radius:12px;font-weight:500;color:#B9BFCE}.g button:hover{color:#fff}
 #dv [aria-pressed=true]{background:#3A3F4D;color:#fff}
-#st{flex:1;overflow:hidden;position:relative}iframe{border:0;background:#fff;transform-origin:0 0;position:absolute;top:0}
+#st{flex:1;overflow:auto hidden;position:relative}iframe{border:0;background:#fff;transform-origin:0 0;position:absolute;top:0}
 @media(max-width:700px){.top{display:none}}
 </style></head><body>
 <div class="top"><div class="g" id="dv" role="group" aria-label="Экран"></div></div>
 <div id="st"><iframe id="f" title="Каталог"></iframe></div>
 <script>
 {
-const DS=[['Компьютер',1440],['Ноутбук',1280],['Планшет',820],['Телефон',390]],$=i=>document.getElementById(i),f=$('f'),st=$('st');
+const DS=[['Компьютер',1920],['Ноутбук',1280],['Планшет',820],['Телефон',390]],$=i=>document.getElementById(i),f=$('f'),st=$('st');
 let d=0;
-$('dv').innerHTML=DS.map((x,i)=>`<button type="button" data-d="${i}">${x[0]}</button>`).join('');
-const fit=()=>{const W=st.clientWidth,H=st.clientHeight,w=innerWidth<=700?W:d===0?Math.max(1440,W):DS[d][1],k=Math.min(1,W/w);f.style.width=w+'px';f.style.height=H/k+'px';f.style.transform=`scale(${k})`;f.style.left=Math.max(0,(W-w*k)/2)+'px';};
+$('dv').innerHTML=DS.map((x,i)=>`<button type="button" data-d="${i}">${x[0]} ${x[1]}</button>`).join('');
+const fit=()=>{const W=st.clientWidth,H=st.clientHeight,w=innerWidth<=700?W:DS[d][1];/* всегда 100 %: не поместилось — листаем вбок, начиная с середины */f.style.width=w+'px';f.style.height=H+'px';f.style.left=Math.max(0,(W-w)/2)+'px';st.scrollLeft=(w-W)/2;};
 const show=()=>{document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));fit();};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;d=+b.dataset.d;show();});
 new ResizeObserver(fit).observe(st);f.src='catalog.html';show();
