@@ -74,7 +74,9 @@ const arrows=c=>{if(c.querySelector('.pc-nav'))return;const g=$('.pc-gal',c);
 let mode='';
 /* планшет: переключатель вида — 2 или 4 карточки в ряд */
 const vs=$('#vs'),names=$$('button',vs).map(b=>b.ariaLabel);
-const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols*2:w>=1200?4:3;$$('button',vs).forEach((b,i)=>{b.ariaLabel=tab?['Две карточки в ряд','Четыре карточки в ряд'][i]:names[i];b.firstElementChild.dataset.icon=tab?['cols-2','cols-4'][i]:['view-1','view-2'][i];});hydrateIcons(vs);const m=n+(tab?'.0':'');if(m===mode)return;mode=m;shut();
+/* ширина окна без полосы прокрутки: иначе на Windows рабочая область теряет 15 px */
+const root=document.documentElement,vw=()=>root.style.setProperty('--g-vw',root.clientWidth+'px');vw();new ResizeObserver(vw).observe(root);
+const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols*2:+getComputedStyle(root).getPropertyValue('--g-cols');$$('button',vs).forEach((b,i)=>{b.ariaLabel=tab?['Две карточки в ряд','Четыре карточки в ряд'][i]:names[i];b.firstElementChild.dataset.icon=tab?['cols-2','cols-4'][i]:['view-1','view-2'][i];});hydrateIcons(vs);const m=n+(tab?'.0':'');if(m===mode)return;mode=m;shut();
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);

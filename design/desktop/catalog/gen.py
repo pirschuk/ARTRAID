@@ -35,7 +35,7 @@ s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)
 s = rep(s, '<body>', '<body class="d-b">')
 s = s.replace('"../catalog/', '"../../catalog/').replace("'../catalog/", "'../../catalog/")
 s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', r'\1="../../final/\2"', s)
-s = rep(s, 'components.css">', 'components.css"><link rel="stylesheet" href="wide.css">')
+s = rep(s, 'components.css">', 'components.css"><link rel="stylesheet" href="../../final/grid.css"><link rel="stylesheet" href="wide.css">')
 s, n = re.subn(r'\n[^\n]*aria-label="Избранное"[^\n]*', '', s); assert n == 1, n
 s = rep(s, ' <div class="hdr-contact">', f' {DHDR}\n <div class="hdr-contact">')
 s = rep(s, '<div id="promo"></div>', '<div class="mcar" id="mcar"></div>')

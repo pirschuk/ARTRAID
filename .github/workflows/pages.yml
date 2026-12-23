@@ -36,7 +36,7 @@ jobs:
           cp -r ../../_site/app/. ../../_site/v2/
           cp tokens.css components.css *.js ../../_site/final/
           mkdir -p ../../_site/desktop
-          cp tokens.css components.css *.js ../../_site/desktop/
+          cp tokens.css components.css grid.css *.js ../../_site/desktop/
           rm -f ../../_site/desktop/viewer.js
           cp ../desktop/catalog/spheres.svg ../../_site/desktop/
           for f in wide.css wide.js catalog.html; do sed 's|\.\./\.\./catalog/||g;s|\.\./\.\./final/||g' ../desktop/catalog/$f > ../../_site/desktop/$f; done

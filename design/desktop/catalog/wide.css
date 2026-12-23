@@ -25,7 +25,7 @@ body{background:var(--c-surface)}
 .mc-i img{position:absolute;top:0;right:0;height:100%;max-width:none;object-fit:cover;pointer-events:none}
 .mc-i:focus-visible{outline-offset:-4px!important}
 @media(min-width:768px){
-:root{--px:max(clamp(24px,3.4vw,48px),calc((100vw - 1344px)/2))}
+:root{--px:var(--g-px)} /* числа сетки — design/final/grid.css */
 .page{max-width:none}
 html{scroll-padding-top:120px}
 
@@ -58,7 +58,7 @@ html{scroll-padding-top:120px}
 .catalog-sheet{margin-inline:calc(-1*var(--px));padding:0 var(--px) var(--s-16);border-radius:0;gap:var(--s-4);background:none}
 
 .view-switch{display:none}
-.cards[data-cols]{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--s-10) var(--s-6)}
+.cards[data-cols]{grid-template-columns:repeat(var(--n,var(--g-cols)),minmax(0,1fr));gap:var(--g-row) var(--g-gap)}
 
 /* карточка: та же, размер L; кнопки в ряду на одной линии, фото листается стрелками */
 .pc-body{flex:1;justify-content:space-between}
@@ -115,7 +115,7 @@ html{scroll-padding-top:120px}
 .picked .btn{width:auto;padding-inline:var(--s-3)}
 
 /* B: плитки частей тела → при прокрутке сворачиваются в один фильтр «Часть тела» */
-.d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-4);overflow:visible}
+.d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g-tile);overflow:visible}
 .d-b .filter-card{width:auto;height:168px;align-items:flex-start;justify-content:space-between;padding:20px var(--s-6);border-radius:var(--r-2xl);font:700 clamp(20px,1.8vw,26px)/32px var(--font);letter-spacing:-.01em}
 .d-b .fc-pic,.d-b .fc-pic svg{width:80px;height:80px}.d-b .fc-pic{margin:-4px 0 0 -8px}.d-b .fc-pic svg,.d-b .fc-pic svg *{stroke-width:3px}
 .d-b .filter-card[aria-pressed=true]{background:var(--c-primary);color:#fff;box-shadow:none}
@@ -155,7 +155,7 @@ html{scroll-padding-top:120px}
 /* карточка около 250: в счётчике только «1 шт.»; блок звонка в одну ячейку — компактный */
 @media(min-width:1000px){
 .cards .call-block.slim{padding:var(--s-6) var(--s-4) var(--s-4);overflow:hidden;background-size:auto 100%;background-position:78% 0}.slim .cbl-title{font-size:28px;line-height:32px;letter-spacing:-.02em}.slim .tag{font-size:14px;padding-inline:var(--s-2) var(--s-3);gap:var(--s-1)}.slim .cbl-btns{gap:var(--s-2)}.slim .cbl-btns .btn{width:100%}}
-@media(min-width:768px) and (max-width:999px){.filter-cards{gap:var(--s-2)!important}.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
+@media(min-width:768px) and (max-width:999px){.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
 /* планшет: логика как на компьютере. Строка 1 — сортировка и сетка (2 или 4 в ряд), строка 2 — фильтры; «Часть тела» появляется, когда плитки ушли вверх; значения — в выпадающем списке у чипа */
 .catalog-sheet .filters{flex-flow:row wrap;align-items:center;gap:var(--s-3) 6px;margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
 .filters .sort-view{order:0;flex:0 0 100%}.filters .view-switch{display:inline-flex;height:48px;border-radius:var(--r-l)}.view-switch button{width:44px;height:40px;border-radius:var(--r-m)}
@@ -164,7 +164,7 @@ html{scroll-padding-top:120px}
 .filters .quick-filters{--mp:0px;display:flex;order:2;flex:1;min-width:0;gap:6px;margin-inline:0}
 .zchip,.filters .quick-filters .chip{gap:var(--s-1);padding-inline:var(--s-3) var(--s-2);font-size:var(--fs-m)}
 
-.cards[data-cols="4"]{gap:var(--s-8) var(--s-4)}
+.cards[data-cols="4"]{gap:var(--g-dense-row) var(--g-dense-gap)}
 .cards[data-cols="4"] .slim{padding:var(--s-4) var(--s-3) var(--s-3)}.cards[data-cols="4"] .slim .cbl-title{font-size:24px;line-height:28px}.cards[data-cols="4"] .slim .tag{height:auto;padding:0;background:none;white-space:normal;text-wrap:balance}.cards[data-cols="4"] .slim .tag .ico{display:none}.cards[data-cols="4"] .slim .btn{font-size:var(--fs-m)}}
 /* компьютер и ноутбук: одна строка — слева лента фильтров с тогглом, справа сортировка. До 1400 чипы компактнее; не поместилось — лента листается вбок */
 @media(min-width:1000px){.d-b .filters{flex-wrap:nowrap}.d-b .sort-view{flex:none}}
