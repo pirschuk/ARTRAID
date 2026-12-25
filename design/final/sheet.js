@@ -1,6 +1,6 @@
 /* Sheet_Component: шторка снизу. Три вида:
    · «Фильтры» (kind='all') — все четыре группы подряд;
-   · одна группа (kind='purpose' | 'type' | 'category' | 'disease') — открывается из быстрого фильтра;
+   · одна группа (kind='purpose' | 'category' | 'type') — открывается из быстрого фильтра;
    · «Сортировка» (kind='sort') — один вариант из списка.
    Сверху: стрелка назад и заголовок слева, справа текстовая кнопка «Сбросить» — только если в этой шторке уже есть применённые фильтры;
    нажатие сбрасывает их сразу. Ниже теги XL: белые с обводкой, выбранный — синяя обводка и синий текст.
@@ -19,7 +19,7 @@
  window.openSheet=(kind,state,from)=>{
   if(ov)return;opener=from||document.activeElement;
   const sort=kind==='sort',keys=kind==='all'?FILTER_ALL:sort?[]:[kind];
-  const mk=()=>({zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],category:[...state.sel.category],disease:[...state.sel.disease],med:state.sel.med}),draft=mk();let dSort=state.sort;
+  const mk=()=>({zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],category:[...state.sel.category],med:state.sel.med}),draft=mk();let dSort=state.sort;
   const title=kind==='all'?'Фильтры':sort?'Сортировка':FILTER_GROUPS[kind].title;
   const body=sort?`<div class="xl-tags" role="radiogroup" aria-label="Сортировка">${SORTS.map(s=>`<button class="tag-xl" type="button" role="radio" data-sort="${s.id}" aria-checked="${s.id===dSort}" aria-pressed="${s.id===dSort}">${esc(s.name)}</button>`).join('')}</div>`
    :keys.map(k=>`<section class="sheet-sec">${kind==='all'?`<h3 class="sheet-h">${FILTER_GROUPS[k].title}</h3>`:''}<div class="xl-tags" data-g="${k}">${tags(k,draft[k])}</div></section>`).join('')+(kind==='all'&&window.MED_TOGGLE?medToggleHTML():'');

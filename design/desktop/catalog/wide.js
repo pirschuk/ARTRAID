@@ -4,11 +4,10 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const wide=matchMedia('(min-width:768px)'),flt=$('.filters'),cards=$('.cards'),picked=$('.picked');
 const has=(k,id)=>fst.items.some(p=>matchProduct(p,{...fst.sel,[k]:[id]}));
-/* короткие подписи: заголовок группы уже говорит «Назначение», поэтому без «При болях в…»; полная формулировка с сайта — в подсказке. Всё в одну строку */
+/* короткие подписи: заголовок группы уже говорит «Назначение», поэтому без «Боли в…»; полная формулировка — в подсказке. Всё в одну строку */
 const SHORT={purpose:{varicose:'Варикоз и отёки',joints:'Суставы',spine:'Спина и шея',stroke:'После инсульта',bedsores:'Пролежни',insomnia:'Сон и стресс',hyper:'Давление',headache:'Головная боль'},
  type:{wrap:'Повязки',pillow:'Подушки',mattress:'Матрасы',shoes:'Обувь',hats:'Шапки и маски',vests:'Жилеты и шорты',capsules:'Капсулы',covers:'Чехлы',pets:'Для животных'},
- category:{med:'Медицинские',sleep:'Сон',head:'Голова',neckback:'Шея и спина',arms:'Руки',legs:'Ноги',pelvis:'Малый таз',lumbar:'Поясница',feet:'Стопы',neck:'Шея'},
- disease:{hyper:'Гипертония',stroke:'Инсульты',cns:'Травмы ЦНС',care:'Уход за лежачими'}};
+ category:{med:'Медицинские',sleep:'Сон',head:'Голова',neckback:'Шея и спина',arms:'Руки',legs:'Ноги',pelvis:'Малый таз',lumbar:'Поясница',feet:'Стопы',neck:'Шея'}};
 const label=(k,id)=>SHORT[k]?.[id]||FILTER_GROUPS[k].opts.find(o=>o[0]===id)[1];
 const rows=k=>FILTER_GROUPS[k].opts.map(([id,n])=>`<label class="opt" title="${n}"><input type="checkbox" data-f="${k}" value="${id}"><span>${label(k,id)}</span></label>`).join('');
 const set=(k,id)=>{const s={};FILTER_ALL.forEach(g=>s[g]=[...fst.sel[g]]);const i=s[k].indexOf(id);i<0?s[k].push(id):s[k].splice(i,1);fst.apply(s);};

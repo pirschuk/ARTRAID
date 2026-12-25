@@ -2,22 +2,22 @@
    p = {id,name,price,photos:n}. Путь к фото — window.PHOTO_BASE. */
 /* z — части тела, t — назначение, g — тип изделия, r — число отзывов (для «Популярные») */
 window.PRODUCTS=[
- {id:'pod32',name:'Подушка 32×32 см',price:7390,photos:6,rating:'4,9',med:1,z:['body','head','sleep'],g:'pillow',t:['insomnia','spine','bedsores'],c:['med','sleep','neckback'],d:['spine','hyper','care'],r:112},
- {id:'maska',name:'Маска для сна',price:3930,old:4370,photos:6,rating:'4,8',med:1,z:['head','sleep'],g:'hats',t:['insomnia','headache'],c:['med','sleep','head'],d:['hyper'],r:95},
- {id:'tapki',name:'Тапки',price:7800,photos:6,rating:'4,8',z:['legs'],g:'shoes',t:['varicose'],c:['legs','feet'],d:['veins'],r:68},
- {id:'poyas',name:'Пояс поясничный',price:5500,old:5900,photos:6,rating:'4,7',z:['body'],g:'wrap',t:['spine','joints'],c:['lumbar'],d:['spine','joints'],r:45},
- {id:'povyazka',name:'Универсальная повязка',price:9960,photos:6,rating:'4,8',med:1,z:['body','arms','legs'],g:'wrap',t:['joints','varicose','bedsores'],c:['med','legs','arms'],d:['joints','veins','care'],r:86},
- {id:'boty',name:'Тапки-боты',price:8700,photos:6,rating:'4,7',z:['legs'],g:'shoes',t:['varicose'],c:['legs','feet'],d:['veins'],r:68},
- {id:'shapka',name:'Шапка',price:6900,photos:6,rating:'4,7',z:['head','sleep'],g:'hats',t:['headache','insomnia'],c:['head','sleep'],d:['hyper'],r:62},
- {id:'matras',name:'Матрас двуспальный',price:89700,photos:6,rating:'4,9',z:['body','head','legs','sleep'],g:'mattress',t:['bedsores','insomnia'],c:['sleep'],d:['bedsores','care'],r:39},
- {id:'zhilet',name:'Жилет',price:12890,photos:6,rating:'4,7',z:['body'],g:'vests',t:['spine','joints'],c:['neckback','lumbar'],d:['spine'],r:27},
- {id:'s1',name:'Повязка на ногу S1',price:9960,old:10657,photos:6,rating:'4,7',med:1,z:['legs'],g:'wrap',t:['varicose'],c:['med','legs'],d:['veins'],r:24},
- {id:'sidushka',name:'Подушка-сидушка',price:7390,photos:5,rating:'4,8',med:1,z:['body'],g:'pillow',t:['bedsores','spine'],c:['med','pelvis'],d:['bedsores','care','spine'],r:23},
- {id:'bandazh',name:'Шейный бандаж',price:3590,photos:6,rating:'4,6',z:['body'],g:'wrap',t:['spine'],c:['neck','neckback'],d:['spine'],r:22},
- {id:'nakolennik',name:'Наколенник',price:5890,photos:6,rating:'4,6',z:['legs'],g:'wrap',t:['joints'],c:['legs'],d:['joints'],r:13},
- {id:'stelki',name:'Стельки',price:2490,photos:6,rating:'4,5',z:['legs'],g:'shoes',t:['varicose'],c:['feet','legs'],d:['veins'],r:10},
- {id:'pod4050',name:'Подушка 40×50 см',price:21490,photos:6,rating:'4,9',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],d:['stroke','cns','hyper'],r:112},
- {id:'pod5070',name:'Подушка 50×70 см',price:29490,photos:6,rating:'4,8',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],d:['stroke','cns','hyper'],r:112}];
+ {id:'pod32',name:'Подушка 32×32 см',price:7390,photos:6,rating:'4,9',med:1,z:['body','head','sleep'],g:'pillow',t:['insomnia','spine','bedsores'],c:['med','sleep','neckback'],r:112},
+ {id:'maska',name:'Маска для сна',price:3930,old:4370,photos:6,rating:'4,8',med:1,z:['head','sleep'],g:'hats',t:['insomnia','headache'],c:['med','sleep','head'],r:95},
+ {id:'tapki',name:'Тапки',price:7800,photos:6,rating:'4,8',z:['legs'],g:'shoes',t:['varicose'],c:['legs','feet'],r:68},
+ {id:'poyas',name:'Пояс поясничный',price:5500,old:5900,photos:6,rating:'4,7',z:['body'],g:'wrap',t:['spine','joints'],c:['lumbar'],r:45},
+ {id:'povyazka',name:'Универсальная повязка',price:9960,photos:6,rating:'4,8',med:1,z:['body','arms','legs'],g:'wrap',t:['joints','varicose','bedsores'],c:['med','legs','arms'],r:86},
+ {id:'boty',name:'Тапки-боты',price:8700,photos:6,rating:'4,7',z:['legs'],g:'shoes',t:['varicose'],c:['legs','feet'],r:68},
+ {id:'shapka',name:'Шапка',price:6900,photos:6,rating:'4,7',z:['head','sleep'],g:'hats',t:['headache','insomnia'],c:['head','sleep'],r:62},
+ {id:'matras',name:'Матрас двуспальный',price:89700,photos:6,rating:'4,9',z:['body','head','legs','sleep'],g:'mattress',t:['bedsores','insomnia'],c:['sleep'],r:39},
+ {id:'zhilet',name:'Жилет',price:12890,photos:6,rating:'4,7',z:['body'],g:'vests',t:['spine','joints'],c:['neckback','lumbar'],r:27},
+ {id:'s1',name:'Повязка на ногу S1',price:9960,old:10657,photos:6,rating:'4,7',med:1,z:['legs'],g:'wrap',t:['varicose'],c:['med','legs'],r:24},
+ {id:'sidushka',name:'Подушка-сидушка',price:7390,photos:5,rating:'4,8',med:1,z:['body'],g:'pillow',t:['bedsores','spine'],c:['med','pelvis'],r:23},
+ {id:'bandazh',name:'Шейный бандаж',price:3590,photos:6,rating:'4,6',z:['body'],g:'wrap',t:['spine'],c:['neck','neckback'],r:22},
+ {id:'nakolennik',name:'Наколенник',price:5890,photos:6,rating:'4,6',z:['legs'],g:'wrap',t:['joints'],c:['legs'],r:13},
+ {id:'stelki',name:'Стельки',price:2490,photos:6,rating:'4,5',z:['legs'],g:'shoes',t:['varicose'],c:['feet','legs'],r:10},
+ {id:'pod4050',name:'Подушка 40×50 см',price:21490,photos:6,rating:'4,9',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],r:112},
+ {id:'pod5070',name:'Подушка 50×70 см',price:29490,photos:6,rating:'4,8',med:1,z:['head','body','sleep'],g:'pillow',t:['insomnia','stroke','headache'],c:['med','sleep','head'],r:112}];
 PRODUCTS.forEach(x=>x.rate=parseFloat(x.rating.replace(',','.')));
 window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0₽';
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».

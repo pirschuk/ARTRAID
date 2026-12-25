@@ -113,13 +113,13 @@ html{scroll-padding-top:120px}
 .picked .btn{width:auto;padding-inline:var(--s-3)}
 
 /* B: плитки частей тела → при прокрутке сворачиваются в один фильтр «Часть тела» */
-.d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g-tile);overflow:visible}
+.d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g-tile);overflow:visible}
 .d-b .filter-card{width:auto;height:168px;align-items:flex-start;justify-content:space-between;padding:20px var(--s-6);border-radius:var(--r-2xl);font:700 clamp(20px,1.8vw,26px)/32px var(--font);letter-spacing:-.01em}
 .d-b .fc-pic,.d-b .fc-pic svg{width:80px;height:80px}.d-b .fc-pic{margin:-4px 0 0 -8px}.d-b .fc-pic svg,.d-b .fc-pic svg *{stroke-width:3px}
 .d-b .filter-card[aria-pressed=true]{background:var(--c-primary);color:#fff;box-shadow:none}
 .d-b .filter-card[aria-pressed=true] .fc-pic{color:#fff}
-[data-id=head]{order:1}[data-id=body]{order:2}[data-id=arms]{order:3}[data-id=legs]{order:4}[data-id=sleep]{order:5}
-.quick-filters [data-k=purpose]{order:1}[data-k=type]{order:2}[data-k=category]{order:3}[data-k=disease]{order:4}
+[data-id=head]{order:1}[data-id=body]{order:2}[data-id=arms]{order:3}[data-id=legs]{order:4}
+.quick-filters [data-k=purpose]{order:1}[data-k=category]{order:2}[data-k=type]{order:3}
 .d-b .filters{flex-direction:row;align-items:center;gap:var(--s-2);margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
 .d-b .filter-btn{display:none}
 .d-b .quick-filters{--mp:0px;margin-inline:0;flex:1;min-width:0}

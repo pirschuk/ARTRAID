@@ -9,7 +9,7 @@ document.getElementById('promo').outerHTML=promoBannersHTML();initPromoBanners()
 initFilterCards(document.getElementById('fcs'),st);
 
 /* Фильтры слева */
-const side=document.getElementById('dside'),GROUPS=['purpose','type','category','disease'],OPEN=new Set(['purpose','type']),ALLSHOWN=new Set(),LIM=5;
+const side=document.getElementById('dside'),GROUPS=['purpose','category','type'],OPEN=new Set(['purpose','type']),ALLSHOWN=new Set(),LIM=5;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const renderSide=()=>{
  side.innerHTML=`<div class="dside-h"><h2>Фильтры</h2><button class="btn btn-text dclear" type="button" data-reset ${st.total()?'':'disabled'}>Сбросить</button></div>`+GROUPS.map(k=>{
