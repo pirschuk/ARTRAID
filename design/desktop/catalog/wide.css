@@ -30,7 +30,7 @@ body{background:var(--c-surface)}
 
 /* соседние баннеры — приглушённые фрагменты; наведение: фрагмент яркий, внешние углы прямые (как на samolet.ru) */
 @media(min-width:768px){
-.mcar{cursor:pointer}.mc-i{background:none;transition:border-radius .25s}
+.mcar{border-radius:0;cursor:pointer}.mc-i{background:none;transition:border-radius .25s}
 .mc-i img{opacity:calc(.35 + .65*var(--near,1));transition:opacity .25s}.mc-i.pv::after,.mc-i.nx::after{display:none}
 .mc-i:is(.pv,.nx):focus-visible img{opacity:1}
 @media(hover:hover){.mc-i:is(.pv,.nx):hover img{opacity:1}.mc-i.pv:hover{border-top-left-radius:0;border-bottom-left-radius:0}.mc-i.nx:hover{border-top-right-radius:0;border-bottom-right-radius:0}}
