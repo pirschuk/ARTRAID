@@ -94,7 +94,7 @@ html{scroll-padding-top:120px}
 .ftr{border-radius:var(--r-2xl) var(--r-2xl) 0 0;background:var(--c-primary);overflow:hidden}
 .df{padding:var(--s-5) var(--px) 0;color:#fff}.df a{transition:color .15s,background .15s}
 .df-top{display:flex;flex-direction:column;gap:var(--s-5)}
-.df-brand{display:contents}.df-brand img{display:block;width:212px;height:auto}.df-brand .btn{order:3}
+.df-brand{display:contents}.df-logo{align-self:flex-start;justify-self:start}.df-brand img{display:block;width:212px;height:auto}.df-brand .btn{order:3}
 .df-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g-item)}
 .df-links{display:flex;flex-direction:column;gap:var(--g-item)}
 .df-con{display:flex;justify-content:space-between;margin-top:var(--s-5)}

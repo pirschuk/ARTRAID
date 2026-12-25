@@ -17,13 +17,14 @@ MENU = {
  'По категориям': 'Медицинские изделия|Для сна|Для головы|Для шеи и спины|Для рук|Для ног|Для области малого таза|Для поясницы|Для стоп|Для шеи',
  'По типу изделия': 'Повязки и бандажи|Подушки и валики|Матрасы и одеяла|Обувь и стельки|Шапки и маски|Жилеты, шорты, накладки|Капсулы-наполнители|Чехлы и наволочки|Для животных'}
 S = '../../catalog/site/'
+HOME = 'https://npotpz.ru/'  # логотипы и крошка «Главная»; на боевом сайте заменить на /
 # Telegram и WhatsApp — Tabler 3.62.0 (MIT), как в компоненте Icon в Pixso
 TG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg>'
 WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg>'
 TELS = '<div class="df-tels"><a href="tel:88003331660">8 800 333 16 60</a><a href="tel:+79801488815">8 980 148 88 15</a><a class="mail" href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a></div>'
 SOC = f'<div class="df-soc"><a href="#" aria-label="Telegram">{TG}</a><a href="#" aria-label="WhatsApp">{WA}</a></div>'
 DHDR = f'''<div class="dh">
-  <a class="dh-logo" href="#" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="168" height="40"></a>
+  <a class="dh-logo" href="{HOME}" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="168" height="40"></a>
   <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop">{''.join(f'<div><b>{k}</b>{links(v)}</div>' for k, v in MENU.items())}<a class="dh-all" href="#">Весь каталог</a></div></div>
   <nav class="dh-nav" aria-label="Меню">{blinks('Отзывы|Документы|Контакты', 'ink')}</nav>
   <a class="dh-tel" href="tel:88003331660">8 800 333 16 60</a>
@@ -38,7 +39,7 @@ MENUHTML = f'''<dialog class="dm" id="dhMenu" aria-labelledby="dmT">
 </dialog>'''
 DFTR = f'''<div class="df">
  <div class="df-top">
-  <div class="df-brand"><img src="{S}logo-artraid-white.svg" alt="ARTRAID" width="265" height="63"><button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
+  <div class="df-brand"><a class="df-logo" href="{HOME}" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-white.svg" alt="ARTRAID" width="265" height="63"></a><button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
   <div class="df-nav"><nav class="df-links" aria-label="Разделы">{blinks('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата', 'on')}</nav>
   <nav class="df-links" aria-label="О компании">{blinks('О компании|Документы|Статьи|Новости|Кабинет партнёра', 'on')}</nav></div>
   <div class="df-con">{TELS}{SOC}</div>
@@ -70,4 +71,5 @@ s = rep(s, "document.getElementById('promo').outerHTML=promoBannersHTML();initPr
 # 16 настоящих изделий без повторов (в мобилке список удлинён для проверки «Показать ещё»)
 s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS')
 s = rep(s, '</script></body>', '</script><script src="wide.js"></script></body>')
+s = rep(s, '<a href="#">Главная</a>', f'<a href="{HOME}">Главная</a>')
 (here / 'catalog.html').write_text(s)
