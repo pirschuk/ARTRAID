@@ -18,16 +18,18 @@ REV = 'Все отзывы|При болях в суставах и спине|�
 S = '../../catalog/site/'
 DHDR = f'''<div class="dh w">
   <div class="dh-top">
-   <a class="dh-logo" href="#" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="184"><span>Производитель изделий с микросферами</span></a>
-   <span class="dh-del"><img src="{S}delivery.svg" alt="" width="36" height="22">Доставка по<br>всей России</span>
-   <div class="dh-tel"><a href="#" aria-label="Telegram"><img src="{S}tg.svg" alt="" width="36" height="36"></a><a href="#" aria-label="WhatsApp"><img src="{S}wa.svg" alt="" width="36" height="36"></a><a class="tel" href="tel:88003331660"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a></div>
-   <button class="dh-btn" type="button"><i data-icon="search"></i>Поиск по симптомам</button>
+   <nav class="dh-info" aria-label="О компании">{links('О компании|Документы|Статьи|Контакты|Вопрос/ответ|Доставка и оплата')}</nav>
+   <span class="dh-del"><img src="{S}delivery.svg" alt="" width="26" height="16">Доставка по всей России</span>
+   <span class="dh-soc"><a href="#" aria-label="Telegram"><img src="{S}tg.svg" alt="" width="28" height="28"></a><a href="#" aria-label="WhatsApp"><img src="{S}wa.svg" alt="" width="28" height="28"></a></span>
+  </div>
+  <div class="dh-main">
+   <a class="dh-logo" href="#" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="160"><span>Производитель изделий с микросферами</span></a>
+   <div class="dh-sub big"><a class="dh-cat" href="#" aria-current="page"><i data-icon="view-2"></i>Каталог<i data-icon="chevron-down" data-size="20"></i></a><div class="dh-pop">{''.join(f'<div><b>{k}</b>{links(v)}</div>' for k, v in MENU.items())}<a class="dh-all" href="#">Весь каталог</a></div></div>
+   <nav class="dh-nav" aria-label="Меню"><a href="#">Главная</a><div class="dh-sub"><a href="#">Отзывы<i data-icon="chevron-down" data-size="20"></i></a><div class="dh-pop"><div>{links(REV)}</div></div></div></nav>
+   <button class="dh-search" type="button"><i data-icon="search"></i><span>Поиск по симптомам</span></button>
+   <a class="dh-tel" href="tel:88003331660"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a>
    <a class="dh-btn" href="#"><img src="{S}cart.svg" alt="" width="24" height="22">Корзина</a>
   </div>
-  <nav class="dh-nav" aria-label="Меню"><a href="#">Главная</a>
-   <div class="dh-sub"><a class="dh-cat" href="#" aria-current="page"><i data-icon="view-2"></i>Каталог</a><i data-icon="chevron-down" data-size="20"></i><div class="dh-pop big">{''.join(f'<div><b>{k}</b>{links(v)}</div>' for k, v in MENU.items())}</div></div>
-   <div class="dh-sub"><a href="#">Отзывы</a><i data-icon="chevron-down" data-size="20"></i><div class="dh-pop"><div>{links(REV)}</div></div></div>
-   {links('О компании|Документы|Статьи|Контакты|Вопрос/ответ|Доставка и оплата')}</nav>
  </div>'''
 s = src
 s = re.sub(r'<title>.*?</title>', '<title>Каталог ARTRAID</title>', s)

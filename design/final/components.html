@@ -58,18 +58,18 @@
 
  <section class="card">
   <h3>Сетка</h3><div class="nm">grid.css</div>
-  <p class="lead">Рабочая область — до 1344. Между карточками 24 по горизонтали и 40 по вертикали. Все числа лежат в <code>grid.css</code>, страницы берут их оттуда.</p>
+  <p class="lead">Рабочая область — до 1120, на 1920 по бокам по 400. Между карточками 20 по горизонтали и 32 по вертикали. Все числа лежат в <code>grid.css</code>, страницы берут их оттуда.</p>
   <div class="gr" id="gridDemo"></div>
   <table class="typo"><tbody>
-   <tr><td>Рабочая область</td><td colspan="2">Компьютер от 1440: 1344, по центру. Уже: экран минус два поля. Телефон: экран − 32</td></tr>
-   <tr><td>Поля по бокам</td><td colspan="2">Телефон 16. От 768: 3,4 % ширины экрана, от 26 до 48. Шире 1440 поля растут, область остаётся 1344</td></tr>
+   <tr><td>Рабочая область</td><td colspan="2">От 1200: 1120, по центру. Уже: экран минус два поля. Телефон: экран − 32</td></tr>
+   <tr><td>Поля по бокам</td><td colspan="2">Телефон 16. 768–1199: 3,4 % ширины экрана, от 26 до 41. Дальше поля растут, область остаётся 1120: на 1920 по 400</td></tr>
    <tr><td>Телефон, до 767</td><td colspan="2">1 карточка, между рядами 20. Второй вид: 2 карточки, между колонками 8, рядами 20. Шире 480 раскладка стоит по центру</td></tr>
-   <tr><td>Планшет, 768–999</td><td colspan="2">2 карточки, 24 и 40. Второй вид: 4 карточки, 16 и 32</td></tr>
-   <tr><td>Малый ноутбук, 1000–1199</td><td colspan="2">3 карточки, 24 и 40</td></tr>
-   <tr><td>Ноутбук и ПК, от 1200</td><td colspan="2">4 карточки, 24 и 40. На 1440 карточка 318</td></tr>
-   <tr><td>Плитки частей тела</td><td colspan="2">Телефон: лента, плитка 120, между ними 8. Планшет: 5 в ряд, 8. От 1000: 5 в ряд, 16</td></tr>
-   <tr><td>Макет в Figma</td><td colspan="2">Экран 1440: 12 колонок по 90, между ними 24, поля 48. Карточка товара занимает 3 колонки</td></tr>
-   <tr><td>Шапка и подвал</td><td colspan="2">Подложка шире рабочей области на 24 с каждой стороны (1392 на 1440), содержимое шапки стоит по полям сетки</td></tr>
+   <tr><td>Планшет, 768–999</td><td colspan="2">2 карточки, 20 и 32. Второй вид: 4 карточки, 16 и 32</td></tr>
+   <tr><td>Малый ноутбук, 1000–1199</td><td colspan="2">3 карточки, 20 и 32</td></tr>
+   <tr><td>Ноутбук и ПК, от 1200</td><td colspan="2">4 карточки, 20 и 32. Карточка 265</td></tr>
+   <tr><td>Плитки частей тела</td><td colspan="2">Телефон: лента, плитка 120, между ними 8. Планшет: 5 в ряд, 8. От 1000: 5 в ряд, 20</td></tr>
+   <tr><td>Макет в Figma</td><td colspan="2">Экран 1920: поля 400, 4 колонки по 265, между ними 20</td></tr>
+   <tr><td>Шапка и подвал</td><td colspan="2">На всю ширину экрана, содержимое стоит по полям сетки</td></tr>
    <tr><td>Классы</td><td colspan="2"><code>.g-wrap</code> поля, <code>.g-cards</code> карточки, <code>.g-dense</code> второй вид, <code>.g-12</code> 12 колонок, <code>.g-bleed</code> от края до края</td></tr>
   </tbody></table>
  </section>
@@ -441,7 +441,7 @@
 <script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="buy-bar.js"></script><script src="breadcrumbs.js"></script><script src="promo-banners.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 /* Сетка: полосы в масштабе. Экран, поле, колонки, зазор */
-document.getElementById('gridDemo').innerHTML=[['Компьютер',1440,48,4,24],['Ноутбук',1280,43.5,4,24],['Малый ноутбук',1024,34.8,3,24],['Планшет',820,27.9,2,24],['Планшет, второй вид',820,27.9,4,16],['Телефон',390,16,1,0],['Телефон, второй вид',390,16,2,8]].map(([n,w,p,k,g])=>{const a=w-2*p,f=v=>String(Math.round(v)).replace('.',',');return `<div><p>${n} ${w} <span>поле ${f(p)} · область ${f(a)} · карточка ${f((a-g*(k-1))/k)}${g?' · между '+g:''}</span></p><div class="gr-s" style="width:${w/14.4}%;padding-inline:${p/14.4}%"><div style="grid-template-columns:repeat(${k},minmax(0,1fr));column-gap:${g/a*100}%">${'<i></i>'.repeat(k)}</div></div></div>`;}).join('')+'<p><span>Красное — поля, синее — карточки, светло-синее — расстояние между ними.</span></p>';
+document.getElementById('gridDemo').innerHTML=[['Компьютер',1920,400,4,20],['Ноутбук',1280,80,4,20],['Малый ноутбук',1024,34.8,3,20],['Планшет',820,27.9,2,20],['Планшет, второй вид',820,27.9,4,16],['Телефон',390,16,1,0],['Телефон, второй вид',390,16,2,8]].map(([n,w,p,k,g])=>{const a=w-2*p,f=v=>String(Math.round(v)).replace('.',',');return `<div><p>${n} ${w} <span>поле ${f(p)} · область ${f(a)} · карточка ${f((a-g*(k-1))/k)}${g?' · между '+g:''}</span></p><div class="gr-s" style="width:${w/19.2}%;padding-inline:${p/19.2}%"><div style="grid-template-columns:repeat(${k},minmax(0,1fr));column-gap:${g/a*100}%">${'<i></i>'.repeat(k)}</div></div></div>`;}).join('')+'<p><span>Красное — поля, синее — карточки, светло-синее — расстояние между ними.</span></p>';
 (()=>{const root=document.getElementById('btnMatrix');
  const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text']];
  const states=[['Обычная',''],['Нажатие',' is-pressed'],['Фокус',' is-focus'],['Неактивная','!']];
