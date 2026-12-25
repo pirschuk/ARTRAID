@@ -139,5 +139,6 @@ if(car){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')openCat(false);});
  addEventListener('scroll',()=>{if(touch.matches)openCat(false);},{passive:true});
  matchMedia('(min-width:1000px)').addEventListener('change',()=>{openMenu(false);openCat(false);});}
+document.addEventListener('touchstart',()=>{},{passive:true}); /* iOS: без этого не видно нажатого вида кнопок */
 sync();fit();first=false;
 }

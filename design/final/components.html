@@ -331,6 +331,8 @@
    <tr><th>Тип</th><td><b>Primary</b> — синяя (#486CF0), белый текст; вариант <code>accent</code> — красная (#ED5454): «В корзину», поп-ап. <b>Secondary</b> — светло-синяя, синий текст; вариант <code>white</code> — белая («Показать ещё»). <b>Text</b> — без фона, синий текст</td></tr>
    <tr><th>Размер L</th><td>Высота 56, скругление 12, иконка 24 · 12 · текст 18 / 24 Bold по центру</td></tr>
    <tr><th>Размер M</th><td>Высота 44, скругление 8, иконка 20 · 8 · текст 16 / 24 Bold. В карточке товара на 2 столбца включается сам</td></tr>
+   <tr><th>Размер S</th><td>Высота 32, скругление 8, поля 12, иконка 16 · 8 · текст 14 / 24. Ширина по содержимому. Пункты бокового меню и ссылки подвала на телефоне</td></tr>
+   <tr><th>Ghost</th><td>Без фона, обводка 2 светло-синяя; нажатие — синяя обводка и светло-синий фон. Поиск, корзина и меню в шапке (<code>only</code> — только иконка)</td></tr>
    <tr><th>Отступы</th><td>Внутри кнопки отступов нет (как у «В корзину»): содержимое по центру, ширину задаёт контейнер — всегда на всю его ширину. Нужна узкая — сужается контейнер</td></tr>
    <tr><th>Состояния</th><td>Обычная · нажатие (темнее: Primary #3A5AD0, accent #D63F3F, Secondary #C9D5FF, Text — светло-синяя подложка; масштаб 98 %) · фокус (синяя обводка 2, отступ 2) · неактивная (серая подложка #D6DBEF, серый текст; у Text — только полупрозрачный текст)</td></tr>
    <tr><th>Где какая</th><td>Primary: Заказать звонок, Применить; Primary accent: В корзину (L / M), кнопки поп-апа. Secondary: Показать ещё, Сбросить фильтры; Secondary white: Позвонить. Text (M): Сбросить в шторке</td></tr>
@@ -446,11 +448,11 @@
 /* Сетка: полосы в масштабе. Экран, поле, колонки, зазор */
 document.getElementById('gridDemo').innerHTML=[['Компьютер',1920,400,4,20],['Ноутбук',1280,80,4,20],['Малый ноутбук',1024,34.8,3,20],['Планшет',820,27.9,2,20],['Планшет, второй вид',820,27.9,4,16],['Телефон',390,16,1,0],['Телефон, второй вид',390,16,2,8]].map(([n,w,p,k,g])=>{const a=w-2*p,f=v=>String(Math.round(v)).replace('.',',');return `<div><p>${n} ${w} <span>поле ${f(p)} · область ${f(a)} · карточка ${f((a-g*(k-1))/k)}${g?' · между '+g:''}</span></p><div class="gr-s" style="width:${w/19.2}%;padding-inline:${p/19.2}%"><div style="grid-template-columns:repeat(${k},minmax(0,1fr));column-gap:${g/a*100}%">${'<i></i>'.repeat(k)}</div></div></div>`;}).join('')+'<p><span>Красное — поля, синее — карточки, светло-синее — расстояние между ними.</span></p>';
 (()=>{const root=document.getElementById('btnMatrix');
- const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text']];
+ const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text'],['Ghost','btn-ghost']];
  const states=[['Обычная',''],['Нажатие',' is-pressed'],['Фокус',' is-focus'],['Неактивная','!']];
  const vars=[['Без иконки','Текст',0],['Иконка слева','<i data-icon="phone"></i>Текст',0],['Иконка справа','Текст<i data-icon="chevron-right"></i>',0],['Две иконки','<i data-icon="phone"></i>Текст<i data-icon="chevron-right"></i>',0],['Только иконка','<i data-icon="phone"></i>',1]];
  let h='';
- for(const [sz,m] of [['L',''],['M',' m']]){h+='<div class="bm-sz">Размер '+sz+'</div>';
+ for(const [sz,m] of [['L',''],['M',' m'],['S',' s']]){h+='<div class="bm-sz">Размер '+sz+'</div>';
   for(const [tn,tc] of types){h+='<div class="cap">'+tn+' · '+sz+'</div><div class="bm" style="--bh:'+(m?44:56)+'px"><div class="bm-h"></div>'+states.map(s=>'<div class="bm-h">'+s[0]+'</div>').join('');
    for(const v of vars){h+='<div class="bm-h">'+v[0]+'</div>';
     for(const s of states){const dis=s[1]==='!';h+='<div class="bm-c"><div'+(v[2]?' style="width:'+(m?44:56)+'px"':'')+'><button class="btn '+tc+m+(dis?'':s[1])+'" type="button"'+(dis?' disabled':'')+(v[2]?' aria-label="Телефон"':'')+'>'+v[1]+'</button></div></div>';}}

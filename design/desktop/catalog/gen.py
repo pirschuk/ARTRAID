@@ -9,6 +9,8 @@ def rep(s, a, b):
     assert a in s, a
     return s.replace(a, b, 1)
 links = lambda t: ''.join(f'<a href="#">{x.strip()}</a>' for x in t.split('|'))
+# те же ссылки экземплярами Button Text: S на телефоне, M от 768 (как в макете)
+blinks = lambda t, k='': ''.join(f'<a class="btn btn-text s m-up {k}" href="#">{x.strip()}</a>' for x in t.split('|'))
 # Шапка и подвал по макету Pixso 47:5946, одни на все экраны (что видно на каком — wide.css); меню «Каталог» — разделы npotpz.ru
 MENU = {
  'По назначению': 'Варикоз и отёки ног|Боли в суставах|Боли в спине и шее|Восстановление после инсульта|Пролежни и уход за лежачими|Бессонница и стресс|Гипертония и скачки давления|Головная боль и мигрень',
@@ -23,22 +25,22 @@ SOC = f'<div class="df-soc"><a href="#" aria-label="Telegram">{TG}</a><a href="#
 DHDR = f'''<div class="dh">
   <a class="dh-logo" href="#" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="168" height="40"></a>
   <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop">{''.join(f'<div><b>{k}</b>{links(v)}</div>' for k, v in MENU.items())}<a class="dh-all" href="#">Весь каталог</a></div></div>
-  <nav class="dh-nav" aria-label="Меню">{links('Отзывы|Документы|Контакты')}</nav>
+  <nav class="dh-nav" aria-label="Меню">{blinks('Отзывы|Документы|Контакты', 'ink')}</nav>
   <a class="dh-tel" href="tel:88003331660">8 800 333 16 60</a>
-  <div class="dh-act"><button class="dh-btn sqr find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="dh-btn cart" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i><span>Корзина</span></a><button class="dh-btn sqr burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="dhMenu"><i data-icon="menu" data-size="20"></i></button></div>
+  <div class="dh-act"><button class="btn btn-ghost m only dh-btn find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="btn btn-ghost m only dh-btn cart" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i><span>Корзина</span></a><button class="btn btn-ghost m only dh-btn burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="dhMenu"><i data-icon="menu" data-size="20"></i></button></div>
  </div>'''
 # боковое меню телефона и планшета — макет Pixso 47:25662, выезжает справа
 MENUHTML = f'''<dialog class="dm" id="dhMenu" aria-labelledby="dmT">
- <div class="dm-head"><h2 id="dmT">Меню</h2><div class="dh-act"><button class="dh-btn find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="dh-btn" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i></a><button class="dh-btn dm-x" type="button" aria-label="Закрыть меню"><i data-icon="close" data-size="20"></i></button></div></div>
- <nav class="dm-nav" aria-label="Разделы">{links('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата|О компании|Документы|Статьи|Новости|Кабинет партнёра')}</nav>
+ <div class="dm-head"><h2 id="dmT">Меню</h2><div class="dh-act"><button class="btn btn-ghost m only dh-btn find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="btn btn-ghost m only dh-btn" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i></a><button class="btn btn-ghost m only dh-btn soft dm-x" type="button" aria-label="Закрыть меню"><i data-icon="close" data-size="20"></i></button></div></div>
+ <nav class="dm-nav" aria-label="Разделы">{blinks('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата|О компании|Документы|Статьи|Новости|Кабинет партнёра', 'ink')}</nav>
  <div class="dm-con">{TELS}{SOC}</div>
  <button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button>
 </dialog>'''
 DFTR = f'''<div class="df">
  <div class="df-top">
   <div class="df-brand"><img src="{S}logo-artraid-white.svg" alt="ARTRAID" width="265" height="63"><button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
-  <div class="df-nav"><nav class="df-links" aria-label="Разделы">{links('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата')}</nav>
-  <nav class="df-links" aria-label="О компании">{links('О компании|Документы|Статьи|Новости|Кабинет партнёра')}</nav></div>
+  <div class="df-nav"><nav class="df-links" aria-label="Разделы">{blinks('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата', 'on')}</nav>
+  <nav class="df-links" aria-label="О компании">{blinks('О компании|Документы|Статьи|Новости|Кабинет партнёра', 'on')}</nav></div>
   <div class="df-con">{TELS}{SOC}</div>
  </div>
  <div class="df-bot"><span>ООО НПО Технологии и Продукты Здоровья © 2018–2026</span><a href="#">Политика обработки персональных данных</a><a href="#">Политика конфиденциальности</a></div>

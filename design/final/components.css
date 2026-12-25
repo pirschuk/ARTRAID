@@ -220,15 +220,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn-secondary{background:var(--c-primary-soft);color:var(--c-primary)}
 .btn-secondary.white{background:var(--c-surface)}
 .btn-text{background:none;color:var(--c-primary)}
+.btn-ghost{background:none;box-shadow:inset 0 0 0 2px var(--c-line);color:var(--c-primary)}
+/* S 32 и «только иконка» (.only — квадрат), как в компоненте Button в Pixso; .ink — тёмный текст, .on — белый на синем */
+.btn.s{--bh:32px;--br:var(--s-2);--bg:var(--s-2);--bf:600 var(--fs-s)/24px var(--font);--bi:16px;width:auto;padding-inline:var(--s-3)}
+.btn.only{width:var(--bh);flex:none}
+.btn-text.ink{color:var(--c-ink)}.btn-text.on{color:#fff}
 .btn:active,.btn.is-pressed{transform:scale(.98)}
 .btn-primary:active,.btn-primary.is-pressed{background:var(--c-primary-press)}
 .btn-primary.accent:active,.btn-primary.accent.is-pressed{background:var(--c-accent-press)}
 .btn-secondary:active,.btn-secondary.is-pressed{background:var(--c-primary-soft-press)}
 .btn-secondary.white:active,.btn-secondary.white.is-pressed{background:var(--c-primary-soft)}
-.btn-text:active,.btn-text.is-pressed{background:var(--c-primary-soft)}
+.btn-text:active,.btn-text.is-pressed{background:var(--c-primary-soft)}.btn-text:is(.ink,.on):is(:active,.is-pressed){color:var(--c-primary-press)}
+.btn-ghost:active,.btn-ghost.is-pressed{background:var(--c-primary-soft);box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary-press)}
 .btn:focus-visible,.btn.is-focus{outline:2px solid var(--c-primary);outline-offset:2px}
 .btn:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none;cursor:default}
-.btn-text:disabled{background:none;opacity:.5}
+.btn-text:disabled{background:none;opacity:.5}.btn-ghost:disabled{background:none}
 .popup .btn:focus-visible{outline-color:#fff}
 .popup-close{position:absolute;top:-12px;right:-12px;width:44px}
 .more-btn{grid-column:1/-1}
