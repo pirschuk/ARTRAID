@@ -200,7 +200,7 @@ html{scroll-padding-top:120px}
 .d-b .chip{height:40px}.d-b .filters .chip,.d-b .picked .chip{padding-inline:var(--s-4)}.mt .med-tg{height:40px;min-height:40px}.opt{min-height:40px;border-radius:20px}
 .ftr{border-radius:40px 40px 0 0}
 .df-links .btn.on:not(:active,:hover){color:var(--c-primary-soft)}.df-nav{display:contents}.df-top{display:grid;grid-template-columns:265px auto auto minmax(0,1fr);gap:20px;height:216px}
-.df-brand{display:flex;flex-direction:column;justify-content:space-between}.df-brand img{width:auto;height:62px}
+.df-brand{display:flex;flex-direction:column;justify-content:space-between}.df-brand img{width:265px;height:62px}
 .df-con{flex-direction:column;align-items:flex-end;margin-top:0;padding-top:2px}.df-tels{gap:0;align-items:flex-end;font-size:28px;line-height:40px}.df-tels .mail{margin-top:var(--s-4)}
 .df-bot{margin-top:var(--s-10)}.df-bot span{max-width:none}.df-word{margin-bottom:-7.59%}.df-word{margin-top:var(--s-10)}
 }
