@@ -8,7 +8,7 @@ const has=(k,id)=>fst.items.some(p=>matchProduct(p,{...fst.sel,[k]:[id]}));
 const SHORT={purpose:{varicose:'Варикоз и отёки',joints:'Суставы',spine:'Спина и шея',stroke:'После инсульта',bedsores:'Пролежни',insomnia:'Сон и стресс',hyper:'Давление',headache:'Головная боль'},
  type:{wrap:'Повязки',pillow:'Подушки',mattress:'Матрасы',shoes:'Обувь',hats:'Шапки и маски',vests:'Жилеты и шорты',capsules:'Капсулы',covers:'Чехлы',pets:'Для животных'},
  category:{med:'Медицинские',sleep:'Сон',head:'Голова',neckback:'Шея и спина',arms:'Руки',legs:'Ноги',pelvis:'Малый таз',lumbar:'Поясница',feet:'Стопы',neck:'Шея'}};
-const label=(k,id)=>SHORT[k]?.[id]||FILTER_GROUPS[k].opts.find(o=>o[0]===id)[1];
+const label=(k,id)=>SHORT[k]?.[id]||(k==='zone'?FILTER_CARDS:FILTER_GROUPS[k].opts).find(o=>o[0]===id)[1];
 const rows=k=>FILTER_GROUPS[k].opts.map(([id,n])=>`<label class="opt" title="${n}"><input type="checkbox" data-f="${k}" value="${id}"><span>${label(k,id)}</span></label>`).join('');
 const set=(k,id)=>{const s={};FILTER_ALL.forEach(g=>s[g]=[...fst.sel[g]]);const i=s[k].indexOf(id);i<0?s[k].push(id):s[k].splice(i,1);fst.apply(s);};
 const reset=()=>fst.apply({...Object.fromEntries(FILTER_ALL.map(k=>[k,[]])),med:false});
@@ -21,10 +21,10 @@ const med=$('[data-med]',lane);med.addEventListener('click',()=>fst.setMed(!fst.
 const fade=()=>{const l=lane.scrollLeft,r=lane.scrollWidth-lane.clientWidth-l;lane.classList.toggle('fl',wide.matches&&l>4);lane.classList.toggle('fr',wide.matches&&r>4);};
 lane.addEventListener('scroll',()=>{fade();place();},{passive:true});new ResizeObserver(fade).observe(lane);
 lane.addEventListener('click',e=>{if(wide.matches)e.target.closest('.chip,.med-tg')?.scrollIntoView({block:'nearest',inline:'nearest'});});
-/* один фильтр «Часть тела», появляется, когда плитки ушли вверх */
-const seg=$('.zchip');
-if(seg){seg.addEventListener('click',e=>{if(fst.count('zone')&&e.target.closest('.ico:last-child'))fst.clear('zone');else openSheet('zone',fst,seg);});
- seg.addEventListener('transitionend',()=>place());}
+/* фильтр «Часть тела»: всегда первый в строке, выбор общий с плитками; «Сон» — только плиткой, чип его не считает и не сбрасывает */
+const seg=$('.zchip'),zn=()=>fst.sel.zone.filter(z=>z!=='sleep').length;
+if(seg){seg.addEventListener('click',e=>{if(zn()&&e.target.closest('.ico:last-child'))fst.apply({...fst.sel,zone:fst.sel.zone.filter(z=>z==='sleep')});else openSheet('zone',fst,seg);});
+}
 
 /* выпадающий список вместо шторки (от 768 px) */
 let pop=null,from=null;
@@ -51,7 +51,7 @@ picked.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
 function sync(){
  $$('input[data-f]').forEach(i=>{const k=i.dataset.f;i.checked=fst.sel[k].includes(i.value);i.closest('.opt').classList.toggle('off',!i.checked&&!has(k,i.value));});
  med.setAttribute('aria-checked',fst.sel.med);med.classList.toggle('off',!fst.sel.med&&!fst.items.some(p=>matchProduct(p,{...fst.sel,med:true})));fade();
- if(seg){const n=fst.count('zone');seg.setAttribute('aria-pressed',n>0);$('.badge',seg)?.remove();if(n)seg.lastElementChild.insertAdjacentHTML('beforebegin',`<span class="badge red">${n}</span>`);
+ if(seg){const n=zn();seg.setAttribute('aria-pressed',n>0);$('.badge',seg)?.remove();if(n)seg.lastElementChild.insertAdjacentHTML('beforebegin',`<span class="badge red">${n}</span>`);
   const ic=seg.lastElementChild,want=n?'close':'chevron-down';if(ic.dataset.icon!==want){ic.dataset.icon=want;hydrateIcons(seg);}}
  const h=FILTER_ALL.flatMap(k=>fst.sel[k].map(id=>`<button class="chip" type="button" data-u="${k}:${id}"><span>${label(k,id)}</span><i data-icon="close"></i></button>`));
  picked.innerHTML=h.length?h.join('')+'<button class="btn btn-text m" type="button">Сбросить всё</button>':'';hydrateIcons(picked);place();
@@ -93,17 +93,20 @@ if(car){
  const B=PROMO_BANNERS,n=B.length*2,SRC=()=>PHOTO_BASE+(!wide.matches?'banner-rating.svg':innerWidth>=1000?'banner-rating-wide.svg':'banner-rating-mid.svg');
  car.setAttribute('role','region');car.setAttribute('aria-label','Акции и предложения');
  car.innerHTML=[...B,...B].map(b=>`<a class="mc-i" href="${b.href||'#'}" draggable="false" aria-label="${b.alt}"><img alt="" draggable="false"><span class="promo-tag">реклама</span></a>`).join('');
- const it=$$('.mc-i',car);let pos=0,key=[],L=0,raf=0,O=0,G=8,flat=false;/* O — на телефоне соседние баннеры уходят за край экрана на 16, видно по 8 */
+ const it=$$('.mc-i',car);let pos=0,key=[],L=0,raf=0,O=0,G=8,side=false;/* O — на телефоне соседние баннеры уходят за край экрана на 16, видно по 8 */
  const mod=(a,m)=>((a%m)+m)%m,mix=(a,b,t)=>a+(b-a)*t;
  const norm=s=>{s=mod(s,n);return s>=n/2?s-n:s;};
  const draw=()=>{let x=-O;const[Lg,S]=key;
   it.map((e,i)=>({e,s:norm(i-pos)})).sort((a,b)=>a.s-b.s).forEach(({e,s})=>{
-   /* входящий справа занимает остаток строки, поэтому промежутки всегда 8 */
+   /* входящий справа занимает остаток строки, поэтому промежутки всегда одинаковые */
    const w=s<=-2||s>=2?0:s<-1?S*(s+2):s<0?mix(S,Lg,s+1):s<=1?mix(Lg,S,s):Math.max(0,car.clientWidth+O-x),g=Math.min(1,w/24);
    e.style.visibility=w<1?'hidden':'visible';e.style.width=w+'px';e.style.transform=`translateX(${x}px)`;
-   e.tabIndex=Math.abs(s)<1.01&&w>1?0:-1;e.querySelector('.promo-tag').style.opacity=Math.max(0,Math.min(1,(w-80)/30));e.firstElementChild.style.opacity=flat?Math.max(0,Math.min(1,(w-S)/160)):1;
+   e.tabIndex=Math.abs(s)<1.01&&w>1?0:-1;e.querySelector('.promo-tag').style.opacity=Math.max(0,Math.min(1,(w-80)/30));
+   /* от 768 px, как на samolet.ru: по краям — фрагменты соседних баннеров (слева конец предыдущего, справа начало следующего), приглушены; ярче — ближе к центру или при наведении (.pv/.nx в wide.css) */
+   if(side){e.style.setProperty('--near',Math.max(0,1-Math.abs(s)).toFixed(3));e.firstElementChild.style.right=s>0?w-Lg+'px':'0';}else e.firstElementChild.style.right='0';
+   e.classList.toggle('pv',side&&s<=-.99&&s>-1.01);e.classList.toggle('nx',side&&s>=.99&&s<1.01);
    if(w>0)x+=w+G*g;});};
- const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,ph=!wide.matches,S=big?50:ph?24:40;flat=big;G=big?20:8;O=ph?16:0;L=W+2*O-2*S-2*G;key=[L,S];car.style.height=Math.round(big?L*200/980:ph?L*5/12:L*150/640)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
+ const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,ph=!wide.matches,S=big?50:ph?24:40;side=!ph;G=ph?8:12;O=ph?16:0;L=W+2*O-2*S-2*G;key=[L,S];car.style.height=Math.round(big?L*200/996:ph?L*5/12:L*150/640)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
  const go=to=>{cancelAnimationFrame(raf);const a=pos,t0=performance.now(),d=still.matches?1:900;const f=t=>{const k=Math.min(1,(t-t0)/d),q=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;pos=mix(a,to,q);if(k<1)raf=requestAnimationFrame(f);else pos=mod(Math.round(to),n);draw();};raf=requestAnimationFrame(f);};
  let d=null,moved=false;
  car.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);d={x:e.clientX,p:pos,v:0,l:e.clientX};moved=false;});
@@ -121,8 +124,7 @@ if(car){
  new ResizeObserver(size).observe(car);size();
 }
 
-const onS=()=>{if(!wide.matches)return;if(!still.matches&&scrollY<1400)document.documentElement.style.setProperty('--sy',scrollY);
- flt.classList.toggle('seg-on',$('.filter-cards').getBoundingClientRect().bottom<$('.hdr').offsetHeight);};
+const onS=()=>{if(wide.matches&&!still.matches&&scrollY<1400)document.documentElement.style.setProperty('--sy',scrollY);};
 addEventListener('scroll',()=>requestAnimationFrame(onS),{passive:true});
 sync();fit();onS();first=false;
 }

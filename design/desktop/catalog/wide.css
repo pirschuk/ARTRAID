@@ -28,6 +28,13 @@ body{background:var(--c-surface)}
 .mc-i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--c-line);pointer-events:none}
 @media(max-width:767px){.hdr{border-radius:0;border-bottom:1px solid var(--c-line)}.ftr{border-top:1px solid var(--c-line)}.ftr-card{border-radius:0}.sq{box-shadow:inset 0 0 0 1px var(--c-line)}}
 
+/* соседние баннеры — приглушённые фрагменты; наведение: фрагмент яркий, внешние углы прямые (как на samolet.ru) */
+@media(min-width:768px){
+.mcar{cursor:pointer}.mc-i{background:none;transition:border-radius .25s}
+.mc-i img{opacity:calc(.35 + .65*var(--near,1));transition:opacity .25s}.mc-i.pv::after,.mc-i.nx::after{display:none}
+.mc-i:is(.pv,.nx):focus-visible img{opacity:1}
+@media(hover:hover){.mc-i:is(.pv,.nx):hover img{opacity:1}.mc-i.pv:hover{border-top-left-radius:0;border-bottom-left-radius:0}.mc-i.nx:hover{border-top-right-radius:0;border-bottom-right-radius:0}}
+@media(prefers-reduced-motion:reduce){.mc-i,.mc-i img{transition:none}}}
 @media(min-width:768px){
 :root{--px:var(--g-px)} /* числа сетки — design/final/grid.css */
 .page{max-width:none}
@@ -113,19 +120,17 @@ html{scroll-padding-top:120px}
 .picked .btn{width:auto;padding-inline:var(--s-3)}
 
 /* B: плитки частей тела → при прокрутке сворачиваются в один фильтр «Часть тела» */
-.d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g-tile);overflow:visible}
+.d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g-tile);overflow:visible}
 .d-b .filter-card{width:auto;height:168px;align-items:flex-start;justify-content:space-between;padding:20px var(--s-6);border-radius:var(--r-2xl);font:700 clamp(20px,1.8vw,26px)/32px var(--font);letter-spacing:-.01em}
 .d-b .fc-pic,.d-b .fc-pic svg{width:80px;height:80px}.d-b .fc-pic{margin:-4px 0 0 -8px}.d-b .fc-pic svg,.d-b .fc-pic svg *{stroke-width:3px}
 .d-b .filter-card[aria-pressed=true]{background:var(--c-primary);color:#fff;box-shadow:none}
 .d-b .filter-card[aria-pressed=true] .fc-pic{color:#fff}
-[data-id=head]{order:1}[data-id=body]{order:2}[data-id=arms]{order:3}[data-id=legs]{order:4}
+[data-id=head]{order:1}[data-id=body]{order:2}[data-id=arms]{order:3}[data-id=legs]{order:4}[data-id=sleep]{order:5}
 .quick-filters [data-k=purpose]{order:1}[data-k=category]{order:2}[data-k=type]{order:3}
 .d-b .filters{flex-direction:row;align-items:center;gap:var(--s-2);margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
 .d-b .filter-btn{display:none}
 .d-b .quick-filters{--mp:0px;margin-inline:0;flex:1;min-width:0}
 .d-b .sort-view{order:3}
-.zchip{max-width:0;padding-inline:0!important;margin-right:calc(-1*var(--s-2));opacity:0;overflow:hidden;visibility:hidden;transition:max-width .3s cubic-bezier(.2,.8,.2,1),padding .3s,opacity .2s,margin .3s,visibility .3s!important}
-.seg-on .zchip{max-width:240px;padding-inline:var(--s-4) var(--s-3)!important;margin-right:0;opacity:1;visibility:visible}
 
 /* низ страницы: градиент возвращается; подвал — белая карточка с npotpz.ru */
 .end{padding-top:0}
@@ -153,11 +158,11 @@ html{scroll-padding-top:120px}
 }
 
 @media(min-width:768px) and (max-width:999px){.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
-/* планшет: логика как на компьютере. Строка 1 — сортировка и сетка (2 или 4 в ряд), строка 2 — фильтры; «Часть тела» появляется, когда плитки ушли вверх; значения — в выпадающем списке у чипа */
+/* планшет: логика как на компьютере. Строка 1 — сортировка и сетка (2 или 4 в ряд), строка 2 — фильтры; «Часть тела» всегда первая; значения — в выпадающем списке у чипа */
 .catalog-sheet .filters{flex-flow:row wrap;align-items:center;gap:var(--s-3) 6px;margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
 .filters .sort-view{order:0;flex:0 0 100%}.filters .view-switch{display:inline-flex;height:48px;border-radius:var(--r-l)}.view-switch button{width:44px;height:40px;border-radius:var(--r-m)}
 .filters .filter-btn{display:none}
-.filters .zchip{order:1;margin-right:-6px}.seg-on .zchip{margin-right:0;padding-inline:var(--s-3) var(--s-2)!important}
+.filters .zchip{order:1}
 .filters .quick-filters{--mp:0px;display:flex;order:2;flex:1;min-width:0;gap:6px;margin-inline:0}
 .zchip,.filters .quick-filters .chip{gap:var(--s-1);padding-inline:var(--s-3) var(--s-2);font-size:var(--fs-m)}
 
@@ -198,7 +203,7 @@ body,.end{background:var(--c-canvas)}
 .title .breadcrumbs{display:flex;gap:2px;font-size:12px;line-height:16px;color:var(--c-ink)}.breadcrumbs b{font-weight:400}
 .breadcrumbs .ico{display:inline-grid;place-items:center;width:16px;height:16px;margin:0}.breadcrumbs .ico svg{display:none}.breadcrumbs .ico::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--c-ink)}
 .heading{font-size:56px;line-height:64px;letter-spacing:0}.heading span{color:inherit}
-.mc-i{background:color-mix(in srgb,var(--c-primary) 50%,transparent)}.mc-i::after{display:none}
+.mc-i::after{display:none}
 /* части тела: Filter Card L; выбранная — синяя */
 .d-b .filter-card{font:700 26px/32px var(--font);letter-spacing:0}
 .d-b .filter-card:not([aria-pressed=true]){box-shadow:none}
@@ -208,13 +213,10 @@ body,.end{background:var(--c-canvas)}
 .catalog-sheet .filters.stuck{background:var(--c-canvas)}
 .d-b .filters .chip,.d-b .picked .chip{height:40px;gap:var(--s-2);padding-inline:var(--s-4);border-radius:var(--r-m);font:400 var(--fs-m)/24px var(--font)}
 .d-b .chip .ico svg,.dh .ico svg{width:20px;height:20px}
-.d-b .chip:not([aria-pressed=true],.zchip){box-shadow:none}
-.d-b .filters .zchip{box-shadow:none;padding-inline:0!important;margin-right:calc(-1*var(--g-ctl))}.d-b .seg-on .zchip{padding-inline:var(--s-4)!important;margin-right:0}
+.d-b .chip:not([aria-pressed=true]){box-shadow:none}
 .d-b .filters .zchip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary)}
 .d-b .filters .chip[aria-expanded=true]{background:var(--c-primary-soft);box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
 .d-b #sortChip{padding-inline:var(--s-4)}
-/* появился шестой фильтр «Часть тела» — поля чипов 12, чтобы всё осталось в одной строке */
-.d-b .seg-on .chip,.d-b .filters.seg-on .chip{padding-inline:var(--s-3)}.d-b .seg-on .zchip{padding-inline:var(--s-3)!important}.d-b .seg-on #sortChip,.seg-on .mt .med-tg{padding-left:var(--s-3)}.d-b .seg-on #sortChip{padding-right:var(--s-3)}
 .mt .med-tg{height:40px;min-height:40px;padding-inline:var(--s-4) var(--s-2);border-radius:var(--r-m);font:400 var(--fs-m)/24px var(--font)}.mt .med-tg[aria-checked=false]{box-shadow:none}
 .mt .sw{width:40px;height:24px}.mt .sw::after{width:20px;height:20px}.mt .med-tg[aria-checked=true] .sw::after{translate:16px 0}
 .pop{padding:var(--s-4);border-radius:var(--r-xl);box-shadow:0 16px 48px rgb(var(--glow-b)/.18)}
