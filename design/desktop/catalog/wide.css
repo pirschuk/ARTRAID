@@ -207,5 +207,5 @@ html{scroll-padding-top:120px}
 }
 /* узкий ноутбук 1000–1199: 3 карточки в ряд, шапка и подвал плотнее */
 @media(min-width:1000px) and (max-width:1199px){.dh{gap:var(--s-2)}.dh-tel{margin-right:var(--s-2)}.dh-nav{gap:0}.d-b .dh-nav .btn{padding-inline:var(--s-3)}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
-@media(min-width:1000px) and (max-width:1099px){.dh-logo{margin-right:0}.d-b .dh-nav .btn{padding-inline:var(--s-2)}}
+@media(min-width:1000px) and (max-width:1099px){.dh{gap:var(--s-1)}.dh-logo{margin-right:var(--s-1)}.d-b .dh-nav .btn{padding-inline:var(--s-2)}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}*{transition-duration:0s!important}}
