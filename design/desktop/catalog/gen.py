@@ -11,11 +11,7 @@ def rep(s, a, b):
 links = lambda t: ''.join(f'<a href="#">{x.strip()}</a>' for x in t.split('|'))
 # те же ссылки экземплярами Button Text: S на телефоне, M от 768 (как в макете)
 blinks = lambda t, k='': ''.join(f'<a class="btn btn-text s m-up {k}" href="#">{x.strip()}</a>' for x in t.split('|'))
-# Шапка и подвал по макету Pixso 47:5946, одни на все экраны (что видно на каком — wide.css); меню «Каталог» — разделы npotpz.ru
-MENU = {
- 'По назначению': 'Варикоз и отёки ног|Боли в суставах|Боли в спине и шее|Восстановление после инсульта|Пролежни и уход за лежачими|Бессонница и стресс|Гипертония и скачки давления|Головная боль и мигрень',
- 'По категориям': 'Медицинские изделия|Для сна|Для головы|Для шеи и спины|Для рук|Для ног|Для области малого таза|Для поясницы|Для стоп|Для шеи',
- 'По типу изделия': 'Повязки и бандажи|Подушки и валики|Матрасы и одеяла|Обувь и стельки|Шапки и маски|Жилеты, шорты, накладки|Капсулы-наполнители|Чехлы и наволочки|Для животных'}
+# Шапка и подвал по макету Pixso 47:5946, одни на все экраны (что видно на каком — wide.css); меню «Каталог» собирает wide.js из фильтров страницы (FILTER_GROUPS), чтобы названия всегда совпадали
 S = '../../catalog/site/'
 HOME = 'https://npotpz.ru/'  # логотипы и крошка «Главная»; на боевом сайте заменить на /
 # Telegram и WhatsApp — Tabler 3.62.0 (MIT), как в компоненте Icon в Pixso
@@ -25,7 +21,7 @@ TELS = '<div class="df-tels"><a href="tel:88003331660">8 800 333 16 60</a><a hre
 SOC = f'<div class="df-soc"><a href="#" aria-label="Telegram">{TG}</a><a href="#" aria-label="WhatsApp">{WA}</a></div>'
 DHDR = f'''<div class="dh">
   <a class="dh-logo" href="{HOME}" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="168" height="40"></a>
-  <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop">{''.join(f'<div><b>{k}</b>{links(v)}</div>' for k, v in MENU.items())}<a class="dh-all" href="#">Весь каталог</a></div></div>
+  <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop"></div></div>
   <nav class="dh-nav" aria-label="Меню">{blinks('Отзывы|Документы|Контакты', 'ink')}</nav>
   <a class="dh-tel" href="tel:88003331660">8 800 333 16 60</a>
   <div class="dh-act"><button class="btn btn-ghost m only dh-btn find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="btn btn-ghost m only dh-btn cart" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i><span>Корзина</span></a><button class="btn btn-ghost m only dh-btn burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="dhMenu"><i data-icon="menu" data-size="20"></i></button></div>

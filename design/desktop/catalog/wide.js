@@ -131,10 +131,18 @@ if(car){
  const openCat=v=>{sub.classList.toggle('open',v);cat.setAttribute('aria-expanded',v);};
  /* боковое меню: <dialog> сам держит фокус внутри, закрывается по Esc и возвращает фокус на кнопку */
  const openMenu=v=>{if(v===menu.open)return;if(v){openCat(false);menu.showModal();menu.scrollTop=0;}else menu.close();root.style.overflow=v?'hidden':'';burger.setAttribute('aria-expanded',v);};
- cat.addEventListener('click',e=>{if(touch.matches){e.preventDefault();openCat(!sub.classList.contains('open'));}});
+ cat.addEventListener('click',e=>{if(touch.matches){e.preventDefault();sub.classList.remove('shut');openCat(!sub.classList.contains('open'));}});
  burger.addEventListener('click',()=>openMenu(true));
  menu.addEventListener('close',()=>{root.style.overflow='';burger.setAttribute('aria-expanded',false);});
  menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left)openMenu(false);}else if(e.target.closest('a,.dm-x,[data-callback]'))openMenu(false);});
+ /* меню «Каталог» = фильтры страницы: те же группы, порядок и подписи (label). Нажатие показывает в каталоге только этот раздел */
+ const pop=$('.dh-pop');
+ pop.innerHTML=FILTER_ALL.map(k=>`<div><b>${FILTER_GROUPS[k].title}</b>${FILTER_GROUPS[k].opts.map(([id,n])=>`<a href="#" data-g="${k}:${id}" title="${n}">${label(k,id)}</a>`).join('')}</div>`).join('')+'<div class="dh-all"><a href="#" data-g="med">Только медицинские</a><a href="#" data-g="">Весь каталог</a></div>';
+ const pick=g=>{const s={zone:[],purpose:[],category:[],type:[],med:g==='med'};if(g.includes(':')){const [k,id]=g.split(':');s[k]=[id];}return s;};
+ pop.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();fst.apply(pick(a.dataset.g));openCat(false);a.blur();sub.classList.add('shut');$('.catalog-sheet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+ sub.addEventListener('pointerleave',()=>sub.classList.remove('shut'));cat.addEventListener('focus',()=>sub.classList.remove('shut'));
+ const mark=()=>pop.querySelectorAll('a').forEach(a=>{const g=a.dataset.g,[k,id]=g.split(':'),on=g==='med'?fst.sel.med:!!id&&fst.sel[k].includes(id);a.toggleAttribute('data-on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');a.classList.toggle('off',!on&&!!g&&!fst.items.some(p=>matchProduct(p,pick(g))));});
+ fst.on(mark);mark();
  document.addEventListener('click',e=>{if(!e.composedPath().includes(sub))openCat(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')openCat(false);});
  addEventListener('scroll',()=>{if(touch.matches)openCat(false);},{passive:true});

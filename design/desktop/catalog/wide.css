@@ -25,10 +25,11 @@ html{scroll-padding-top:120px}
 .dh-act{display:flex;gap:var(--s-1)}
 .dh-btn.soft{background:var(--c-primary-soft);box-shadow:none}
 /* «Каталог»: разделы сайта в три колонки */
-.dh-pop{position:absolute;z-index:2;top:100%;left:var(--px);right:var(--px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 16px 48px rgb(var(--glow-b)/.18);font:400 var(--fs-m)/24px var(--font);white-space:normal;opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .18s,translate .18s,visibility .18s}
-.dh-sub.open .dh-pop,.dh-sub:has(:focus-visible) .dh-pop{opacity:1;visibility:visible;translate:0 0}
+.dh-pop{position:absolute;z-index:2;top:100%;left:var(--px);right:var(--px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 16px 48px rgb(var(--glow-b)/.18);font:400 var(--fs-m)/24px var(--font);white-space:normal;opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .18s,translate .18s,visibility .18s}
+.dh-sub.open .dh-pop,.dh-sub:not(.shut):has(:focus-visible) .dh-pop{opacity:1;visibility:visible;translate:0 0}
 .dh-pop a{display:block;padding:var(--s-1) 0}.dh-pop b{display:block;margin-bottom:var(--s-2);font-weight:700}
-.dh-pop .dh-all{grid-column:1/-1;padding-top:var(--s-3);border-top:1px solid var(--c-line);color:var(--c-primary);font-weight:600}
+.dh-pop a[data-on]{color:var(--c-primary);font-weight:600}.dh-pop a.off{color:var(--c-ink-3)}
+.dh-pop .dh-all{grid-column:1/-1;display:flex;gap:var(--s-6);padding-top:var(--s-3);border-top:1px solid var(--c-line);color:var(--c-primary);font-weight:600}
 /* боковое меню: справа, 320, на всю высоту (макет 47:25662) */
 .dm{position:fixed;inset:0 0 0 auto;box-sizing:border-box;width:min(320px,calc(100vw - 40px));height:100dvh;max-width:none;max-height:none;margin:0;padding:var(--s-3) var(--s-4) var(--s-4);border:0;border-radius:var(--r-xl) 0 0 var(--r-xl);overflow-y:auto;overscroll-behavior:contain;background:var(--c-surface);color:var(--c-ink);box-shadow:0 0 0 1px var(--c-line),0 16px 48px rgb(var(--glow-b)/.18);translate:100% 0;transition:translate .28s cubic-bezier(.2,0,0,1),overlay .28s allow-discrete,display .28s allow-discrete}
 .dm[open]{display:flex;flex-direction:column;translate:0 0}
@@ -191,7 +192,7 @@ html{scroll-padding-top:120px}
 .dh-nav{display:flex;gap:var(--g-item)}
 .dh-tel{margin-right:-4px}
 .dh-btn.cart{width:auto;padding:0 var(--s-4)}.dh-btn.cart span{display:inline}.dh-btn.burger{display:none!important}
-@media(hover:hover){.dh-sub:hover .dh-pop{opacity:1;visibility:visible;translate:0 0}}
+@media(hover:hover){.dh-sub:not(.shut):hover .dh-pop{opacity:1;visibility:visible;translate:0 0}}
 .title .breadcrumbs{font-size:12px;line-height:16px}.breadcrumbs .ico{height:16px}
 .heading{font-size:56px;line-height:64px}
 .d-b .filter-card{height:168px;padding:20px var(--s-6);border-radius:var(--r-2xl);font:700 26px/32px var(--font)}
@@ -205,5 +206,6 @@ html{scroll-padding-top:120px}
 .df-bot{margin-top:var(--s-10)}.df-bot span{max-width:none}.df-word{margin-bottom:-7.59%}.df-word{margin-top:var(--s-10)}
 }
 /* узкий ноутбук 1000–1199: 3 карточки в ряд, шапка и подвал плотнее */
-@media(min-width:1000px) and (max-width:1199px){.dh{gap:var(--s-2)}.dh-nav{gap:0}.d-b .dh-nav .btn{padding-inline:var(--s-3)}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
+@media(min-width:1000px) and (max-width:1199px){.dh{gap:var(--s-2)}.dh-tel{margin-right:var(--s-2)}.dh-nav{gap:0}.d-b .dh-nav .btn{padding-inline:var(--s-3)}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
+@media(min-width:1000px) and (max-width:1099px){.dh-logo{margin-right:0}.d-b .dh-nav .btn{padding-inline:var(--s-2)}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}*{transition-duration:0s!important}}
