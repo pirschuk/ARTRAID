@@ -73,10 +73,13 @@ html{scroll-padding-top:120px}
 /* ── Карточка: белая, r24, поле 8, фото r16 ── */
 .cards[data-cols]{gap:var(--g-row) var(--g-gap)}.cards[data-cols="2"]{gap:var(--g-dense-row) var(--g-dense-gap)}
 .pcard{padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface)}
-.pc-photo{aspect-ratio:249/343;background:var(--c-bg)}.pc-sl img{object-position:100% 50%}
+.pc-photo{aspect-ratio:249/343;background:var(--c-bg)}.pc-gal{position:absolute;inset:0}.pc-sl img{object-position:100% 50%}.is-med .pc-sl img{object-position:50% 50%}/* у медицинских заголовок на фото почти во всю ширину */
+.pc-dots i:only-child{visibility:hidden}
 .pc-body{flex:1;justify-content:space-between}.pc-text{gap:var(--s-1)}.pc-pr{gap:0 var(--s-3)}
 .pc-dots{margin-block:var(--s-2) var(--s-3)}.pc-dots i{width:6px;height:6px}
-.pc-name{transition:color .15s}
+/* название — всегда одна строка, длинное обрезается «…» (полное — в подсказке) */
+.pc-name,.pcard.m .pc-name{display:block;white-space:nowrap;text-overflow:ellipsis}.pc-name{transition:color .15s}
+.pc-text{min-width:0}
 .pc-step{border-radius:var(--r-l)}.d-b .pc-step .btn:not(.m){--bh:48px;--br:var(--r-m);width:var(--bh)}
 /* плотный вид (M): 2 на телефоне, 4 на планшете */
 .pcard.m{border-radius:var(--r-l)}.d-b .pcard.m :is(.pc-photo,.pc-gal){border-radius:var(--r-s,8px)}
@@ -209,3 +212,5 @@ html{scroll-padding-top:120px}
 @media(min-width:1000px) and (max-width:1199px){.dh{gap:var(--s-2)}.dh-tel{margin-right:var(--s-2)}.dh-nav{gap:0}.d-b .dh-nav .btn{padding-inline:var(--s-3)}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
 @media(min-width:1000px) and (max-width:1099px){.dh{gap:var(--s-1)}.dh-logo{margin-right:var(--s-1)}.d-b .dh-nav .btn{padding-inline:var(--s-2)}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}*{transition-duration:0s!important}}
+/* «Показать ещё»: между рядами на планшете и компьютере 0, поэтому отступ блока свой */
+@media(min-width:768px){.cards .more-btn{margin-top:var(--g-block)}}

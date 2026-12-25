@@ -1,5 +1,5 @@
 /* Product_Card_Component: карточка товара в каталоге. productCardHTML(p) → строка; initProductCards(root) — синхронизация точек с листанием.
-   p = {id,name,price,photos:n}. Путь к фото — window.PHOTO_BASE. */
+   p = {id,name,price,photos:n}. Путь к фото — p.base или window.PHOTO_BASE. */
 /* z — части тела, t — назначение, g — тип изделия, r — число отзывов (для «Популярные») */
 window.PRODUCTS=[
  {id:'pod32',name:'Подушка 32×32 см',price:7390,photos:6,rating:'4,9',med:1,z:['body','head','sleep'],g:'pillow',t:['insomnia','spine','bedsores'],c:['med','sleep','neckback'],r:112},
@@ -31,12 +31,12 @@ window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.
  if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
  card.dispatchEvent(new CustomEvent('cart-change',{bubbles:true,detail:{qty:q}}));};
 /* CARD_PLAIN=true — карточка без рейтинга и избранного (десктоп-каталог) */
-window.productCardHTML=p=>`<article class="pcard" data-c="Product_Card_Component">
- <div class="pc-photo"><div class="pc-gal">${Array.from({length:p.photos},(_,i)=>`<div class="pc-sl"><img src="${PHOTO_BASE}${p.id}-${i+1}.webp" alt="${i?'':p.name}" loading="lazy"></div>`).join('')}</div>
+window.productCardHTML=p=>`<article class="pcard${p.med?' is-med':''}" data-c="Product_Card_Component">
+ <div class="pc-photo"><div class="pc-gal">${Array.from({length:p.photos},(_,i)=>`<div class="pc-sl"><img src="${p.base||PHOTO_BASE}${p.id}-${i+1}.webp" alt="${i?'':p.name}" loading="lazy"></div>`).join('')}</div>
   ${window.CARD_PLAIN?'':`<div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span></div>
   <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное"><i data-icon="heart"></i></button>`}</div>
  <div class="pc-dots" aria-hidden="true">${Array.from({length:p.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
- <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price${p.old?' sale':''}">${fmtPrice(p.price)}</b>${p.old?`<s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(p.old)}</s>`:''}</div><a class="pc-name" href="#">${p.name}</a></div>
+ <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price${p.old?' sale':''}">${fmtPrice(p.price)}</b>${p.old?`<s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(p.old)}</s>`:''}</div><a class="pc-name" href="#" title="${p.name}">${p.name}</a></div>
  <div class="pc-act" data-qty="0">${pcBuyHTML(0)}</div></div></article>`;
 window.initProductCards=root=>{root.addEventListener('click',e=>{const buy=e.target.closest('[data-buy]'),st=e.target.closest('.pc-step button');if(buy||st){const c=(buy||st).closest('.pcard'),q=+c.querySelector('.pc-act').dataset.qty;pcSetQty(c,buy?1:Math.min(PC_MAX,Math.max(0,q+ +st.dataset.d)));return;}
   const b=e.target.closest('.pc-fav');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');});

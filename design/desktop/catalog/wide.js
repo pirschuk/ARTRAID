@@ -65,7 +65,7 @@ fst.on(()=>{sync();if(first||!wide.matches)return;
  if(t<bar)scrollTo({top:scrollY+t-$('.hdr').offsetHeight-bar-8,behavior:'instant'});});
 
 /* стрелки на фото: для мыши */
-const arrows=c=>{if(c.querySelector('.pc-nav'))return;const g=$('.pc-gal',c);
+const arrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)return;const g=$('.pc-gal',c);
  $('.pc-photo',c).insertAdjacentHTML('beforeend','<button class="pc-nav l w" type="button" aria-label="Предыдущее фото" disabled><i data-icon="chevron-left"></i></button><button class="pc-nav r w" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
  hydrateIcons($('.pc-photo',c));const[l,r]=$$('.pc-nav',c),go=d=>g.scrollTo({left:(Math.round(g.scrollLeft/g.clientWidth)+d)*g.clientWidth,behavior:'smooth'});
  l.onclick=()=>go(-1);r.onclick=()=>go(1);
