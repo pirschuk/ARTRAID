@@ -18,24 +18,28 @@ S = '../../catalog/site/'
 # Telegram и WhatsApp — Tabler 3.62.0 (MIT), как в компоненте Icon в Pixso
 TG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg>'
 WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg>'
+TELS = '<div class="df-tels"><a href="tel:88003331660">8 800 333 16 60</a><a href="tel:+79801488815">8 980 148 88 15</a><a class="mail" href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a></div>'
+SOC = f'<div class="df-soc"><a href="#" aria-label="Telegram">{TG}</a><a href="#" aria-label="WhatsApp">{WA}</a></div>'
 DHDR = f'''<div class="dh">
   <a class="dh-logo" href="#" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="168" height="40"></a>
   <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop">{''.join(f'<div><b>{k}</b>{links(v)}</div>' for k, v in MENU.items())}<a class="dh-all" href="#">Весь каталог</a></div></div>
   <nav class="dh-nav" aria-label="Меню">{links('Отзывы|Документы|Контакты')}</nav>
   <a class="dh-tel" href="tel:88003331660">8 800 333 16 60</a>
-  <div class="dh-act"><a class="dh-btn sqr call" href="tel:88003331660" aria-label="Позвонить: 8 800 333 16 60"><i data-icon="phone" data-size="20"></i></a><button class="dh-btn sqr find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="dh-btn cart" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i><span>Корзина</span></a><button class="dh-btn sqr burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="dhMenu"><i data-icon="menu" data-size="20"></i></button></div>
-  <div class="dh-menu" id="dhMenu">
-   <div class="dm-cat">{''.join(f'<details name="dm"><summary>{k}<i data-icon="chevron-down" data-size="20"></i></summary><div>{links(v)}</div></details>' for k, v in MENU.items())}</div>
-   <nav class="dm-nav" aria-label="Разделы">{links('Отзывы|Документы|Контакты|О компании|Статьи|Новости|Вопросы и ответы|Доставка и оплата|Кабинет партнёра')}</nav>
-   <div class="dm-con"><a class="dm-tel" href="tel:88003331660">8 800 333 16 60</a><button class="btn btn-primary" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
-  </div>
+  <div class="dh-act"><button class="dh-btn sqr find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="dh-btn cart" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i><span>Корзина</span></a><button class="dh-btn sqr burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="dhMenu"><i data-icon="menu" data-size="20"></i></button></div>
  </div>'''
+# боковое меню телефона и планшета — макет Pixso 47:25662, выезжает справа
+MENUHTML = f'''<dialog class="dm" id="dhMenu" aria-labelledby="dmT">
+ <div class="dm-head"><h2 id="dmT">Меню</h2><div class="dh-act"><button class="dh-btn find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="dh-btn" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i></a><button class="dh-btn dm-x" type="button" aria-label="Закрыть меню"><i data-icon="close" data-size="20"></i></button></div></div>
+ <nav class="dm-nav" aria-label="Разделы">{links('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата|О компании|Документы|Статьи|Новости|Кабинет партнёра')}</nav>
+ <div class="dm-con">{TELS}{SOC}</div>
+ <button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button>
+</dialog>'''
 DFTR = f'''<div class="df">
  <div class="df-top">
   <div class="df-brand"><img src="{S}logo-artraid-white.svg" alt="ARTRAID" width="265" height="63"><button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
-  <nav class="df-links" aria-label="Разделы">{links('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата')}</nav>
-  <nav class="df-links" aria-label="О компании">{links('О компании|Документы|Статьи|Новости|Кабинет партнёра')}</nav>
-  <div class="df-con"><a href="tel:88003331660">8 800 333 16 60</a><a href="tel:+79801488815">8 980 148 88 15</a><a class="mail" href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a><div class="df-soc"><a href="#" aria-label="Telegram">{TG}</a><a href="#" aria-label="WhatsApp">{WA}</a></div></div>
+  <div class="df-nav"><nav class="df-links" aria-label="Разделы">{links('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата')}</nav>
+  <nav class="df-links" aria-label="О компании">{links('О компании|Документы|Статьи|Новости|Кабинет партнёра')}</nav></div>
+  <div class="df-con">{TELS}{SOC}</div>
  </div>
  <div class="df-bot"><span>ООО НПО Технологии и Продукты Здоровья © 2018–2026</span><a href="#">Политика обработки персональных данных</a><a href="#">Политика конфиденциальности</a></div>
  <img class="df-word" src="{S}logo-artraid-white.svg" alt="" aria-hidden="true">
@@ -50,7 +54,7 @@ s = s.replace('"../catalog/', '"../../catalog/').replace("'../catalog/", "'../..
 s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', r'\1="../../final/\2"', s)
 s = rep(s, 'components.css">', 'components.css"><link rel="stylesheet" href="../../final/grid.css"><link rel="stylesheet" href="wide.css">')
 s = rep(s, '<div class="bgfx" aria-hidden="true"></div>\n', '')
-s, n = re.subn(r'<!-- Header.*?<header class="hdr">.*?</header>', lambda m: f'<header class="hdr">\n {DHDR}\n</header>', s, flags=re.S); assert n == 1, n
+s, n = re.subn(r'<!-- Header.*?<header class="hdr">.*?</header>', lambda m: f'<header class="hdr">\n {DHDR}\n</header>\n{MENUHTML}', s, flags=re.S); assert n == 1, n
 s = rep(s, '<div id="promo"></div>', '<div class="mcar" id="mcar"></div>')
 picked = '<div class="picked w" aria-live="polite"></div>'
 zchip = '<button class="chip zchip" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>'

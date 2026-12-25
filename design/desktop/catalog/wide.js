@@ -127,15 +127,16 @@ if(car){
 }
 
 /* шапка до 1000 px: «Каталог» открывается нажатием, бургер — меню на весь экран под шапкой */
-{const hdr=$('.hdr'),sub=$('.dh-sub'),cat=$('.dh-cat'),burger=$('.burger'),menu=$('.dh-menu'),touch=matchMedia('(max-width:999px),(hover:none)');
+{const sub=$('.dh-sub'),cat=$('.dh-cat'),burger=$('.burger'),menu=$('.dm'),touch=matchMedia('(max-width:999px),(hover:none)');
  const openCat=v=>{sub.classList.toggle('open',v);cat.setAttribute('aria-expanded',v);};
- const openMenu=v=>{if(v===hdr.classList.contains('menu'))return;hdr.classList.toggle('menu',v);root.style.overflow=v?'hidden':'';burger.setAttribute('aria-expanded',v);burger.ariaLabel=v?'Закрыть меню':'Меню';burger.firstElementChild.dataset.icon=v?'close':'menu';hydrateIcons(burger);if(v)menu.scrollTop=0;};
- cat.addEventListener('click',e=>{if(touch.matches){e.preventDefault();openMenu(false);openCat(!sub.classList.contains('open'));}});
- burger.addEventListener('click',()=>{openCat(false);openMenu(!hdr.classList.contains('menu'));});
- menu.addEventListener('click',e=>{if(e.target.closest('a,[data-callback]'))openMenu(false);});
- /* composedPath, а не closest: иконка бургера перерисовывается во время нажатия */
- document.addEventListener('click',e=>{const path=e.composedPath();if(!path.includes(sub))openCat(false);if(!path.includes(hdr))openMenu(false);});
- document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(hdr.classList.contains('menu')){openMenu(false);burger.focus();}openCat(false);});
+ /* боковое меню: <dialog> сам держит фокус внутри, закрывается по Esc и возвращает фокус на кнопку */
+ const openMenu=v=>{if(v===menu.open)return;if(v){openCat(false);menu.showModal();menu.scrollTop=0;}else menu.close();root.style.overflow=v?'hidden':'';burger.setAttribute('aria-expanded',v);};
+ cat.addEventListener('click',e=>{if(touch.matches){e.preventDefault();openCat(!sub.classList.contains('open'));}});
+ burger.addEventListener('click',()=>openMenu(true));
+ menu.addEventListener('close',()=>{root.style.overflow='';burger.setAttribute('aria-expanded',false);});
+ menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left)openMenu(false);}else if(e.target.closest('a,.dm-x,[data-callback]'))openMenu(false);});
+ document.addEventListener('click',e=>{if(!e.composedPath().includes(sub))openCat(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')openCat(false);});
  addEventListener('scroll',()=>{if(touch.matches)openCat(false);},{passive:true});
  matchMedia('(min-width:1000px)').addEventListener('change',()=>{openMenu(false);openCat(false);});}
 sync();fit();first=false;
