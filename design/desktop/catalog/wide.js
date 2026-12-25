@@ -1,4 +1,4 @@
-/* Широкий экран (от 768 px): колонка фильтров, выпадающие списки вместо шторок, чипы выбранного, стрелки на фото.
+/* Все экраны: карусель баннеров, меню шапки, фильтр «Часть тела». От 768 px ещё выпадающие списки вместо шторок, чипы выбранного, стрелки на фото.
    Состояние — то же fst из filters-state.js, поэтому выбор сохраняется при переходе телефон ↔ компьютер. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -17,6 +17,8 @@ const reset=()=>fst.apply({...Object.fromEntries(FILTER_ALL.map(k=>[k,[]])),med:
 const lane=$('.quick-filters');
 lane.append(Object.assign(document.createElement('div'),{className:'mt w',innerHTML:medToggleHTML()}));
 const med=$('[data-med]',lane);med.addEventListener('click',()=>fst.setMed(!fst.sel.med));
+/* «Часть тела» — первым в ленте (на телефоне сразу после кнопки всех фильтров) */
+lane.querySelector('.filter-btn').after($('.zchip'));
 /* края ленты растворяются там, где есть что листать */
 const fade=()=>{const l=lane.scrollLeft,r=lane.scrollWidth-lane.clientWidth-l;lane.classList.toggle('fl',wide.matches&&l>4);lane.classList.toggle('fr',wide.matches&&r>4);};
 lane.addEventListener('scroll',()=>{fade();place();},{passive:true});new ResizeObserver(fade).observe(lane);
@@ -90,10 +92,10 @@ fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const car=$('#mcar');
 if(car){
- const B=PROMO_BANNERS,n=B.length*2,SRC=()=>PHOTO_BASE+(!wide.matches?'banner-rating.svg':innerWidth>=1000?'banner-rating-wide.svg':'banner-rating-mid.svg');
+ const B=PROMO_BANNERS,n=B.length*2,SRC=()=>PHOTO_BASE+(!wide.matches?'banner-rating-phone.svg':innerWidth>=1000?'banner-rating-wide.svg':'banner-rating-mid.svg');
  car.setAttribute('role','region');car.setAttribute('aria-label','Акции и предложения');
  car.innerHTML=[...B,...B].map(b=>`<a class="mc-i" href="${b.href||'#'}" draggable="false" aria-label="${b.alt}"><img alt="" draggable="false"><span class="promo-tag">реклама</span></a>`).join('');
- const it=$$('.mc-i',car);let pos=0,key=[],L=0,raf=0,O=0,G=8,side=false;/* O — на телефоне соседние баннеры уходят за край экрана на 16, видно по 8 */
+ const it=$$('.mc-i',car);let pos=0,key=[],L=0,raf=0,O=0,G=8;/* O — на телефоне соседние баннеры уходят за край экрана на 16, видно по 8 */
  const mod=(a,m)=>((a%m)+m)%m,mix=(a,b,t)=>a+(b-a)*t;
  const norm=s=>{s=mod(s,n);return s>=n/2?s-n:s;};
  const draw=()=>{let x=-O;const[Lg,S]=key;
@@ -102,11 +104,11 @@ if(car){
    const w=s<=-2||s>=2?0:s<-1?S*(s+2):s<0?mix(S,Lg,s+1):s<=1?mix(Lg,S,s):Math.max(0,car.clientWidth+O-x),g=Math.min(1,w/24);
    e.style.visibility=w<1?'hidden':'visible';e.style.width=w+'px';e.style.transform=`translateX(${x}px)`;
    e.tabIndex=Math.abs(s)<1.01&&w>1?0:-1;e.querySelector('.promo-tag').style.opacity=Math.max(0,Math.min(1,(w-80)/30));
-   /* от 768 px, как на samolet.ru: по краям — фрагменты соседних баннеров (слева конец предыдущего, справа начало следующего), приглушены; ярче — ближе к центру или при наведении (.pv/.nx в wide.css) */
-   if(side){e.style.setProperty('--near',Math.max(0,1-Math.abs(s)).toFixed(3));e.firstElementChild.style.right=s>0?w-Lg+'px':'0';}else e.firstElementChild.style.right='0';
-   e.classList.toggle('pv',side&&s<=-.99&&s>-1.01);e.classList.toggle('nx',side&&s>=.99&&s<1.01);
+   /* как на samolet.ru: по краям — фрагменты соседних баннеров (слева конец предыдущего, справа начало следующего), приглушены; ярче — ближе к центру или при наведении (.pv/.nx в wide.css) */
+   e.style.setProperty('--near',Math.max(0,1-Math.abs(s)).toFixed(3));e.firstElementChild.style.right=s>0?w-Lg+'px':'0';
+   e.classList.toggle('pv',s<=-.99&&s>-1.01);e.classList.toggle('nx',s>=.99&&s<1.01);
    if(w>0)x+=w+G*g;});};
- const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,ph=!wide.matches,S=big?50:ph?24:40;side=!ph;G=ph?8:12;O=ph?16:0;L=W+2*O-2*S-2*G;key=[L,S];car.style.height=Math.round(big?L*200/996:ph?L*5/12:L*150/640)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
+ const size=()=>{const W=car.clientWidth;if(!W)return;const big=innerWidth>=1000,ph=!wide.matches,S=big?50:ph?24:40;G=ph?8:12;O=ph?16:0;L=W+2*O-2*S-2*G;key=[L,S];car.style.height=Math.round(big?L*200/996:ph?L*5/12:L*160/660)+'px';$$('img',car).forEach(i=>{i.style.width=L+'px';if(i.getAttribute('src')!==SRC())i.src=SRC();});draw();};
  const go=to=>{cancelAnimationFrame(raf);const a=pos,t0=performance.now(),d=still.matches?1:900;const f=t=>{const k=Math.min(1,(t-t0)/d),q=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;pos=mix(a,to,q);if(k<1)raf=requestAnimationFrame(f);else pos=mod(Math.round(to),n);draw();};raf=requestAnimationFrame(f);};
  let d=null,moved=false;
  car.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);d={x:e.clientX,p:pos,v:0,l:e.clientX};moved=false;});
@@ -124,7 +126,17 @@ if(car){
  new ResizeObserver(size).observe(car);size();
 }
 
-const onS=()=>{if(wide.matches&&!still.matches&&scrollY<1400)document.documentElement.style.setProperty('--sy',scrollY);};
-addEventListener('scroll',()=>requestAnimationFrame(onS),{passive:true});
-sync();fit();onS();first=false;
+/* шапка до 1000 px: «Каталог» открывается нажатием, бургер — меню на весь экран под шапкой */
+{const hdr=$('.hdr'),sub=$('.dh-sub'),cat=$('.dh-cat'),burger=$('.burger'),menu=$('.dh-menu'),touch=matchMedia('(max-width:999px),(hover:none)');
+ const openCat=v=>{sub.classList.toggle('open',v);cat.setAttribute('aria-expanded',v);};
+ const openMenu=v=>{if(v===hdr.classList.contains('menu'))return;hdr.classList.toggle('menu',v);root.style.overflow=v?'hidden':'';burger.setAttribute('aria-expanded',v);burger.ariaLabel=v?'Закрыть меню':'Меню';burger.firstElementChild.dataset.icon=v?'close':'menu';hydrateIcons(burger);if(v)menu.scrollTop=0;};
+ cat.addEventListener('click',e=>{if(touch.matches){e.preventDefault();openMenu(false);openCat(!sub.classList.contains('open'));}});
+ burger.addEventListener('click',()=>{openCat(false);openMenu(!hdr.classList.contains('menu'));});
+ menu.addEventListener('click',e=>{if(e.target.closest('a,[data-callback]'))openMenu(false);});
+ /* composedPath, а не closest: иконка бургера перерисовывается во время нажатия */
+ document.addEventListener('click',e=>{const path=e.composedPath();if(!path.includes(sub))openCat(false);if(!path.includes(hdr))openMenu(false);});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(hdr.classList.contains('menu')){openMenu(false);burger.focus();}openCat(false);});
+ addEventListener('scroll',()=>{if(touch.matches)openCat(false);},{passive:true});
+ matchMedia('(min-width:1000px)').addEventListener('change',()=>{openMenu(false);openCat(false);});}
+sync();fit();first=false;
 }

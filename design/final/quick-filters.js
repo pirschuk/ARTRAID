@@ -12,7 +12,7 @@ window.initQuickFilters=(root,state)=>{
  hydrateIcons(root);
  const btn=root.querySelector('.filter-btn'),chip=k=>root.querySelector(`[data-k="${k}"]`),keys=QUICK_FILTERS.map(q=>q[0]);
  const render=()=>{
-  const chips=[...root.querySelectorAll('.chip')],first=new Map(chips.map(c=>[c,c.getBoundingClientRect().left])),before=chips.map(c=>c.dataset.k).join();
+  const chips=[...root.querySelectorAll('.chip[data-k]')],first=new Map(chips.map(c=>[c,c.getBoundingClientRect().left])),before=chips.map(c=>c.dataset.k).join();
   chips.forEach(c=>{const k=c.dataset.k,n=state.count(k),on=n>0;
    c.setAttribute('aria-pressed',on);
    let b=c.querySelector('.badge');
@@ -23,12 +23,12 @@ window.initQuickFilters=(root,state)=>{
   const t=state.total(),bd=btn.querySelector('.badge');
   if(t){if(bd)bd.textContent=t;else btn.insertAdjacentHTML('beforeend',`<span class="badge red">${t}</span>`);}else if(bd)bd.remove();
   btn.setAttribute('aria-label','Все фильтры'+(t?': выбрано '+t:''));
-  if([...root.querySelectorAll('.chip')].map(c=>c.dataset.k).join()===before)return;
+  if([...root.querySelectorAll('.chip[data-k]')].map(c=>c.dataset.k).join()===before)return;
   if(!still.matches)chips.forEach(c=>{const d=first.get(c)-c.getBoundingClientRect().left;if(d)c.animate([{transform:`translateX(${d}px)`},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})});
   root.scrollTo({left:0,behavior:still.matches?'auto':'smooth'});
  };
  root.addEventListener('click',e=>{
-  const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;
+  const c=e.target.closest('.chip[data-k]');if(!c)return;const k=c.dataset.k;
   if(state.count(k)&&e.target.closest('.ico:last-child'))state.clear(k);else openSheet(k,state,c);
  });
  btn.addEventListener('click',()=>openSheet('all',state,btn));

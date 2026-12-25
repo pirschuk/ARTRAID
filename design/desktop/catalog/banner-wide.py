@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Узкие по высоте версии баннера 1+1 для карусели десктопа из тех же элементов, что в banner-rating.svg (720×300):
 banner-rating-wide.svg 996×200 (от 1000 px, по макету Pixso: плашка, логотип с текстом, снежинки, без фото)
-и banner-rating-mid.svg 640×150 (планшет)."""
+banner-rating-mid.svg 660×160 (планшет) и banner-rating-phone.svg 720×300 (телефон): те же элементы, текст крупнее, чтобы читался."""
 import re, pathlib
 ph = pathlib.Path(__file__).parent / '../../catalog/photo'
 s = (ph / 'banner-rating.svg').read_text()
@@ -18,5 +18,7 @@ def make(name, W, H, parts, white):
     (ph / name).write_text(out)
 make('banner-rating-wide.svg', 996, 200, [at(pill, .9, 40, 40, 32, 81.5), at(logo, 1.1, 330, 40, 23, 20), at(text, 1.85, 330, 103, 33, 231),
      at(snow, .75, 877, -4, 297, 6)], 996)
-make('banner-rating-mid.svg', 640, 150, [at(pill, .62, 24, 34, 32, 81.5), at(logo, .75, 216, 38, 23, 20), at(text, 1.15, 216, 80, 33, 231),
-     at(photo, .55, 474, 0, 428, 12)], 630)
+make('banner-rating-mid.svg', 660, 160, [at(pill, .75, 28, 30, 32, 81.5), at(logo, .95, 266, 32, 23, 20), at(text, 1.45, 266, 86, 33, 231),
+     at(snow, .6, 573, -3, 297, 6)], 660)
+make('banner-rating-phone.svg', 720, 300, [at(pill, 1, 32, 32, 32, 81.5), at(logo, 1.4, 344, 72, 23, 20), at(text, 2.35, 34, 190, 33, 231),
+     at(snow, 1, 590, 0, 297, 6)], 720)
