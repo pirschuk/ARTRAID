@@ -74,4 +74,4 @@ window.MORE_STEP=2; /* телефон: «Показать ещё» добавл�
 /* вторая версия товара или null */
 window.pairOf=p=>p.pair?PRODUCTS.find(x=>x.id===p.pair):null;
 /* семейство «Подушка из микросфер»: одна страница товара, размер и наполнение выбираются на ней */
-Object.entries({6883:'32',978:'32-soft',6882:'4050',6879:'6040',6881:'5070',6914:'40160'}).forEach(([id,h])=>{PRODUCTS.find(p=>p.id==id).href='../product/product.html#'+h;});
+Object.entries({6883:'32',978:'32-soft',6882:'4050',6879:'6040',6881:'5070',6914:'40160',976:'32-med',235:'4050-med',4149:'40160-med'}).forEach(([id,h])=>{PRODUCTS.find(p=>p.id==id).href='../product/product.html#'+h;});

@@ -1,5 +1,5 @@
 <main class="main pd">
- <div class="title"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="https://npotpz.ru/">Главная</a><i class="ico"></i><a href="../catalog/catalog.html">Каталог</a><i class="ico"></i><b aria-current="page">Подушка из микросфер Artraid</b></nav></div>
+ <div class="title"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="https://npotpz.ru/">Главная</a><i class="ico"></i><a href="../catalog/catalog.html">Каталог</a><i class="ico"></i><b aria-current="page" id="crumb">Подушка из микросфер Artraid</b></nav></div>
  <div class="pd-grid">
   <div class="pd-left">
    <section class="pd-gal" aria-label="Фотографии"><div class="pg-th" id="th"></div><div class="pg-main"><div class="pg-sc" id="sc" tabindex="0" aria-label="Фото, листается вбок"></div></div></section>
@@ -19,13 +19,12 @@
   </div>
 
   <aside class="pd-side"><div class="buy" id="buy" aria-label="Покупка">
-   <h1>Подушка из микросфер Artraid</h1>
-   <p class="buy-price" aria-live="polite"><b id="price"></b><span id="variant"></span></p>
-   <fieldset><legend>Размер, см</legend><div class="opts" id="sizeOpts"></div></fieldset>
-   <fieldset id="fillBox"><legend>Наполнение</legend><div class="opts two" id="fillOpts"></div></fieldset>
-   <div class="buy-btns"><div class="pp-act" id="cart"></div><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
-   <p class="buy-note">Оплата при получении, после осмотра</p>
-   <a class="buy-med" id="med" hidden><i data-icon="shield"></i><span><b>Есть медицинская версия</b><span>Та же цена, регистрационное удостоверение РЗН 2024/24297</span></span><i data-icon="chevron-right"></i></a>
+   <div class="buy-t"><p class="buy-tag" id="medTag" hidden><i data-icon="shield"></i>Медицинское изделие</p><h1 id="name"></h1></div>
+   <p class="buy-price" aria-live="polite"><b id="price"></b></p>
+   <fieldset><legend>Размер, см</legend><div class="sizes" id="sizeOpts"></div></fieldset>
+   <fieldset id="fillBox"><legend>Наполнение</legend><div class="opts" id="fillOpts"></div></fieldset>
+   <div class="buy-btns"><div class="pp-act"></div><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
+   <a class="buy-med" id="med" href="#" hidden></a>
   </div></aside>
  </div>
  <section class="pd-card pd-how" id="how">
