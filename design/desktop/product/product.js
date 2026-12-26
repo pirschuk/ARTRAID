@@ -85,7 +85,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('.pd a[href^="#"]
 
 /* документ или видео поверх страницы */
 const dlg=$('#dlg'),box=$('div',dlg);
-document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]'),v=e.target.closest('[data-video]');if(!d&&!v)return;
+document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]'),v=e.target.closest('[data-video]');if(!d&&!v)return;if(v&&window.NO_EMBED)return;/* просмотр на claude.ai не пускает чужое видео внутрь — открываем ссылкой */e.preventDefault();
  box.innerHTML=d?`<img src="img/doc-${d.dataset.doc}.webp" alt="${d.textContent}">`:`<iframe src="https://player.vimeo.com/video/${v.dataset.video}?autoplay=1" title="Видеоотзыв" allow="autoplay; fullscreen" allowfullscreen></iframe>`;dlg.showModal();});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('button'))dlg.close();});dlg.addEventListener('close',()=>box.innerHTML='');
 
