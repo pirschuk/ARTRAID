@@ -134,7 +134,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tag:has(>.ico:first-child){padding-left:var(--s-3)}
 .tag-rating .ico{color:var(--c-star,#F5B301)}.tag-rating .ico svg{fill:currentColor}
 /* ── в карточке (1 столбец): теги слева снизу (12, между ними 8), избранное справа сверху (12) ── */
-.pc-tags{position:absolute;bottom:var(--s-3);left:var(--s-3);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
+/* медицинское изделие: в плотной сетке — коротко */
+.tag-med{background:var(--c-ok);color:#fff}.tag-med .short{display:none}.pcard.m .tag-med .long{display:none}.pcard.m .tag-med .short{display:inline}
+.pc-tags{pointer-events:none;position:absolute;bottom:var(--s-3);left:var(--s-3);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
 /* ── Favorite_Button_Component: белая круглая 48×48, иконка 32×32; в избранном — красное сердце ── */
 .pc-fav{position:absolute;top:var(--s-3);right:var(--s-3);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--c-ink)}
 .pc-fav svg{width:24px;height:24px}
@@ -363,5 +365,5 @@ button{font:inherit;color:inherit;cursor:pointer}
 .med-tg{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--c-ink);font:700 var(--fs-l)/24px var(--font);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sw{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--c-ink-3) 45%,var(--c-surface));transition:background .2s}
 .sw::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--c-surface);box-shadow:0 1px 3px #0003;transition:translate .2s cubic-bezier(.2,.8,.2,1)}
-.med-tg[aria-checked=true] .sw{background:var(--c-primary)}.med-tg[aria-checked=true] .sw::after{translate:20px 0}
+.med-tg .ico{flex:none;color:var(--c-ok);line-height:0}.med-tg>span{flex:1}.med-tg[aria-checked=true] .sw{background:var(--c-ok)}.med-tg[aria-checked=true] .sw::after{translate:20px 0}
 @media(prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}

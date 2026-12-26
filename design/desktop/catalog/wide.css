@@ -136,6 +136,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .mt .med-tg:hover{color:var(--c-primary)}.mt .med-tg.off{color:var(--c-ink-3)}
 .mt .med-tg[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
 .mt .sw{width:40px;height:24px}.mt .sw::after{width:20px;height:20px}.mt .med-tg[aria-checked=true] .sw::after{translate:16px 0}
+@media(min-width:768px) and (max-width:999px){.d-b .mt .med-tg{gap:var(--s-1)}.d-b .mt .med-tg .ico svg{width:20px;height:20px}}
 /* лента не поместилась: край растворяется, видно, что её можно листать */
 .quick-filters.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .quick-filters.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}

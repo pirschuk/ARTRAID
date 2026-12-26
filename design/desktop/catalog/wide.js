@@ -12,7 +12,7 @@ const reset=()=>fst.apply({...Object.fromEntries(FILTER_ALL.map(k=>[k,[]])),med:
 /* тоггл «Только медицинские»: последний в ленте фильтров; на телефоне он внизу шторки «Фильтры» */
 const lane=$('.quick-filters');
 lane.append(Object.assign(document.createElement('div'),{className:'mt w',innerHTML:medToggleHTML()}));
-const med=$('[data-med]',lane);med.addEventListener('click',()=>fst.setMed(!fst.sel.med));
+const med=$('[data-med]',lane);hydrateIcons(med);med.addEventListener('click',()=>fst.setMed(!fst.sel.med));
 /* «Часть тела» — первым в ленте (на телефоне сразу после кнопки всех фильтров) */
 lane.querySelector('.filter-btn').after($('.zchip'));
 /* края ленты растворяются там, где есть что листать */

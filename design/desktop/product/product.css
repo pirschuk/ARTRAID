@@ -20,8 +20,8 @@
 /* Switcher_Component: вкладки в одной карточке. Все вкладки занимают одно место, высота по самой высокой — страница не прыгает */
 html{scroll-padding:100px 0 96px} /* переходы и фокус с клавиатуры не прячутся под мини-карточку и нижние кнопки */
 .pd-sw{scroll-margin-top:0}
-.pd-sw-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);padding:var(--s-1);border-radius:var(--r-l);background:var(--c-canvas)}
-.d-b .pd-sw-tabs .btn{--br:var(--r-m)}.d-b .pd-sw-tabs [aria-selected=true]{background:var(--c-surface);color:var(--c-primary)}
+.pd-sw-tabs{position:relative;display:flex;overflow:auto hidden;scrollbar-width:none;gap:var(--s-1);padding:var(--s-1);border-radius:var(--r-l);background:var(--c-canvas)}
+.pd-sw-tabs::-webkit-scrollbar{display:none}.d-b .pd-sw-tabs .btn{--br:var(--r-m);flex:none;width:auto;padding-inline:var(--s-4)}.d-b .pd-sw-tabs [aria-selected=true]{background:var(--c-surface);color:var(--c-primary)}
 .pd-sw-p{display:none;flex-direction:column;gap:var(--s-5);min-width:0}.pd-sw-p.on{display:flex}
 
 /* применение: описание и три карточки */
@@ -108,7 +108,7 @@ html{scroll-padding:100px 0 96px} /* переходы и фокус с клав�
 @media(min-width:1000px) and (max-width:1199px){#more>:nth-child(4){display:none}}
 @media(min-width:768px){
 .pd-card,.buy{padding:var(--s-6)}.buy{--bp:var(--s-6)}.buy h1{font-size:32px;line-height:40px}.pd h2{font-size:32px;line-height:40px}
-.pd-sw-tabs{grid-template-columns:repeat(4,auto)}.pd-sw-body{display:grid}.pd-sw-p{display:flex;grid-area:1/1;visibility:hidden}.pd-sw-p.on{visibility:visible}
+.pd-sw-tabs{display:grid;grid-template-columns:repeat(4,auto)}.d-b .pd-sw-tabs .btn{width:100%;padding-inline:0}.pd-sw-body{display:grid}.pd-sw-p{display:flex;grid-area:1/1;visibility:hidden}.pd-sw-p.on{visibility:visible}
 .pd-use{grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:var(--s-3)}.pd-use div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-1);padding:var(--s-5)}.pd-use svg{width:80px;height:80px;margin-bottom:auto}.pd-use b{align-self:auto;margin-top:var(--s-5)}.pd-use span{min-height:72px}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
 .pd-revs{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3);flex:1}.pd-rev{flex-direction:column;gap:var(--s-2)}.pd-rev>a{width:auto;height:152px;min-height:0;align-self:auto}.pd-rev>div{padding:var(--s-2)}

@@ -18,7 +18,7 @@ window.SORTS=[
  {id:'exp',name:'Сначала дороже',f:(a,b)=>b.price-a.price}];
 window.matchProduct=(p,s)=>(!s.med||!!p.med)&&(!s.zone.length||s.zone.some(z=>p.z.includes(z)))&&(!s.purpose.length||s.purpose.some(t=>p.t.includes(t)))
  &&(!s.type.length||s.type.includes(p.g))&&(!s.category.length||s.category.some(c=>p.c.includes(c)));
-window.medToggleHTML=()=>'<button class="med-tg" type="button" role="switch" aria-checked="false" data-med><span>Только медицинские</span><i class="sw" aria-hidden="true"></i></button>';
+window.medToggleHTML=()=>'<button class="med-tg" type="button" role="switch" aria-checked="false" data-med><i data-icon="shield"></i><span>Только медицинские</span><i class="sw" aria-hidden="true"></i></button>';
 window.createFiltersState=items=>{
  const s={sel:{zone:[],purpose:[],type:[],category:[],med:false},sort:'pop',chipOrder:[],subs:[],items:items||[],ALL:FILTER_CARDS.map(c=>c[0])};
  s.parts=()=>s.sel.zone;
