@@ -55,9 +55,19 @@ th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...t
 sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));arrows();},{passive:true});
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
-const cart=$('#cart');
-const drawCart=()=>{cart.innerHTML=pcBuyHTML(qty[key()]||0);hydrateIcons(cart);};
-cart.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=qty[key()]||0,d=b.dataset.d?+b.dataset.d:1;qty[key()]=Math.min(PC_MAX,Math.max(0,q+d));drawCart();(cart.querySelector(`[data-d="${d}"]:not(:disabled)`)||cart.querySelector('button')).focus({preventScroll:true});});
+/* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками), на планшете и телефоне ещё Buy_Bar снизу. Количество во всех местах одно */
+$('#buyBar').outerHTML=buyBarHTML(0,'Заказать звонок').replace('class="buy-bar"','class="buy-bar off"');
+const acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop'),bar=$('.buy-bar');
+const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(qty[key()]||0);hydrateIcons(a);});
+acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=qty[key()]||0,d=b.dataset.d?+b.dataset.d:1;qty[key()]=Math.min(PC_MAX,Math.max(0,q+d));drawCart();(a.querySelector(`[data-d="${d}"]:not(:disabled)`)||a.querySelector('button')).focus({preventScroll:true});}));
+const drawMini=()=>{mini.innerHTML=miniProductHTML({img:`img/${sz.k}-1.webp`,name:'Подушка из микросфер Artraid',price:cur().price,note:sz.n+(sz.fills?', '+sz.fills[fl].n.split(' ')[0].toLowerCase():' см')}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото','Подушка из микросфер Artraid, вернуться к выбору размера');};
+/* нажатие на мини-карточку — назад к выбору размера */
+mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));
+mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mini.click();}});
+/* кнопки покупки на экране всегда и в одном экземпляре: обычные ушли — появляются быстрые */
+const quick=()=>{const b=$('.buy-btns').getBoundingClientRect(),h=hdr.classList.contains('hid')?0:hdr.offsetHeight,pc=innerWidth>=1000;
+ topBar.classList.toggle('off',pc?b.top>=h+(topBar.classList.contains('off')?0:8):$('.buy-price').getBoundingClientRect().bottom>h);
+ bar.classList.toggle('off',pc||(b.bottom<=innerHeight&&b.top>=h));};
 
 /* вкладка «Размеры»: выбор только здесь, на товар не влияет */
 function compare(i){$$('#cmp i[data-i]').forEach((x,k)=>{x.classList.toggle('on',k===i);x.textContent=k===i&&k?SIZES[k].n+' см':'';});$$('#cmpCh .chip').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));$('#szText').textContent=SIZES[i].text;
@@ -72,7 +82,7 @@ function sync(){
  $('#useText').textContent=sz.text+' Разровняйте наполнитель руками и положите подушку туда, где нужна опора. Начните с короткого отдыха, потом увеличивайте время.';
  $('#useList').innerHTML=sz.use.map(([ic,t,d])=>`<div><svg viewBox="0 0 32 32" aria-hidden="true">${BODY_ICONS[ic]}</svg><b>${t}</b><span>${d}</span></div>`).join('');
  $('#specList').innerHTML=[['Размер',sz.n+' см'],...(sz.fills?[['Наполнение',sz.fills[fl].v]]:[]),['Наполнитель','Полые стеклянные микросферы и диоксид кремния (Ковелос®)'],['Ткань модуля','Отталкивает воду и грязь, пропускает воздух'],['Комплект','Подушка и съёмный чехол'],['Уход','Чехол снимается и стирается. Саму подушку стирать и мочить нельзя'],['Срок службы','Не менее 5 лет'],['Производитель','ООО НПО «Технологии и продукты здоровья», Россия']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
- gallery();drawCart();place();}
+ gallery();drawCart();drawMini();place();}
 const save=()=>history.replaceState(null,'','#'+key());
 document.addEventListener('change',e=>{const n=e.target.name;if(n==='size'){sz=SIZES[e.target.value];fl=0;}else if(n==='fill')fl=+e.target.value;else return;save();sync();});
 $('#cmpCh').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)compare(+b.dataset.i);});
@@ -81,8 +91,8 @@ addEventListener('hashchange',()=>{if(hash())sync();});
 /* шапка: вниз — прячется, вверх — возвращается. Блок покупки держится под ней */
 const hdr=$('.hdr'),buy=$('#buy');let last=scrollY,tick=false,lock=0;
 /* блок выше экрана — прилипает нижним краем, чтобы кнопки были видны */
-function place(){const h=hdr.classList.contains('hid')?0:hdr.offsetHeight;buy.style.top=Math.min(h+20,innerHeight-buy.offsetHeight-20)+'px';}
-const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6){hdr.classList.toggle('hid',(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);};
+function place(){const h=hdr.classList.contains('hid')?0:hdr.offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');buy.style.top=Math.min(h+20,innerHeight-buy.offsetHeight-20)+'px';quick();}
+const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6){hdr.classList.toggle('hid',(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
 /* Switcher_Component: вкладки «О подушке». Название вкладки = заголовок внутри; ← → Home End */
 const tabs=$$('.pd-sw-tabs [role=tab]');

@@ -18,7 +18,8 @@
 .one .pc-nav{display:none}
 
 /* Switcher_Component: вкладки в одной карточке. Все вкладки занимают одно место, высота по самой высокой — страница не прыгает */
-.pd-sw{scroll-margin-top:var(--s-5)}
+html{scroll-padding:100px 0 96px} /* переходы и фокус с клавиатуры не прячутся под мини-карточку и нижние кнопки */
+.pd-sw{scroll-margin-top:0}
 .pd-sw-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);padding:var(--s-1);border-radius:var(--r-l);background:var(--c-canvas)}
 .d-b .pd-sw-tabs .btn{--br:var(--r-m)}.d-b .pd-sw-tabs [aria-selected=true]{background:var(--c-surface);color:var(--c-primary)}
 .pd-sw-p{display:none;flex-direction:column;gap:var(--s-5);min-width:0}.pd-sw-p.on{display:flex}
@@ -81,6 +82,16 @@
 .buy-note{margin-top:calc(-1*var(--s-2))!important;font:400 var(--fs-m)/24px var(--font);text-align:center}
 .buy-med{display:flex;align-items:center;gap:var(--s-3);padding-top:var(--s-4);border-top:1px solid var(--c-line);color:var(--c-ink);font:400 var(--fs-s)/20px var(--font)}.buy-med[hidden]{display:none}.buy-med>span{flex:1}.buy-med b{display:block;font:600 var(--fs-m)/24px var(--font)}.buy-med>.ico{flex:none;color:var(--c-primary);line-height:0}.buy-med:hover b{color:var(--c-primary)}
 
+/* Buy_Top_Component: мини-карточка сверху при прокрутке. Телефон и планшет — фото, название, цена; компьютер — ещё и кнопки, на всю область 1120 */
+.buy-top{position:fixed;z-index:25;left:var(--px);right:var(--px);top:calc(var(--hh,0px) + var(--s-2));display:flex;align-items:center;gap:var(--s-5);padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 8px 24px rgb(52 56 67/.12);transition:top .25s ease,translate .25s ease,visibility .25s}
+.buy-top.off{translate:0 calc(-100% - var(--hh,0px) - 40px);visibility:hidden}
+#mini{flex:1;min-width:0}.buy-top .mini-prod{position:static;max-width:none;padding:0;border-radius:var(--r-l);background:none;box-shadow:none;transition:none}
+.buy-top .mini-prod img{width:48px;height:64px}.mp-t{flex:1}.mp-row{align-items:baseline}.mp-price{font-variant-numeric:tabular-nums;white-space:nowrap}.mp-note{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 var(--fs-m)/24px var(--font)}
+.bt-act{display:none}
+.buy-bar{max-width:none;padding-inline:var(--px);transition:translate .25s ease,visibility .25s}.buy-bar.off{translate:0 calc(100% + 24px);visibility:hidden}
+.buy-bar .pc-step,.bt-act .pc-step{border-radius:var(--r-l)}.bt-act .pc-step-l{display:none}
+@media(max-width:999px){.ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}}
+
 .pd-call.cards .call-block.strip{margin:0}@media(max-width:767px){.pd-call{grid-template-columns:minmax(0,1fr)!important}}
 .pd-more{display:flex;flex-direction:column;gap:var(--s-5);margin-top:var(--s-5)}
 .pd-dlg{box-sizing:border-box;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:var(--s-2);border:0;border-radius:var(--r-xl);background:var(--c-surface);overflow:visible}.pd-dlg::backdrop{background:rgb(0 0 0/.32)}
@@ -103,6 +114,8 @@
 .pg-main .pc-nav{display:grid}.pg-main:hover .pc-nav{opacity:1}.pd-gal.one .pc-nav{display:none}
 }
 @media(min-width:1000px){
+.buy-bar{display:none}.bt-act{display:grid;grid-template-columns:repeat(2,200px);gap:var(--s-2);padding-right:var(--s-2)}
+.buy-top .mp-t{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 var(--s-5)}.buy-top .mp-row{display:contents}.buy-top .mp-name{grid-column:1}.buy-top .mp-note{grid-column:1;grid-row:2}.buy-top .mp-price{grid-column:2;grid-row:1/3;font:800 28px/32px var(--font)}
 .pd-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-5);grid-template-columns:minmax(0,1fr) calc((100% - 220px)*5/12 + 80px)}
 .pd-left{display:flex;min-width:0}.pd-gal,.pd-side{order:0}
 .buy{position:sticky;top:100px;transition:top .25s ease}
@@ -113,5 +126,6 @@
 }
 @media(min-width:1000px) and (max-width:1199px){.d-b .buy-btns .btn:not(.m){--bf:600 var(--fs-m)/24px var(--font)}.op{padding-inline:var(--s-2)}}
 @media(min-width:1000px) and (max-height:760px){.buy{gap:var(--s-4);padding:var(--s-5)}.buy h1{font-size:28px;line-height:36px}.buy-price b{font-size:32px;line-height:40px}.op{min-height:52px;padding-block:var(--s-1)}}
-@media(prefers-reduced-motion:reduce){.buy{transition:none}}
+@media(prefers-reduced-motion:reduce){.buy,.buy-top,.buy-bar{transition:none}}
 
+@media(max-width:359px){.buy h1{font-size:24px;line-height:32px}.buy-top .mini-prod{gap:var(--s-3)}}

@@ -10,7 +10,7 @@ call = grab(r'callBlockHTML=\(f=>.*?\)\(callBlockHTML\);')
 hdr = hdr.replace('dh-cat" href="#" aria-current="page"', 'dh-cat" href="../catalog/catalog.html"')
 menu = menu.replace('href="#">Каталог<', 'href="../catalog/catalog.html">Каталог<'); ftr = ftr.replace('href="#">Каталог<', 'href="../catalog/catalog.html">Каталог<')
 F = '../../final/'
-js = "<script>GOODS='../catalog/'</script>" + ''.join(f'<script src="{x}"></script>' for x in [F + 'icons.js', F + 'body-icons.js', F + 'filters-state.js', F + 'product-card.js', '../catalog/products.js', F + 'catalog.js', F + 'popup.js'])
+js = "<script>GOODS='../catalog/'</script>" + ''.join(f'<script src="{x}"></script>' for x in [F + 'icons.js', F + 'body-icons.js', F + 'filters-state.js', F + 'product-card.js', '../catalog/products.js', F + 'catalog.js', F + 'popup.js', F + 'mini-product.js', F + 'buy-bar.js'])
 (here / 'product.html').write_text(f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Подушка из микросфер ARTRAID</title>

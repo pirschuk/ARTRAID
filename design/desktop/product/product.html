@@ -47,7 +47,7 @@
    <p class="buy-price" aria-live="polite"><b id="price"></b><span id="variant"></span></p>
    <fieldset><legend>Размер, см</legend><div class="opts" id="sizeOpts"></div></fieldset>
    <fieldset id="fillBox"><legend>Наполнение</legend><div class="opts two" id="fillOpts"></div></fieldset>
-   <div class="buy-btns"><div id="cart"></div><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
+   <div class="buy-btns"><div class="pp-act" id="cart"></div><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
    <p class="buy-note">Оплата при получении, после осмотра</p>
    <a class="buy-med" id="med" hidden><i data-icon="shield"></i><span><b>Есть медицинская версия</b><span>Та же цена, регистрационное удостоверение РЗН 2024/24297</span></span><i data-icon="chevron-right"></i></a>
   </div></aside>
@@ -72,6 +72,8 @@
  <div class="cards pd-call" data-cols="4" id="call" style="--rest:4;--n:4"></div>
  <section class="pd-more"><h2>С этим покупают</h2><div class="g-cards cards" id="more"></div></section>
 </main>
+<div class="buy-top off" id="buyTop" role="region" aria-label="Быстрая покупка"><div id="mini"></div><div class="bt-act"><div class="pp-act"></div><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div></div>
+<div id="buyBar"></div>
 <dialog class="pd-dlg" id="dlg" aria-label="Просмотр"><button class="btn btn-secondary white m only" type="button" aria-label="Закрыть"><i data-icon="close"></i></button><div></div></dialog>
 
 <footer class="ftr">
@@ -87,7 +89,7 @@
 </div>
 </footer>
 </div>
-<script>GOODS='../catalog/'</script><script src="../../final/icons.js"></script><script src="../../final/body-icons.js"></script><script src="../../final/filters-state.js"></script><script src="../../final/product-card.js"></script><script src="../catalog/products.js"></script><script src="../../final/catalog.js"></script><script src="../../final/popup.js"></script>
+<script>GOODS='../catalog/'</script><script src="../../final/icons.js"></script><script src="../../final/body-icons.js"></script><script src="../../final/filters-state.js"></script><script src="../../final/product-card.js"></script><script src="../catalog/products.js"></script><script src="../../final/catalog.js"></script><script src="../../final/popup.js"></script><script src="../../final/mini-product.js"></script><script src="../../final/buy-bar.js"></script>
 <script>CARD_PLAIN=true;CATALOG_URL='../catalog/catalog.html';FILTER_GROUPS.category.opts.shift();callBlockHTML=(f=>s=>f(s).replace(/(<h2[^>]*>).*?<\/h2>/,'$1Нужна помощь в подборе?</h2><p class="cbl-d">Получите консультацию нашего специалиста. Он ответит на все ваши вопросы и расскажет, какое изделие лучше выбрать в вашем случае</p>').replace(/<div class="cbl-tags">.*?<\/div>/,'').replace('data-callback>','data-callback><i data-icon="phone"></i>'))(callBlockHTML);</script>
 <script src="../catalog/shell.js"></script><script src="product.js"></script>
 </body></html>
