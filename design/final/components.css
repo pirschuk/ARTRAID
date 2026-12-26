@@ -134,8 +134,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tag:has(>.ico:first-child){padding-left:var(--s-3)}
 .tag-rating .ico{color:var(--c-star,#F5B301)}.tag-rating .ico svg{fill:currentColor}
 /* ── в карточке (1 столбец): теги слева снизу (12, между ними 8), избранное справа сверху (12) ── */
-/* медицинское изделие: в плотной сетке — коротко */
-.tag-med{background:var(--c-ok);color:#fff}.tag-med .short{display:none}.pcard.m .tag-med .long{display:none}.pcard.m .tag-med .short{display:inline}
+/* Med_Tag_Component — «Медицинское изделие»: один вид везде, на странице товара 32, на карточке каталога (s) 24; в плотной сетке — коротко */
+.tag-med{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3) var(--s-1) var(--s-2);border-radius:999px;background:var(--c-ok-soft);color:var(--c-ok);font:600 var(--fs-m)/24px var(--font);white-space:nowrap}.tag-med[hidden]{display:none}.tag-med .ico{flex:none;line-height:0}
+.tag-med.s{gap:var(--s-1);padding-right:var(--s-2);font:600 12px/16px var(--font)}.tag-med.s .ico svg{width:16px;height:16px}
+.tag-med .short{display:none}.pcard.m .tag-med .long{display:none}.pcard.m .tag-med .short{display:inline}
 .pc-tags{pointer-events:none;position:absolute;bottom:var(--s-3);left:var(--s-3);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
 /* ── Favorite_Button_Component: белая круглая 48×48, иконка 32×32; в избранном — красное сердце ── */
 .pc-fav{position:absolute;top:var(--s-3);right:var(--s-3);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--c-ink)}

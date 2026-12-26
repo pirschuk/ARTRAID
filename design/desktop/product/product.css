@@ -83,7 +83,7 @@ html{scroll-padding:100px 0 96px} /* переходы и фокус с клав�
 .buy-btns{display:grid;gap:var(--s-2)}.buy .pc-step{height:56px;border-radius:var(--r-l)}.buy .pc-step-l{display:none}.buy .pc-step .btn{--br:var(--r-m)!important}
 /* версия товара: зелёная плашка ведёт на медицинскую, серая — назад */
 .buy-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3)}
-.buy-tag{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3) var(--s-1) var(--s-2)!important;border-radius:16px;background:var(--c-ok-soft);color:var(--c-ok);font:600 var(--fs-m)/24px var(--font)}.buy-tag[hidden]{display:none}.buy-tag .ico{line-height:0}
+.buy .tag-med{padding:var(--s-1) var(--s-3) var(--s-1) var(--s-2)}
 .buy h1:focus{outline:0}
 .buy-med{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-ok-soft);color:var(--c-ink);font:400 var(--fs-s)/20px var(--font);transition:background .15s}.buy-med[hidden]{display:none}.buy-med>span{flex:1}.buy-med b{display:block;font:600 var(--fs-m)/24px var(--font)}.buy-med>.ico{flex:none;color:var(--c-ok);line-height:0}.buy-med:hover{background:var(--c-ok-press)}
 .buy-med.back{background:var(--c-canvas)}.buy-med.back>.ico{color:var(--c-primary)}.buy-med.back:hover{background:var(--c-primary-soft)}
