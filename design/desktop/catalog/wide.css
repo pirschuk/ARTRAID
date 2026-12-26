@@ -16,6 +16,9 @@ html{scroll-padding-top:120px}
 .d-b .btn.m,.d-b .pcard.m .btn{--bh:44px;--br:var(--r-m);--bf:600 var(--fs-m)/24px var(--font)}
 :is(a,button,summary):focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 
+/* номера телефонов: цифры одной ширины, на всех экранах */
+a[href^="tel:"]{font-variant-numeric:tabular-nums}
+
 /* ── Шапка ── */
 .hdr{padding:0;border-radius:0 0 var(--r-xl) var(--r-xl)}
 .dh{position:relative;display:flex;align-items:center;gap:var(--s-2);height:var(--g-hdr);padding-inline:var(--px);font:600 var(--fs-m)/24px var(--font);white-space:nowrap}
@@ -106,6 +109,9 @@ html{scroll-padding-top:120px}
 .df-bot{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px solid var(--c-primary-soft);color:var(--c-primary-soft);font:400 var(--fs-s)/20px var(--font)}.df-bot span{max-width:250px}.df-bot a{position:relative}.df-bot a::after{content:"";position:absolute;inset:-6px 0}
 .df-word{display:block;width:100%;height:auto;margin-top:var(--s-10);margin-bottom:-7.82%;opacity:.45}
 .df :focus-visible{outline-color:#fff}
+
+/* боковое меню на телефоне: пункты — Button Text M (44), в подвале остаются S */
+@media(max-width:767px){.d-b .dm-nav .btn.s{--bh:44px;--br:var(--r-m);--bf:600 var(--fs-m)/24px var(--font);--bi:20px;padding-inline:var(--s-4)}}
 
 /* ═════ Планшет и шире (от 768) ═════ */
 @media(min-width:768px){
