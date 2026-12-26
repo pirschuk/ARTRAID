@@ -23,61 +23,27 @@
  <button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button>
 </dialog>
 <main class="main pd">
- <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="https://npotpz.ru/">Главная</a><i class="ico"></i><a href="../catalog/catalog.html">Каталог</a><i class="ico"></i><a href="../catalog/catalog.html#type:pillow">Подушки</a><i class="ico"></i><b aria-current="page">Подушка из микросфер Artraid</b></nav>
+ <div class="title"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="https://npotpz.ru/">Главная</a><i class="ico"></i><a href="../catalog/catalog.html">Каталог</a><i class="ico"></i><b aria-current="page">Подушка из микросфер Artraid</b></nav></div>
  <div class="pd-grid">
   <div class="pd-left">
    <section class="pd-gal" aria-label="Фотографии"><div class="pg-th" id="th"></div><div class="pg-main"><div class="pg-sc" id="sc" tabindex="0" aria-label="Фото, листается вбок"></div></div></section>
-   <nav class="pd-nav" aria-label="Разделы страницы"><a class="btn btn-text m ink" href="#use">Применение</a><a class="btn btn-text m ink" href="#reviews">Отзывы</a><a class="btn btn-text m ink" href="#sizes">Размеры</a><a class="btn btn-text m ink" href="#specs">Характеристики</a><a class="btn btn-text m ink" href="#delivery">Доставка</a></nav>
-
-   <section class="pd-card" id="use"><h2>Как применять</h2><div class="pd-use" id="useList"></div></section>
-
-   <section class="pd-card" id="reviews"><h2>Отзывы покупателей</h2>
-    <div class="pd-revs">
-     <article class="pd-rev"><a href="https://player.vimeo.com/video/1186268672" target="_blank" rel="noopener" data-video="1186268672" aria-label="Смотреть видеоотзыв"><img src="img/review-1.webp" alt="" loading="lazy"><i data-icon="play"></i></a><div><p>«На спине спать было отлично, подушка принимает форму головы, но когда я поворачивалась на бок, было уже жёстко. Поэтому я решила приобрести себе вторую подушку и теперь кладу их рядом»</p><span>Видеоотзыв о подушке</span></div></article>
-     <article class="pd-rev"><a href="https://player.vimeo.com/video/1185531590" target="_blank" rel="noopener" data-video="1185531590" aria-label="Смотреть видеоотзыв"><img src="img/review-2.webp" alt="" loading="lazy"><i data-icon="play"></i></a><div><p>«Для меня она мягкая под моей головой»</p><span>Видеоотзыв о подушке и маске</span></div></article>
+   <section class="pd-card pd-sw" id="about" aria-label="О подушке">
+    <div class="pd-sw-tabs" role="tablist" aria-label="О подушке"><button class="btn btn-text m ink" type="button" role="tab" id="t-use" aria-controls="use" aria-selected="true">Применение</button><button class="btn btn-text m ink" type="button" role="tab" id="t-specs" aria-controls="specs" aria-selected="false" tabindex=-1>Характеристики</button><button class="btn btn-text m ink" type="button" role="tab" id="t-sizes" aria-controls="sizes" aria-selected="false" tabindex=-1>Размеры</button><button class="btn btn-text m ink" type="button" role="tab" id="t-reviews" aria-controls="reviews" aria-selected="false" tabindex=-1>Отзывы</button></div>
+    <div class="pd-sw-body">
+     <div class="pd-sw-p on" role="tabpanel" id="use" aria-labelledby="t-use"><h2>Применение</h2><p class="pd-lead" id="useText"></p><div class="pd-use" id="useList"></div></div>
+     <div class="pd-sw-p" role="tabpanel" id="specs" aria-labelledby="t-specs"><h2>Характеристики</h2><dl class="specs" id="specList"></dl></div>
+     <div class="pd-sw-p" role="tabpanel" id="sizes" aria-labelledby="t-sizes"><h2>Размеры</h2><p class="pd-lead" id="szText"></p><div class="cmp-ch" id="cmpCh" role="group" aria-label="Размер для сравнения"></div><div class="cmp" id="cmp" aria-hidden="true"></div><dl class="specs" id="cmpInfo"></dl></div>
+     <div class="pd-sw-p" role="tabpanel" id="reviews" aria-labelledby="t-reviews"><h2>Отзывы</h2><div class="pd-revs">
+     <article class="pd-rev"><a href="https://player.vimeo.com/video/1186268672" target="_blank" rel="noopener" data-video="1186268672" aria-label="Смотреть обзор"><img src="img/review-1.webp" alt="" loading="lazy"><i data-icon="play"></i></a><div><p>«На спине спать было отлично, подушка принимает форму головы, но когда я поворачивалась на бок, было уже жёстко. Поэтому я решила приобрести себе вторую подушку и теперь кладу их рядом»</p><span>Обзор подушки</span></div></article>
+     <article class="pd-rev"><a href="https://player.vimeo.com/video/1185531590" target="_blank" rel="noopener" data-video="1185531590" aria-label="Смотреть обзор"><img src="img/review-2.webp" alt="" loading="lazy"><i data-icon="play"></i></a><div><p>«Для меня она мягкая под моей головой»</p><span>Обзор подушки и маски</span></div></article>
     </div>
-    <a class="btn btn-secondary" href="https://npotpz.ru/reviews-cat/o-podushke/">Все отзывы о подушках<i data-icon="chevron-right"></i></a></section>
-
-   <section class="pd-card pd-how" id="how"><h2>Как устроена и работает</h2>
-    <p class="pd-lead">Подушка ничего не нагревает сама. Она возвращает телу часть его собственного тепла.</p>
-    <div class="how-pic"><svg viewBox="0 0 597 268" role="img" aria-label="Подушка в разрезе: чехол, модуль, наполнитель. Тепло тела поднимается к наполнителю, часть возвращается обратно">
-     <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#fff" fill-opacity=".55"/><circle cx="12" cy="11" r="2" fill="#fff" fill-opacity=".35"/></pattern>
-      <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1l5 4-5 4" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-     <path d="M24 104C56 40 130 16 214 16s158 24 190 88c-32 46-106 60-190 60S56 150 24 104Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
-     <path d="M44 103C74 52 140 30 214 30s140 22 170 73c-30 36-96 48-170 48S74 139 44 103Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="2"/>
-     <path d="M44 103C74 52 140 30 214 30s140 22 170 73c-30 36-96 48-170 48S74 139 44 103Z" fill="url(#dots)"/>
-     <g fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"><g stroke="#FFC2B8"><path d="M110 226v-46"/><path d="M190 226v-40"/><path d="M270 226v-41"/></g><g stroke="#fff"><path d="M148 182v44"/><path d="M228 184v42"/><path d="M308 180v46"/></g></g>
-     <rect x="24" y="236" width="380" height="32" rx="12" fill="#fff" fill-opacity=".14"/><text x="214" y="258" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">Тело — источник тепла</text>
-     <path d="M330 92 446 74" stroke="#fff" stroke-width="2"/><circle cx="330" cy="92" r="5" fill="#fff"/>
-     <g font-size="14" font-weight="700" text-anchor="middle"><g><circle cx="96" cy="46" r="14" fill="#fff"/><text x="96" y="51" fill="#486CF0">1</text></g><g><circle cx="66" cy="124" r="14" fill="#fff"/><text x="66" y="129" fill="#486CF0">2</text></g></g>
-    </svg><figure><img src="img/spheres.webp" alt="Микросферы под микроскопом" loading="lazy"><b>3</b></figure>
-     <ul class="how-key"><li>Тепло тела</li><li>Возвращается обратно</li></ul></div>
-    <ol class="how-l"><li><b>Съёмный чехол</b>Снимается и стирается по маркировке</li><li><b>Модуль</b>Плотная ткань, отталкивает воду и грязь</li><li><b>Наполнитель</b>Стеклянные микросферы и диоксид кремния (Ковелос®)</li></ol>
+    <a class="btn btn-secondary m" href="https://npotpz.ru/reviews-cat/o-podushke/">Все отзывы о подушках<i data-icon="chevron-right"></i></a></div>
+    </div>
    </section>
-
-   <section class="pd-card" id="sizes"><h2>Размер в сравнении</h2><p class="pd-lead" id="szText"></p>
-    <div class="cmp" id="cmp" aria-hidden="true"></div><div class="cmp-ch" id="cmpCh" role="group" aria-label="Размер для сравнения"></div></section>
-
-   <section class="pd-card" id="care"><h2>Как пользоваться</h2>
-    <ol class="steps"><li><b>Придайте форму руками</b>Разровняйте наполнитель так, как вам удобно</li><li><b>Начните с короткого отдыха</b>Прислушайтесь к ощущениям, потом увеличивайте время</li><li><b>Берегите модуль</b>Его нельзя стирать, мочить и прокалывать. Стирается только чехол</li></ol>
-    <div class="tip"><i data-icon="clock"></i><p><b>Подушка пришла твёрдой?</b>Так бывает после перевозки. Не стряхивайте её: положите на 40 минут на тёплую поверхность, и она снова станет мягкой</p></div></section>
-
-   <section class="pd-card" id="specs"><h2>Характеристики</h2><dl class="specs" id="specList"></dl></section>
-
-   <section class="pd-card" id="delivery"><h2>Доставка и оплата</h2>
-    <div class="facts"><div><i data-icon="wallet"></i><b>Оплата при получении</b>Сначала осмотрите посылку, потом платите наличными или картой</div><div><i data-icon="truck"></i><b>1–7 дней по России</b>СДЭК курьером или в пункт выдачи, Почта России</div><div><i data-icon="undo"></i><b>Год на возврат</b>Не подойдёт — вернём деньги без объяснения причин</div><div><i data-icon="shield"></i><b>Гарантия 1 год</b>Если изделие повредится, бесплатно заменим на новое</div></div>
-    <p class="pd-note">Можно оплатить и сразу: банковской картой, ЮMoney или SberPay. Стоимость доставки назовём до отправки</p></section>
-
-   <section class="pd-card" id="docs"><h2>Документы и испытания</h2>
-    <div class="labs"><div><span class="mgu">МГУ</span><p><b>Физический факультет МГУ</b>Исследованы оптические свойства наполнителя</p></div><div><img src="img/clinic-1.png" alt="" loading="lazy"><p><b>Тверской медицинский университет</b>Клинические испытания изделий Artraid</p></div><div><img src="img/clinic-2.png" alt="" loading="lazy"><p><b>Реабилитационный центр Тверской области</b>Клинические испытания медицинских изделий Artraid</p></div></div>
-    <div class="docs" id="docList"></div></section>
-
-   <section class="pd-card" id="faq"><h2>Частые вопросы</h2><div class="faq" id="faqList"></div></section>
   </div>
 
   <aside class="pd-side"><div class="buy" id="buy" aria-label="Покупка">
    <h1>Подушка из микросфер Artraid</h1>
-   <a class="buy-rate" href="#reviews"><i data-icon="star"></i><b>5,0</b><span>112 отзывов о подушках</span></a>
    <p class="buy-price" aria-live="polite"><b id="price"></b><span id="variant"></span></p>
    <fieldset><legend>Размер, см</legend><div class="opts" id="sizeOpts"></div></fieldset>
    <fieldset id="fillBox"><legend>Наполнение</legend><div class="opts two" id="fillOpts"></div></fieldset>
@@ -86,6 +52,23 @@
    <a class="buy-med" id="med" hidden><i data-icon="shield"></i><span><b>Есть медицинская версия</b><span>Та же цена, регистрационное удостоверение РЗН 2024/24297</span></span><i data-icon="chevron-right"></i></a>
   </div></aside>
  </div>
+ <section class="pd-card pd-how" id="how">
+  <div class="how-t"><h2>Как устроены микросферы</h2><p class="pd-lead">Наполнитель ничего не нагревает сам. Он возвращает телу часть его собственного тепла.</p>
+   <ol class="how-l"><li><b>Полые стеклянные шарики</b>Такие мелкие, что на ощупь похожи на пудру</li><li><b>Диоксид кремния Ковелос®</b>Смешан с микросферами и помогает удерживать тепло</li><li><b>Тепло остаётся у тела</b>Часть его отражается от наполнителя и возвращается</li></ol></div>
+  <div class="how-pic"><svg viewBox="0 0 500 300" role="img" aria-label="Тепло тела идёт к слою микросфер, часть возвращается обратно">
+   <rect width="500" height="56" rx="16" fill="#fff"/><text x="250" y="35" text-anchor="middle" fill="#343843" font-size="18" font-weight="600">Тело — источник тепла</text>
+   <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g stroke="#FFC2B8"><path d="M60 76v88m-10-10 10 10 10-10"/><path d="M160 76v88m-10-10 10 10 10-10"/><path d="M260 76v88m-10-10 10 10 10-10"/></g><g stroke="#fff"><path d="M110 164V92m-10 10 10-10 10 10"/><path d="M210 164V92m-10 10 10-10 10 10"/><path d="M310 164V92m-10 10 10-10 10 10"/></g></g>
+   <rect y="182" width="500" height="118" rx="16" fill="#fff" fill-opacity=".14"/><g fill="#fff" fill-opacity=".4"><circle cx="136" cy="221" r="26"/><circle cx="204" cy="221" r="22"/><circle cx="58" cy="235" r="20"/><circle cx="437" cy="261" r="18"/><circle cx="370" cy="222" r="16"/><circle cx="267" cy="224" r="14"/><circle cx="120" cy="273" r="14"/><circle cx="401" cy="265" r="12"/><circle cx="357" cy="269" r="12"/><circle cx="425" cy="209" r="12"/><circle cx="299" cy="255" r="10"/><circle cx="238" cy="207" r="10"/><circle cx="93" cy="225" r="10"/><circle cx="396" cy="202" r="8"/><circle cx="237" cy="227" r="8"/><circle cx="483" cy="215" r="8"/><circle cx="312" cy="222" r="8"/><circle cx="183" cy="262" r="8"/><circle cx="166" cy="246" r="8"/><circle cx="374" cy="251" r="8"/><circle cx="36" cy="258" r="8"/><circle cx="25" cy="223" r="8"/><circle cx="468" cy="265" r="8"/><circle cx="208" cy="279" r="8"/><circle cx="171" cy="199" r="8"/><circle cx="475" cy="234" r="8"/><circle cx="333" cy="211" r="8"/><circle cx="405" cy="241" r="8"/><circle cx="82" cy="202" r="8"/><circle cx="322" cy="257" r="8"/><circle cx="464" cy="204" r="8"/><circle cx="28" cy="201" r="8"/><circle cx="21" cy="270" r="8"/><circle cx="157" cy="270" r="8"/><circle cx="94" cy="273" r="8"/><circle cx="270" cy="277" r="6"/><circle cx="349" cy="197" r="6"/><circle cx="244" cy="260" r="6"/><circle cx="479" cy="252" r="6"/><circle cx="234" cy="278" r="6"/><circle cx="440" cy="229" r="6"/><circle cx="307" cy="204" r="6"/><circle cx="99" cy="255" r="6"/><circle cx="285" cy="280" r="6"/><circle cx="373" cy="283" r="6"/><circle cx="484" cy="277" r="6"/><circle cx="400" cy="222" r="6"/><circle cx="341" cy="251" r="6"/><circle cx="186" cy="282" r="6"/><circle cx="46" cy="284" r="6"/><circle cx="60" cy="199" r="6"/><circle cx="323" cy="282" r="6"/><circle cx="278" cy="258" r="6"/><circle cx="356" cy="246" r="6"/><circle cx="199" cy="257" r="6"/><circle cx="249" cy="245" r="6"/><circle cx="296" cy="218" r="6"/><circle cx="254" cy="196" r="6"/><circle cx="454" cy="221" r="6"/><circle cx="310" cy="272" r="6"/><circle cx="76" cy="264" r="6"/><circle cx="68" cy="283" r="6"/><circle cx="169" cy="284" r="6"/><circle cx="220" cy="268" r="6"/><circle cx="15" cy="244" r="6"/><circle cx="413" cy="282" r="6"/><circle cx="485" cy="197" r="6"/><circle cx="139" cy="261" r="6"/><circle cx="388" cy="283" r="6"/><circle cx="346" cy="235" r="6"/><circle cx="418" cy="229" r="6"/><circle cx="269" cy="202" r="6"/><circle cx="444" cy="197" r="6"/><circle cx="234" cy="244" r="6"/><circle cx="63" cy="265" r="6"/><circle cx="82" cy="253" r="4"/><circle cx="257" cy="267" r="4"/><circle cx="250" cy="286" r="4"/><circle cx="144" cy="278" r="4"/><circle cx="259" cy="255" r="4"/><circle cx="153" cy="257" r="4"/><circle cx="342" cy="279" r="4"/><circle cx="322" cy="241" r="4"/><circle cx="292" cy="232" r="4"/><circle cx="277" cy="246" r="4"/><circle cx="221" cy="254" r="4"/><circle cx="337" cy="226" r="4"/><circle cx="324" cy="199" r="4"/><circle cx="14" cy="287" r="4"/><circle cx="104" cy="212" r="4"/><circle cx="104" cy="240" r="4"/><circle cx="297" cy="278" r="4"/><circle cx="184" cy="245" r="4"/><circle cx="313" cy="238" r="4"/><circle cx="337" cy="267" r="4"/><circle cx="458" cy="283" r="4"/><circle cx="383" cy="198" r="4"/><circle cx="384" cy="240" r="4"/><circle cx="168" cy="218" r="4"/><circle cx="85" cy="239" r="4"/><circle cx="286" cy="198" r="4"/><circle cx="462" cy="245" r="4"/><circle cx="49" cy="209" r="4"/><circle cx="366" cy="199" r="4"/><circle cx="136" cy="285" r="4"/><circle cx="83" cy="286" r="4"/><circle cx="21" cy="254" r="4"/><circle cx="49" cy="272" r="4"/><circle cx="254" cy="277" r="4"/><circle cx="231" cy="260" r="4"/><circle cx="103" cy="199" r="4"/><circle cx="172" cy="272" r="4"/><circle cx="116" cy="249" r="4"/><circle cx="220" cy="194" r="4"/><circle cx="427" cy="239" r="4"/><circle cx="445" cy="288" r="4"/><circle cx="186" cy="198" r="4"/><circle cx="449" cy="238" r="4"/><circle cx="328" cy="231" r="4"/><circle cx="44" cy="199" r="4"/><circle cx="391" cy="250" r="4"/><circle cx="29" cy="286" r="4"/><circle cx="15" cy="197" r="4"/><circle cx="103" cy="286" r="4"/><circle cx="211" cy="257" r="4"/><circle cx="472" cy="280" r="4"/><circle cx="433" cy="287" r="4"/><circle cx="383" cy="270" r="4"/><circle cx="78" cy="218" r="4"/><circle cx="263" cy="244" r="4"/><circle cx="485" cy="264" r="4"/><circle cx="450" cy="209" r="4"/><circle cx="39" cy="273" r="4"/><circle cx="288" cy="267" r="4"/><circle cx="80" cy="276" r="4"/></g><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M122 219a16 16 0 0 1 13 -13"/><path d="M192 219a13 13 0 0 1 11 -11"/><path d="M47 233a12 12 0 0 1 10 -10"/><path d="M427 259a11 11 0 0 1 9 -9"/><path d="M361 220a10 10 0 0 1 8 -8"/><path d="M259 223a8 8 0 0 1 7 -7"/><path d="M112 271a8 8 0 0 1 7 -7"/><path d="M395 264a7 7 0 0 1 6 -6"/><path d="M350 267a7 7 0 0 1 6 -6"/><path d="M418 208a7 7 0 0 1 6 -6"/><path d="M294 254a6 6 0 0 1 5 -5"/><path d="M232 206a6 6 0 0 1 5 -5"/><path d="M87 224a6 6 0 0 1 5 -5"/></g>
+  </svg><figure><img src="img/spheres.webp" alt="" loading="lazy"><figcaption>Под микроскопом</figcaption></figure>
+  <ul class="how-key"><li>Тепло тела</li><li>Возвращается обратно</li></ul></div>
+ </section>
+ <section class="pd-card" id="docs"><h2>Документы и испытания</h2>
+    <div class="docs-in"><div class="labs"><div><span class="mgu">МГУ</span><p><b>Физический факультет МГУ</b>Исследованы оптические свойства наполнителя</p></div><div><img src="img/clinic-1.png" alt="" loading="lazy"><p><b>Тверской медицинский университет</b>Клинические испытания изделий Artraid</p></div><div><img src="img/clinic-2.png" alt="" loading="lazy"><p><b>Реабилитационный центр Тверской области</b>Клинические испытания медицинских изделий Artraid</p></div></div>
+    <div class="docs" id="docList"></div></div></section>
+ <section class="pd-card" id="delivery"><h2>Доставка и оплата</h2>
+    <div class="facts"><div><i data-icon="wallet"></i><b>Оплата при получении</b>Сначала осмотрите посылку, потом платите наличными или картой</div><div><i data-icon="truck"></i><b>1–7 дней по России</b>СДЭК курьером или в пункт выдачи, Почта России</div><div><i data-icon="undo"></i><b>Год на возврат</b>Не подойдёт — вернём деньги без объяснения причин</div><div><i data-icon="shield"></i><b>Гарантия 1 год</b>Если изделие повредится, бесплатно заменим на новое</div></div>
+    <p class="pd-note">Можно оплатить и сразу: банковской картой, ЮMoney или SberPay. Стоимость доставки назовём до отправки</p></section>
+ <section class="pd-card pd-faq" id="faq"><h2>Частые вопросы</h2><div class="faq" id="faqList"></div></section>
  <div class="cards pd-call" data-cols="4" id="call" style="--rest:4;--n:4"></div>
  <section class="pd-more"><h2>С этим покупают</h2><div class="g-cards cards" id="more"></div></section>
 </main>
