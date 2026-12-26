@@ -36,7 +36,7 @@ window.productCardHTML=p=>`<article class="pcard${p.med?' is-med':''}" data-c="P
   ${window.CARD_PLAIN?'':`<div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span></div>
   <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное"><i data-icon="heart"></i></button>`}</div>
  <div class="pc-dots" aria-hidden="true">${Array.from({length:p.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
- <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price${p.old?' sale':''}">${fmtPrice(p.price)}</b>${p.old?`<s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(p.old)}</s>`:''}</div><a class="pc-name" href="#" title="${p.name}">${p.name}</a></div>
+ <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price${p.old?' sale':''}">${fmtPrice(p.price)}</b>${p.old?`<s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(p.old)}</s>`:''}</div><a class="pc-name" href="${p.href||'#'}" title="${p.name}">${p.name}</a></div>
  <div class="pc-act" data-qty="0">${pcBuyHTML(0)}</div></div></article>`;
 window.initProductCards=root=>{root.addEventListener('click',e=>{const buy=e.target.closest('[data-buy]'),st=e.target.closest('.pc-step button');if(buy||st){const c=(buy||st).closest('.pcard'),q=+c.querySelector('.pc-act').dataset.qty;pcSetQty(c,buy?1:Math.min(PC_MAX,Math.max(0,q+ +st.dataset.d)));return;}
   const b=e.target.closest('.pc-fav');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');});

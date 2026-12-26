@@ -67,6 +67,6 @@ s = rep(s, "document.getElementById('promo').outerHTML=promoBannersHTML();initPr
 # весь каталог сайта — products.js (в мобилке демо-список)
 s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS')
 s = rep(s, '<script src="../../final/product-card.js"></script>', '<script src="../../final/product-card.js"></script><script src="products.js"></script>')
-s = rep(s, '</script></body>', '</script><script src="wide.js"></script></body>')
+s = rep(s, '</script></body>', '</script><script src="shell.js"></script><script src="wide.js"></script></body>')
 s = rep(s, '<a href="#">Главная</a>', f'<a href="{HOME}">Главная</a>')
 (here / 'catalog.html').write_text(s)

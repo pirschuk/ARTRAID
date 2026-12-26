@@ -2,13 +2,9 @@
    Состояние — то же fst из filters-state.js, поэтому выбор сохраняется при переходе телефон ↔ компьютер. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,label=filterLabel,arrows=photoArrows; /* shell.js */
 const wide=matchMedia('(min-width:768px)'),flt=$('.filters'),cards=$('.cards'),picked=$('.picked');
 const has=(k,id)=>fst.items.some(p=>matchProduct(p,{...fst.sel,[k]:[id]}));
-/* короткие подписи: заголовок группы уже говорит «Назначение», поэтому без «Боли в…»; полная формулировка — в подсказке. Всё в одну строку */
-const SHORT={purpose:{varicose:'Варикоз и отёки',joints:'Суставы',spine:'Спина и шея',stroke:'После инсульта',bedsores:'Пролежни',insomnia:'Сон и стресс',hyper:'Давление',headache:'Головная боль'},
- type:{wrap:'Повязки',pillow:'Подушки',mattress:'Матрасы',shoes:'Обувь',hats:'Шапки и маски',vests:'Жилеты и шорты',capsules:'Капсулы',covers:'Чехлы',pets:'Для животных'},
- category:{med:'Медицинские',sleep:'Сон',head:'Голова',neckback:'Шея и спина',arms:'Руки',legs:'Ноги',pelvis:'Малый таз',lumbar:'Поясница',feet:'Стопы',neck:'Шея'}};
-const label=(k,id)=>SHORT[k]?.[id]||(k==='zone'?FILTER_CARDS:FILTER_GROUPS[k].opts).find(o=>o[0]===id)[1];
 const rows=k=>FILTER_GROUPS[k].opts.map(([id,n])=>`<label class="opt" title="${n}"><input type="checkbox" data-f="${k}" value="${id}"><span>${label(k,id)}</span></label>`).join('');
 const set=(k,id)=>{const s={};FILTER_ALL.forEach(g=>s[g]=[...fst.sel[g]]);const i=s[k].indexOf(id);i<0?s[k].push(id):s[k].splice(i,1);fst.apply(s);};
 const reset=()=>fst.apply({...Object.fromEntries(FILTER_ALL.map(k=>[k,[]])),med:false});
@@ -64,19 +60,11 @@ fst.on(()=>{sync();if(first||!wide.matches)return;
  const bar=flt.offsetHeight,t=(picked.offsetHeight?picked:cards).getBoundingClientRect().top;
  if(t<bar)scrollTo({top:scrollY+t-$('.hdr').offsetHeight-bar-8,behavior:'instant'});});
 
-/* стрелки на фото: для мыши */
-const arrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)return;const g=$('.pc-gal',c);
- $('.pc-photo',c).insertAdjacentHTML('beforeend','<button class="pc-nav l w" type="button" aria-label="Предыдущее фото" disabled><i data-icon="chevron-left"></i></button><button class="pc-nav r w" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
- hydrateIcons($('.pc-photo',c));const[l,r]=$$('.pc-nav',c),go=d=>g.scrollTo({left:(Math.round(g.scrollLeft/g.clientWidth)+d)*g.clientWidth,behavior:'smooth'});
- l.onclick=()=>go(-1);r.onclick=()=>go(1);
- g.addEventListener('scroll',()=>{l.disabled=g.scrollLeft<8;r.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-8;},{passive:true});};
 
 /* колонки по ширине; на телефоне — вид, выбранный переключателем */
 let mode='';
 /* планшет: переключатель вида — 2 или 4 карточки в ряд */
 const vs=$('#vs'),names=$$('button',vs).map(b=>b.ariaLabel);
-/* ширина окна без полосы прокрутки: иначе на Windows рабочая область теряет 15 px */
-const root=document.documentElement,vw=()=>root.style.setProperty('--g-vw',root.clientWidth+'px');vw();new ResizeObserver(vw).observe(root);
 const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols*2:+getComputedStyle(root).getPropertyValue('--g-cols');$$('button',vs).forEach((b,i)=>{b.ariaLabel=tab?['Две карточки в ряд','Четыре карточки в ряд'][i]:names[i];b.firstElementChild.dataset.icon=tab?['cols-2','cols-4'][i]:['view-1','view-2'][i];});hydrateIcons(vs);const m=n+(tab?'.0':'');if(m===mode)return;mode=m;shut();
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
@@ -126,27 +114,5 @@ if(car){
  new ResizeObserver(size).observe(car);size();
 }
 
-/* шапка до 1000 px: «Каталог» открывается нажатием, бургер — меню на весь экран под шапкой */
-{const sub=$('.dh-sub'),cat=$('.dh-cat'),burger=$('.burger'),menu=$('.dm'),touch=matchMedia('(max-width:999px),(hover:none)');
- const openCat=v=>{sub.classList.toggle('open',v);cat.setAttribute('aria-expanded',v);};
- /* боковое меню: <dialog> сам держит фокус внутри, закрывается по Esc и возвращает фокус на кнопку */
- const openMenu=v=>{if(v===menu.open)return;if(v){openCat(false);menu.showModal();menu.scrollTop=0;}else menu.close();root.style.overflow=v?'hidden':'';burger.setAttribute('aria-expanded',v);};
- cat.addEventListener('click',e=>{if(touch.matches){e.preventDefault();sub.classList.remove('shut');openCat(!sub.classList.contains('open'));}});
- burger.addEventListener('click',()=>openMenu(true));
- menu.addEventListener('close',()=>{root.style.overflow='';burger.setAttribute('aria-expanded',false);});
- menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left)openMenu(false);}else if(e.target.closest('a,.dm-x,[data-callback]'))openMenu(false);});
- /* меню «Каталог» = фильтры страницы: те же группы, порядок и подписи (label). Нажатие показывает в каталоге только этот раздел */
- const pop=$('.dh-pop');
- pop.innerHTML=FILTER_ALL.map(k=>`<div><b>${FILTER_GROUPS[k].title}</b>${FILTER_GROUPS[k].opts.map(([id,n])=>`<a href="#" data-g="${k}:${id}" title="${n}">${label(k,id)}</a>`).join('')}</div>`).join('')+'<div class="dh-all"><a href="#" data-g="">Весь каталог</a></div>';
- const pick=g=>{const s={zone:[],purpose:[],category:[],type:[],med:false};if(g.includes(':')){const [k,id]=g.split(':');s[k]=[id];}return s;};
- pop.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();fst.apply(pick(a.dataset.g));openCat(false);a.blur();sub.classList.add('shut');$('.catalog-sheet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
- sub.addEventListener('pointerleave',()=>sub.classList.remove('shut'));cat.addEventListener('focus',()=>sub.classList.remove('shut'));
- const mark=()=>pop.querySelectorAll('a').forEach(a=>{const g=a.dataset.g,[k,id]=g.split(':'),on=!!id&&fst.sel[k].includes(id);a.toggleAttribute('data-on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');a.classList.toggle('off',!on&&!!g&&!fst.items.some(p=>matchProduct(p,pick(g))));});
- fst.on(mark);mark();
- document.addEventListener('click',e=>{if(!e.composedPath().includes(sub))openCat(false);});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')openCat(false);});
- addEventListener('scroll',()=>{if(touch.matches)openCat(false);},{passive:true});
- matchMedia('(min-width:1000px)').addEventListener('change',()=>{openMenu(false);openCat(false);});}
-document.addEventListener('touchstart',()=>{},{passive:true}); /* iOS: без этого не видно нажатого вида кнопок */
 sync();fit();first=false;
 }
