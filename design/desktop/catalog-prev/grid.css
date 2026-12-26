@@ -1,0 +1,31 @@
+/* Сетка ARTRAID — один источник чисел. Подключать после tokens.css. Описание с картинками: components.html, карточка «Сетка».
+   Экран          Поле            Рабочая область      Карточки: колонки · между · ряды     Части тела
+   до 767         16              экран − 32 (до 448)  1 · — · 20   (плотно: 2 · 8 · 20)     лента, 8
+   768–999        3,4 % (26–34)   экран − 2 поля       2 · 24 · 40  (плотно: 4 · 16 · 32)    5 · 8
+   1000–1199      3,4 % (34–41)   экран − 2 поля       3 · 24 · 40                           5 · 16
+   от 1200        3,4 %, до 48    до 1344, по центру   4 · 24 · 40                           5 · 16
+   Для макета 1440: 12 колонок по 90, между ними 24, поля 48. Карточка = 3 колонки = 318. */
+:root{
+  --g-max:1344px;      /* рабочая область, максимум */
+  --g-phone:480px;     /* шире этого телефонная раскладка стоит по центру */
+  --g-px:16px;         /* поле слева и справа */
+  --g-cols:1;          /* карточек в ряд */
+  --g-gap:8px;         /* между колонками */
+  --g-row:20px;        /* между рядами */
+  --g-tile:8px;        /* между плитками частей тела */
+  --g-dense-cols:2;--g-dense-gap:8px;--g-dense-row:20px; /* плотный вид: второй режим переключателя */
+}
+/* --g-vw — ширина окна без полосы прокрутки (ставит скрипт: documentElement.clientWidth); без скрипта — 100vw */
+@media(min-width:768px){:root{
+  --g-px:max(clamp(24px,calc(var(--g-vw,100vw)*.034),48px),calc((var(--g-vw,100vw) - var(--g-max))/2));
+  --g-cols:2;--g-gap:24px;--g-row:40px;--g-dense-cols:4;--g-dense-gap:16px;--g-dense-row:32px}}
+@media(min-width:1000px){:root{--g-cols:3;--g-tile:16px;--g-dense-cols:3;--g-dense-gap:24px;--g-dense-row:40px}}
+@media(min-width:1200px){:root{--g-cols:4;--g-dense-cols:4}}
+
+/* готовые классы для новых страниц */
+.g-wrap{padding-inline:var(--g-px)}                    /* контейнер с полями */
+.g-bleed{margin-inline:calc(-1*var(--g-px))}           /* внутри .g-wrap — от края до края экрана */
+.g-cards{display:grid;grid-template-columns:repeat(var(--g-cols),minmax(0,1fr));gap:var(--g-row) var(--g-gap)}
+.g-cards.g-dense{grid-template-columns:repeat(var(--g-dense-cols),minmax(0,1fr));gap:var(--g-dense-row) var(--g-dense-gap)}
+.g-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g-row) var(--g-gap)} /* ширина блока: grid-column:span N */
+@media(max-width:767px){.g-wrap{max-width:var(--g-phone);margin-inline:auto}.g-12>*{grid-column:1/-1}}

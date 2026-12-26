@@ -1,0 +1,28 @@
+/* Токены итоговой страницы. Источник: npotpz.ru (цвета, шрифт), шкала отступов и радиусов — решения проекта.
+   Все отступы и радиусы только из шкалы; крупнее 32 — кратно 8. */
+:root{
+  color-scheme:light;
+  /* цвет */
+  --c-primary:#486CF0;--c-primary-soft:#DFE6FF;
+  --c-primary-press:#3A5AD0;
+  --c-primary-soft-press:#C9D5FF;
+  --c-accent:#ED5454;
+  --c-accent-press:#D63F3F;
+  --c-ok:#1F8A4C;
+  --c-ok-soft:#E3F4EA;
+  --c-ok-press:#C9E8D5;
+  --c-ink:#343843;--c-ink-2:#7A8193;--c-ink-3:#75798B;
+  --c-line:#D6DBEF;
+  --c-star:#F5B301;
+  --c-bg:#E4E8F7;--c-surface:#fff;
+  /* отступы */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-16:64px;
+  /* радиусы: контрол 12 (внутри 8), кнопка 16, карточка и блок 24, большой блок 32, на десктопе 48 */
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-xl:24px;--r-2xl:32px;--r-3xl:48px;
+  /* размеры */
+  --tap:44px;--tap-l:56px;--gut:16px;
+  /* шрифт */
+  --font:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-s:14px;--fs-m:16px;--fs-l:18px;--fs-xl:30px;
+  --fs-crumb:14px;--lh-crumb:20px;--fs-h1:32px;--lh-h1:40px;
+}

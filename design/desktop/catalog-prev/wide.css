@@ -1,0 +1,203 @@
+/* Каталог на широком экране: слой поверх утверждённой мобильной страницы (../../final). До 768 px меняет только фон: вместо белой подложки каталога — градиент, растворяется в белый.
+   Страница — catalog.html («По части тела»). Белой подложки нет: градиент растворяется в белый.
+   Шкала, цвета, шрифт, кнопки, чипы и карточки — токены и компоненты мобилки. */
+@media(max-width:767px){.w{display:none!important}.col{display:contents}}
+/* фон на всех экранах: градиент вверху растворяется в белый и возвращается у подвала */
+:root{--glow-r:237 84 84;--glow-b:72 108 240}
+body{background:var(--c-surface)}
+.bgfx{background:var(--c-bg);-webkit-mask-image:linear-gradient(#000 30%,transparent 88%);mask-image:linear-gradient(#000 30%,transparent 88%)}
+.end{position:relative;background:linear-gradient(transparent 45%,var(--c-bg) 90%),radial-gradient(50% 60% at 0 35%,rgb(var(--glow-r)/.26),transparent),radial-gradient(55% 70% at 100% 30%,rgb(var(--glow-b)/.4),transparent),var(--c-bg)}
+.end{-webkit-mask-image:linear-gradient(transparent,#000 140px);mask-image:linear-gradient(transparent,#000 140px)}
+@media(max-width:767px){
+.bgfx{height:1100px}
+.catalog-sheet{background:none;border-radius:0;padding-block:0}
+.end{padding-top:72px}
+/* блок звонка — тот же, что на компьютере: синий с микросферами, кнопки красная и белая */
+.catalog-sheet .call-block{padding:var(--s-6) var(--s-4) var(--s-4);background:var(--c-primary) url(spheres.svg) 78% 0/auto 100% no-repeat}
+.cbl-title{color:#fff}.call-block .tag{background:rgb(255 255 255/.16);color:#fff}.call-block .tag .ico{color:#fff}
+.call-block .btn-primary{background:var(--c-accent)}.call-block .btn-primary:active{background:var(--c-accent-press)}
+}
+/* карусель баннеров — одна на всех экранах (логика в wide.js) */
+.mcar{position:relative;overflow:hidden;border-radius:var(--r-xl);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mcar.drag{cursor:grabbing}
+@media(max-width:767px){.mcar{margin-inline:calc(-1*var(--s-4));border-radius:0}}
+.mc-i{position:absolute;inset:0 auto 0 0;overflow:hidden;border-radius:var(--r-xl);background:var(--c-primary-soft);color:var(--c-primary);will-change:transform,width}
+.mc-i img{position:absolute;top:0;right:0;height:100%;max-width:none;object-fit:cover;pointer-events:none}
+.mc-i:focus-visible{outline-offset:-4px!important}
+@media(min-width:768px){
+:root{--px:var(--g-px)} /* числа сетки — design/final/grid.css */
+.page{max-width:none}
+html{scroll-padding-top:120px}
+
+/* фон: тепло слева и синий справа, как на сайте, но на всю ширину; при прокрутке пятна медленно сходятся (--sy из wide.js) */
+.bgfx{height:1160px}
+.bgfx::before,.bgfx::after{filter:none;opacity:1;top:0;width:75%;height:100%;will-change:transform}
+.bgfx::before{left:-22%;right:auto;background:radial-gradient(closest-side,rgb(var(--glow-r)/.3),rgb(var(--glow-r)/.2) 32%,rgb(var(--glow-r)/.07) 68%,transparent);transform:translate(calc(var(--sy,0)*.28px),calc(var(--sy,0)*.12px))}
+.bgfx::after{right:-24%;background:radial-gradient(closest-side,rgb(var(--glow-b)/.48),rgb(var(--glow-b)/.32) 32%,rgb(var(--glow-b)/.11) 68%,transparent);transform:translate(calc(var(--sy,0)*-.28px),calc(var(--sy,0)*.12px))}
+
+/* шапка: белая карточка с npotpz.ru. От 1200 — две строки (.dh), 768–1199 — одна строка из мобильных элементов */
+.hdr{margin-inline:calc(var(--px) - var(--s-6));padding:var(--s-4) var(--s-6);border-radius:0 0 36px 36px}
+.hdr-top{display:contents}
+.hdr:has(.dh){display:flex;align-items:center;gap:var(--s-8)}
+.logo{width:168px}
+.hdr-contact{margin:0 0 0 auto;padding:0}
+.tel b{font-size:26px;line-height:32px}.tel span{margin:0}
+.hdr-icons{order:3}
+.sq{width:48px;height:48px;border-radius:var(--r-l)}
+.ci{width:36px}
+.dh{display:none}
+
+/* первый экран, порядок как в мобилке: крошки, карусель баннеров, заголовок */
+.main{padding:var(--s-4) var(--px) 0;gap:var(--s-6)}
+.title{gap:var(--s-3)}
+.title .breadcrumbs{font-size:16px;line-height:24px}
+.heading{margin-top:var(--s-3);font-size:clamp(44px,4vw,56px);line-height:1;letter-spacing:-.035em}
+/* карусель по Material 3: маленький · большой · маленький; ширины меняются вместе со сдвигом, картинка не сжимается, а открывается маской. Ширины и сдвиг ставит wide.js */
+
+/* подложка каталога */
+.catalog-sheet{margin-inline:calc(-1*var(--px));padding:0 var(--px) var(--s-16);border-radius:0;gap:var(--s-4);background:none}
+
+.view-switch{display:none}
+.cards[data-cols]{grid-template-columns:repeat(var(--n,var(--g-cols)),minmax(0,1fr));gap:var(--g-row) var(--g-gap)}
+
+/* карточка: та же, размер L; кнопки в ряду на одной линии, фото листается стрелками */
+.pc-body{flex:1;justify-content:space-between}
+.pc-photo{background:var(--c-bg)}
+.d-b .pc-photo,.d-b .pc-gal{border-radius:var(--r-xl)}
+.pc-nav{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--c-ink);opacity:0;transition:opacity .2s,background .15s}
+.pc-nav.l{left:var(--s-3)}.pc-nav.r{right:var(--s-3)}
+.pc-nav:disabled{visibility:hidden}
+.pcard:hover .pc-nav,.pc-nav:focus-visible{opacity:1}
+.pc-nav:hover{background:var(--c-primary-soft)}
+.pc-name{transition:color .15s;font-size:18px;line-height:24px}
+
+/* кнопки: крупнее и круглее, чем в мобилке */
+.btn:not(.m){--bh:56px;--br:20px;--bf:700 var(--fs-l)/28px var(--font)}
+.pc-step{border-radius:20px}.pc-step .btn:not(.m){--bh:48px;--br:var(--r-l);flex:none;width:48px}
+.chip{height:48px;border-radius:var(--r-l)}
+
+/* блок звонка: фирменный синий, стеклянные микросферы (spheres.svg). Стоит внутри каталога: полосой после 2-го ряда, при коротком списке — в свободных ячейках ряда */
+.cards .call-block{position:relative;grid-column:span var(--rest,1);gap:var(--s-4);padding:var(--s-10);min-height:360px;border-radius:var(--r-2xl);background:var(--c-primary) url(spheres.svg) right center/cover no-repeat}
+.cbl-title{position:relative;z-index:1;color:#fff;font-size:clamp(32px,3.2vw,44px);line-height:1.05;letter-spacing:-.03em;max-width:7em}
+.cbl-tags{position:relative;z-index:1}
+.call-block .tag{background:rgb(255 255 255/.16);color:#fff}.call-block .tag .ico{color:#fff}
+.cbl-btns{position:relative;z-index:1;flex-flow:column;align-items:flex-start;margin-top:auto}.cbl-btns .btn{width:240px;max-width:100%}
+/* на синем фоне: главное действие — красное, как «В корзину» (Primary accent), второе — белое (Secondary white) */
+.call-block .btn-primary{background:var(--c-accent)}.call-block .btn-primary:active{background:var(--c-accent-press)}
+.call-block:not(.strip,.slim) .cbl-tags{flex-flow:column;align-items:flex-start}.call-block:not(.strip,.slim) .cbl-btns .btn{width:208px}
+.cards .call-block.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-4) var(--s-8);min-height:0;margin-block:var(--s-2);padding:var(--s-10)}.strip .cbl-title{max-width:none}.strip .cbl-btns{grid-area:1/2/3;margin:0}.strip .cbl-btns .btn{width:216px}
+.cat-empty{padding:var(--s-8)}.cat-empty .btn{max-width:280px}
+
+/* панель: сортировка и чипы */
+.chip,.filter-card,.btn{transition:background .15s,box-shadow .15s,color .15s,transform .12s}
+.filters .chip[aria-expanded=true]{background:var(--c-primary-soft)}
+.pop{display:flex;position:absolute;z-index:5;top:calc(100% - 4px);width:max-content;max-width:560px;max-height:min(560px,calc(100dvh - 180px));overflow-y:auto;overscroll-behavior:contain;padding:var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:0 0 0 1px var(--c-line),0 16px 48px rgb(var(--glow-b)/.18);animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;translate:0 -8px}}
+/* варианты — баблы, как теги в шторках мобилки (.tag-xl); внутри настоящий чекбокс или радио, скрыт визуально */
+.opt{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:var(--s-2) var(--s-4);border-radius:22px;background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);font:400 var(--fs-l)/24px var(--font);cursor:pointer;transition:box-shadow .15s,color .15s,background .15s}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt:has(:checked){box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+.opt:has(:focus-visible){outline:2px solid var(--c-primary);outline-offset:2px}
+.opt.off{color:var(--c-ink-3);background:color-mix(in srgb,var(--c-surface) 40%,transparent)}
+.pop{flex-wrap:wrap;gap:var(--s-2)}
+/* тоггл «Только медицинские» — последний фильтр в ленте; включён = активный чип: синяя обводка и текст */
+.quick-filters .mt{flex:none;order:5}
+.mt .med-tg{width:auto;height:48px;padding:0 var(--s-3) 0 var(--s-4);border-radius:var(--r-l);background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);font-weight:400;white-space:nowrap}
+.mt .med-tg:hover{color:var(--c-primary)}.mt .med-tg.off{color:var(--c-ink-3)}
+.mt .med-tg[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+/* лента не поместилась: край растворяется, видно, что её можно листать */
+.quick-filters.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.quick-filters.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
+.quick-filters.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px calc(100% - 48px),transparent)}
+.picked{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
+.picked:empty{display:none}
+.picked .chip{background:var(--c-primary-soft)!important;box-shadow:none!important;color:var(--c-primary)}
+.picked .btn{width:auto;padding-inline:var(--s-3)}
+
+/* B: плитки частей тела → при прокрутке сворачиваются в один фильтр «Часть тела» */
+.d-b .filter-cards{--mp:0px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g-tile);overflow:visible}
+.d-b .filter-card{width:auto;height:168px;align-items:flex-start;justify-content:space-between;padding:20px var(--s-6);border-radius:var(--r-2xl);font:700 clamp(20px,1.8vw,26px)/32px var(--font);letter-spacing:-.01em}
+.d-b .fc-pic,.d-b .fc-pic svg{width:80px;height:80px}.d-b .fc-pic{margin:-4px 0 0 -8px}.d-b .fc-pic svg,.d-b .fc-pic svg *{stroke-width:3px}
+.d-b .filter-card[aria-pressed=true]{background:var(--c-primary);color:#fff;box-shadow:none}
+.d-b .filter-card[aria-pressed=true] .fc-pic{color:#fff}
+[data-id=head]{order:1}[data-id=body]{order:2}[data-id=arms]{order:3}[data-id=legs]{order:4}[data-id=sleep]{order:5}
+.quick-filters [data-k=purpose]{order:1}[data-k=type]{order:2}[data-k=category]{order:3}[data-k=disease]{order:4}
+.d-b .filters{flex-direction:row;align-items:center;gap:var(--s-2);margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
+.d-b .filter-btn{display:none}
+.d-b .quick-filters{--mp:0px;margin-inline:0;flex:1;min-width:0}
+.d-b .sort-view{order:3}
+.zchip{max-width:0;padding-inline:0!important;margin-right:calc(-1*var(--s-2));opacity:0;overflow:hidden;visibility:hidden;transition:max-width .3s cubic-bezier(.2,.8,.2,1),padding .3s,opacity .2s,margin .3s,visibility .3s!important}
+.seg-on .zchip{max-width:240px;padding-inline:var(--s-4) var(--s-3)!important;margin-right:0;opacity:1;visibility:visible}
+
+/* низ страницы: градиент возвращается; подвал — белая карточка с npotpz.ru */
+.end{padding-top:140px}
+.ftr{padding-inline:calc(var(--px) - var(--s-6))}
+.ftr-card{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2.4fr) minmax(0,5.6fr);gap:var(--s-12) var(--s-10);padding:var(--s-16);border-radius:var(--r-3xl)}
+.f-info{display:flex;flex-direction:column;gap:var(--s-3)}.f-info .btn{max-width:320px;margin-top:var(--s-3)}
+.f-big{font-size:22px;line-height:28px}
+.f-links{align-content:start;border:0;padding:0;gap:0 var(--s-8)}.f-links:not(.cat){grid-template-columns:1fr}
+.f-links a{min-height:42px;transition:color .15s}.f-links a:hover,.ftr-bot a:hover{color:var(--c-primary)}
+.f-pay{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+.f-pay h3{margin:0;font-size:20px;line-height:28px}.f-pay div{grid-column:2/-1;gap:var(--s-4);font-size:14px;line-height:20px}.f-pay span{flex-direction:row;align-items:center}
+.ftr-card>.btn{display:none}
+.ftr-bot{display:flex;justify-content:space-between;padding:var(--s-6) var(--s-16) var(--s-10);color:var(--c-ink-3)}.ftr-bot p{margin:0}
+
+@media(hover:hover){
+ .btn-primary:hover{background:var(--c-primary-press)}.btn-primary.accent:hover{background:var(--c-accent-press)}
+ .btn-secondary:hover{background:var(--c-primary-soft-press)}.btn-secondary.white:hover{background:var(--c-primary-soft)}
+ .chip:hover,.dh a:not(.dh-btn):hover,.dh-btn:hover,.opt:hover,.pc-name:hover{color:var(--c-primary)}
+ .sq.red:hover{background:var(--c-accent-press)}
+ .d-b .filter-card:not([aria-pressed=true]):hover{color:var(--c-primary)}
+}
+:is(a,button,summary):focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+}
+
+/* карточка около 250: в счётчике только «1 шт.»; блок звонка в одну ячейку — компактный */
+@media(min-width:1000px){
+.cards .call-block.slim{padding:var(--s-6) var(--s-4) var(--s-4);overflow:hidden;background-size:auto 100%;background-position:78% 0}.slim .cbl-title{font-size:28px;line-height:32px;letter-spacing:-.02em}.slim .tag{font-size:14px;padding-inline:var(--s-2) var(--s-3);gap:var(--s-1)}.slim .cbl-btns{gap:var(--s-2)}.slim .cbl-btns .btn{width:100%}}
+@media(min-width:768px) and (max-width:999px){.d-b .filter-card{height:136px;padding:var(--s-4);border-radius:var(--r-xl)}.d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}
+/* планшет: логика как на компьютере. Строка 1 — сортировка и сетка (2 или 4 в ряд), строка 2 — фильтры; «Часть тела» появляется, когда плитки ушли вверх; значения — в выпадающем списке у чипа */
+.catalog-sheet .filters{flex-flow:row wrap;align-items:center;gap:var(--s-3) 6px;margin-inline:calc(-1*var(--px));padding:var(--s-3) var(--px)}
+.filters .sort-view{order:0;flex:0 0 100%}.filters .view-switch{display:inline-flex;height:48px;border-radius:var(--r-l)}.view-switch button{width:44px;height:40px;border-radius:var(--r-m)}
+.filters .filter-btn{display:none}
+.filters .zchip{order:1;margin-right:-6px}.seg-on .zchip{margin-right:0;padding-inline:var(--s-3) var(--s-2)!important}
+.filters .quick-filters{--mp:0px;display:flex;order:2;flex:1;min-width:0;gap:6px;margin-inline:0}
+.zchip,.filters .quick-filters .chip{gap:var(--s-1);padding-inline:var(--s-3) var(--s-2);font-size:var(--fs-m)}
+
+.cards[data-cols="4"]{gap:var(--g-dense-row) var(--g-dense-gap)}
+.cards[data-cols="4"] .slim{padding:var(--s-4) var(--s-3) var(--s-3)}.cards[data-cols="4"] .slim .cbl-title{font-size:24px;line-height:28px}.cards[data-cols="4"] .slim .tag{height:auto;padding:0;background:none;white-space:normal;text-wrap:balance}.cards[data-cols="4"] .slim .tag .ico{display:none}.cards[data-cols="4"] .slim .btn{font-size:var(--fs-m)}}
+/* компьютер и ноутбук: одна строка — слева лента фильтров с тогглом, справа сортировка. До 1400 чипы компактнее; не поместилось — лента листается вбок */
+@media(min-width:1000px){.d-b .filters{flex-wrap:nowrap}.d-b .sort-view{flex:none}}
+@media(min-width:1000px) and (max-width:1399px){.d-b .filters,.d-b .quick-filters{gap:6px}.d-b .zchip{margin-right:-6px}.d-b .seg-on .zchip{margin-right:0;padding-inline:var(--s-3) var(--s-2)!important}
+.d-b .filters .chip{gap:var(--s-1);padding-inline:var(--s-3) var(--s-2);font-size:var(--fs-m)}.d-b #sortChip{padding-inline:var(--s-3)}}
+@media(min-width:768px) and (max-width:1399px){.mt .med-tg{gap:var(--s-2);padding-inline:var(--s-3) 10px;font-size:var(--fs-m)}}
+@media(min-width:1200px){.strip .cbl-btns{flex-flow:row}}
+@media(min-width:768px) and (max-width:1199px){
+.ftr-card{padding:var(--s-10);gap:var(--s-10) var(--s-6)}.ftr-bot{padding-inline:var(--s-10)}
+}
+@media(min-width:768px) and (max-width:999px){.ftr-card{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.f-info{grid-column:1/-1}.f-pay{grid-template-columns:1fr;gap:var(--s-4)}.f-pay div{grid-column:1}}
+
+/* шапка с сайта, от 1200 */
+@media(min-width:1200px){
+.hdr{padding:0 var(--s-6)}.hdr:has(.dh){display:block}
+.hdr-top,.hdr-contact{display:none}
+.dh{display:block}
+.dh a{transition:color .15s}
+.dh-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-6);padding:var(--s-2) 0}
+.dh-top::after{content:"";position:absolute;left:0;right:0;top:72px;height:1px;background:var(--c-line)}
+.dh-logo{display:block;width:184px}.dh-logo img{display:block;width:184px;height:auto}.dh-logo span{display:block;margin-top:4px;font:400 10.3px/12px var(--font);color:var(--c-ink-3);white-space:nowrap}
+.dh-del{display:flex;align-items:center;gap:var(--s-3);font:400 16px/20px var(--font)}
+.dh-tel{display:flex;align-items:center;gap:var(--s-2)}.dh-tel>a{display:flex}.dh-tel .tel{display:block;margin-left:var(--s-1)}.dh-tel .tel :is(b,span){display:block;white-space:nowrap}
+.dh-btn{display:inline-flex;align-items:center;gap:var(--s-3);height:48px;padding:0 20px 0 var(--s-4);border:0;border-radius:var(--r-l);background:var(--c-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-accent) 28%,transparent);color:var(--c-ink);font:500 var(--fs-l)/28px var(--font);cursor:pointer;transition:color .15s,box-shadow .15s}
+.dh-btn:hover{box-shadow:inset 0 0 0 2px var(--c-line)}
+.dh-nav{display:flex;align-items:center;justify-content:space-between;padding:var(--s-2) 0;font:400 var(--fs-l)/28px var(--font);white-space:nowrap}
+.dh-nav>a,.dh-sub>a{padding:var(--s-2) 0}
+.dh-sub{position:relative;display:flex;align-items:center;gap:var(--s-2)}
+.dh-sub .dh-cat{display:flex;align-items:center;gap:var(--s-2);height:44px;padding:0 20px 0 var(--s-4)!important;border-radius:var(--r-l);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-accent) 28%,transparent);color:var(--c-primary)}
+.dh-cat svg{color:var(--c-accent)}
+.dh-pop{position:absolute;z-index:2;top:100%;left:-24px;display:flex;gap:var(--s-10);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 0 0 1px var(--c-line),0 16px 48px rgb(var(--glow-b)/.18);opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .18s,translate .18s,visibility .18s}
+.dh-pop.big{padding:var(--s-8)}
+.dh-sub:hover .dh-pop,.dh-sub:focus-within .dh-pop{opacity:1;visibility:visible;translate:0 0}
+.dh-pop a{display:block;padding:6px 0}.dh-pop b{display:block;margin-bottom:var(--s-2);font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){.bgfx::before,.bgfx::after{transform:none!important}.pop{animation:none}*{transition-duration:0s!important}}

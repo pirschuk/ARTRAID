@@ -1,0 +1,361 @@
+/* Компоненты: Header, Footer (копия сайта на шкале), Stub (серая заглушка для отступов). */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:var(--fs-m)/1.4 var(--font);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+/* Фон как на сайте: #E4E8F7 и два размытых пятна у верха страницы (не закреплены — уходят при прокрутке).
+   Красное слева (#ED5454, 268×219, сверху 148, blur 100, 30 %), синее у правого края (#486CF0, 73×302, сверху 420, blur 100, 50 %) */
+.bgfx{position:absolute;top:0;left:0;right:0;height:960px;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx::before,.bgfx::after{content:"";position:absolute;filter:blur(100px)}
+.bgfx::before{top:148px;left:-134px;width:268px;height:219px;background:#ED5454;opacity:.3}
+.bgfx::after{top:420px;right:0;width:73px;height:302px;background:#486CF0;opacity:.5}
+.page{position:relative;z-index:1;max-width:480px;margin:0 auto}
+
+/* ── Header ── */
+.hdr{background:var(--c-surface);border-radius:0 0 var(--r-xl) var(--r-xl);padding:var(--s-3) var(--s-3) var(--s-1)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+.hdr-icons{display:flex;gap:var(--s-2);flex:none}
+.logo{width:clamp(120px,40vw,152px);height:auto;flex:0 1 auto}
+.ci{width:clamp(32px,9.6vw,36px);height:auto}
+.sq{position:relative;width:clamp(32px,9.6vw,36px);height:clamp(32px,9.6vw,36px);border:0;padding:0;border-radius:var(--r-m);background:#fff;box-shadow:0 0 48px #486cf033;display:grid;place-items:center}
+.sq.red{background:var(--c-accent)}
+.sq svg{width:20px;height:20px}
+.hdr-contact{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-3);padding-bottom:var(--s-2)}
+.tel{display:flex;flex-direction:column}
+.tel b{font-size:32px;line-height:40px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:359px){.tel b{font-size:24px;line-height:32px}}
+.tel span{font-size:var(--fs-s);line-height:20px;color:var(--c-ink-2);margin-top:var(--s-1)}
+/* ── Promo_Banners_Component ── */
+.promo{--mp:var(--s-4);margin-inline:calc(-1*var(--mp))}
+.promo-track{display:flex;gap:var(--s-2);padding-inline:var(--mp);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.promo-track::-webkit-scrollbar{display:none}
+.promo-b{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:12/5;border-radius:var(--r-xl);overflow:hidden;display:block;background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line)}
+.promo-b{position:relative}
+.promo-tag{position:absolute;top:var(--s-3);right:var(--s-3);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c-ink) 60%,transparent);color:#fff;font:500 12px/16px var(--font);pointer-events:none}
+.promo-b img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.promo-b:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.promo .promo-stub{width:100%;height:100%;flex-direction:column;gap:var(--s-1);border-radius:0;font:700 18px/24px var(--font);color:var(--c-ink-3);background:var(--c-primary-soft)}
+.promo .promo-stub small{font:400 14px/20px var(--font)}
+/* ── Footer ── */
+.ftr{margin:0}
+.ftr-card{background:var(--c-surface);border-radius:var(--r-2xl);padding:var(--s-10) var(--s-6) var(--s-6);display:flex;flex-direction:column;gap:var(--s-4);font-size:var(--fs-m);line-height:24px}
+.ftr-card p{margin:0}
+.f-row{display:flex;align-items:center;gap:var(--s-3);min-height:32px}
+.f-ic{width:32px;flex:none;display:flex;justify-content:center}
+.f-big{font-size:var(--fs-l);line-height:24px;font-weight:900}
+.f-big a{min-height:var(--tap);display:inline-flex;align-items:center}
+.f-links{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s-4);border-top:1px solid var(--c-line);padding-top:var(--s-2)}
+.f-links a{min-height:var(--tap);display:flex;align-items:center;padding:var(--s-1) 0}
+.f-pay h3{font-size:var(--fs-l);line-height:24px;font-weight:400;margin:0 0 var(--s-3)}
+.f-pay div{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-2);font-size:12px;color:var(--c-ink-3);line-height:16px}
+.f-pay span{display:flex;flex-direction:column;gap:var(--s-2)}
+.f-pay img{height:32px;width:auto;object-fit:contain;object-position:left}
+.ftr-bot{padding:var(--s-6) var(--s-4) var(--s-8);font-size:var(--fs-s);line-height:20px;color:var(--c-ink-2)}
+.ftr-bot p{margin:0 0 var(--s-2)}
+
+ /* ── Breadcrumbs_Component: слово (4) иконка (4) слово; ссылки синие, последнее — жирное, не ссылка; текст = название страницы ── */
+.ico{display:inline-flex;flex:none;line-height:0}
+[data-icon="star"]{color:var(--c-star,#F5B301)}[data-icon="star"] svg{fill:currentColor}
+.breadcrumbs{display:block;font-size:var(--fs-crumb);line-height:var(--lh-crumb);font-weight:400;color:var(--c-ink-2)}
+.breadcrumbs a{color:var(--c-primary)}
+.breadcrumbs b{font-weight:700;color:var(--c-ink)}
+.breadcrumbs .ico{display:inline-block;vertical-align:top;margin:0 var(--s-1);color:var(--c-ink-2)}
+/* ── Heading_Component: 32 / 40, акцент синим ── */
+.heading{margin:0;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:800;letter-spacing:-.02em;color:var(--c-ink)}
+.heading span{color:var(--c-primary)}
+/* ── Title_Component: крошки + заголовок, внутри 16 ── */
+.title{display:flex;flex-direction:column;gap:var(--s-4)}
+
+/* ── Filter_Card_Component: карточка фильтра. Ширина 120, иконка 56×56 синяя, радиус 16, боковые 16, остальные 12, текст 20/24 medium ── */
+.filter-card{flex:0 0 120px;width:120px;display:flex;flex-direction:column;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4);border:0;border-radius:var(--r-l);background:var(--c-surface);color:var(--c-ink);font:500 20px/24px var(--font);text-align:center}
+.fc-pic{display:block;width:56px;height:56px;color:var(--c-primary)}
+.fc-pic svg{display:block;width:56px;height:56px}
+.fc-pic svg *{vector-effect:non-scaling-stroke}
+.filter-card[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+/* ── Filter_Cards_Component: лента из пяти карточек, между ними 8, выходит на всю ширину экрана ── */
+.filter-cards{--mp:var(--s-4);display:flex;gap:var(--s-2);margin-inline:calc(-1*var(--mp));padding-inline:var(--mp);overflow-x:auto;scrollbar-width:none}
+.filter-cards::-webkit-scrollbar{display:none}
+
+/* ── Chip_Component: кнопка (радиус 12) (сортировка, быстрые фильтры). Высота 52, отступы сверху/снизу 12,
+   по бокам 20, а у края с иконкой 16. Состав: иконка 24 · 8 · текст 18/28 · 8 · бейдж · 8 · иконка 24 ── */
+.chip{display:inline-flex;align-items:center;gap:var(--s-2);flex:none;height:44px;padding:var(--s-2) var(--s-4);border:0;border-radius:var(--s-3);background:var(--c-surface);color:var(--c-ink);font:400 var(--fs-l)/28px var(--font);white-space:nowrap}
+.chip:has(>.ico:first-child){padding-left:var(--s-3)}
+.chip:has(>.ico:last-child){padding-right:var(--s-3)}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+.badge{min-width:24px;height:24px;padding:0 var(--s-1);border-radius:var(--s-3);background:var(--c-primary);color:#fff;font:500 var(--fs-s)/24px var(--font);text-align:center}
+/* ── Filter_Button_Component: кнопка всех фильтров 44×44, иконка 24×24, красный бейдж при выбранном ── */
+.filter-btn{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--s-3);background:var(--c-surface);color:var(--c-ink)}
+.badge.red{background:var(--c-accent)}
+.filter-btn .badge{position:absolute;top:-4px;right:-4px}
+/* ── Quick_Filters_Component: 2 уровень Filters, горизонтальная лента на всю ширину экрана, между элементами 8 ── */
+.quick-filters{--mp:var(--s-4);display:flex;gap:var(--s-2);margin:calc(-1*var(--s-2)) calc(-1*var(--mp));padding:var(--s-2) var(--mp);overflow-x:auto;scrollbar-width:none}
+.quick-filters::-webkit-scrollbar{display:none}
+/* ── View_Switch_Component: смена вида каталога, высота как у Chip_Component ── */
+.view-switch{display:inline-flex;flex:none;gap:0;height:44px;padding:var(--s-1);border-radius:var(--s-3);background:var(--c-surface)}
+.view-switch button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--s-2);background:none;color:var(--c-ink)}
+.view-switch button[aria-pressed=true]{background:var(--c-primary-soft);color:var(--c-primary)}
+/* ── Sort_View_Component: 1 уровень Filters — сортировка слева, вид справа ── */
+.sort-view{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+
+/* ── Product_Card_Component: белая карточка r24. Фото 3:4 (r16, отступ 4 сверху и по бокам) · 4 · точки 8 · 12 · цена 28/32 bold · 8 · название 18/24 · 16 · кнопка 56 (r12).
+   Текст: по бокам и снизу 12 ── */
+.pcard{display:flex;flex-direction:column}
+.pc-photo{position:relative;aspect-ratio:3/4;border-radius:var(--r-l);background:#fff}
+.pc-gal{display:flex;height:100%;border-radius:var(--r-l);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pc-gal::-webkit-scrollbar{display:none}
+.pc-sl{flex:0 0 100%;scroll-snap-align:start}
+.pc-sl img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-dots{display:flex;justify-content:center;gap:var(--s-2);margin-block:var(--s-2)}
+.pc-dots i{width:8px;height:8px;border-radius:4px;background:var(--c-primary-soft);transition:width .2s,background .2s}
+.pc-dots i.on{width:24px;background:var(--c-primary)}
+.pc-body{display:flex;flex-direction:column;gap:var(--s-4)}
+.pc-text{display:flex;flex-direction:column;gap:var(--s-2)}
+.pc-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s-2)}
+.pc-price{font:700 28px/32px var(--font);color:var(--c-ink)}
+.pc-price.sale{color:var(--c-accent-press)}
+.pc-old{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink-3);text-decoration:line-through}
+.pc-old .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pc-name{font:400 var(--fs-l)/24px var(--font);color:var(--c-ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ── Cart_Button (в Product_Card): кнопка «В корзину» и её состояния. Размеры L: 56, M: 44.
+   Обычная — красная; нажатая (:active) — темнее и чуть меньше; после нажатия — счётчик зелёного цвета; фокус с клавиатуры — синяя обводка ── */
+.pc-step{display:flex;align-items:center;justify-content:space-between;height:56px;padding:var(--s-1);border-radius:var(--s-3);background:var(--c-ok-soft);color:var(--c-ok)}
+.pc-step.grow{animation:pc-grow .2s ease-out}
+@keyframes pc-grow{from{transform:scale(.96);opacity:.6}to{transform:none;opacity:1}}
+.pc-step .btn{--bh:48px;--br:var(--s-2);width:var(--bh);flex:none}
+.pcard.m .pc-step .btn{--bh:36px;--br:var(--s-1)}
+.btn-secondary.white.ok{color:var(--c-ok)}
+.btn-secondary.white.ok:active,.btn-secondary.white.ok.is-pressed{background:var(--c-ok-press)}
+.pc-step-t{flex:1;min-width:0;padding:0 var(--s-2);text-align:center;font:700 var(--fs-l)/24px var(--font)}
+.pc-step-t b{font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.pc-step.grow{animation:none}.btn{transition:none}}
+/* ── Tag_Component: тег-пилюля. Иконка 20 · 8 · текст 16/20 medium; отступы сверху и снизу 8, слева 12 с иконкой / 16 без, справа 16 ── */
+.tag{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);border-radius:999px;background:var(--c-surface);color:var(--c-ink);font:500 var(--fs-m)/20px var(--font);white-space:nowrap}
+.tag:has(>.ico:first-child){padding-left:var(--s-3)}
+.tag-rating .ico{color:var(--c-star,#F5B301)}.tag-rating .ico svg{fill:currentColor}
+/* ── в карточке (1 столбец): теги слева снизу (12, между ними 8), избранное справа сверху (12) ── */
+.pc-tags{position:absolute;bottom:var(--s-3);left:var(--s-3);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
+/* ── Favorite_Button_Component: белая круглая 48×48, иконка 32×32; в избранном — красное сердце ── */
+.pc-fav{position:absolute;top:var(--s-3);right:var(--s-3);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--c-ink)}
+.pc-fav svg{width:24px;height:24px}
+.pc-fav[aria-pressed=true]{color:var(--c-accent)}
+.pc-fav[aria-pressed=true] svg{fill:currentColor}
+/* ── Product_Card_Component, размер M (каталог в 2 столбца): всё мельче, чем в L (1 столбец).
+   Подложка r16, фото r8 (отступ 8), точки 8 (активная 12) с отступами 4, текст по бокам и снизу 8;
+   цена 18/24, название 16/20, кнопка высотой 44 (r8, иконка 20 · 8 · 16/24 bold), избранное 32 (иконка 20, отступ 8),
+   теги 12/16 (иконка 16, отступы 4 и 8/12), отступ от краёв 8, между тегами 4 ── */
+.pcard.m .pc-photo{border-radius:var(--r-m)}
+.pcard.m .pc-gal{border-radius:var(--r-m)}
+.pcard.m .pc-dots{margin-block:var(--s-1);gap:var(--s-1)}
+.pcard.m .pc-dots i.on{width:12px}
+.pcard.m .pc-body{gap:var(--s-3)}
+.pcard.m .pc-text{gap:var(--s-1)}
+.pcard.m .pc-price{font:700 18px/24px var(--font)}
+.pcard.m .pc-pr{column-gap:var(--s-1)}
+.pcard.m .pc-old{font:400 var(--fs-s)/20px var(--font)}
+.pcard.m .pc-name{font:400 var(--fs-m)/20px var(--font)}
+.pcard.m .pc-step{height:44px;border-radius:var(--s-2)}
+.pcard.m .pc-step-l{display:none}
+.pcard.m .pc-step-t{padding:0;font:700 var(--fs-s)/20px var(--font)}
+.pcard.m .pc-fav{top:var(--s-2);right:var(--s-2);width:32px;height:32px}
+.pcard.m .pc-fav svg{width:20px;height:20px}
+.pcard.m .pc-tags{bottom:var(--s-2);left:var(--s-2);gap:var(--s-1)}
+.pcard.m .tag{gap:var(--s-1);padding:var(--s-1) var(--s-3) var(--s-1) var(--s-3);font:500 12px/16px var(--font)}
+.pcard.m .tag:has(>.ico:first-child){padding-left:var(--s-2)}
+.pcard.m .tag .ico svg{width:16px;height:16px}
+/* ── Tag_Component, вариант «светлый» (на белой подложке) ── */
+.tag-soft{background:var(--c-primary-soft);color:var(--c-primary)}
+/* ── Button_Component размера L: высота 56, скругление 12, текст 18/24 Bold, иконка 24 · 12 ── */
+/* ── Call_Block_Component: блок заказа звонка. Всегда на всю ширину контейнера (в 2 столбца тоже).
+   Белая подложка r24, отступы 16; заголовок 24/32 Bold · 12 · два тега (L) через 8 · 24 · две кнопки L друг под другом через 12 ── */
+.call-block{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.cbl-title{margin:0;font:700 24px/32px var(--font);color:var(--c-ink)}
+.call-block .tag .ico{color:var(--c-primary)}
+.cbl-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cbl-btns{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-3)}
+/* ── More_Button_Component: «Показать ещё», на всю ширину, высота 56, белая, синий текст ── */
+/* ── Callback_Popup_Component: поп-ап «Заказать звонок» (как «Заказ в 1 клик» на странице товара). Синяя карточка r24, отступы 24,
+   заголовок 24/32 Bold белый · 24 · поля (высота 56, r12, белые, иконка справа 24) через 12 · 16 · согласия (чекбокс 24, текст 14/20) через 12 · 24 · красная кнопка L.
+   Красный крестик 44×44 (r12) на углу карточки. Фон затемнён, ширина до 400 ── */
+.popup-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--s-4);background:rgba(52,56,67,.5);backdrop-filter:blur(4px);overflow:auto}
+.popup{position:relative;width:100%;max-width:400px;margin:auto;padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-primary);color:#fff;font-family:var(--font)}
+.popup-title{margin:0 0 var(--s-6);font:700 24px/32px var(--font);padding-right:var(--s-6)}
+.popup-text{margin:0 0 var(--s-6);font:400 var(--fs-l)/24px var(--font)}
+.popup-fields{display:flex;flex-direction:column;gap:var(--s-3)}
+.popup-field{display:flex;align-items:center;gap:var(--s-2);height:56px;padding:0 var(--s-4);border-radius:var(--s-3);background:#fff;color:var(--c-primary)}
+.popup-field.bad{box-shadow:inset 0 0 0 2px var(--c-accent)}
+.popup-field input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:var(--c-ink);font:400 var(--fs-l)/24px var(--font)}
+.popup-field input::placeholder{color:var(--c-ink-3)}
+.popup-field:focus-within{box-shadow:inset 0 0 0 2px var(--c-ink)}
+.popup-err{margin:var(--s-1) 0 0;font:500 14px/20px var(--font);color:#FFD9D9}
+.popup-checks{display:flex;flex-direction:column;gap:var(--s-3);margin:var(--s-4) 0 var(--s-6)}
+.popup-check{display:flex;align-items:flex-start;gap:var(--s-3);font:400 14px/20px var(--font)}
+.popup-check a{color:#fff;text-decoration:underline}
+.popup-check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid #fff;border-radius:var(--s-2);background:transparent center/16px no-repeat}
+.popup-check input:checked{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23486CF0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.popup .btn:focus-visible,.popup-check input:focus-visible,.popup-check a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* ── Tag_Component размера XL: выбор в шторках. Высота 48, пилюля, отступы 12 и 20, текст 18/24 Regular.
+   Обычный — белый с серой обводкой 2; выбранный — синяя обводка 2 и синий текст ── */
+.tag-xl{display:inline-flex;align-items:center;min-height:48px;padding:var(--s-3) 20px;border:0;border-radius:24px;background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);color:var(--c-ink);font:400 var(--fs-l)/24px var(--font);transition:box-shadow .12s,color .12s;max-width:100%;text-align:left}
+.tag-xl[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
+.tag-xl:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.xl-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+/* ── Sheet_Component: шторка снизу. Белая, скругление сверху 24, ширина до 480, высота до 90 % экрана.
+   Шапка: стрелка назад 44×44 · заголовок 24/32 Bold · «Сбросить» (18/24 Medium синий). Тело прокручивается: заголовки групп 18/24 Bold, теги через 8, группы через 24.
+   Низ: кнопка L «Применить» с красным бейджем (число найденных товаров), показывается только при выбранном; 0 — кнопка неактивна ── */
+.sheet-overlay{position:fixed;inset:0;z-index:900;display:flex;align-items:flex-end;justify-content:center;background:rgba(52,56,67,.5);animation:sh-fade .2s ease-out}
+.sheet-overlay.closing{opacity:0;transition:opacity .2s}
+.sheet{display:flex;flex-direction:column;width:100%;max-width:480px;min-height:min(500px,calc(100dvh - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-surface);color:var(--c-ink);font-family:var(--font);animation:sh-up .25s cubic-bezier(.2,.8,.2,1)}
+.sheet-overlay.closing .sheet{transform:translateY(40px);transition:transform .2s}
+@keyframes sh-up{from{transform:translateY(100%)}}
+@keyframes sh-fade{from{opacity:0}}
+.sheet-head{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-4) var(--s-4) var(--s-2) var(--s-2);flex:none}
+/* Button_Component: тип (primary / secondary / text) × размер (L / M) × состояние. Как у «В корзину»: без внутренних отступов, ширину задаёт контейнер */
+.btn{--bh:56px;--br:var(--s-3);--bg:var(--s-3);--bf:700 var(--fs-l)/24px var(--font);--bi:24px;
+ display:flex;align-items:center;justify-content:center;gap:var(--bg);width:100%;height:var(--bh);padding:0;border:0;border-radius:var(--br);font:var(--bf);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,transform .12s}
+.btn.m,.pcard.m .btn{--bh:44px;--br:var(--s-2);--bg:var(--s-2);--bf:700 var(--fs-m)/24px var(--font);--bi:20px}
+.btn svg{width:var(--bi);height:var(--bi)}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-primary.accent{background:var(--c-accent)}
+.btn-secondary{background:var(--c-primary-soft);color:var(--c-primary)}
+.btn-secondary.white{background:var(--c-surface)}
+.btn-text{background:none;color:var(--c-primary)}
+.btn:active,.btn.is-pressed{transform:scale(.98)}
+.btn-primary:active,.btn-primary.is-pressed{background:var(--c-primary-press)}
+.btn-primary.accent:active,.btn-primary.accent.is-pressed{background:var(--c-accent-press)}
+.btn-secondary:active,.btn-secondary.is-pressed{background:var(--c-primary-soft-press)}
+.btn-secondary.white:active,.btn-secondary.white.is-pressed{background:var(--c-primary-soft)}
+.btn-text:active,.btn-text.is-pressed{background:var(--c-primary-soft)}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--c-primary);outline-offset:2px}
+.btn:disabled{background:var(--c-line);color:var(--c-ink-3);transform:none;cursor:default}
+.btn-text:disabled{background:none;opacity:.5}
+.popup .btn:focus-visible{outline-color:#fff}
+.popup-close{position:absolute;top:-12px;right:-12px;width:44px}
+.more-btn{grid-column:1/-1}
+.sheet-reset{width:96px;flex:none}
+.sheet-back{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--s-3);background:none;color:var(--c-ink)}
+.sheet-title{flex:1;min-width:0;margin:0;font:700 24px/32px var(--font)}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;padding:var(--s-2) var(--s-4) var(--s-4);display:flex;flex-direction:column;gap:var(--s-6);overscroll-behavior:contain}
+.sheet-sec{display:flex;flex-direction:column;gap:var(--s-3)}
+.sheet-h{margin:0;font:700 var(--fs-l)/24px var(--font)}
+.sheet-foot{flex:none;padding:var(--s-3) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--c-line)}
+.sheet-back:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet-overlay{animation:none}}
+/* пустой каталог */
+.cat-empty{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.cat-empty h2{margin:0;font:700 24px/32px var(--font)}.cat-empty p{margin:0;font:400 var(--fs-l)/24px var(--font);color:var(--c-ink-2)}
+/* ── Main: контейнеры страницы ── */
+.main{--mp:var(--s-4);padding:var(--s-6) var(--mp);display:flex;flex-direction:column;gap:var(--s-6)}
+.filters{--mp:var(--s-4);position:sticky;top:var(--hh,0px);z-index:20;display:flex;flex-direction:column;gap:var(--s-4);margin:calc(-1*var(--s-3)) calc(-1*var(--mp));padding:var(--s-3) var(--mp);transition:top .25s ease,background .2s,box-shadow .2s}
+/* при скролле: фильтры прилипают под шапкой (или к верху, когда шапка спрятана), фон под ними слегка размыт */
+.filters.stuck{background:#e4e8f7b3;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hdr-hid .filters{top:0}
+/* шапка: прячется при прокрутке вниз, возвращается при прокрутке вверх */
+.hdr{position:sticky;top:0;z-index:30;transition:transform .25s ease,box-shadow .2s}
+.hdr.hid{transform:translateY(-110%)}
+.hdr.lift{box-shadow:0 6px 24px #486cf014}
+@media (prefers-reduced-motion:reduce){.hdr,.filters{transition:none}}
+/* ── Catalog_Sheet: белая подложка под фильтрами и карточками, на всю ширину экрана, скругление сверху и снизу 32.
+   Внутри: отступы 16 по бокам, сверху 12 (+12 у Filters = 24), снизу 24; Filters и Cards через 4. Карточки, блок звонка, чипы и кнопка фильтров — цвета фона страницы (#E4E8F7),
+   чтобы читались на белом; при прокрутке экран становится белым с карточками, а Filters прилипают наверху с белой подложкой ── */
+.catalog-sheet{--mp:var(--s-4);display:flex;flex-direction:column;gap:var(--s-1);margin:0 calc(-1*var(--s-4));padding:var(--s-3) var(--mp) var(--s-6);border-radius:var(--r-2xl);background:var(--c-surface)}
+.catalog-sheet .filters{margin:0 calc(-1*var(--mp))}
+.catalog-sheet .filters.stuck{background:var(--c-surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+.catalog-sheet .chip,.catalog-sheet .filter-btn,.catalog-sheet .view-switch{background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line)}
+.catalog-sheet .chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-primary)}
+.catalog-sheet .call-block,.catalog-sheet .cat-empty{background:var(--c-bg)}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.cards[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--s-2)}
+
+/* ── Stub: серые блоки, чтобы читать отступы ── */
+.stub{background:#D9DCE6;border-radius:var(--r-m);display:flex;align-items:center;justify-content:center;font-size:12px;color:#4a4e57;text-align:center}
+.stub.l{background:#C6CAD8}
+.filters .chips{height:44px;border-radius:999px}
+.cards .stub{aspect-ratio:3/5;border-radius:var(--r-xl)}
+.cards[data-cols="2"] .stub{border-radius:var(--r-l)}
+
+/* адаптив: узкие и широкие телефоны */
+@media (max-width:359px){.ftr-card{padding:var(--s-8) var(--s-4) var(--s-4)}.hdr{padding-inline:var(--s-2)}}
+@media (max-width:399px){.f-pay div{grid-template-columns:1fr 1fr;gap:var(--s-4) var(--s-2)}}
+/* Product_Sheet_Component (product-sheet.js): белая подложка, как Catalog_Sheet: на всю ширину экрана, скругление 32, отступ 4 по бокам и сверху; фото r28 (= 32 − 4); текст 16 от края экрана (12 + 4); точки→цена 16, цена · название · описание · «Подробнее» через 12, до низа 16. Цена 32/40 · название 20/24 Medium · описание 18/28 Regular (4 строки) · «Подробнее» — Button Text по центру */
+.product-sheet{margin:0 calc(-1*var(--s-4));padding:var(--s-1) var(--s-1) var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);overflow:hidden}
+.product-sheet .pc-photo,.product-sheet .pc-gal{border-radius:28px}
+.product-sheet .pc-body{gap:var(--s-3);padding:0 var(--s-3)}
+.product-sheet .pc-text{gap:var(--s-3)}
+.product-sheet .pc-price{font:700 var(--fs-h1)/var(--lh-h1) var(--font);letter-spacing:-.02em}
+.product-sheet .pc-name{margin:0;font:500 20px/24px var(--font);display:block;overflow:visible}
+.ps-desc{margin:0;font:400 var(--fs-l)/28px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ps-more{width:100%}
+.ps-more .btn{justify-content:center}
+.product-sheet .pc-dots{margin-block:var(--s-2) var(--s-4)}
+/* Review_Card_Component (review-card.js): белая карточка r24, отступы 12; видео r12 (24 − 12) · 12 · звёзды · 12 · имя до 2 строк · 8 · сообщение до 4 строк · 8 · «Читать полностью» (Button Text M, слева, только если текст не поместился) */
+.rv{width:280px;flex:none;display:flex;flex-direction:column;padding:var(--s-3);border-radius:var(--r-xl);background:var(--c-surface)}
+.rv-vid{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:var(--r-m);background:linear-gradient(135deg,#c9d3f7,#f3d3da);color:#fff}
+.rv-vid span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(52,56,67,.6)}
+.rv-vid svg{fill:currentColor}
+.rv-stars{display:flex;gap:var(--s-1);margin-top:var(--s-3);color:var(--c-star,#F5B301)}.rv-stars svg{fill:currentColor}
+.rv-name{margin:var(--s-3) 0 0;font:700 16px/24px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-text{margin:var(--s-2) 0 0;font:400 16px/24px var(--font);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-more{width:auto;align-self:flex-start;margin-top:var(--s-2)}
+.rv-more[hidden]{display:none}
+.rv.full{width:auto;padding:0;border-radius:0;background:none}
+.rv.full .rv-name,.rv.full .rv-text{display:block;overflow:visible}
+.rv.full .rv-more{display:none}
+/* Content_Sheet_Component: белая подложка раздела страницы (как Product_Sheet и Catalog_Sheet): на всю ширину экрана, скругление 32, отступы 24 сверху и снизу, 16 по бокам; заголовок 24/32 Bold, под ним 16 */
+.content-sheet{margin:0 calc(-1*var(--s-4));padding:var(--s-6) var(--s-4);border-radius:var(--r-2xl);background:var(--c-surface);display:flex;flex-direction:column;gap:var(--s-4)}
+.content-sheet .cs-title{margin:0;font:700 24px/32px var(--font);color:var(--c-ink)}
+.content-sheet .cs-title span{color:var(--c-primary)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
+/* Info_Card_Component (info-card.js) */
+.info-card{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-4);border-radius:var(--r-l);background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line)}
+.info-card .ic-box{display:grid;place-items:center;width:48px;height:48px;margin-bottom:var(--s-2);border-radius:var(--r-m);background:var(--c-primary-soft);color:var(--c-primary)}
+.info-card b{font:700 var(--fs-l)/24px var(--font);color:var(--c-ink)}
+.info-card .ic-text{font:400 14px/20px var(--font);color:var(--c-ink-3)}
+/* Image_Card_Component (info-card.js): белая карточка r24, отступы 16; картинка 180×180 по центру (r16) · 12 · заголовок 16/24 Bold · 4 · текст 16/24 серым */
+.img-card{display:flex;flex-direction:column;padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-surface)}
+.img-card img{width:180px;height:180px;margin:0 auto var(--s-3);object-fit:contain;border-radius:var(--r-l)}
+.img-card b{font:700 16px/24px var(--font);color:var(--c-ink)}
+.img-card span{margin-top:var(--s-1);font:400 16px/24px var(--font);color:var(--c-ink-3)}
+/* заголовок раздела с подзаголовком: подзаголовок через 4, синий */
+.sec-head{display:flex;flex-direction:column;gap:var(--s-1)}
+.sec-head .sec-sub{margin:0;font:400 var(--fs-m)/24px var(--font);color:var(--c-ink)}
+/* Mini_Product_Component (mini-product.js) */
+.mini-prod{position:fixed;left:var(--s-4);right:var(--s-4);top:calc(var(--hh,0px) + var(--s-2));z-index:25;max-width:448px;margin:0 auto;display:flex;align-items:center;gap:var(--s-4);padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 6px 24px #486cf026;transition:transform .25s ease,top .25s ease}
+.mini-prod{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mini-prod:focus-visible{outline:2px solid var(--c-primary);outline-offset:-2px}
+.mini-prod.off{transform:translateY(calc(-100% - var(--hh,0px) - var(--s-4)));pointer-events:none}
+.hdr-hid .mini-prod{top:var(--s-2)}
+.mini-prod img{width:48px;height:64px;flex:none;object-fit:cover;border-radius:var(--r-s);background:var(--c-bg)}
+.mp-t{min-width:0;display:flex;flex-direction:column;gap:var(--s-1)}
+.mp-name{font:500 16px/24px var(--font);color:var(--c-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-row{display:flex;align-items:center;gap:var(--s-3)}
+.mp-rate{display:inline-flex;align-items:center;gap:var(--s-1);font:500 14px/20px var(--font);color:var(--c-ink)}
+.mp-rate .ico{color:var(--c-star,#F5B301)}.mp-rate .ico svg{fill:currentColor}
+.mp-price{font:700 18px/24px var(--font);color:var(--c-ink)}
+.mp-price.sale{color:var(--c-accent-press)}
+@media (prefers-reduced-motion:reduce){.mini-prod{transition:none}}
+/* Buy_Bar_Component (buy-bar.js) */
+.buy-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-surface);box-shadow:0 -4px 24px rgba(52,56,67,.12)}
+.buy-bar>*{flex:1 1 0;min-width:0}
+.buy-bar .pc-step-l{display:none}
+.buy-bar .btn{--bf:700 var(--fs-l)/24px var(--font)}
+@media (max-width:359px){.buy-bar .btn{--bf:700 var(--fs-m)/24px var(--font);--bg:var(--s-2)}}
+/* Mini_Product_Component — крупнее: фото 64×84, название 18/24, рейтинг 16/24, цена 20/28 */
+.mini-prod{gap:var(--s-4)}
+.mini-prod img{width:64px;height:84px;border-radius:var(--r-l)}
+.mp-name{font:500 18px/24px var(--font)}
+.mp-rate{font:500 16px/24px var(--font)}
+.mp-price{font:700 20px/28px var(--font)}
+.rv.page{width:auto}
+.rv.page .rv-name,.rv.page .rv-text{display:block;overflow:visible}
+.rv.page .rv-more{display:none}
+/* Breadcrumbs_Component: сокращённый вид (breadcrumbs.js) — текст течёт как обычный и переносится по словам, максимум 2 строки, дальше «…» */
+.breadcrumbs.bc-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.breadcrumbs .bc-more{color:var(--c-ink-2)}
+
+/* Med_Toggle_Component: последняя строка шторки «Фильтры», текст как заголовок группы; переключатель «Только медицинские» (role=switch), дорожка 48×28, ручка 24 */
+.med-tg{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--c-ink);font:700 var(--fs-l)/24px var(--font);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sw{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--c-ink-3) 45%,var(--c-surface));transition:background .2s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--c-surface);box-shadow:0 1px 3px #0003;transition:translate .2s cubic-bezier(.2,.8,.2,1)}
+.med-tg[aria-checked=true] .sw{background:var(--c-primary)}.med-tg[aria-checked=true] .sw::after{translate:20px 0}
+@media(prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}

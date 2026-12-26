@@ -1,4 +1,4 @@
-# Публикация для заказчика на GitHub Pages: прототип каталога, страница товара: /product/, каталог для всех экранов (десктоп, планшет, телефон): /desktop/, каталог (мобайл): /app/ и /v2/ — вариант 2, /v1/ — вариант 1 и презентация багов.
+# Публикация для заказчика на GitHub Pages: прототип каталога, страница товара: /product/, каталог для всех экранов (десктоп, планшет, телефон): /desktop/, он же до правок 25.12: /desktop-prev/, каталог (мобайл): /app/ и /v2/ — вариант 2, /v1/ — вариант 1 и презентация багов.
 # Исследования, метрики и бриф в публикацию не попадают.
 name: Pages
 on:
@@ -46,6 +46,8 @@ jobs:
           for f in wide.css wide.js catalog.html; do sed 's|\.\./\.\./catalog/||g;s|\.\./\.\./final/||g' ../desktop/catalog/$f > ../../_site/desktop/$f; done
           mv ../../_site/desktop/catalog.html ../../_site/desktop/index.html
           cp -r ../catalog/photo ../catalog/site ../../_site/desktop/
+          cp -r ../desktop/catalog-prev ../../_site/desktop-prev
+          sed -i 's|\.\./\.\./catalog/|../catalog/|g' ../../_site/desktop-prev/index.html ../../_site/desktop-prev/wide.js ../../_site/desktop-prev/wide.css
           cd ../product
           cp page.html ../../_site/product/index.html
           cp page.html reviews.html product.js product.css ../../_site/product/
