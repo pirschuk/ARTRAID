@@ -69,7 +69,7 @@ const ic=(n,s)=>`<i data-icon="${n}"${s?` data-size="${s}"`:''}></i>`;
 const stars=s=>`<span class="pp-stars" aria-hidden="true">${ic('star',s||16).repeat(5)}</span>`;
 
 /* Шапка и подвал — копия design/final/index.html */
-const HDR=`<header class="hdr"><div class="hdr-top"><a href="#" aria-label="ARTRAID — на главную"><img src="${SITE}logo-artraid-full.svg" alt="ARTRAID" width="152" height="36" class="logo"></a>
+const HDR=`<header class="hdr"><div class="hdr-top"><a href="#" aria-label="АРТРЕЙД — на главную"><img src="${SITE}logo-artraid-full.svg" alt="АРТРЕЙД" width="152" height="43" class="logo"></a>
  <div class="hdr-icons"><button class="sq" aria-label="Избранное"><img src="${SITE}heart-2.svg" alt="" width="18" height="16"></button><button class="sq" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button><button class="sq" aria-label="Корзина"><img src="${SITE}cart.svg" alt="" width="20" height="18"></button><button class="sq red" aria-label="Меню"><img src="${SITE}menu.svg" alt="" width="18" height="14"></button></div></div>
  <div class="hdr-contact"><a href="#" aria-label="Telegram"><img class="ci" src="${SITE}tg.svg" alt="" width="36" height="36"></a><a href="#" aria-label="WhatsApp"><img class="ci" src="${SITE}wa.svg" alt="" width="36" height="36"></a><a class="tel" href="tel:88003331660"><b>8 800 333 16 60</b><span>Бесплатный звонок по России</span></a></div></header>`;
 const FTR=`<footer class="ftr"><div class="ftr-card"><div class="f-info">

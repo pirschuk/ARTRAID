@@ -123,7 +123,7 @@ const I = {
 /* верхняя панель */
 /* шапка — копия npotpz.ru (без знака «Сколково»: не подтверждён); закреплена, строка с телефоном прячется при прокрутке */
 const top = () => `<header class="top" id="top"><div class="r1">
-  <a class="lg" href="#" aria-label="ARTRAID — на главную"><img src="site/logo-artraid-full.svg" alt="ARTRAID" width="152" height="36"></a>
+  <a class="lg" href="#" aria-label="АРТРЕЙД — на главную"><img src="site/logo-artraid-full.svg" alt="АРТРЕЙД" width="152" height="43"></a>
   <div class="hb"><button class="sq" data-favs aria-label="Избранное"><img src="site/heart-2.svg" alt="" width="18" height="16"><span class="n" id="nFav"></span></button>
   <button class="sq" data-search aria-label="Поиск">${I.search}</button>
   <button class="sq" data-cart aria-label="Корзина"><img src="site/cart.svg" alt="" width="20" height="18"><span class="n" id="nCart"></span></button>

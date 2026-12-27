@@ -20,7 +20,7 @@ WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 TELS = '<div class="df-tels"><a href="tel:88003331660">8 800 333 16 60</a><a href="tel:+79801488815">8 980 148 88 15</a><a class="mail" href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a></div>'
 SOC = f'<div class="df-soc"><a href="#" aria-label="Telegram">{TG}</a><a href="#" aria-label="WhatsApp">{WA}</a></div>'
 DHDR = f'''<div class="dh">
-  <a class="dh-logo" href="{HOME}" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-full.svg" alt="ARTRAID" width="168" height="40"></a>
+  <a class="dh-logo" href="{HOME}" aria-label="АРТРЕЙД — на главную"><img src="{S}logo-artraid-full.svg" alt="АРТРЕЙД" width="168" height="48"></a>
   <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop"></div></div>
   <nav class="dh-nav" aria-label="Меню">{blinks('Отзывы|Документы|Контакты', 'ink')}</nav>
   <a class="dh-tel" href="tel:88003331660">8 800 333 16 60</a>
@@ -35,7 +35,7 @@ MENUHTML = f'''<dialog class="dm" id="dhMenu" aria-labelledby="dmT">
 </dialog>'''
 DFTR = f'''<div class="df">
  <div class="df-top">
-  <div class="df-brand"><a class="df-logo" href="{HOME}" aria-label="ARTRAID — на главную"><img src="{S}logo-artraid-white.svg" alt="ARTRAID" width="265" height="63"></a><button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
+  <div class="df-brand"><a class="df-logo" href="{HOME}" aria-label="АРТРЕЙД — на главную"><img src="{S}logo-artraid-white.svg" alt="АРТРЕЙД" width="265" height="75"></a><button class="btn btn-primary accent" type="button" data-callback><i data-icon="phone"></i>Заказать звонок</button></div>
   <div class="df-nav"><nav class="df-links" aria-label="Разделы">{blinks('Каталог|Отзывы|Контакты|Вопросы и ответы|Доставка и оплата', 'on')}</nav>
   <nav class="df-links" aria-label="О компании">{blinks('О компании|Документы|Статьи|Новости|Кабинет партнёра', 'on')}</nav></div>
   <div class="df-con">{TELS}{SOC}</div>
