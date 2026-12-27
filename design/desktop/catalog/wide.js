@@ -1,4 +1,4 @@
-/* Все экраны: карусель баннеров, меню шапки, фильтр «Часть тела». От 768 px ещё выпадающие списки вместо шторок, чипы выбранного, стрелки на фото.
+/* Все экраны: карусель баннеров, фон прилипших фильтров. От 768 px ещё выпадающие списки вместо шторок, чипы выбранного, стрелки на фото.
    Состояние — то же fst из filters-state.js, поэтому выбор сохраняется при переходе телефон ↔ компьютер. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -13,17 +13,10 @@ const reset=()=>fst.apply({...Object.fromEntries(FILTER_ALL.map(k=>[k,[]])),med:
 const lane=$('.quick-filters');
 lane.append(Object.assign(document.createElement('div'),{className:'mt w',innerHTML:medToggleHTML()}));
 const med=$('[data-med]',lane);hydrateIcons(med);med.addEventListener('click',()=>fst.setMed(!fst.sel.med));
-/* «Часть тела» — первым в ленте (на телефоне сразу после кнопки всех фильтров) */
-lane.querySelector('.filter-btn').after($('.zchip'));
 /* края ленты растворяются там, где есть что листать */
 const fade=()=>{const l=lane.scrollLeft,r=lane.scrollWidth-lane.clientWidth-l;lane.classList.toggle('fl',wide.matches&&l>4);lane.classList.toggle('fr',wide.matches&&r>4);};
 lane.addEventListener('scroll',()=>{fade();place();},{passive:true});new ResizeObserver(fade).observe(lane);
 lane.addEventListener('click',e=>{if(wide.matches)e.target.closest('.chip,.med-tg')?.scrollIntoView({block:'nearest',inline:'nearest'});});
-/* фильтр «Часть тела»: всегда первый в строке, выбор общий с плитками; «Сон» — только плиткой, чип его не считает и не сбрасывает */
-const seg=$('.zchip'),zn=()=>fst.sel.zone.filter(z=>z!=='sleep').length;
-if(seg){seg.addEventListener('click',e=>{if(zn()&&e.target.closest('.ico:last-child'))fst.apply({...fst.sel,zone:fst.sel.zone.filter(z=>z==='sleep')});else openSheet('zone',fst,seg);});
-}
-
 /* выпадающий список вместо шторки (от 768 px) */
 let pop=null,from=null;
 const shut=f=>{if(!pop)return;pop.remove();pop=null;from.setAttribute('aria-expanded',false);if(f)from.focus();};
@@ -49,11 +42,12 @@ picked.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
 function sync(){
  $$('input[data-f]').forEach(i=>{const k=i.dataset.f;i.checked=fst.sel[k].includes(i.value);i.closest('.opt').classList.toggle('off',!i.checked&&!has(k,i.value));});
  med.setAttribute('aria-checked',fst.sel.med);med.classList.toggle('off',!fst.sel.med&&!fst.items.some(p=>matchProduct(p,{...fst.sel,med:true})));fade();
- if(seg){const n=zn();seg.setAttribute('aria-pressed',n>0);$('.badge',seg)?.remove();if(n)seg.lastElementChild.insertAdjacentHTML('beforebegin',`<span class="badge red">${n}</span>`);
-  const ic=seg.lastElementChild,want=n?'close':'chevron-down';if(ic.dataset.icon!==want){ic.dataset.icon=want;hydrateIcons(seg);}}
  const h=FILTER_ALL.flatMap(k=>fst.sel[k].map(id=>`<button class="chip" type="button" data-u="${k}:${id}"><span>${label(k,id)}</span><i data-icon="close"></i></button>`));
  picked.innerHTML=h.length?h.join('')+'<button class="btn btn-text m" type="button">Сбросить всё</button>':'';hydrateIcons(picked);place();
 }
+/* фон прилипших фильтров — тот же градиент страницы, сдвинутый на прокрутку: полосы не видно */
+const glow=()=>{flt.style.setProperty('--ph',root.scrollHeight+'px');flt.style.setProperty('--sy',-scrollY-flt.getBoundingClientRect().top+'px');};
+addEventListener('scroll',glow,{passive:true});new ResizeObserver(glow).observe(document.body);
 let first=true;
 fst.on(()=>{sync();if(first||!wide.matches)return;
  /* если список уехал вверх — вернуть его начало под шапку */

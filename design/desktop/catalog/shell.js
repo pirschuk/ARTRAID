@@ -27,7 +27,7 @@ window.photoArrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)re
  menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left)openMenu(false);}else if(e.target.closest('a,.dm-x,[data-callback]'))openMenu(false);});
  /* меню «Каталог» = фильтры страницы: те же группы, порядок и подписи (label). Нажатие показывает в каталоге только этот раздел */
  const pop=$('.dh-pop');
- pop.innerHTML=FILTER_ALL.map(k=>`<div><b>${FILTER_GROUPS[k].title}</b>${FILTER_GROUPS[k].opts.map(([id,n])=>`<a href="${CAT?"#":CATALOG_URL+"#"+k+":"+id}" data-g="${k}:${id}" title="${n}">${label(k,id)}</a>`).join('')}</div>`).join('')+'<div class="dh-all"><a href="'+(CAT?"#":CATALOG_URL)+'" data-g="">Весь каталог</a></div>';
+ pop.innerHTML=FILTER_KEYS.map(k=>`<div><b>${FILTER_GROUPS[k].title}</b>${FILTER_GROUPS[k].opts.map(([id,n])=>`<a href="${CAT?"#":CATALOG_URL+"#"+k+":"+id}" data-g="${k}:${id}" title="${n}">${label(k,id)}</a>`).join('')}</div>`).join('')+'<div class="dh-all"><a href="'+(CAT?"#":CATALOG_URL)+'" data-g="">Весь каталог</a></div>';
  const pick=g=>{const s={zone:[],purpose:[],category:[],type:[],med:false};if(g.includes(':')){const [k,id]=g.split(':');s[k]=[id];}return s;};
  pop.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(!CAT)return;e.preventDefault();fst.apply(pick(a.dataset.g));openCat(false);a.blur();sub.classList.add('shut');$('.catalog-sheet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
  sub.addEventListener('pointerleave',()=>sub.classList.remove('shut'));cat.addEventListener('focus',()=>sub.classList.remove('shut'));

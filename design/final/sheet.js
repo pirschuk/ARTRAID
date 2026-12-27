@@ -11,14 +11,14 @@
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const close=()=>{if(!ov)return;const o=ov;ov=null;document.removeEventListener('keydown',key);document.documentElement.style.overflow='';
   const done=()=>o.remove();if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();}else{o.classList.add('closing');setTimeout(done,200);}
-  opener&&opener.focus&&opener.focus();};
+  opener&&opener.focus&&opener.focus({preventScroll:true});};
  const key=e=>{if(e.key==='Escape'){close();return;}if(e.key!=='Tab'||!ov)return;
   const f=[...ov.querySelectorAll('button:not([disabled])')].filter(x=>x.offsetParent);if(!f.length)return;
   const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}};
  const tags=(k,sel)=>FILTER_GROUPS[k].opts.map(([id,n])=>`<button class="tag-xl" type="button" data-k="${k}" data-id="${id}" aria-pressed="${sel.includes(id)}">${esc(n)}</button>`).join('');
  window.openSheet=(kind,state,from)=>{
   if(ov)return;opener=from||document.activeElement;
-  const sort=kind==='sort',keys=kind==='all'?FILTER_ALL:sort?[]:[kind];
+  const sort=kind==='sort',keys=kind==='all'?(window.NO_ZONE?FILTER_KEYS:FILTER_ALL):sort?[]:[kind];
   const mk=()=>({zone:[...state.sel.zone],purpose:[...state.sel.purpose],type:[...state.sel.type],category:[...state.sel.category],med:state.sel.med}),draft=mk();let dSort=state.sort;
   const title=kind==='all'?'Фильтры':sort?'Сортировка':FILTER_GROUPS[kind].title;
   const body=sort?`<div class="xl-tags" role="radiogroup" aria-label="Сортировка">${SORTS.map(s=>`<button class="tag-xl" type="button" role="radio" data-sort="${s.id}" aria-checked="${s.id===dSort}" aria-pressed="${s.id===dSort}">${esc(s.name)}</button>`).join('')}</div>`

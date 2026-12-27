@@ -3,6 +3,15 @@
    Отступы и ритм — grid.css (--g-*). Отступы компьютера точно из макета, не менять без просьбы. */
 :root{--glow-b:72 108 240;--px:max(var(--s-4),calc((var(--g-vw,100vw) - 448px)/2))}
 body{background:var(--c-canvas)}
+/* фон каталога (решение 27.12): градиент как в версии до 25.12 — тепло слева и синий справа, основа переходит в белый до самого конца страницы.
+   Нарисован слоями, чтобы прилипшие фильтры повторяли его точно (--sy, --ph ставит wide.js) */
+.glow{--W:var(--g-vw,100vw);--ph:100%;--sy:0px;--glow-r:237 84 84}
+.glow,.glow .catalog-sheet .filters.stuck{background:
+ radial-gradient(closest-side,rgb(var(--glow-r)/.24),rgb(var(--glow-r)/.17) 32%,rgb(var(--glow-r)/.06) 68%,transparent) var(--rx,-280px) calc(var(--sy) + var(--ry,0px))/var(--rw,560px) var(--rh,520px) no-repeat,
+ radial-gradient(closest-side,rgb(var(--glow-b)/.34),rgb(var(--glow-b)/.23) 32%,rgb(var(--glow-b)/.08) 68%,transparent) var(--bx,calc(var(--W) - 230px)) calc(var(--sy) + var(--by,240px))/var(--bw,400px) var(--bh2,660px) no-repeat,
+ linear-gradient(var(--c-bg),#fff) 0 var(--sy)/100% var(--ph) no-repeat #fff}
+@media(min-width:768px){.glow{--rx:calc(var(--W)*-.22);--rw:calc(var(--W)*.75);--rh:1160px;--bx:calc(var(--W)*.49);--by:0px;--bw:calc(var(--W)*.75);--bh2:1160px}
+.glow,.glow .catalog-sheet .filters.stuck{background-image:radial-gradient(closest-side,rgb(var(--glow-r)/.3),rgb(var(--glow-r)/.2) 32%,rgb(var(--glow-r)/.07) 68%,transparent),radial-gradient(closest-side,rgb(var(--glow-b)/.48),rgb(var(--glow-b)/.32) 32%,rgb(var(--glow-b)/.11) 68%,transparent),linear-gradient(var(--c-bg),#fff)}}
 .page{max-width:none}
 html{scroll-padding-top:120px}
 @media(max-width:767px){.w{display:none!important}}
@@ -28,7 +37,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .dh-act{display:flex;gap:var(--s-1)}
 .dh-btn.soft{background:var(--c-primary-soft);box-shadow:none}
 /* «Каталог»: разделы сайта в три колонки */
-.dh-pop{position:absolute;z-index:2;top:100%;left:var(--px);right:var(--px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 16px 48px rgb(var(--glow-b)/.18);font:400 var(--fs-m)/24px var(--font);white-space:normal;opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .18s,translate .18s,visibility .18s}
+.dh-pop{position:absolute;z-index:2;top:100%;left:var(--px);right:var(--px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 16px 48px rgb(var(--glow-b)/.18);font:400 var(--fs-m)/24px var(--font);white-space:normal;opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .18s,translate .18s,visibility .18s}
 .dh-sub.open .dh-pop,.dh-sub:not(.shut):has(:focus-visible) .dh-pop{opacity:1;visibility:visible;translate:0 0}
 .dh-pop a{display:block;padding:var(--s-1) 0}.dh-pop b{display:block;margin-bottom:var(--s-2);font-weight:700}
 .dh-pop a[data-on]{color:var(--c-primary);font-weight:600}.dh-pop a.off{color:var(--c-ink-3)}
@@ -76,12 +85,15 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 /* ── Карточка: белая, r24, поле 8, фото r16 ── */
 .cards[data-cols]{gap:var(--g-row) var(--g-gap)}.cards[data-cols="2"]{gap:var(--g-dense-row) var(--g-dense-gap)}
 .pcard{padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface)}
-.pc-photo{aspect-ratio:249/343;background:var(--c-bg)}.pc-gal{position:absolute;inset:0}.pc-sl img{object-position:100% 50%}.is-med .pc-sl img{object-position:50% 50%}/* у медицинских заголовок на фото почти во всю ширину */
+/* внизу фон уже белый: у белого тонкий контур цвета фона, вверху его не видно. Шапка, пока спрятана, без тени */
+.glow .pcard,.glow .filters.stuck :is(.chip,.med-tg,.filter-btn,.view-switch):not([aria-pressed=true],[aria-expanded=true],[aria-checked=true]){box-shadow:0 0 0 1px var(--c-bg)!important}.hdr.hid{box-shadow:none}
+/* фото как на npotpz.ru: 3:4, целиком, без обрезки; под фото без своего фона — #E3E9F7 */
+.pc-photo{aspect-ratio:3/4;background:var(--c-photo)}.pc-gal{position:absolute;inset:0}.pc-sl img{object-fit:contain}.pcard .pc-tags{gap:var(--s-2)}
 .pc-dots i:only-child{visibility:hidden}
 .pc-body{flex:1;justify-content:space-between}.pc-text{gap:var(--s-1)}.pc-pr{gap:0 var(--s-3)}
 .pc-dots{margin-block:var(--s-2) var(--s-3)}.pc-dots i{width:6px;height:6px}
-/* название — всегда одна строка, длинное обрезается «…» (полное — в подсказке) */
-.pc-name,.pcard.m .pc-name{display:block;white-space:nowrap;text-overflow:ellipsis}.pc-name{transition:color .15s}
+/* название — место всегда под две строки, длинное обрезается «…» (полное — в подсказке) */
+.pc-name{min-height:48px}.pcard.m .pc-name{min-height:40px}.pc-name{transition:color .15s}
 .pc-text{min-width:0}
 .pc-step{border-radius:var(--r-l)}.d-b .pc-step .btn:not(.m){--bh:48px;--br:var(--r-m);width:var(--bh)}
 /* плотный вид (M): 2 на телефоне, 4 на планшете */
@@ -133,8 +145,8 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .d-b .quick-filters{--mp:0px;margin-inline:0;min-width:0}
 .quick-filters .mt{flex:none;order:5}
 .mt .med-tg{gap:var(--s-2);width:auto;height:44px;min-height:44px;padding-inline:var(--s-4) var(--s-2);border-radius:var(--r-m);background:var(--c-surface);font:400 var(--fs-m)/24px var(--font);white-space:nowrap}
-.mt .med-tg:hover{color:var(--c-ok)}.med-tg:focus-visible{outline-color:var(--c-ok)!important}.mt .med-tg.off{color:var(--c-ink-3)}
-.mt .med-tg[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--c-ok);color:var(--c-ok)}
+.mt .med-tg:hover{color:var(--c-primary)}.mt .med-tg.off{color:var(--c-ink-3)}
+.mt .med-tg[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary)}
 .mt .sw{width:40px;height:24px}.mt .sw::after{width:20px;height:20px}.mt .med-tg[aria-checked=true] .sw::after{translate:16px 0}
 @media(min-width:768px) and (max-width:999px){.d-b .mt .med-tg{gap:var(--s-1)}.d-b .mt .med-tg .ico svg{width:20px;height:20px}}
 /* лента не поместилась: край растворяется, видно, что её можно листать */
@@ -164,7 +176,6 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .cards .call-block,.cards .call-block.strip,.cards .call-block.slim{align-items:flex-start;grid-column:span var(--rest,1);min-height:272px;background-position:right -112px top 11px;background-size:522px auto}
 .d-b .call-block .cbl-title{font:600 32px/40px var(--font)}
 .d-b .call-block .cbl-btns{flex-flow:row wrap;margin-top:auto}.d-b .call-block .cbl-btns .btn{width:265px}
-.cards .call-block.strip{margin-block:var(--g-block)}.cards .call-block.strip:last-child{margin-bottom:0}
 .cards .call-block:not(.strip){background-position:right -200px bottom -60px}
 .d-b .cards .call-block.slim{padding:var(--s-4);background-size:360px auto;background-position:left 60px top 230px}.d-b .slim .cbl-title{font:600 24px/32px var(--font)}.slim .cbl-d{font:400 var(--fs-m)/24px var(--font)}.d-b .call-block.slim .cbl-btns{width:100%}.d-b .call-block.slim .cbl-btns .btn{width:100%}
 /* подвал */
@@ -195,7 +206,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .df-con{flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:var(--s-5);margin-top:0;padding-top:var(--s-1)}.df-tels{align-items:flex-end;font-size:24px;line-height:32px}
 }
 
-/* ═════ Компьютер и ноутбук (от 1000): область 1120, на ноутбуке меньше только поля ═════ */
+/* ═════ Компьютер и ноутбук (от 1000): область 1280, на ноутбуке меньше только поля ═════ */
 @media(min-width:1000px){
 .d-b .btn.m{--bh:40px}
 .hdr{border-radius:0 0 40px 40px}.dh{gap:20px}
@@ -219,5 +230,3 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 @media(min-width:1000px) and (max-width:1199px){.dh{gap:var(--s-2)}.dh-tel{margin-right:var(--s-2)}.dh-nav{gap:0}.d-b .dh-nav .btn{padding-inline:var(--s-3)}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
 @media(min-width:1000px) and (max-width:1099px){.dh{gap:var(--s-1)}.dh-logo{margin-right:var(--s-1)}.d-b .dh-nav .btn{padding-inline:var(--s-2)}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}*{transition-duration:0s!important}}
-/* «Показать ещё»: между рядами на планшете и компьютере 0, поэтому отступ блока свой */
-@media(min-width:768px){.cards .more-btn{margin-top:var(--g-block)}}

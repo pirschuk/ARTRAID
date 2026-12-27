@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../final/tokens.css"><link rel="stylesheet" href="../../final/components.css"><link rel="stylesheet" href="../../final/grid.css"><link rel="stylesheet" href="wide.css">
-</head><body class="d-b">
+</head><body class="d-b glow">
 <div class="page">
 
 <header class="hdr">
@@ -33,7 +33,6 @@
  <section class="filter-cards" id="fcs" data-c="Filter_Cards_Component" aria-label="Часть тела"></section>
  <section class="catalog-sheet" data-c="Catalog_Sheet">
  <div class="filters" data-c="Filters">
-  <button class="chip zchip" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>
   <div class="sort-view" data-c="Sort_View_Component">
    <button class="chip" id="sortChip" type="button" aria-label="Сортировка: Популярные"><i data-icon="sort"></i><span>Популярные</span></button>
    <div class="view-switch" id="vs" role="group" aria-label="Вид каталога"><button type="button" data-cols="1" aria-pressed="true" aria-label="Одна карточка в ряд"><i data-icon="view-1"></i></button><button type="button" data-cols="2" aria-pressed="false" aria-label="Две карточки в ряд"><i data-icon="view-2"></i></button></div>
@@ -59,6 +58,6 @@
  <img class="df-word" src="../../catalog/site/logo-artraid-white.svg" alt="" aria-hidden="true">
 </div>
 </footer>
-</div><script src="../../final/icons.js"></script><script src="../../final/body-icons.js"></script><script src="../../final/filters-state.js"></script><script src="../../final/filter-cards.js"></script><script src="../../final/view-switch.js"></script><script src="../../final/quick-filters.js"></script><script src="../../final/product-card.js"></script><script src="products.js"></script><script src="../../final/promo-banners.js"></script><script src="../../final/catalog.js"></script><script src="../../final/popup.js"></script><script src="../../final/sheet.js"></script><script src="../../final/page-scroll.js"></script><script>callBlockHTML=(f=>s=>f(s).replace(/(<h2[^>]*>).*?<\/h2>/,'$1Нужна помощь в подборе?</h2><p class="cbl-d">Получите консультацию нашего специалиста. Он ответит на все ваши вопросы и расскажет, какое изделие лучше выбрать в вашем случае</p>').replace(/<div class="cbl-tags">.*?<\/div>/,'').replace('data-callback>','data-callback><i data-icon="phone"></i>'))(callBlockHTML);CARD_PLAIN=MED_TOGGLE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=PRODUCTS;const fst=createFiltersState(items);initFilterCards(document.getElementById('fcs'),fst);initQuickFilters(document.getElementById('qf'),fst);initSortChip(document.getElementById('sortChip'),fst);
+</div><script src="../../final/icons.js"></script><script src="../../final/body-icons.js"></script><script src="../../final/filters-state.js"></script><script src="../../final/filter-cards.js"></script><script src="../../final/view-switch.js"></script><script src="../../final/quick-filters.js"></script><script src="../../final/product-card.js"></script><script src="products.js"></script><script src="../../final/promo-banners.js"></script><script src="../../final/catalog.js"></script><script src="../../final/popup.js"></script><script src="../../final/sheet.js"></script><script src="../../final/page-scroll.js"></script><script>callBlockHTML=(f=>s=>f(s).replace(/(<h2[^>]*>).*?<\/h2>/,'$1Нужна помощь в подборе?</h2><p class="cbl-d">Получите консультацию нашего специалиста. Он ответит на все ваши вопросы и расскажет, какое изделие лучше выбрать в вашем случае</p>').replace(/<div class="cbl-tags">.*?<\/div>/,'').replace('data-callback>','data-callback><i data-icon="phone"></i>'))(callBlockHTML);CARD_PLAIN=MED_TOGGLE=NO_ZONE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=PRODUCTS;const fst=createFiltersState(items);initFilterCards(document.getElementById('fcs'),fst);initQuickFilters(document.getElementById('qf'),fst);initSortChip(document.getElementById('sortChip'),fst);
 window.PHOTO_BASE='../../catalog/photo/';PROMO_BANNERS.fill(PROMO_BANNERS[0]);const cs=document.querySelector('.cards');const cat=initCatalog(cs,items,fst);
 initViewSwitch(document.getElementById('vs'),n=>cat.setCols(n))</script><script src="shell.js"></script><script src="wide.js"></script></body></html>

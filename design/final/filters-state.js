@@ -3,7 +3,8 @@
    Остальные фильтры выбираются в шторках. Внутри группы «или», между группами «и».
    sel.med — тоггл «Только медицинские» (Med_Toggle_Component): отдельное условие «и» ко всем группам. Показывается на страницах с MED_TOGGLE=true. */
 window.FILTER_CARDS=[['head','Голова'],['body','Тело'],['arms','Руки'],['legs','Ноги'],['sleep','Сон']];
-/* Группы — с npotpz.ru, правки заказчика 26.12: без «Заболеваний» (дублируют «Назначение»), «Категория» перед «Типом изделия», в назначениях без «При». «Сон» — только большой плиткой, в фильтре «Часть тела» его нет. «Часть тела» (zone) — карточки на странице и группа в шторке «Фильтры»; отдельного быстрого фильтра нет */
+/* Группы — с npotpz.ru, правки заказчика 26.12: без «Заболеваний» (дублируют «Назначение»), «Категория» перед «Типом изделия», в назначениях без «При». «Сон» — только большой плиткой, в фильтре «Часть тела» его нет. «Часть тела» (zone) — карточки на странице и группа в шторке «Фильтры»; отдельного быстрого фильтра нет.
+   NO_ZONE=true (десктоп-каталог, 27.12) — фильтра «Часть тела» нет ни в строке, ни в шторке, ни в меню «Каталог»: части тела выбираются только большими плитками */
 window.FILTER_KEYS=['purpose','category','type'];
 window.FILTER_ALL=['zone',...FILTER_KEYS];
 window.FILTER_GROUPS={
@@ -23,7 +24,7 @@ window.createFiltersState=items=>{
  const s={sel:{zone:[],purpose:[],type:[],category:[],med:false},sort:'pop',chipOrder:[],subs:[],items:items||[],ALL:FILTER_CARDS.map(c=>c[0])};
  s.parts=()=>s.sel.zone;
  s.count=k=>s.sel[k].length;
- s.total=()=>FILTER_ALL.reduce((a,k)=>a+s.sel[k].length,0)+(s.sel.med?1:0);
+ s.total=()=>(window.NO_ZONE?FILTER_KEYS:FILTER_ALL).reduce((a,k)=>a+s.sel[k].length,0)+(s.sel.med?1:0);
  s.matching=sel=>s.items.filter(p=>matchProduct(p,sel||s.sel)).length;
  s.on=f=>s.subs.push(f);
  const emit=()=>s.subs.forEach(f=>f(s));

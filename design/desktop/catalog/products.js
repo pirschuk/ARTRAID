@@ -69,7 +69,8 @@ window.PRODUCTS=[
  {id:235,name:"Медицинское изделие: подушка для реабилитации и лечения одномодульная (в комплекте защитный чехол)",price:21490,photos:6,z:["head","body","sleep"],g:"pillow",t:["varicose","spine","hyper","stroke","bedsores"],c:["med","sleep"],r:3,med:1,pair:6882,slug:"podushka-artraid-40sm-h-50sm-dlja-sna-i-otdyha"},
  {id:209,name:"Медицинское изделие: подушка для реабилитации и лечения (1 шт). — Чехол «Повязка на ногу S1» (1 шт).",price:9960,photos:6,z:["legs"],g:"wrap",t:["stroke","varicose","bedsores"],c:["med","legs"],r:2,med:1,pair:6877,slug:"povjazka-artraid-s1-dlja-povsednevnogo-ispolzovanija"},
  {id:199,name:"Медицинское изделие: подушка для реабилитации и лечения (1 шт). — Чехол «Маска» (1 шт).",price:3930,photos:6,z:["head","sleep"],g:"hats",t:["hyper","stroke","varicose","bedsores"],c:["med"],r:1,med:1,pair:6875,slug:"maska-dlja-sna-artraid-dlja-povsednevnogo-ispolzovanija"}];
-PRODUCTS.forEach(p=>p.base=(window.GOODS||'')+'goods/');
+PRODUCTS.forEach(p=>{p.base=(window.GOODS||'')+'goods/';
+ p.rating='5,0';}); /* рейтинг с npotpz.ru (27.12): в разметке всех 65 страниц товара одно и то же — 5 из 5, 96 отзывов; своих оценок у товаров на сайте нет */
 window.MORE_STEP=2; /* телефон: «Показать ещё» добавляет вдвое больше — 8 карточек в один столбец, 16 в два */
 /* вторая версия товара или null */
 window.pairOf=p=>p.pair?PRODUCTS.find(x=>x.id===p.pair):null;

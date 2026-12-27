@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Собирает catalog.html («По части тела») из утверждённой мобильной страницы ../../final/index.html.
 Один стиль на всех экранах — макет Pixso 47:5946: шапка, подвал и меню свои, остальное из мобилки (класс w — на телефоне скрыто).
-Нет избранного и рейтинга. Запуск: python3 design/desktop/catalog/gen.py"""
+Нет избранного. Запуск: python3 design/desktop/catalog/gen.py"""
 import re, pathlib
 here = pathlib.Path(__file__).parent
 src = (here / '../../final/index.html').read_text()
@@ -48,7 +48,7 @@ CALL = """callBlockHTML=(f=>s=>f(s).replace(/(<h2[^>]*>).*?<\\/h2>/,'$1Нужн�
 s = src
 s = re.sub(r'<title>.*?</title>', '<title>Каталог ARTRAID</title>', s)
 s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)
-s = rep(s, '<body>', '<body class="d-b">')
+s = rep(s, '<body>', '<body class="d-b glow">')
 s = s.replace('"../catalog/', '"../../catalog/').replace("'../catalog/", "'../../catalog/")
 s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', r'\1="../../final/\2"', s)
 s = rep(s, 'components.css">', 'components.css"><link rel="stylesheet" href="../../final/grid.css"><link rel="stylesheet" href="wide.css">')
@@ -56,12 +56,10 @@ s = rep(s, '<div class="bgfx" aria-hidden="true"></div>\n', '')
 s, n = re.subn(r'<!-- Header.*?<header class="hdr">.*?</header>', lambda m: f'<header class="hdr">\n {DHDR}\n</header>\n{MENUHTML}', s, flags=re.S); assert n == 1, n
 s = rep(s, '<div id="promo"></div>', '<div class="mcar" id="mcar"></div>')
 picked = '<div class="picked w" aria-live="polite"></div>'
-zchip = '<button class="chip zchip" type="button" aria-pressed="false"><span>Часть тела</span><i data-icon="chevron-down"></i></button>'
-s = rep(s, '<div class="filters" data-c="Filters">', '<div class="filters" data-c="Filters">\n  ' + zchip)
 s = rep(s, ' <section class="cards"', f' {picked}\n <section class="cards"')
 s, n = re.subn(r'<!-- Footer.*?<footer class="ftr">.*?</footer>', lambda m: f'<footer class="ftr">\n{DFTR}\n</footer>', s, flags=re.S); assert n == 1, n
 s = s.replace('wght@400;500;700', 'wght@400;500;600;700')
-s = rep(s, '<script>const items=', "<script>" + CALL + "CARD_PLAIN=MED_TOGGLE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
+s = rep(s, '<script>const items=', "<script>" + CALL + "CARD_PLAIN=MED_TOGGLE=NO_ZONE=true;FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
 # пока готов один баннер — он же во всех местах карусели
 s = rep(s, "document.getElementById('promo').outerHTML=promoBannersHTML();initPromoBanners();", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);")
 # весь каталог сайта — products.js (в мобилке демо-список)
