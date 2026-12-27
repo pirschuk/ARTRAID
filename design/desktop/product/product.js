@@ -115,8 +115,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]'),v=e
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('button'))dlg.close();});dlg.addEventListener('close',()=>box.innerHTML='');
 
 const call=$('#call');call.innerHTML=callBlockHTML();call.firstElementChild.classList.add('strip');
-const more=$('#more');more.innerHTML=[2200,1479,6884,6878].map(id=>PRODUCTS.find(p=>p.id===id)).map(p=>productCardHTML(p.max?{...p}:p)).join('');
-PRODUCTS.filter(p=>p.max).forEach(p=>{const b=$$('.pc-name',more).find(a=>a.title===p.name);if(b){const x=b.closest('.pcard').querySelector('.pc-price');x.textContent='от '+x.textContent;}});
+const more=$('#more');more.innerHTML=[2200,1479,6884,6878].map(id=>PRODUCTS.find(p=>p.id===id)).map(p=>productCardHTML(p)).join('');
 initProductCards(more);hydrateIcons(document);$$('.pcard',more).forEach(photoArrows);
 if(!location.hash)save();sync();upd();
 if(document.fonts)document.fonts.ready.then(place);

@@ -71,6 +71,8 @@ window.PRODUCTS=[
  {id:199,name:"Медицинское изделие: подушка для реабилитации и лечения (1 шт). — Чехол «Маска» (1 шт).",price:3930,photos:6,z:["head","sleep"],g:"hats",t:["hyper","stroke","varicose","bedsores"],c:["med","head","sleep"],r:1,med:1,pair:6875,slug:"maska-dlja-sna-artraid-dlja-povsednevnogo-ispolzovanija"}];
 PRODUCTS.forEach(p=>{p.base=(window.GOODS||'')+'goods/';
  p.rating='5,0';}); /* рейтинг с npotpz.ru (27.12): в разметке всех 65 страниц товара одно и то же — 5 из 5, 96 отзывов; своих оценок у товаров на сайте нет */
+/* ПРИМЕР СКИДКИ, не настоящие цены: показываем, как выглядит карточка со скидкой (просьба 27.12). Перед запуском убрать или заменить ценами заказчика */
+Object.entries({800:1890,6884:8210,233:99700,207:15470,2910:7670}).forEach(([id,old])=>{PRODUCTS.find(p=>p.id==id).old=old;});
 window.MORE_STEP=2; /* телефон: «Показать ещё» добавляет вдвое больше — 8 карточек в один столбец, 16 в два */
 /* вторая версия товара или null */
 window.pairOf=p=>p.pair?PRODUCTS.find(x=>x.id===p.pair):null;
