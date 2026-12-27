@@ -204,7 +204,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .cards .call-block.strip{background:var(--c-primary) url(../../catalog/site/mark.svg) right -60px top -101px/300px auto no-repeat}.strip .cbl-d{max-width:480px}
 .d-b .call-block:not(.strip) .cbl-btns .btn{width:100%}
 .d-b .cards .call-block.slim{padding:var(--s-3)}.d-b .slim .cbl-title{font:600 20px/28px var(--font)}.slim .cbl-d{font:400 var(--fs-s)/20px var(--font)}.d-b .slim .btn:not(.m){--bh:44px;--br:8px;--bf:600 var(--fs-m)/24px var(--font)}.slim .btn .ico{display:none}
-.df-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5)}.df-brand img{width:265px}.df-brand .btn{order:0}
+.df-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5)}.df-brand img{width:265px}.df-brand .btn{order:0;align-self:center}
 .df-con{flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:var(--s-5);margin-top:0;padding-top:var(--s-1)}.df-tels{align-items:flex-end;font-size:24px;line-height:32px}
 }
 
