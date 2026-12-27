@@ -2,7 +2,7 @@
    сразу за уже выбранными, а не в самое начало. Остальные — в исходном порядке. Снятая карточка возвращается на своё место.
    Перестановка с анимацией (FLIP). Состояние общее с быстрыми фильтрами (filters-state.js). */
 window.initFilterCards=(root,state)=>{
- state=state||createFiltersState();const parts=()=>state.sel.zone;
+ state=state||createFiltersState();const parts=()=>state.parts();
  const still=matchMedia('(prefers-reduced-motion: reduce)');
  root.innerHTML=window.FILTER_CARDS.map(([id,name])=>`<button class="filter-card" type="button" data-id="${id}" aria-pressed="false"><span class="fc-pic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${window.BODY_ICONS[id]}</svg></span><span class="fc-name">${name}</span></button>`).join('');
  const el=id=>root.querySelector(`[data-id="${id}"]`);

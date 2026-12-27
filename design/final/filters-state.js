@@ -4,6 +4,7 @@
    sel.med — тоггл «Только медицинские» (Med_Toggle_Component): отдельное условие «и» ко всем группам. Показывается на страницах с MED_TOGGLE=true. */
 window.FILTER_CARDS=[['head','Голова'],['body','Тело'],['arms','Руки'],['legs','Ноги'],['sleep','Сон']];
 /* Группы — с npotpz.ru, правки заказчика 26.12: без «Заболеваний» (дублируют «Назначение»), «Категория» перед «Типом изделия», в назначениях без «При». «Сон» — только большой плиткой, в фильтре «Часть тела» его нет. «Часть тела» (zone) — карточки на странице и группа в шторке «Фильтры»; отдельного быстрого фильтра нет.
+   ZONE_CATS={плитка:[категории]} (десктоп-каталог, 27.12) — большая плитка выбирает значения фильтра «Категория»: выбор один, отдельного sel.zone нет. Плитка нажата, когда выбраны все её категории
    NO_ZONE=true (десктоп-каталог, 27.12) — фильтра «Часть тела» нет ни в строке, ни в шторке, ни в меню «Каталог»: части тела выбираются только большими плитками */
 window.FILTER_KEYS=['purpose','category','type'];
 window.FILTER_ALL=['zone',...FILTER_KEYS];
@@ -22,14 +23,15 @@ window.matchProduct=(p,s)=>(!s.med||!!p.med)&&(!s.zone.length||s.zone.some(z=>p.
 window.medToggleHTML=()=>'<button class="med-tg" type="button" role="switch" aria-checked="false" data-med><i data-icon="shield"></i><span>Только медицинские</span><i class="sw" aria-hidden="true"></i></button>';
 window.createFiltersState=items=>{
  const s={sel:{zone:[],purpose:[],type:[],category:[],med:false},sort:'pop',chipOrder:[],subs:[],items:items||[],ALL:FILTER_CARDS.map(c=>c[0])};
- s.parts=()=>s.sel.zone;
+ s.parts=()=>{const m=window.ZONE_CATS,c=s.sel.category;return m?s.ALL.filter(z=>m[z].every(x=>c.includes(x))).sort((a,b)=>c.indexOf(m[a][0])-c.indexOf(m[b][0])):s.sel.zone;};
  s.count=k=>s.sel[k].length;
  s.total=()=>(window.NO_ZONE?FILTER_KEYS:FILTER_ALL).reduce((a,k)=>a+s.sel[k].length,0)+(s.sel.med?1:0);
  s.matching=sel=>s.items.filter(p=>matchProduct(p,sel||s.sel)).length;
  s.on=f=>s.subs.push(f);
  const emit=()=>s.subs.forEach(f=>f(s));
  const sync=()=>FILTER_KEYS.forEach(k=>{const i=s.chipOrder.indexOf(k),on=s.sel[k].length>0;if(on&&i<0)s.chipOrder.push(k);if(!on&&i>=0)s.chipOrder.splice(i,1);});
- s.togglePart=id=>{const a=s.sel.zone,i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);sync();emit();};
+ s.togglePart=id=>{const m=window.ZONE_CATS;if(m){const on=s.parts().includes(id);s.sel.category=on?s.sel.category.filter(c=>!m[id].includes(c)):[...new Set([...s.sel.category,...m[id]])];sync();emit();return;}
+  const a=s.sel.zone,i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);sync();emit();};
  s.clear=k=>{s.sel[k]=[];sync();emit();};
  s.setMed=v=>{s.sel.med=!!v;emit();};
  s.apply=sel=>{FILTER_ALL.forEach(k=>{s.sel[k]=sel[k].slice();});if('med' in sel)s.sel.med=!!sel.med;sync();emit();};

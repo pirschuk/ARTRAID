@@ -2,7 +2,7 @@
    id и slug — с сайта (страница товара: https://npotpz.ru/product/<slug>/), фото — goods/<id>-N.webp; price — минимальная цена, max — максимальная, sizes — размеры с ценами;
    z — части тела (разметка сайта), t — назначение, c — категория, g — тип изделия, r — порядок сайта («Популярные»).
    Медицинские версии (med:1) — отдельные товары со своей карточкой. pair — id второй версии того же изделия (бытовая ↔ медицинская): то же изделие и та же цена; по нему на странице товара будет переход.
-   Одной цены мало: 7 390 ₽ стоят и сидушка, и подушка 32×32 (1/2), 9 960 ₽ — две повязки. check — изделие то же, но цены на сайте разные: переход не делаем, пока заказчик не подтвердит. */
+   Одной цены мало: 7 390 ₽ стоят и сидушка, и подушка 32×32 (1/2), 9 960 ₽ — две повязки. У 199 категории head и sleep взяты у её пары 6875 (на сайте не заполнены). check — изделие то же, но цены на сайте разные: переход не делаем, пока заказчик не подтвердит. */
 window.PRODUCTS=[
  {id:6878,name:"Универсальная Повязка с Микросферами Артрейд",price:9960,photos:6,z:["head","body","arms","legs","sleep"],g:"wrap",t:["varicose","joints","spine","bedsores"],c:["neckback","arms","legs","pelvis"],r:65,pair:205,slug:"povjazka-artraid-universalnaja-9-variantov-primenenija"},
  {id:800,name:"Подушка для структурирования с наполнителем из микросфер Artraid",price:1690,photos:2,z:[],g:"pillow",t:[],c:[],r:64,slug:"podushka-dlja-strukturirovanija-s-napolnitelem-iz-mikrosfer"},
@@ -68,7 +68,7 @@ window.PRODUCTS=[
  {id:2177,name:"Чехол на шапку из ткани страйп-сатин Artraid",price:2220,photos:2,z:[],g:"covers",t:[],c:[],r:4,slug:"chehol-na-shapku-iz-tkani-strajp-satin"},
  {id:235,name:"Медицинское изделие: подушка для реабилитации и лечения одномодульная (в комплекте защитный чехол)",price:21490,photos:6,z:["head","body","sleep"],g:"pillow",t:["varicose","spine","hyper","stroke","bedsores"],c:["med","sleep"],r:3,med:1,pair:6882,slug:"podushka-artraid-40sm-h-50sm-dlja-sna-i-otdyha"},
  {id:209,name:"Медицинское изделие: подушка для реабилитации и лечения (1 шт). — Чехол «Повязка на ногу S1» (1 шт).",price:9960,photos:6,z:["legs"],g:"wrap",t:["stroke","varicose","bedsores"],c:["med","legs"],r:2,med:1,pair:6877,slug:"povjazka-artraid-s1-dlja-povsednevnogo-ispolzovanija"},
- {id:199,name:"Медицинское изделие: подушка для реабилитации и лечения (1 шт). — Чехол «Маска» (1 шт).",price:3930,photos:6,z:["head","sleep"],g:"hats",t:["hyper","stroke","varicose","bedsores"],c:["med"],r:1,med:1,pair:6875,slug:"maska-dlja-sna-artraid-dlja-povsednevnogo-ispolzovanija"}];
+ {id:199,name:"Медицинское изделие: подушка для реабилитации и лечения (1 шт). — Чехол «Маска» (1 шт).",price:3930,photos:6,z:["head","sleep"],g:"hats",t:["hyper","stroke","varicose","bedsores"],c:["med","head","sleep"],r:1,med:1,pair:6875,slug:"maska-dlja-sna-artraid-dlja-povsednevnogo-ispolzovanija"}];
 PRODUCTS.forEach(p=>{p.base=(window.GOODS||'')+'goods/';
  p.rating='5,0';}); /* рейтинг с npotpz.ru (27.12): в разметке всех 65 страниц товара одно и то же — 5 из 5, 96 отзывов; своих оценок у товаров на сайте нет */
 window.MORE_STEP=2; /* телефон: «Показать ещё» добавляет вдвое больше — 8 карточек в один столбец, 16 в два */
