@@ -46,8 +46,11 @@ function sync(){
  picked.innerHTML=h.length?h.join('')+'<button class="btn btn-text m" type="button">Сбросить всё</button>':'';hydrateIcons(picked);place();
 }
 /* фон прилипших фильтров — тот же градиент страницы, сдвинутый на прокрутку: полосы не видно */
-const glow=()=>{flt.style.setProperty('--ph',root.scrollHeight+'px');flt.style.setProperty('--sy',-scrollY-flt.getBoundingClientRect().top+'px');};
-addEventListener('scroll',glow,{passive:true});new ResizeObserver(glow).observe(document.body);
+const glow=()=>{const c=document.querySelector('.pcard')?.getBoundingClientRect(),b=document.body.style;if(c?.height){b.setProperty('--gs',Math.round(c.top+scrollY)+'px');b.setProperty('--ph',Math.round(c.bottom+scrollY)+'px');}
+ flt.style.setProperty('--sy',-scrollY-flt.getBoundingClientRect().top+'px');};
+/* шапка прячется с анимацией, и фильтры ещё едут, когда прокрутка кончилась: досчитываем полсекунды */
+let glT=0,glR=0;const glRun=()=>{glow();glR=performance.now()<glT?requestAnimationFrame(glRun):0;};
+addEventListener('scroll',()=>{glT=performance.now()+500;if(!glR)glRun();},{passive:true});new ResizeObserver(glow).observe(document.body);
 let first=true;
 fst.on(()=>{sync();if(first||!wide.matches)return;
  /* если список уехал вверх — вернуть его начало под шапку */

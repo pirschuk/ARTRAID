@@ -4,14 +4,14 @@
 :root{--glow-b:72 108 240;--px:max(var(--s-4),calc((var(--g-vw,100vw) - 448px)/2))}
 body{background:var(--c-canvas)}
 /* фон каталога (решение 27.12): градиент как в версии до 25.12 — тепло слева и синий справа, основа переходит в белый до самого конца страницы.
-   Нарисован слоями, чтобы прилипшие фильтры повторяли его точно (--sy, --ph ставит wide.js) */
-.glow{--W:var(--g-vw,100vw);--ph:100%;--sy:0px;--glow-r:237 84 84}
+   Нарисован слоями, чтобы прилипшие фильтры повторяли его точно (--sy ставит wide.js). Переход в белый — на первом ряду карточек: --gs его верх, --ph низ */
+.glow{--W:var(--g-vw,100vw);--ph:1200px;--gs:700px;--sy:0px;--glow-r:237 84 84}
 .glow,.glow .catalog-sheet .filters.stuck{background:
  radial-gradient(closest-side,rgb(var(--glow-r)/.24),rgb(var(--glow-r)/.17) 32%,rgb(var(--glow-r)/.06) 68%,transparent) var(--rx,-280px) calc(var(--sy) + var(--ry,0px))/var(--rw,560px) var(--rh,520px) no-repeat,
  radial-gradient(closest-side,rgb(var(--glow-b)/.34),rgb(var(--glow-b)/.23) 32%,rgb(var(--glow-b)/.08) 68%,transparent) var(--bx,calc(var(--W) - 230px)) calc(var(--sy) + var(--by,240px))/var(--bw,400px) var(--bh2,660px) no-repeat,
- linear-gradient(var(--c-bg),#fff) 0 var(--sy)/100% var(--ph) no-repeat #fff}
+ linear-gradient(var(--c-bg) var(--gs),#fff) 0 var(--sy)/100% var(--ph) no-repeat #fff}
 @media(min-width:768px){.glow{--rx:calc(var(--W)*-.22);--rw:calc(var(--W)*.75);--rh:1160px;--bx:calc(var(--W)*.49);--by:0px;--bw:calc(var(--W)*.75);--bh2:1160px}
-.glow,.glow .catalog-sheet .filters.stuck{background-image:radial-gradient(closest-side,rgb(var(--glow-r)/.3),rgb(var(--glow-r)/.2) 32%,rgb(var(--glow-r)/.07) 68%,transparent),radial-gradient(closest-side,rgb(var(--glow-b)/.48),rgb(var(--glow-b)/.32) 32%,rgb(var(--glow-b)/.11) 68%,transparent),linear-gradient(var(--c-bg),#fff)}}
+.glow,.glow .catalog-sheet .filters.stuck{background-image:radial-gradient(closest-side,rgb(var(--glow-r)/.3),rgb(var(--glow-r)/.2) 32%,rgb(var(--glow-r)/.07) 68%,transparent),radial-gradient(closest-side,rgb(var(--glow-b)/.48),rgb(var(--glow-b)/.32) 32%,rgb(var(--glow-b)/.11) 68%,transparent),linear-gradient(var(--c-bg) var(--gs),#fff)}}
 .page{max-width:none}
 html{scroll-padding-top:120px}
 @media(max-width:767px){.w{display:none!important}}
