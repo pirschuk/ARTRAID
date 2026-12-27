@@ -39,3 +39,5 @@ window.photoArrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)re
  matchMedia('(min-width:1000px)').addEventListener('change',()=>{openMenu(false);openCat(false);});}
 document.addEventListener('touchstart',()=>{},{passive:true}); /* iOS: без этого не видно нажатого вида кнопок */
 }
+/* телефон: строка с номером ушла за верх экрана — номер переходит в строку с лого (.hdr-one, стили в wide.css) */
+(()=>{const f=()=>document.documentElement.classList.toggle('hdr-one',scrollY>=56);addEventListener('scroll',f,{passive:true});f();})();
