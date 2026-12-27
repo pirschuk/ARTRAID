@@ -96,7 +96,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .pc-name{min-height:48px}.pcard.m .pc-name{min-height:40px}.pc-name{transition:color .15s}
 .pc-text{min-width:0}
 .pc-step{border-radius:var(--r-l)}.d-b .pc-step .btn:not(.m){--bh:48px;--br:var(--r-m);width:var(--bh)}
-/* плотный вид (M): 2 на телефоне, 4 на планшете */
+/* плотный вид (M): 2 на телефоне */
 .pcard.m{border-radius:var(--r-l)}.d-b .pcard.m :is(.pc-photo,.pc-gal){border-radius:var(--r-s,8px)}
 .d-b .pcard.m .btn{--br:8px}.d-b .pcard.m .pc-step .btn{--bh:36px;--br:4px;width:36px}
 
@@ -144,6 +144,8 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 /* фильтры: порядок не меняется, значения — в выпадающем списке у чипа */
 .quick-filters [data-k=purpose]{order:1}[data-k=category]{order:2}[data-k=type]{order:3}
 .d-b .filter-btn{display:none}
+/* одна строка: слева фильтры (не поместились — листаются вбок), справа сортировка; выбора вида нет */
+.catalog-sheet .filters{flex-flow:row nowrap;align-items:center}.d-b .sort-view{order:3;flex:none}.d-b .view-switch{display:none}.d-b .quick-filters{flex:1}
 .d-b .quick-filters{--mp:0px;margin-inline:0;min-width:0}
 .quick-filters .mt{flex:none;order:5}
 .mt .med-tg{gap:var(--s-2);width:auto;height:44px;min-height:44px;padding-inline:var(--s-4) var(--s-2);border-radius:var(--r-m);background:var(--c-surface);font:400 var(--fs-m)/24px var(--font);white-space:nowrap}
@@ -193,14 +195,12 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 }
 }
 
-/* ═════ Только планшет (768–999): фильтры в две строки, вид 2 или 4 в ряд ═════ */
+/* ═════ Только планшет (768–999): 2 карточки в ряд через 12 ═════ */
 @media(min-width:768px) and (max-width:999px){
 .hdr{border-radius:0 0 var(--r-2xl) var(--r-2xl)}
 .dh-logo{margin-right:var(--s-4)}
 .dm{padding:var(--s-5)}.dm-nav{margin-top:var(--s-10)}.dm .df-tels{align-items:flex-start;font-size:20px;line-height:28px}
 .d-b .quick-filters .chip{gap:var(--s-1);padding-inline:var(--s-3) var(--s-2)}.mt .med-tg{padding-left:var(--s-3)}
-.cards[data-cols="4"]{gap:var(--g-dense-row) var(--g-dense-gap)}
-.pcard.m .pc-price{font:700 18px/24px var(--font)}.pcard.m .pc-old{font:400 var(--fs-s)/20px var(--font)}.pcard.m .pc-step{height:44px}
 .cards .call-block.strip{background:var(--c-primary) url(../../catalog/site/mark.svg) right -60px top -101px/300px auto no-repeat}.strip .cbl-d{max-width:480px}
 .d-b .call-block:not(.strip) .cbl-btns .btn{width:100%}
 .d-b .cards .call-block.slim{padding:var(--s-3)}.d-b .slim .cbl-title{font:600 20px/28px var(--font)}.slim .cbl-d{font:400 var(--fs-s)/20px var(--font)}.d-b .slim .btn:not(.m){--bh:44px;--br:8px;--bf:600 var(--fs-m)/24px var(--font)}.slim .btn .ico{display:none}
@@ -220,7 +220,6 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .heading{font-size:56px;line-height:64px}
 .d-b .filter-card{height:168px;padding:20px var(--s-6);border-radius:var(--r-2xl);font:700 26px/32px var(--font)}
 .d-b .fc-pic,.d-b .fc-pic svg{width:80px;height:80px}
-.catalog-sheet .filters{flex-flow:row nowrap;align-items:center}.d-b .sort-view{order:3;flex:none}.view-switch{display:none}.d-b .quick-filters{flex:1}
 .d-b .chip{height:40px}.d-b .filters .chip,.d-b .picked .chip{padding-inline:var(--s-4)}.mt .med-tg{height:40px;min-height:40px}.opt{min-height:40px;border-radius:20px}
 .ftr{border-radius:40px 40px 0 0}
 .df-links .btn.on:not(:active,:hover){color:var(--c-primary-soft)}.df-nav{display:contents}.df-top{display:grid;grid-template-columns:265px auto auto minmax(0,1fr);gap:20px;height:216px}

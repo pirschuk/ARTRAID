@@ -60,15 +60,13 @@ fst.on(()=>{sync();if(first||!wide.matches)return;
 
 /* колонки по ширине; на телефоне — вид, выбранный переключателем */
 let mode='';
-/* планшет: переключатель вида — 2 или 4 карточки в ряд */
-const vs=$('#vs'),names=$$('button',vs).map(b=>b.ariaLabel);
-const fit=()=>{const w=innerWidth,tab=wide.matches&&w<1000,n=!wide.matches?0:tab?+$('[aria-pressed=true]',vs).dataset.cols*2:+getComputedStyle(root).getPropertyValue('--g-cols');$$('button',vs).forEach((b,i)=>{b.ariaLabel=tab?['Две карточки в ряд','Четыре карточки в ряд'][i]:names[i];b.firstElementChild.dataset.icon=tab?['cols-2','cols-4'][i]:['view-1','view-2'][i];});hydrateIcons(vs);const m=n+(tab?'.0':'');if(m===mode)return;mode=m;shut();
+/* от 768 px выбора вида нет: колонок столько, сколько задаёт grid.css */
+const fit=()=>{const n=wide.matches?+getComputedStyle(root).getPropertyValue('--g-cols'):0,m=n+'';if(m===mode)return;mode=m;shut();
  if(n){cards.style.setProperty('--n',n);cat.setCols(n,true);$$('.pcard',cards).forEach(arrows);}
  else cat.setCols(+$('#vs [aria-pressed=true]').dataset.cols);strip();};
 addEventListener('resize',fit);
-vs.addEventListener('click',()=>{if(wide.matches){mode='';fit();}});
 /* блок звонка занял целый ряд → низкая полоса (strip), одну ячейку → узкий вид (slim) */
-const strip=()=>{const c=$('.call-block',cards),n=+mode;if(n)$$('.pcard',cards).forEach(p=>p.classList.toggle('m',n===4&&innerWidth<1000));if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
+const strip=()=>{const c=$('.call-block',cards),n=+mode;if(n)$$('.pcard',cards).forEach(p=>p.classList.remove('m'));if(!c)return;const rest=n?+cards.style.getPropertyValue('--rest'):0;c.classList.toggle('strip',n>0&&rest===n);c.classList.toggle('slim',n>2&&rest===1);};
 fst.on(()=>{if(mode>'0')$$('.pcard',cards).forEach(arrows);strip();});
 
 /* Карусель баннеров по Material 3 (center-aligned hero): маленький · большой · маленький. pos — дробный номер большого баннера, место 0 — большой, ±1 — маленькие.
