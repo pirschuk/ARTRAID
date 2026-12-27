@@ -58,20 +58,20 @@
 
  <section class="card">
   <h3>Сетка</h3><div class="nm">grid.css</div>
-  <p class="lead">Рабочая область — до 1280, на 1920 по бокам по 320. На ноутбуке меньше поля, на мониторах 27 и 32 дюйма область та же, по центру. Между карточками 20 по горизонтали и по вертикали, на планшете 12, на телефоне 8. Все числа лежат в <code>grid.css</code>, страницы берут их оттуда.</p>
+  <p class="lead">Рабочая область — до 1344, на 1920 по бокам по 288. На ноутбуке меньше поля, на мониторах 27 и 32 дюйма область та же, по центру. Между карточками 20 по горизонтали и по вертикали, на планшете 12, на телефоне 8. Все числа лежат в <code>grid.css</code>, страницы берут их оттуда.</p>
   <div class="gr" id="gridDemo"></div>
   <table class="typo"><tbody>
-   <tr><td>Рабочая область</td><td colspan="2">От 1360: 1280, по центру. Уже: экран минус два поля. Телефон: экран − 32</td></tr>
-   <tr><td>Поля по бокам</td><td colspan="2">Телефон 16. Планшет 20. От 1000 — 24, от 1200 — 40, дальше поля растут, область остаётся 1280: на 1920 по 320</td></tr>
+   <tr><td>Рабочая область</td><td colspan="2">От 1424: 1344, по центру. Уже: экран минус два поля. Телефон: экран − 32</td></tr>
+   <tr><td>Поля по бокам</td><td colspan="2">Телефон 16. Планшет 20. От 1000 — 24, от 1200 — 40, дальше поля растут, область остаётся 1344: на 1920 по 288</td></tr>
    <tr><td>Шкала отступов</td><td colspan="2">2 · 4 · 8 · 12 · 16 · 20 · 24 · 40 · 48 · 64</td></tr>
    <tr><td>Телефон, до 767</td><td colspan="2">1 карточка, между рядами 8. Второй вид: 2 карточки, между колонками и рядами 8. Шире 480 раскладка стоит по центру</td></tr>
    <tr><td>Планшет, 768–999</td><td colspan="2">2 карточки, между колонками и рядами 12, до блока звонка тоже 12. Второго вида нет</td></tr>
    <tr><td>Малый ноутбук, 1000–1199</td><td colspan="2">3 карточки, между колонками и рядами 20</td></tr>
-   <tr><td>Ноутбук и ПК, от 1200</td><td colspan="2">4 карточки, между колонками и рядами 20. Карточка 305</td></tr>
+   <tr><td>Ноутбук и ПК, от 1200</td><td colspan="2">4 карточки, между колонками и рядами 20. Карточка 321</td></tr>
    <tr><td>Плитки частей тела</td><td colspan="2">Телефон: лента, плитка 120, между ними 8. Планшет: 5 в ряд, 12. От 1000: 5 в ряд, 14</td></tr>
    <tr><td>Ритм страницы, от 1000</td><td colspan="2">Между блоками 20 (<code>--g-block</code>), от крошек до заголовка без баннера 40 (<code>--g-title</code>), между фильтрами 12 (<code>--g-ctl</code>), между пунктами меню и ссылками 4 (<code>--g-item</code>), до подвала 64 (<code>--g-foot</code>), шапка 80 (<code>--g-hdr</code>)</td></tr>
    <tr><td>Ритм, планшет и телефон</td><td colspan="2">Планшет: блоки 20, фильтры 8, до подвала 48, шапка 72. Телефон: блоки 16, фильтры 8, до подвала 40, шапка 64</td></tr>
-   <tr><td>Макет в Pixso</td><td colspan="2">Экран 1920: поля 400, 4 колонки по 265. С 27.12 область шире: поля 320, колонки по 305</td></tr>
+   <tr><td>Макет в Pixso</td><td colspan="2">Экран 1920: поля 400, 4 колонки по 265. С 27.12 область шире: поля 288, колонки по 321</td></tr>
    <tr><td>Шапка и подвал</td><td colspan="2">На всю ширину экрана, содержимое стоит по полям сетки</td></tr>
    <tr><td>Классы</td><td colspan="2"><code>.g-wrap</code> поля, <code>.g-cards</code> карточки, <code>.g-dense</code> второй вид, <code>.g-12</code> 12 колонок, <code>.g-bleed</code> от края до края</td></tr>
   </tbody></table>
@@ -446,7 +446,7 @@
 <script src="icons.js"></script><script src="body-icons.js"></script><script src="filters-state.js"></script><script src="filter-cards.js"></script><script src="view-switch.js"></script><script src="quick-filters.js"></script><script src="product-card.js"></script><script src="product-sheet.js"></script><script src="review-card.js"></script><script src="info-card.js"></script><script src="mini-product.js"></script><script src="buy-bar.js"></script><script src="breadcrumbs.js"></script><script src="promo-banners.js"></script><script src="catalog.js"></script><script src="popup.js"></script><script src="sheet.js"></script>
 <script>
 /* Сетка: полосы в масштабе. Экран, поле, колонки, зазор */
-document.getElementById('gridDemo').innerHTML=[['Компьютер',1920,400,4,20],['Ноутбук',1280,80,4,20],['Малый ноутбук',1024,34.8,3,20],['Планшет',820,27.9,2,20],['Планшет, второй вид',820,27.9,4,16],['Телефон',390,16,1,0],['Телефон, второй вид',390,16,2,8]].map(([n,w,p,k,g])=>{const a=w-2*p,f=v=>String(Math.round(v)).replace('.',',');return `<div><p>${n} ${w} <span>поле ${f(p)} · область ${f(a)} · карточка ${f((a-g*(k-1))/k)}${g?' · между '+g:''}</span></p><div class="gr-s" style="width:${w/19.2}%;padding-inline:${p/19.2}%"><div style="grid-template-columns:repeat(${k},minmax(0,1fr));column-gap:${g/a*100}%">${'<i></i>'.repeat(k)}</div></div></div>`;}).join('')+'<p><span>Красное — поля, синее — карточки, светло-синее — расстояние между ними.</span></p>';
+document.getElementById('gridDemo').innerHTML=[['Компьютер',1920,288,4,20],['Ноутбук',1280,40,4,20],['Малый ноутбук',1024,24,3,20],['Планшет',820,20,2,12],['Телефон',390,16,1,0],['Телефон, второй вид',390,16,2,8]].map(([n,w,p,k,g])=>{const a=w-2*p,f=v=>String(Math.round(v)).replace('.',',');return `<div><p>${n} ${w} <span>поле ${f(p)} · область ${f(a)} · карточка ${f((a-g*(k-1))/k)}${g?' · между '+g:''}</span></p><div class="gr-s" style="width:${w/19.2}%;padding-inline:${p/19.2}%"><div style="grid-template-columns:repeat(${k},minmax(0,1fr));column-gap:${g/a*100}%">${'<i></i>'.repeat(k)}</div></div></div>`;}).join('')+'<p><span>Красное — поля, синее — карточки, светло-синее — расстояние между ними.</span></p>';
 (()=>{const root=document.getElementById('btnMatrix');
  const types=[['Primary','btn-primary'],['Primary accent','btn-primary accent'],['Secondary','btn-secondary'],['Secondary white','btn-secondary white'],['Text','btn-text'],['Ghost','btn-ghost']];
  const states=[['Обычная',''],['Нажатие',' is-pressed'],['Фокус',' is-focus'],['Неактивная','!']];
