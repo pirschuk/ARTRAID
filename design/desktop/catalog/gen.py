@@ -21,7 +21,7 @@ SOC = f'<div class="df-soc"><a href="#" aria-label="MAX">{MAX}</a></div>'
 DHDR = f'''<div class="dh">
   <a class="dh-logo" href="{HOME}" aria-label="АРТРЕЙД — на главную"><img src="{S}logo-artraid-full.svg" alt="АРТРЕЙД" width="168" height="48"></a>
   <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop"></div></div>
-  <nav class="dh-nav" aria-label="Меню">{blinks('Отзывы|Документы|Контакты', 'ink')}</nav>
+  <nav class="dh-nav" aria-label="Меню">{blinks('О компании|Отзывы|Статьи|Документы|Контакты', 'ink')}</nav>
   <a class="dh-tel" href="tel:88003331660">8 800 333 16 60</a>
   <div class="dh-act"><button class="btn btn-ghost m only dh-btn find" type="button" aria-label="Поиск"><i data-icon="search" data-size="20"></i></button><a class="btn btn-ghost m only dh-btn cart" href="#" aria-label="Корзина"><i data-icon="cart" data-size="20"></i><span>Корзина</span></a><button class="btn btn-ghost m only dh-btn burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="dhMenu"><i data-icon="menu" data-size="20"></i></button></div>
  </div>'''
