@@ -93,6 +93,8 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .d-b .view-switch{box-shadow:none}
 /* общей кнопки «все фильтры» нет ни на одном экране; «Мед. изделие» — последним в ленте */
 .d-b .filter-btn{display:none}
+/* порядок фильтров постоянный на всех экранах: выбранные не двигаются (FILTERS_FIXED) */
+.quick-filters [data-k=purpose]{order:1}[data-k=category]{order:2}[data-k=type]{order:3}
 .quick-filters .mt{flex:none;order:5}
 .mt .med-tg{gap:var(--s-2);width:auto;height:44px;min-height:44px;padding-inline:var(--s-4) var(--s-2);border-radius:var(--r-m);background:var(--c-surface);font:400 var(--fs-m)/24px var(--font);white-space:nowrap}
 .mt .med-tg:hover{color:var(--c-primary)}.mt .med-tg.off{color:var(--c-ink-3)}
@@ -162,7 +164,6 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .d-b .fc-pic,.d-b .fc-pic svg{width:64px;height:64px}.d-b .fc-pic{margin:-4px 0 0 -8px}.d-b .fc-pic svg,.d-b .fc-pic svg *{stroke-width:3px}
 [data-id=head]{order:1}[data-id=body]{order:2}[data-id=arms]{order:3}[data-id=legs]{order:4}[data-id=sleep]{order:5}
 /* фильтры: порядок не меняется, значения — в выпадающем списке у чипа */
-.quick-filters [data-k=purpose]{order:1}[data-k=category]{order:2}[data-k=type]{order:3}
 /* одна строка: слева фильтры (не поместились — листаются вбок), справа сортировка; выбора вида нет */
 .catalog-sheet .filters{flex-flow:row nowrap;align-items:center}.d-b .sort-view{order:3;flex:none}.d-b .view-switch{display:none}.d-b .quick-filters{flex:1}
 .d-b .quick-filters{--mp:0px;margin-inline:0;min-width:0}

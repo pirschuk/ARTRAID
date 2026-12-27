@@ -9,6 +9,7 @@ window.initFilterCards=(root,state)=>{
  const render=()=>{
   const cards=[...root.children],first=new Map(cards.map(c=>[c,c.getBoundingClientRect().left])),before=cards.map(c=>c.dataset.id).join();
   cards.forEach(c=>c.setAttribute('aria-pressed',parts().includes(c.dataset.id)));
+  if(window.FILTERS_FIXED)return; /* порядок не меняется */
   [...parts(),...state.ALL.filter(i=>!parts().includes(i))].forEach(k=>root.appendChild(el(k)));
   if([...root.children].map(c=>c.dataset.id).join()===before)return;
   if(!still.matches)cards.forEach(c=>{const d=first.get(c)-c.getBoundingClientRect().left;if(d)c.animate([{transform:`translateX(${d}px)`},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})});

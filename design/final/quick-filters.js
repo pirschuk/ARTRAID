@@ -19,6 +19,7 @@ window.initQuickFilters=(root,state)=>{
    if(on){if(!b){b=document.createElement('span');b.className='badge red';c.insertBefore(b,c.lastElementChild);}b.textContent=n;}else if(b)b.remove();
    const ic=c.lastElementChild,want=on?'close':'chevron-down';
    if(ic.dataset.icon!==want){ic.dataset.icon=want;hydrateIcons(c);}});
+  if(!window.FILTERS_FIXED) /* FILTERS_FIXED: порядок не меняется */
   [...state.chipOrder.filter(k=>keys.includes(k)),...keys.filter(k=>!state.chipOrder.includes(k))].forEach(k=>root.appendChild(chip(k)));
   const t=state.total(),bd=btn.querySelector('.badge');
   if(t){if(bd)bd.textContent=t;else btn.insertAdjacentHTML('beforeend',`<span class="badge red">${t}</span>`);}else if(bd)bd.remove();
