@@ -9,9 +9,9 @@ const rows=k=>FILTER_GROUPS[k].opts.map(([id,n])=>`<label class="opt" title="${n
 const set=(k,id)=>{const s={};FILTER_ALL.forEach(g=>s[g]=[...fst.sel[g]]);const i=s[k].indexOf(id);i<0?s[k].push(id):s[k].splice(i,1);fst.apply(s);};
 const reset=()=>fst.apply({...Object.fromEntries(FILTER_ALL.map(k=>[k,[]])),med:false});
 
-/* тоггл «Только медицинские»: последний в ленте фильтров; на телефоне он внизу шторки «Фильтры» */
+/* тоггл «Мед. изделие»: последний в ленте фильтров, на всех экранах */
 const lane=$('.quick-filters');
-lane.append(Object.assign(document.createElement('div'),{className:'mt w',innerHTML:medToggleHTML()}));
+lane.append(Object.assign(document.createElement('div'),{className:'mt',innerHTML:medToggleHTML()}));
 const med=$('[data-med]',lane);hydrateIcons(med);med.addEventListener('click',()=>fst.setMed(!fst.sel.med));
 /* края ленты растворяются там, где есть что листать */
 const fade=()=>{const l=lane.scrollLeft,r=lane.scrollWidth-lane.clientWidth-l;lane.classList.toggle('fl',wide.matches&&l>4);lane.classList.toggle('fr',wide.matches&&r>4);};
