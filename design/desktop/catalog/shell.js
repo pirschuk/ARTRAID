@@ -10,6 +10,8 @@ const SHORT={purpose:{varicose:'Варикоз и отёки',joints:'Суста
 const label=window.filterLabel=(k,id)=>SHORT[k]?.[id]||(k==='zone'?FILTER_CARDS:FILTER_GROUPS[k].opts).find(o=>o[0]===id)[1];
 /* ширина окна без полосы прокрутки: иначе на Windows рабочая область теряет 15 px */
 const root=document.documentElement,vw=()=>root.style.setProperty('--g-vw',root.clientWidth+'px');vw();new ResizeObserver(vw).observe(root);
+/* компьютер и ноутбук: шапка при прокрутке всегда на месте целиком; до 1000 px остаётся строка с номером */
+window.hdrFixed=()=>matchMedia('(min-width:1000px)').matches;
 /* стрелки на фото: для мыши */
 window.photoArrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)return;const g=$('.pc-gal',c);
  $('.pc-photo',c).insertAdjacentHTML('beforeend','<button class="pc-nav l w" type="button" aria-label="Предыдущее фото" disabled><i data-icon="chevron-left"></i></button><button class="pc-nav r w" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');

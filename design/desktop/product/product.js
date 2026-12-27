@@ -101,7 +101,7 @@ addEventListener('hashchange',()=>{if(hash())sync();});addEventListener('popstat
 const hdr=$('.hdr'),buy=$('#buy');let last=scrollY,tick=false,lock=0;
 /* блок выше экрана — прилипает нижним краем, чтобы кнопки были видны */
 function place(){const h=hdrH();document.documentElement.style.setProperty('--hh',h+'px');buy.style.top=Math.min(h+20,innerHeight-buy.offsetHeight-20)+'px';quick();}
-const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6){hdr.classList.toggle('hid',(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
+const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6||hdrFixed()&&hdr.classList.contains('hid')){hdr.classList.toggle('hid',!hdrFixed()&&(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
 /* Switcher_Component: вкладки «О подушке». Название вкладки = заголовок внутри; ← → Home End */
 const tabs=$$('.pd-sw-tabs [role=tab]');

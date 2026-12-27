@@ -7,7 +7,7 @@
  const root=document.documentElement;let lastY=scrollY,tick=false;
  const setH=()=>root.style.setProperty('--hh',hdr.offsetHeight+'px');
  const upd=()=>{tick=false;const y=scrollY;
-  if(Math.abs(y-lastY)>=6){const hide=y>lastY&&y>hdr.offsetHeight;hdr.classList.toggle('hid',hide);root.classList.toggle('hdr-hid',hide);lastY=y;}
+  if(Math.abs(y-lastY)>=6||window.hdrFixed?.()){const hide=!window.hdrFixed?.()&&y>lastY&&y>hdr.offsetHeight;hdr.classList.toggle('hid',hide);root.classList.toggle('hdr-hid',hide);lastY=y;}
   hdr.classList.toggle('lift',y>0);
   const top=parseFloat(getComputedStyle(fl).top)||0;
   fl.classList.toggle('stuck',y>0&&fl.getBoundingClientRect().top<=top+0.5);};
