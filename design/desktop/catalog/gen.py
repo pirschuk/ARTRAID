@@ -14,11 +14,10 @@ blinks = lambda t, k='': ''.join(f'<a class="btn btn-text s m-up {k}" href="#">{
 # Шапка и подвал по макету Pixso 47:5946, одни на все экраны (что видно на каком — wide.css); меню «Каталог» собирает wide.js из фильтров страницы (FILTER_GROUPS), чтобы названия всегда совпадали
 S = '../../catalog/site/'
 HOME = 'https://npotpz.ru/'  # логотипы и крошка «Главная»; на боевом сайте заменить на /
-# Telegram и WhatsApp — Tabler 3.62.0 (MIT), как в компоненте Icon в Pixso
-TG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg>'
-WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg>'
+# Соцсети — пока только MAX (решение пользователя 27.12; Telegram и WhatsApp убраны). Знак — с max.ru. Адреса канала нет ни на npotpz.ru, ни у нас: ждём ссылку
+MAX = '<svg width="24" height="24" viewBox="0 0 100 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M50.76 0c27.53 0 49.12 22.34 49.12 49.89S77.61 99.23 51.02 99.23c-9.43 0-14.01-1.33-21.37-6.54-.5-.36-1.2-.26-1.63.19-5.66 6.04-20.17 10.28-20.83 2.03C7.19 80.53 0 71.18 0 49.61 0 21.3 23.22 0 50.76 0m.77 24.55c-13.07-.68-23.26 8.39-25.51 22.58-1.86 11.75 1.44 26.07 4.26 26.8 1.2.3 4.08-1.9 6.18-3.88.4-.37.99-.44 1.45-.15 3.27 2 6.97 3.5 11.05 3.71 13.42.7 25.3-9.8 26-23.21.71-13.42-10.01-25.14-23.43-25.85"/></svg>'
 TELS = '<div class="df-tels"><a href="tel:88003331660">8 800 333 16 60</a><a href="tel:+79801488815">8 980 148 88 15</a><a class="mail" href="mailto:artraid@npotpz.ru">artraid@npotpz.ru</a></div>'
-SOC = f'<div class="df-soc"><a href="#" aria-label="Telegram">{TG}</a><a href="#" aria-label="WhatsApp">{WA}</a></div>'
+SOC = f'<div class="df-soc"><a href="#" aria-label="MAX">{MAX}</a></div>'
 DHDR = f'''<div class="dh">
   <a class="dh-logo" href="{HOME}" aria-label="АРТРЕЙД — на главную"><img src="{S}logo-artraid-full.svg" alt="АРТРЕЙД" width="168" height="48"></a>
   <div class="dh-sub"><a class="btn btn-primary m dh-cat" href="#" aria-current="page"><i data-icon="view-2" data-size="20"></i>Каталог</a><div class="dh-pop"></div></div>
