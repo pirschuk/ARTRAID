@@ -13,7 +13,7 @@ body{background:var(--c-canvas)}
 @media(min-width:768px){.glow{--rx:calc(var(--W)*-.22);--rw:calc(var(--W)*.75);--rh:1160px;--bx:calc(var(--W)*.49);--by:0px;--bw:calc(var(--W)*.75);--bh2:1160px}
 .glow,.glow .catalog-sheet .filters.stuck{background-image:radial-gradient(closest-side,rgb(var(--glow-r)/.3),rgb(var(--glow-r)/.2) 32%,rgb(var(--glow-r)/.07) 68%,transparent),radial-gradient(closest-side,rgb(var(--glow-b)/.48),rgb(var(--glow-b)/.32) 32%,rgb(var(--glow-b)/.11) 68%,transparent),linear-gradient(var(--c-bg) var(--gs),#fff)}}
 .page{max-width:none}
-html{scroll-padding-top:120px}@media(max-width:767px){html{scroll-padding-top:172px}}
+html{scroll-padding-top:120px}@media(max-width:767px){html{scroll-padding-top:120px}}
 @media(max-width:767px){.w{display:none!important}}
 .filters,.quick-filters,.filter-cards{--mp:var(--px)}
 
@@ -35,9 +35,11 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .dh-logo{flex:none;margin-right:auto}.dh-logo img{display:block;width:134px;height:auto}
 .dh-sub,.dh-nav,.dh-tel,.dh-max,.dh-btn.cart span{display:none}
 .dh-act{display:flex;gap:var(--s-1)}
-/* телефон: две строки — сверху номер слева и MAX справа, под ними лого и кнопки */
-@media(max-width:767px){.hdr .dh{display:grid;grid-template-columns:auto 1fr;grid-template-rows:44px 44px;align-content:center;gap:var(--s-2) var(--s-3)}.dh-logo{grid-area:2/1;margin:0}.dh-act{grid-area:2/2;justify-self:end}
- .dh-tel{grid-area:1/1/2/3;justify-self:start;display:block;font:700 20px/44px var(--font)}.dh-max{grid-area:1/2;justify-self:end;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c-primary-soft);color:var(--c-primary)}.dh-max svg{width:20px;height:20px}
+/* телефон: те же номер и круг MAX, что на компьютере, — строкой 56 над лого и кнопками (68), между ними линия. При прокрутке строка с номером уходит, остаётся 68 */
+@media(max-width:767px){html{--hh:68px!important}.hdr{top:-56px}
+ .hdr .dh{display:grid;grid-template-columns:auto 1fr;grid-template-rows:56px 68px;align-items:center;gap:0 var(--s-3)}.dh::before{content:"";position:absolute;top:55px;left:max(var(--px),(100% - 448px)/2);right:max(var(--px),(100% - 448px)/2);height:1px;background:var(--c-line)}
+ .dh-logo{grid-area:2/1;margin:0}.dh-act{grid-area:2/2;justify-self:end}
+ .dh-tel{grid-area:1/1/2/3;justify-self:start;display:block;font:700 20px/44px var(--font)}.dh-max{grid-area:1/2;justify-self:end;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c-primary-soft);color:var(--c-primary)}.dh-max svg{width:20px;height:20px}
  /* вид слева, сортировка справа */
  .d-b .sort-view .view-switch{order:-1}}
 .dh-btn.soft{background:var(--c-primary-soft);box-shadow:none}

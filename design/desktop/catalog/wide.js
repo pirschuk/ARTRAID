@@ -55,7 +55,7 @@ let first=true;
 fst.on(()=>{sync();if(first||!wide.matches)return;
  /* если список уехал вверх — вернуть его начало под шапку */
  const bar=flt.offsetHeight,t=(picked.offsetHeight?picked:cards).getBoundingClientRect().top;
- if(t<bar)scrollTo({top:scrollY+t-$('.hdr').offsetHeight-bar-8,behavior:'instant'});});
+ if(t<bar)scrollTo({top:scrollY+t-$('.hdr').offsetHeight-(parseFloat(getComputedStyle($('.hdr')).top)||0)-bar-8,behavior:'instant'});});
 
 
 /* колонки по ширине; на телефоне — вид, выбранный переключателем */
