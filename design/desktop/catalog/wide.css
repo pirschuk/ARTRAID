@@ -116,8 +116,9 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .pc-text{min-width:0}
 .pc-step{border-radius:var(--r-l)}.d-b .pc-step .btn:not(.m){--bh:48px;--br:var(--r-m);width:var(--bh)}
 /* плотный вид (M): 2 на телефоне */
-.pcard.m{border-radius:var(--r-l)}.d-b .pcard.m :is(.pc-photo,.pc-gal){border-radius:var(--r-s,8px)}
-.d-b .pcard.m .btn{--br:8px}.d-b .pcard.m .pc-step .btn{--bh:36px;--br:4px;width:36px}
+/* телефон, 2 в ряд: поле карточки 4, поэтому внутри всё на 12 (16 − 4), кнопки счётчика 8 (12 − 4); текст от края карточки 8 */
+.pcard.m{padding:var(--s-1);border-radius:var(--r-l)}.d-b .pcard.m :is(.pc-photo,.pc-gal,.pc-step){border-radius:var(--r-m)}.pcard.m .pc-text{padding-inline:var(--s-1)}
+.d-b .pcard.m .btn{--br:var(--r-m)}.d-b .pcard.m .pc-step .btn{--bh:36px;--br:var(--r-s);width:36px}
 
 /* ── Блок звонка: синий, знак ARTRAID ── */
 .cards .call-block{position:relative;overflow:hidden;gap:var(--s-3);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-primary) url(../../catalog/site/mark.svg) right -29px top -19px/105px auto no-repeat}
