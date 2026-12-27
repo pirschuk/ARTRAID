@@ -59,6 +59,7 @@ th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...t
 sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));arrows();},{passive:true});
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
+const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
 /* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. Количество во всех местах одно */
 $('#buyBar').outerHTML=buyBarHTML(0,'Заказать звонок');
 const acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
@@ -69,7 +70,7 @@ const drawMini=()=>{const n=med?MED_NAME:NAME;mini.innerHTML=miniProductHTML({im
 mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));
 mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mini.click();}});
 /* кнопки покупки на экране всегда и в одном экземпляре: на планшете и телефоне они только внизу экрана, на компьютере обычные ушли — появляется мини-карточка с кнопками */
-const quick=()=>{const h=hdr.classList.contains('hid')?0:hdr.offsetHeight,pc=innerWidth>=1000;
+const quick=()=>{const h=hdrH(),pc=innerWidth>=1000;
  topBar.classList.toggle('off',pc?$('.buy-btns').getBoundingClientRect().top>=h+(topBar.classList.contains('off')?0:8):$('.buy-price').getBoundingClientRect().bottom>h);};
 
 /* вкладка «Размеры»: выбор только здесь, на товар не влияет */
@@ -96,10 +97,10 @@ $('#cmpCh').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)
 $('#med').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',e.currentTarget.getAttribute('href'));hash();sync();$('#name').tabIndex=-1;$('#name').focus({preventScroll:true});const y=buy.getBoundingClientRect().top;if(y<0)scrollBy({top:y-hdr.offsetHeight-12,behavior:calm()});});
 addEventListener('hashchange',()=>{if(hash())sync();});addEventListener('popstate',()=>{if(hash())sync();});
 
-/* шапка: вниз — прячется, вверх — возвращается. Блок покупки держится под ней */
+/* шапка: вниз — остаётся полоса с номером (--pin), вверх — возвращается целиком. Блок покупки держится под ней */
 const hdr=$('.hdr'),buy=$('#buy');let last=scrollY,tick=false,lock=0;
 /* блок выше экрана — прилипает нижним краем, чтобы кнопки были видны */
-function place(){const h=hdr.classList.contains('hid')?0:hdr.offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');buy.style.top=Math.min(h+20,innerHeight-buy.offsetHeight-20)+'px';quick();}
+function place(){const h=hdrH();document.documentElement.style.setProperty('--hh',h+'px');buy.style.top=Math.min(h+20,innerHeight-buy.offsetHeight-20)+'px';quick();}
 const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6){hdr.classList.toggle('hid',(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
 /* Switcher_Component: вкладки «О подушке». Название вкладки = заголовок внутри; ← → Home End */

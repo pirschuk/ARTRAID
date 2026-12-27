@@ -37,5 +37,7 @@ window.photoArrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)re
  document.addEventListener('keydown',e=>{if(e.key==='Escape')openCat(false);});
  addEventListener('scroll',()=>{if(touch.matches)openCat(false);},{passive:true});
  matchMedia('(min-width:1000px)').addEventListener('change',()=>{openMenu(false);openCat(false);});}
+/* закреплённый номер: насколько сдвинуть номер и MAX, чтобы MAX встал к правому краю сетки */
+{const dh=$('.dh'),mx=$('.dh-max'),tx=()=>{const r=dh.offsetWidth-parseFloat(getComputedStyle(dh).paddingRight);dh.style.setProperty('--tx',r-mx.offsetLeft-mx.offsetWidth+'px');};tx();new ResizeObserver(tx).observe(dh);document.fonts?.ready.then(tx);}
 document.addEventListener('touchstart',()=>{},{passive:true}); /* iOS: без этого не видно нажатого вида кнопок */
 }

@@ -18,7 +18,7 @@
 .one .pc-nav{display:none}
 
 /* Switcher_Component: вкладки в одной карточке. Все вкладки занимают одно место, высота по самой высокой — страница не прыгает */
-html{scroll-padding:100px 0 96px} /* переходы и фокус с клавиатуры не прячутся под мини-карточку и нижние кнопки */
+html{scroll-padding:156px 0 96px} /* переходы и фокус с клавиатуры не прячутся под мини-карточку и нижние кнопки */
 .pd-sw{scroll-margin-top:0}
 .pd-sw-tabs{position:relative;display:flex;overflow:auto hidden;scrollbar-width:none;gap:var(--s-1);padding:var(--s-1);border-radius:var(--r-l);background:var(--c-canvas)}
 .pd-sw-tabs::-webkit-scrollbar{display:none}.d-b .pd-sw-tabs .btn{--br:var(--r-m);flex:none;width:auto;padding-inline:var(--s-4)}.d-b .pd-sw-tabs [aria-selected=true]{background:var(--c-surface);color:var(--c-primary)}

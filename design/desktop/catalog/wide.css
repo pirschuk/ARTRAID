@@ -248,3 +248,17 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 @media(min-width:1000px) and (max-width:1239px){.dh{gap:var(--s-1)}.dh-max{margin:0 var(--s-3) 0 var(--s-2)}.dh-logo{margin-right:var(--s-4)}.dh-logo img{width:152px}}
 @media(min-width:1000px) and (max-width:1159px){.dh-nav .btn:is(:nth-child(3),:nth-child(4)){display:none}}
 @media(hover:hover){.dh a.dh-max:not(.btn):hover{background:var(--c-primary);color:#fff}}
+/* Прокрутка (решение 27.12): номер и MAX закреплены всегда — белая полоса --pin 56. Остальная шапка прячется вниз и возвращается вверх.
+   Телефон: полоса — это верхняя строка шапки. От 768: номер и MAX встают к правому краю сетки (--tx считает shell.js) */
+.d-b{--pin:56px}
+.d-b .hdr{background:none;box-shadow:none;pointer-events:none}.d-b .hdr>*{pointer-events:auto}
+.d-b .hdr::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--c-surface);pointer-events:auto;transition:bottom .25s ease,box-shadow .2s}
+.d-b .hdr.lift::before{box-shadow:0 6px 24px rgb(var(--shade,72 108 240)/.12)}
+.d-b .hdr.hid{transform:none}.d-b .hdr.hid::before{bottom:calc(var(--g-hdr) - var(--pin))}
+.d-b .hdr.hid,.d-b .hdr.hid>*{pointer-events:none}.d-b .hdr.hid :is(.dh-tel,.dh-max){pointer-events:auto}
+.dh>:is(.dh-logo,.dh-sub,.dh-nav,.dh-act){transition:opacity .2s,visibility .2s}.dh::before{transition:opacity .2s}
+.hdr.hid .dh::before{opacity:0}.hdr.hid .dh>:is(.dh-logo,.dh-sub,.dh-nav,.dh-act){opacity:0;visibility:hidden}.d-b .hdr.hid .dh-pop{visibility:hidden}
+.dh a:is(.dh-tel,.dh-max){transition:translate .25s ease,color .15s,background-color .15s}
+.d-b.d-b .filters{top:var(--hh,0px)}.hdr-hid .d-b.d-b .filters{top:var(--pin)}
+@media(min-width:768px){.hdr.hid :is(.dh-tel,.dh-max){translate:var(--tx,0px) calc((var(--pin) - var(--g-hdr))/2)}}
+@media(prefers-reduced-motion:reduce){.d-b .hdr::before,.dh>*{transition:none!important}}
