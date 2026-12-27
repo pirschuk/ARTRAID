@@ -119,7 +119,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .df-con{display:flex;justify-content:space-between;margin-top:var(--s-5)}
 .df-soc{display:flex;gap:var(--s-3)}.df-soc a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--c-primary-soft);color:var(--c-primary)}.df-soc svg{width:24px;height:24px}
 .df-bot{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px solid var(--c-primary-soft);color:var(--c-primary-soft);font:400 var(--fs-s)/20px var(--font)}.df-bot span{max-width:250px}.df-bot a{position:relative}.df-bot a::after{content:"";position:absolute;inset:-6px 0}
-.df-word{display:block;width:100%;height:auto;margin-top:var(--s-10);margin-bottom:-7.82%;opacity:.45}
+.df-word{display:block;width:100%;height:auto;margin-top:var(--s-10);margin-bottom:-10.44%;opacity:.45}
 .df :focus-visible{outline-color:#fff}
 
 /* боковое меню на телефоне: пункты — Button Text M (44), в подвале остаются S */
@@ -224,7 +224,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .df-links .btn.on:not(:active,:hover){color:var(--c-primary-soft)}.df-nav{display:contents}.df-top{display:grid;grid-template-columns:265px auto auto minmax(0,1fr);gap:20px;height:216px}
 .df-brand{display:flex;flex-direction:column;justify-content:space-between}.df-brand img{width:265px;height:auto}
 .df-con{flex-direction:column;align-items:flex-end;margin-top:0;padding-top:2px}.df-tels{gap:0;align-items:flex-end;font-size:28px;line-height:40px}.df-tels .mail{margin-top:var(--s-4)}
-.df-bot{margin-top:var(--s-10)}.df-bot span{max-width:none}.df-word{margin-bottom:-7.59%}.df-word{margin-top:var(--s-10)}
+.df-bot{margin-top:var(--s-10)}.df-bot span{max-width:none}.df-word{margin-top:var(--s-10)}
 }
 /* узкий ноутбук 1000–1199: 3 карточки в ряд, шапка и подвал плотнее */
 @media(min-width:1000px) and (max-width:1199px){.dh{gap:var(--s-2)}.dh-tel{margin-right:var(--s-2)}.dh-nav{gap:0}.d-b .dh-nav .btn{padding-inline:var(--s-3)}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
