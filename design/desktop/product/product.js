@@ -65,13 +65,11 @@ const gallery=()=>{if(shown===sz.k)return;shown=sz.k;const n=sz.photos||6,src=i=
  th.parentNode.classList.toggle('one',n<2);ph=0;arrows();};
 $('.pg-main').insertAdjacentHTML('beforeend','<button class="pc-nav l" type="button" aria-label="Предыдущее фото"><i data-icon="chevron-left"></i></button><button class="pc-nav r" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
 const [pl,pr]=$$('.pg-main .pc-nav');
-/* на компьютере видно два фото рядом, листаем по одному */
-const step=()=>sc.children[1]?sc.children[1].offsetLeft-sc.children[0].offsetLeft:sc.clientWidth,seen=()=>Math.max(1,Math.round(sc.clientWidth/step()));
-const arrows=()=>{const v=seen();pl.disabled=ph<1;pr.disabled=ph>=sc.children.length-v;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===ph));[...th.children].forEach((b,k)=>k>=ph&&k<ph+v?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));};
-const go=i=>sc.scrollTo({left:i*step(),behavior:calm()});
+const arrows=()=>{pl.disabled=ph<1;pr.disabled=ph>=sc.children.length-1;};
+const go=i=>sc.scrollTo({left:i*sc.clientWidth,behavior:calm()});
 pl.onclick=()=>go(ph-1);pr.onclick=()=>go(ph+1);
 th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b));});
-sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/step());if(i===ph)return;ph=i;arrows();},{passive:true});
+sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));arrows();},{passive:true});
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
@@ -85,11 +83,11 @@ const drawMini=()=>{const n=med?MED_NAME:NAME;mini.innerHTML=miniProductHTML({im
 /* нажатие на мини-карточку — назад к выбору размера */
 mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));
 mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mini.click();}});
-/* купить можно всегда. Компьютер: блок покупки едет рядом с содержимым, ниже (блок звонка, «С этим покупают») — плашка сверху. Планшет и телефон: цена ушла под шапку — плашка сверху, кнопки внизу экрана */
+/* купить можно всегда: цена ушла под шапку — сверху плашка с ценой (от 1000 px и с кнопками); на планшете и телефоне кнопки внизу экрана */
 const quick=()=>{const h=hdrH();
- const pc=innerWidth>=1000;topBar.classList.toggle('off',pc?$('.buy-btns').getBoundingClientRect().top>=h:$('.buy-price').getBoundingClientRect().bottom>h);
+ topBar.classList.toggle('off',$('.buy-price').getBoundingClientRect().bottom>h);
  /* меню доехало до плашки — срастаются в один блок (телефон: меню не прилипает) */
- const st=innerWidth>=768&&!pc&&nav.getBoundingClientRect().top<=h+8+topBar.offsetHeight+1;topBar.classList.toggle('join',st);nav.classList.toggle('join',st);nav.classList.toggle('stuck',pc&&nav.getBoundingClientRect().top<=h+9);};
+ const st=innerWidth>=768&&nav.getBoundingClientRect().top<=h+8+topBar.offsetHeight+1;topBar.classList.toggle('join',st);nav.classList.toggle('join',st);};
 
 function sync(){
  const c=cur(),i=SIZES.indexOf(sz);
@@ -118,13 +116,15 @@ addEventListener('hashchange',()=>{if(hash())sync();});addEventListener('popstat
 /* шапка: вниз — остаётся полоса с номером (--pin), вверх — возвращается целиком. */
 const hdr=$('.hdr'),buy=$('#buy');let last=scrollY,tick=false,lock=0;
 /* фон как в каталоге: градиент уходит в белый по высоте первого блока */
-const hero=$('.pd-gal');
-function place(){const h=hdrH(),b=document.body.style,t=hero.getBoundingClientRect().top+scrollY;b.setProperty('--gs',Math.round(t)+'px');b.setProperty('--ph',Math.round(t+hero.offsetHeight)+'px');document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px');/* блок покупки выше экрана — при прокрутке прижимается низом, кнопки всегда видны */document.documentElement.style.setProperty('--bs',Math.min(h+8,innerHeight-buy.offsetHeight-8)+'px');document.documentElement.style.setProperty('--hh',h+'px');document.documentElement.style.setProperty('--bt',topBar.offsetHeight+'px');quick();}
+const hero=$('.pd-hero');
+function place(){const h=hdrH(),b=document.body.style,t=hero.getBoundingClientRect().top+scrollY;b.setProperty('--gs',Math.round(t)+'px');b.setProperty('--ph',Math.round(t+hero.offsetHeight)+'px');document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px');document.documentElement.style.setProperty('--hh',h+'px');document.documentElement.style.setProperty('--bt',topBar.offsetHeight+'px');quick();}
 const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6||hdrFixed()&&hdr.classList.contains('hid')){hdr.classList.toggle('hid',!hdrFixed()&&(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',()=>{place();arrows();});new ResizeObserver(place).observe(buy);
-/* Section_Nav_Component: меню разделов. Всё открыто, меню ведёт к разделу; на планшете держится под плашкой с ценой и срастается с ней, на компьютере — под шапкой, в трёх колонках содержимого. Активный — тот, что сейчас под меню */
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
+/* Section_Nav_Component: меню разделов. Всё открыто, меню ведёт к разделу; от 768 px держится под плашкой с ценой до конца страницы и срастается с ней. Активный — тот, что сейчас под меню */
 const links=$$('a',nav),secs=links.map(a=>$(a.getAttribute('href')));let onSec=0;
-const toSec=s=>{lock=performance.now()+1200;if(!hdrFixed()){hdr.classList.add('hid');place();}/* сразу к высоте закреплённой полосы, иначе промах на разницу шапок */s.scrollIntoView({behavior:calm()});s.tabIndex=-1;s.focus({preventScroll:true});};
+/* пока едем к разделу, шапка не возвращается: длинный переход идёт дольше секунды */
+addEventListener('scrollend',()=>{lock=0;});
+const toSec=s=>{lock=performance.now()+4000;if(!hdrFixed()){hdr.classList.add('hid');place();}/* сразу к высоте закреплённой полосы, иначе промах на разницу шапок */s.scrollIntoView({behavior:calm()});s.tabIndex=-1;s.focus({preventScroll:true});};
 const spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i;});if(k===onSec)return;links[onSec].removeAttribute('aria-current');links[onSec=k].setAttribute('aria-current','true');
  const a=links[k];nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:calm()});};
 /* адрес страницы хранит размер (#32), поэтому переходы к разделам его не меняют */
