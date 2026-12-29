@@ -232,13 +232,14 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .d-b .fc-pic,.d-b .fc-pic svg{width:80px;height:80px}
 .d-b .chip{height:40px}.d-b .filters .chip,.d-b .picked .chip{padding-inline:var(--s-4)}.mt .med-tg{height:40px;min-height:40px}.opt{min-height:40px;border-radius:20px}
 .ftr{border-radius:40px 40px 0 0}
-.df-links .btn.on:not(:active,:hover){color:var(--c-primary-soft)}.df-nav{display:contents}.df-top{display:grid;grid-template-columns:265px auto auto minmax(0,1fr);gap:20px;height:216px}
+.df-links .btn.on:not(:active,:hover){color:var(--c-primary-soft)}/* подвал по колонкам карточек: 1 — лого и кнопка, 2 и 3 — разделы, 4 — контакты. Текст ссылок стоит ровно на линии колонки, поля кнопки выходят за неё */
+.df-nav{display:contents}.df-top{display:grid;grid-template-columns:repeat(var(--g-cols),minmax(0,1fr));gap:var(--g-gap);height:216px}.df-links{align-items:flex-start;margin-left:calc(-1*var(--s-4))}
 .df-brand{display:flex;flex-direction:column;justify-content:space-between}.df-brand img{width:265px;height:auto}
 .df-con{flex-direction:column;align-items:flex-end;margin-top:0;padding-top:2px}.df-tels{gap:0;align-items:flex-end;font-size:28px;line-height:40px}.df-tels .mail{margin-top:var(--s-4)}
 .df-bot{margin-top:var(--s-10)}.df-bot span{max-width:none}.df-word{margin-top:var(--s-10)}
 }
 /* узкий ноутбук 1000–1199: 3 карточки в ряд, шапка и подвал плотнее */
-@media(min-width:1000px) and (max-width:1199px){.dh-max{margin:0 var(--s-3) 0 var(--s-2)}.dh-nav{gap:0}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
+@media(min-width:1000px) and (max-width:1199px){.df-nav{display:grid;gap:0}/* три колонки: оба списка во второй */.dh-max{margin:0 var(--s-3) 0 var(--s-2)}.dh-nav{gap:0}.d-b .filter-card{padding-inline:20px}.df-tels{font-size:24px;line-height:36px}.cards .call-block{background-position:right -200px top 11px}}
 @media(min-width:1000px) and (max-width:1099px){.dh-logo{margin-right:var(--s-1)}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}*{transition-duration:0s!important}}
 /* шапка с пятью разделами: пункты вплотную (между ними только их поля); уже 1440 — поля 12; уже 1340 — корзина без слова; уже 1240 — всё плотнее, лого 152; уже 1160 — «Статьи» и «О компании» остаются в подвале */
