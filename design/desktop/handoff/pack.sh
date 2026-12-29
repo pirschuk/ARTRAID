@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")/.."; O="$1/ARTRAID-catalog"; rm -rf "$O"; mkdir -p "$O"/{css,js,photo,site}
 cp ../final/{tokens.css,components.css,grid.css} catalog/wide.css "$O/css/"
 for j in icons body-icons filters-state filter-cards view-switch quick-filters product-card promo-banners catalog popup sheet page-scroll; do cp "../final/$j.js" "$O/js/"; done
-cp catalog/{products,search-data,search,shell,wide}.js "$O/js/"
+cp catalog/{products,search-data,search,shell,variants,wide}.js "$O/js/"
 cp -r catalog/goods "$O/"; cp ../catalog/site/{logo-artraid-full,logo-artraid-white,mark}.svg "$O/site/"; cp ../catalog/photo/banner-rating-{wide,mid,phone}.svg "$O/photo/"
 sed 's|href="\(\.\./\.\./final/\)\?\([a-z]*\.css\)"|href="css/\2"|g;s|src="\(\.\./\.\./final/\)\?\([a-z-]*\.js\)"|src="js/\2"|g;s|\.\./\.\./catalog/||g' catalog/catalog.html > "$O/index.html"
 sed -i 's| (../../final), страница — catalog.html||;s|\.\./\.\./catalog/|../|g' "$O/css/wide.css"

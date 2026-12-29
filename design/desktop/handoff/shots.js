@@ -17,5 +17,7 @@ await Promise.all([
  run(820,1180,async(p,s)=>{await p.locator('.burger').click();await p.waitForTimeout(500);await s('09-tablet-side-menu')}),
  run(393,852,async(p,s)=>{await full(p,s,'10-phone-393-full');await p.locator('.quick-filters .chip').first().click();await p.waitForTimeout(600);await s('12-phone-filter-sheet')}),
  run(393,852,async(p,s)=>{await p.locator('#vs button').nth(1).click();await p.evaluate(()=>scrollTo(0,420));await p.waitForTimeout(600);await s('11-phone-two-columns-pinned-phone');await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);await p.locator('.find:visible').first().click();await p.locator('.srch input').fill('колени');await p.waitForTimeout(600);await s('13-phone-search')}),
- run(393,852,async(p,s)=>{await p.locator('.burger').click();await p.waitForTimeout(500);await s('14-phone-side-menu')})]);
+ run(393,852,async(p,s)=>{await p.locator('.burger').click();await p.waitForTimeout(500);await s('14-phone-side-menu')}),
+ run(1366,768,async(p,s)=>{await p.locator('.pcard[data-id="233"] [data-buy]').click();await p.locator('.vp .op').nth(1).click();await p.waitForTimeout(400);await s('15-laptop-choose-size')}),
+ run(393,852,async(p,s)=>{await p.locator('.pcard[data-id="6883"] [data-buy]').click();await p.locator('.vp .op').first().click();await p.waitForTimeout(400);await s('16-phone-choose-filling')})]);
 await b.close()})();

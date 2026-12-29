@@ -31,7 +31,7 @@ window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.
  if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
  card.dispatchEvent(new CustomEvent('cart-change',{bubbles:true,detail:{qty:q}}));};
 /* CARD_PLAIN=true — карточка без избранного (десктоп-каталог); на фото снизу рейтинг, у медицинских над ним через 8 зелёный тег */
-window.productCardHTML=p=>`<article class="pcard${p.med?' is-med':''}" data-c="Product_Card_Component">
+window.productCardHTML=p=>`<article class="pcard${p.med?' is-med':''}" data-c="Product_Card_Component" data-id="${p.id}">
  <div class="pc-photo"><div class="pc-gal">${Array.from({length:p.photos},(_,i)=>`<div class="pc-sl"><img src="${p.base||PHOTO_BASE}${p.id}-${i+1}.webp" alt="${i?'':p.name}" loading="lazy"></div>`).join('')}</div>
   ${window.CARD_PLAIN?`<div class="pc-tags">${p.med?'<span class="tag-med s"><i data-icon="shield"></i>Мед. изделие</span>':''}${p.rating?`<span class="tag tag-rating s" role="img" aria-label="Рейтинг ${p.rating}"><i data-icon="star"></i>${p.rating}</span>`:''}</div>`:`<div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span></div>
   <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное"><i data-icon="heart"></i></button>`}</div>

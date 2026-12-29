@@ -27,6 +27,6 @@ js = "<script>GOODS='../catalog/'</script>" + ''.join(f'<script src="{x}"></scri
 </div>
 {js}
 <script>CARD_PLAIN=true;CATALOG_URL='../catalog/catalog.html';FILTER_GROUPS.category.opts.shift();{call}</script>
-<script src="../catalog/search-data.js"></script><script src="../catalog/search.js"></script><script src="../catalog/shell.js"></script><script src="product.js"></script>
+<script src="../catalog/search-data.js"></script><script src="../catalog/search.js"></script><script src="../catalog/shell.js"></script><script src="../catalog/variants.js"></script><script src="product.js"></script>
 </body></html>
 ''')

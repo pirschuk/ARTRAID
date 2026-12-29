@@ -38,7 +38,7 @@ jobs:
           mkdir -p ../../_site/desktop
           cp tokens.css components.css grid.css *.js ../../_site/desktop/
           rm -f ../../_site/desktop/viewer.js
-          cp ../desktop/catalog/spheres.svg ../desktop/catalog/shell.js ../desktop/catalog/search.js ../desktop/catalog/search-data.js ../../_site/desktop/
+          cp ../desktop/catalog/spheres.svg ../desktop/catalog/shell.js ../desktop/catalog/variants.js ../desktop/catalog/search.js ../desktop/catalog/search-data.js ../../_site/desktop/
           sed "s|\.\./product/||g" ../desktop/catalog/products.js > ../../_site/desktop/products.js
           for f in product.html product.css product.js; do sed "s|\.\./\.\./catalog/||g;s|\.\./\.\./final/||g;s|\.\./catalog/catalog\.html|index.html|g;s|\.\./catalog/||g" ../desktop/product/$f > ../../_site/desktop/$f; done
           cp -r ../desktop/product/img ../../_site/desktop/
