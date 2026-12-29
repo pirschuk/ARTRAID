@@ -17,7 +17,7 @@ js = "<script>GOODS='../catalog/'</script>" + ''.join(f'<script src="{x}"></scri
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{F}tokens.css"><link rel="stylesheet" href="{F}components.css"><link rel="stylesheet" href="{F}grid.css"><link rel="stylesheet" href="../catalog/wide.css"><link rel="stylesheet" href="product.css">
-</head><body class="d-b">
+</head><body class="d-b glow">
 <!-- собрано gen.py, руками не править -->
 <div class="page">
 {hdr}
