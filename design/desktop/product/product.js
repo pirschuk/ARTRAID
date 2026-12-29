@@ -23,6 +23,8 @@ const NAME='Подушка из\u00a0микросфер\u00a0Artraid',MED_NAME='
 let sz=SIZES[0],fl=0,med=false;
 /* id обычной версии в каталоге: корзина общая (cart.js) */
 const ID={32:6883,4050:6882,6040:6879,5070:6881,40160:6914},cartKey=()=>med?sz.med+'||':ID[sz.k]+'||'+(sz.fills?sz.fills[fl].n:'');
+/* синяя рамка фокуса — только когда выбирают с клавиатуры */
+addEventListener('keydown',()=>document.body.classList.add('kbd'),true);addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),true);
 const hash=()=>{const m=location.hash.slice(1).match(/^(\d+)(-soft|-med)?$/),s=m&&SIZES.find(x=>x.k===m[1]);if(!s)return false;sz=s;fl=m[2]==='-soft'&&s.fills?1:0;med=m[2]==='-med'&&!!s.med;return true;};
 hash();
 const cur=()=>sz.fills?sz.fills[fl]:sz,key=()=>sz.k+(med?'-med':sz.fills?sz.fills[fl].k:'');
@@ -68,7 +70,7 @@ sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
 /* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. «В корзине» — во всех местах сразу */
 $('#buyBar').outerHTML=buyBarHTML(0,'Заказать звонок');
-const acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
+const nav=$('#nav'),acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
 const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(Cart.has(cartKey())?1:0);hydrateIcons(a);});
 document.addEventListener('cart-change',drawCart);
 acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;Cart.set(cartKey(),!Cart.has(cartKey()));a.querySelector('.btn').focus({preventScroll:true});}));
@@ -76,9 +78,11 @@ const drawMini=()=>{const n=med?MED_NAME:NAME;mini.innerHTML=miniProductHTML({im
 /* нажатие на мини-карточку — назад к выбору размера */
 mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));
 mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mini.click();}});
-/* кнопки покупки на экране всегда и в одном экземпляре: на планшете и телефоне они только внизу экрана, на компьютере обычные ушли — появляется мини-карточка с кнопками */
-const quick=()=>{const h=hdrH(),pc=innerWidth>=1000;
- topBar.classList.toggle('off',pc?$('.buy-btns').getBoundingClientRect().top>=h+(topBar.classList.contains('off')?0:8):$('.buy-price').getBoundingClientRect().bottom>h);};
+/* купить можно всегда: цена ушла под шапку — сверху плашка с ценой (от 1000 px и с кнопками); на планшете и телефоне кнопки внизу экрана */
+const quick=()=>{const h=hdrH();
+ topBar.classList.toggle('off',$('.buy-price').getBoundingClientRect().bottom>h);
+ /* меню доехало до плашки — срастаются в один блок (телефон: меню не прилипает) */
+ const st=innerWidth>=768&&nav.getBoundingClientRect().top<=h+8+topBar.offsetHeight+1;topBar.classList.toggle('join',st);nav.classList.toggle('join',st);};
 
 /* раздел «Размеры»: выбор только здесь, на товар не влияет */
 function compare(i){$$('#cmp i[data-i]').forEach((x,k)=>{x.classList.toggle('on',k===i);x.textContent=k===i&&k?SIZES[k].n+' см':'';});$$('#cmpCh .chip').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));$('#szText').textContent=SIZES[i].text;
@@ -104,15 +108,14 @@ $('#cmpCh').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)
 $('#med').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',e.currentTarget.getAttribute('href'));hash();sync();$('#name').tabIndex=-1;$('#name').focus({preventScroll:true});const y=buy.getBoundingClientRect().top;if(y<0)scrollBy({top:y-hdr.offsetHeight-12,behavior:calm()});});
 addEventListener('hashchange',()=>{if(hash())sync();});addEventListener('popstate',()=>{if(hash())sync();});
 
-/* шапка: вниз — остаётся полоса с номером (--pin), вверх — возвращается целиком. Блок покупки держится под ней */
+/* шапка: вниз — остаётся полоса с номером (--pin), вверх — возвращается целиком. */
 const hdr=$('.hdr'),buy=$('#buy');let last=scrollY,tick=false,lock=0;
-/* блок выше экрана — прилипает нижним краем, чтобы кнопки были видны */
-function place(){const h=hdrH();document.documentElement.style.setProperty('--hh',h+'px');buy.style.top=Math.min(h+20,innerHeight-buy.offsetHeight-20)+'px';quick();}
+function place(){const h=hdrH();document.documentElement.style.setProperty('--hh',h+'px');document.documentElement.style.setProperty('--bt',topBar.offsetHeight+'px');quick();}
 const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6||hdrFixed()&&hdr.classList.contains('hid')){hdr.classList.toggle('hid',!hdrFixed()&&(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
-/* Section_Nav_Component: меню разделов. Всё открыто, меню ведёт к разделу; на компьютере держится под шапкой, пока видна левая колонка. Активный — тот, что сейчас под меню */
-const nav=$('#nav'),links=$$('a',nav),secs=links.map(a=>$(a.getAttribute('href')));let onSec=0;
-const toSec=s=>{lock=performance.now()+1200;s.scrollIntoView({behavior:calm()});s.tabIndex=-1;s.focus({preventScroll:true});};
+/* Section_Nav_Component: меню разделов. Всё открыто, меню ведёт к разделу; от 768 px держится под плашкой с ценой до конца страницы и срастается с ней. Активный — тот, что сейчас под меню */
+const links=$$('a',nav),secs=links.map(a=>$(a.getAttribute('href')));let onSec=0;
+const toSec=s=>{lock=performance.now()+1200;if(!hdrFixed()){hdr.classList.add('hid');place();}/* сразу к высоте закреплённой полосы, иначе промах на разницу шапок */s.scrollIntoView({behavior:calm()});s.tabIndex=-1;s.focus({preventScroll:true});};
 const spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i;});if(k===onSec)return;links[onSec].removeAttribute('aria-current');links[onSec=k].setAttribute('aria-current','true');
  const a=links[k];nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:calm()});};
 /* адрес страницы хранит размер (#32), поэтому переходы к разделам его не меняют */
