@@ -64,7 +64,7 @@ s = rep(s, '<script>const items=', "<script>" + CALL + "CARD_PLAIN=NO_QTY=MED_TO
 s = rep(s, "document.getElementById('promo').outerHTML=promoBannersHTML();initPromoBanners();", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);")
 # весь каталог сайта — products.js (в мобилке демо-список)
 s = rep(s, 'Array.from({length:32},(_,i)=>PRODUCTS[i%PRODUCTS.length])', 'PRODUCTS.filter(p=>!p.inside)')
-s = rep(s, '<script src="../../final/product-card.js"></script>', '<script src="../../final/product-card.js"></script><script src="products.js"></script>')
+s = rep(s, '<script src="../../final/product-card.js"></script>', '<script src="../../final/product-card.js"></script><script src="products.js"></script><script src="cart.js"></script>')
 s = rep(s, '</script></body>', '</script><script src="search-data.js"></script><script src="search.js"></script><script src="shell.js"></script><script src="variants.js"></script><script src="wide.js"></script></body>')
 s = rep(s, '<a href="#">Главная</a>', f'<a href="{HOME}">Главная</a>')
 (here / 'catalog.html').write_text(s)

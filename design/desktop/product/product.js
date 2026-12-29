@@ -18,7 +18,9 @@ const SIZES=[
  {k:'40160',n:'40×160',w:160,h:40,price:32190,med:4149,photos:1,text:'Длинная, во весь рост: обнять, положить вдоль тела или между коленями.',use:[['sleep','Сон на боку','Между коленями и вдоль тела'],['legs','Отдых лёжа','Под ноги или под спину'],['body','Уход за близким','Помогает удобно уложить того, кто много лежит']]}];
 /* состояние: размер, наполнение, версия. Адрес: #32, #32-soft, #32-med. Медицинская версия — та же страница: меняются название, пометка, характеристики; «назад» в браузере возвращает обычную */
 const NAME='Подушка из\u00a0микросфер\u00a0Artraid',MED_NAME='Подушка для\u00a0реабилитации и\u00a0лечения';
-let sz=SIZES[0],fl=0,med=false;const qty={};
+let sz=SIZES[0],fl=0,med=false;
+/* id обычной версии в каталоге: корзина общая (cart.js) */
+const ID={32:6883,4050:6882,6040:6879,5070:6881,40160:6914},cartKey=()=>med?sz.med+'||':ID[sz.k]+'||'+(sz.fills?sz.fills[fl].n:'');
 const hash=()=>{const m=location.hash.slice(1).match(/^(\d+)(-soft|-med)?$/),s=m&&SIZES.find(x=>x.k===m[1]);if(!s)return false;sz=s;fl=m[2]==='-soft'&&s.fills?1:0;med=m[2]==='-med'&&!!s.med;return true;};
 hash();
 const cur=()=>sz.fills?sz.fills[fl]:sz,key=()=>sz.k+(med?'-med':sz.fills?sz.fills[fl].k:'');
@@ -63,8 +65,9 @@ const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin 
 /* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. «В корзине» — во всех местах сразу */
 $('#buyBar').outerHTML=buyBarHTML(0,'Заказать звонок');
 const acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
-const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(qty[key()]||0);hydrateIcons(a);});
-acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;qty[key()]=1;drawCart();a.querySelector('.btn').focus({preventScroll:true});}));
+const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(Cart.has(cartKey())?1:0);hydrateIcons(a);});
+document.addEventListener('cart-change',drawCart);
+acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;Cart.set(cartKey(),!Cart.has(cartKey()));a.querySelector('.btn').focus({preventScroll:true});}));
 const drawMini=()=>{const n=med?MED_NAME:NAME;mini.innerHTML=miniProductHTML({img:`img/${sz.k}-1.webp`,name:n,price:cur().price,note:sz.n+(!med&&sz.fills?', '+sz.fills[fl].n.split(' ')[0].toLowerCase():' см')}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться к выбору размера');};
 /* нажатие на мини-карточку — назад к выбору размера */
 mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));

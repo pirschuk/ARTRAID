@@ -23,13 +23,13 @@ window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0�
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */
 window.PC_MAX=99;
-/* NO_QTY=true (десктоп-страницы): количества нет, оно выбирается в корзине; после добавления — зелёная ссылка «В корзине» на CART_URL */
-window.pcBuyHTML=q=>q>0&&window.NO_QTY?`<a class="btn pc-in" href="${window.CART_URL||'#'}"><i data-icon="check"></i>В корзине</a>`:q<1?'<button class="btn btn-primary accent" data-buy type="button"><i data-icon="cart"></i>В корзину</button>'
+/* NO_QTY=true (десктоп-страницы): количества нет, добавленное — зелёная «В корзине», второе нажатие убирает (cart.js) */
+window.pcBuyHTML=q=>q>0&&window.NO_QTY?'<button class="btn pc-in" type="button" aria-label="В корзине, убрать"><i data-icon="check"></i>В корзине</button>':q<1?'<button class="btn btn-primary accent" data-buy type="button"><i data-icon="cart"></i>В корзину</button>'
  :`<div class="pc-step" role="group" aria-label="Количество в корзине"><button class="btn btn-secondary white ok" type="button" data-d="-1" aria-label="${q===1?'Убрать из корзины':'Убрать одну'}"><i data-icon="minus"></i></button><span class="pc-step-t" aria-live="polite"><span class="pc-step-l">В корзине: </span><b>${q}&nbsp;шт.</b></span><button class="btn btn-secondary white ok" type="button" data-d="1" aria-label="Добавить ещё"${q>=PC_MAX?' disabled':''}><i data-icon="plus"></i></button></div>`;
 window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.qty;a.dataset.qty=q;a.innerHTML=pcBuyHTML(q);hydrateIcons(a);
  if(was===0&&q>0)a.firstElementChild.classList.add('grow');
  const keep=q>0?(was>q?a.querySelector('[data-d="-1"]'):a.querySelector('[data-d="1"]:not(:disabled)')||a.querySelector('[data-d="-1"]')):a.querySelector('[data-buy]');
- if(window.NO_QTY)a.firstElementChild.focus({preventScroll:true});else if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
+ if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
  card.dispatchEvent(new CustomEvent('cart-change',{bubbles:true,detail:{qty:q}}));};
 /* CARD_PLAIN=true — карточка без избранного (десктоп-каталог); на фото снизу рейтинг, у медицинских над ним через 8 зелёный тег */
 window.productCardHTML=p=>`<article class="pcard${p.med?' is-med':''}" data-c="Product_Card_Component" data-id="${p.id}">
@@ -37,7 +37,7 @@ window.productCardHTML=p=>`<article class="pcard${p.med?' is-med':''}" data-c="P
   ${window.CARD_PLAIN?`<div class="pc-tags">${p.med?'<span class="tag-med s"><i data-icon="shield"></i>Мед. изделие</span>':''}${p.rating?`<span class="tag tag-rating s" role="img" aria-label="Рейтинг ${p.rating}"><i data-icon="star"></i>${p.rating}</span>`:''}</div>`:`<div class="pc-tags"><span class="tag tag-rating"><i data-icon="star" data-size="20"></i>${p.rating}</span></div>
   <button class="pc-fav" type="button" aria-pressed="false" aria-label="В избранное"><i data-icon="heart"></i></button>`}</div>
  <div class="pc-dots" aria-hidden="true">${Array.from({length:p.photos},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
- <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price${p.old?' sale':''}">${fmtPrice(p.price)}</b>${p.old?`<s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(p.old)}</s>`:''}</div><a class="pc-name" href="${p.href||'#'}" title="${p.name}">${p.name}</a></div>
+ <div class="pc-body"><div class="pc-text"><div class="pc-pr"><b class="pc-price${p.old?' sale':''}">${p.from?'<span class="pc-from">от</span> ':''}${fmtPrice(p.price)}</b>${p.old?`<s class="pc-old"><span class="sr">Старая цена </span>${fmtPrice(p.old)}</s>`:''}</div><a class="pc-name" href="${p.href||'#'}" title="${p.name}">${p.name}</a></div>
  <div class="pc-act" data-qty="0">${pcBuyHTML(0)}</div></div></article>`;
 window.initProductCards=root=>{root.addEventListener('click',e=>{const buy=e.target.closest('[data-buy]'),st=e.target.closest('.pc-step button');if(buy||st){const c=(buy||st).closest('.pcard'),q=+c.querySelector('.pc-act').dataset.qty;pcSetQty(c,buy?1:Math.min(PC_MAX,Math.max(0,q+ +st.dataset.d)));return;}
   const b=e.target.closest('.pc-fav');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');});
