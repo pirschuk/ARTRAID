@@ -23,7 +23,7 @@ const SIZES=[
  {k:'40160',n:'40×160',w:160,h:40,price:32190,med:4149,photos:1,text:'Длинная подушка Артрейд 40×160 см – для удобного положения тела в постели. Её кладут вдоль спины, под ноги или между коленями, чтобы опереться и расслабиться. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.'}];
 /* состояние: размер, наполнение, версия. Адрес: #32, #32-soft, #32-med. Медицинская версия — та же страница: меняются название, пометка, характеристики; «назад» в браузере возвращает обычную */
 const NAME='Подушка из\u00a0микросфер\u00a0Artraid',MED_NAME='Подушка для\u00a0реабилитации и\u00a0лечения';
-let sz=SIZES[0],fl=0,med=false,shownCmp='';
+let sz=SIZES[0],fl=0,med=false;
 /* id обычной версии в каталоге: корзина общая (cart.js) */
 const ID={32:6883,4050:6882,6040:6879,5070:6881,40160:6914},cartKey=()=>med?sz.med+'||':ID[sz.k]+'||'+(sz.fills?sz.fills[fl].n:'');
 /* синяя рамка фокуса — только когда выбирают с клавиатуры */
@@ -39,15 +39,9 @@ const sizes=$('#sizeOpts');let drawn=null;
 const drawSizes=()=>{if(drawn!==med){drawn=med;sizes.innerHTML=SIZES.map((s,i)=>med&&!s.med?'':opt('size',i,s===sz,s.n)).join('');}
  const c=$(`[value="${SIZES.indexOf(sz)}"]`,sizes);c.checked=true;const l=c.parentNode;sizes.scrollTo({left:l.offsetLeft-(sizes.clientWidth-l.offsetWidth)/2,behavior:calm()});};
 
-/* Size_Compare_Component: только сравнение, товар не меняет. Все размеры лежат от одного угла в одном масштабе (--k — ширина сантиметра), рядом лист А4. Подушки — рисунки в точных пропорциях (render/sizes.py). На телефоне длинная стоит вертикально */
-const cmp=$('#cmp'),cmpCh=$('#cmpCh');
-cmpCh.innerHTML=SIZES.map((s,i)=>`<button class="chip" type="button" data-i="${i}">${s.n} см</button>`).join('');
-cmp.innerHTML=SIZES.map((s,i)=>`<div class="sz-i${s.w>s.h*2?' long':''}" data-i="${i}" style="--w:${s.w};--h:${s.h}"><img src="img/top-${s.w}x${s.h}.webp" alt="Подушка ${s.n} см, вид сверху"><u><b>${s.w} см</b></u><s><b>${s.h} см</b></s></div>`).join('')+'<div class="sz-a4"><b><span>Лист </span>А4</b></div>';
-const compare=i=>{cmp.classList.toggle('l',SIZES[i].w>100);$$('.sz-i',cmp).forEach((x,k)=>x.classList.toggle('on',k===i));$$('button',cmpCh).forEach((x,k)=>x.setAttribute('aria-pressed',k===i));};
-cmpCh.addEventListener('click',e=>{const b=e.target.closest('button');if(b)compare(+b.dataset.i);});
-
 const rate=`<i data-icon="star"></i><b>${RATE.v}</b>`;$('#rate').innerHTML=rate+`<span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=`<b>${RATE.v}</b><span class="stars" role="img" aria-label="Оценка ${RATE.v} из 5">${'<i data-icon="star"></i>'.repeat(5)}</span><p>${RATE.n} отзывов о подушке</p>`;
-$('#docList').innerHTML=[[2,'Регистрационное удостоверение на медицинское изделие'],[5,'Патент на изобретение'],[1,'Исследование МГУ им. Ломоносова'],[6,'Выписка из Государственного реестра медицинских изделий'],[3,'Свидетельство на ноу-хау'],[4,'Свидетельство на товарный знак']].map(([i,t])=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('');
+/* описания — только то, что написано в самих документах */
+$('#docList').innerHTML=[[2,'Регистрационное удостоверение','Росздравнадзор зарегистрировал медицинскую версию подушки. № РЗН 2024/24297 от 23.12.2024, бессрочно'],[5,'Патент на изобретение','Изделие с микросферами защищено патентом № 2624381. Действует до 14.01.2036'],[1,'Исследование МГУ','Отчёт физического факультета о том, как микросферы рассеивают инфракрасное излучение. 2016 год'],[6,'Выписка из реестра','Медицинская версия подушки внесена в Государственный реестр. Запись № 80992'],[3,'Свидетельство на ноу-хау','Метод применения изделий с микросферами. Зарегистрировано в Тверском медицинском университете 22.12.2017'],[4,'Товарный знак ARTRAID','Свидетельство № 686324. Знак зарегистрирован 06.12.2018']].map(([i,t,d])=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span><b>${t}</b>${d}</span></button>`).join('');
 /* вопросы и ответы — дословно с сайта */
 const faq=()=>(med?[
  ['Это медицинское изделие?','Да. Это подушка для реабилитации и лечения с противопролежневым эффектом по ТУ 32.50.50-033-17968585-2022, регистрационное удостоверение № РЗН 2024/24297 от 23.12.2024.'],
@@ -96,13 +90,12 @@ const quick=()=>{const h=hdrH();
  const st=getComputedStyle(nav).position==='sticky'&&nav.getBoundingClientRect().top<=h+8+topBar.offsetHeight+1;topBar.classList.toggle('join',st);nav.classList.toggle('join',st);};
 
 function sync(){
- const c=cur(),i=SIZES.indexOf(sz);
+ const c=cur();
  $('#name').textContent=med?MED_NAME+(sz.k==='40160'?' трехмодульная':' одномодульная'):NAME;$('#medTag').hidden=!med;$('#crumb').textContent=med?MED_NAME:NAME;document.title=(med?MED_NAME:'Подушка из микросфер')+' ARTRAID';
  $('#price').textContent=fmtPrice(c.price);drawSizes();$$('[name=fill]').forEach((x,k)=>x.checked=k===fl);$('#fillBox').hidden=!sz.fills||med;
  /* переход между версиями: только там, где пара подтверждена (то же изделие, та же цена) */
  const a=$('#med');a.hidden=!med&&!c.med;a.href='#'+sz.k+(med?'':'-med');a.classList.toggle('back',med);
  a.innerHTML=med?'<i data-icon="chevron-left"></i><span><b>Вернуться к обычной версии</b><span>Тот же размер и та же цена</span></span>':'<i data-icon="shield"></i><span><b>Есть медицинская версия</b><span>Для ухода и реабилитации, цена та же</span></span><i data-icon="chevron-right"></i>';hydrateIcons(a);
- if(shownCmp!==sz.k){shownCmp=sz.k;compare(i);}
  $('#useText').textContent=med?'Подушка для реабилитации и лечения с противопролежневым эффектом – зарегистрированное медицинское изделие для ухода и реабилитации.':sz.text.slice(0,sz.text.indexOf('. ')+1);
  const how=med?'Расположите подушку под нужной частью тела и придайте ей удобную форму руками. Время и порядок применения – по инструкции и рекомендации специалиста.':'Положите подушку в нужное положение и придайте ей удобную форму. Для первого знакомства начните с короткого отдыха.';
  const care=med?'Модуль с наполнителем нельзя стирать, мочить, прокалывать и подвергать сильному механическому воздействию. Уход за чехлом – по инструкции.':'Модуль с наполнителем нельзя стирать и мочить. Чехол стирайте по маркировке на нём.';
@@ -110,7 +103,7 @@ function sync(){
  const maker=['Производитель','ООО НПО «ТехПродЗдрав», Россия'],filler=['Наполнитель','Полые стеклянные микросферы и диоксид кремния (Ковелос®)'];
  const rows=med?[['Наименование','Подушка для реабилитации и лечения с противопролежневым эффектом по ТУ 32.50.50-033-17968585-2022'],['Исполнение',(sz.k==='40160'?'Трёхмодульная, размер 160×40 см':'Одномодульная, размер '+sz.n+' см')],['Регистрационное удостоверение','№ РЗН 2024/24297 от 23.12.2024'],filler,['Комплект','Подушка и защитный чехол, инструкция по применению'],maker,['Противопоказания','Индивидуальная непереносимость компонентов изделия']]
   :[['Размер',sz.n+' см'+(sz.k==='5070'?' – подходит под стандартную наволочку':'')],...(sz.fills?[['Наполнение',sz.fills[fl].v]]:[]),filler,['Комплект','Подушка и съёмный чехол'],maker,['Срок службы','Не менее 5 лет'],['Гарантия','1 год']];
- const sl=$('#specList');sl.style.setProperty('--r',Math.ceil(rows.length/2));sl.innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+ const sl=$('#specList');sl.innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  gallery();drawCart();drawMini();place();}
 const save=()=>history.replaceState(null,'','#'+key());
 document.addEventListener('change',e=>{const n=e.target.name;if(n==='size'){sz=SIZES[e.target.value];fl=0;}else if(n==='fill')fl=+e.target.value;else return;save();sync();});
