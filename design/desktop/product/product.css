@@ -25,12 +25,15 @@ html{scroll-padding:80px 0 96px}
 .pd-nav{position:relative;display:flex;gap:var(--s-1);margin-top:var(--g-block);padding:var(--s-2);overflow:auto hidden;scrollbar-width:none;border-radius:var(--r-xl);background:var(--c-surface)}.pd-nav::-webkit-scrollbar{display:none}
 .d-b .pd-nav .btn{--br:var(--r-l);flex:none;width:auto;padding-inline:var(--s-4)}.d-b .pd-nav [aria-current]{background:var(--c-primary-soft);color:var(--c-primary)}
 
-/* применение: одна подложка — фраза крупно, под ней 4 кадра с подписями (телефон 2×2) */
-.use{padding:var(--s-2)}.pd .use-t{max-width:880px;padding:var(--s-2) var(--s-2) var(--s-5);font:600 24px/32px var(--font);text-wrap:pretty}.pd-use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}.use img{border-radius:var(--r-l)}
+/* описание раздела под заголовком: у применения, испытаний, документов */
+.pd-s>:has(+.pd-d){margin-bottom:var(--s-2)}.pd .pd-d{max-width:662px;margin-bottom:var(--s-6);text-wrap:pretty}
+/* применение: карточки как у отзывов — подложка, поле 8, кадр, подпись; на 4 колонках страницы, телефон 2×2 */
+@media(max-width:767px){.pd-use{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g-gap)}}
+.pd-use figure{padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-canvas)}.pd-use img{border-radius:var(--r-l)}
 .pd-tech ol{grid-auto-flow:column;grid-auto-columns:82%;margin-inline:calc(-1*var(--px));padding-inline:var(--px);overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--px);scrollbar-width:none}.pd-tech ol::-webkit-scrollbar{display:none}.pd-tech ol>*{scroll-snap-align:start}
-.pd-s figure>img{height:auto}.pd .use figcaption{padding:var(--s-3) var(--s-2);font:400 var(--fs-m)/24px var(--font)}.use figcaption b{display:block;font-weight:600;font-size:var(--fs-l)}
+.pd-s figure>img{height:auto}.pd-use figcaption{padding:var(--s-3) var(--s-2) var(--s-1)}
 /* Facts_Component: иконка, заголовок, текст */
-.pd-s .facts{row-gap:var(--g-gap)}.labs.facts li{grid-template-columns:24px 1fr;align-content:start;gap:var(--s-1) var(--s-3)}.facts .ico{grid-row:1/3;padding-top:2px;color:var(--c-primary);line-height:0}.facts b{font-weight:600}.facts p{text-wrap:pretty}
+.pd-s .facts{row-gap:var(--g-gap)}.facts li{display:grid;grid-template-columns:24px 1fr;align-content:start;gap:var(--s-1) var(--s-3)}.facts .ico{grid-row:1/3;padding-top:2px;color:var(--c-primary);line-height:0}.facts b{font-weight:600}.facts p{text-wrap:pretty}
 /* испытания: три на всю ширину */
 .labs{display:grid;gap:var(--g-gap)}.labs+.s-h{margin-top:40px}.labs li{display:grid;grid-template-columns:64px 1fr;gap:var(--s-1) var(--s-4);align-content:start}.labs :is(img,.mgu){grid-row:1/3;width:64px;height:64px;border-radius:50%;object-fit:contain}/* в файлах сайта у логотипа поля и синяя галочка: показываем только сам знак */.labs img{clip-path:circle(33% at 47.7% 52%);transform:scale(1.5);transform-origin:47.7% 52%}.labs .mgu{display:grid;place-items:center;background:var(--c-primary-soft);color:var(--c-primary);font-size:20px;font-weight:700}
 
@@ -59,7 +62,7 @@ html{scroll-padding:80px 0 96px}
 /* документы, доставка */
 .docs{gap:var(--g-gap)}
 .docs button{width:min(240px,70%);display:flex;flex-direction:column;gap:var(--s-3);padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in}
-.docs button::before{content:none}.docs img{box-sizing:border-box;width:100%;aspect-ratio:210/297;object-fit:contain;border:1px solid var(--c-line);border-radius:var(--r-m);background:#fff}.docs span{font:400 var(--fs-m)/24px var(--font)}.docs b{display:block;margin-bottom:var(--s-1);font:600 var(--fs-l)/24px var(--font)}.docs button:hover b{color:var(--c-primary)}
+.docs button::before{content:none}.docs img{box-sizing:border-box;width:100%;aspect-ratio:210/297;object-fit:contain;border:1px solid var(--c-line);border-radius:var(--r-m);background:#fff}.docs span{font:400 var(--fs-l)/24px var(--font)}.docs button:hover span{color:var(--c-primary)}
 
 /* блок покупки */
 .buy{--bp:var(--s-2);display:flex;flex-direction:column;gap:var(--s-5);padding:var(--s-4) var(--s-2) var(--s-2)}
@@ -109,14 +112,13 @@ html{scroll-padding:80px 0 96px}
 .d-b .buy-btns .btn{--bh:56px;--bf:600 20px/28px var(--font)}.d-b .buy-btns .pc-in{--bh:56px}
 .pg-main .pc-nav{display:grid;width:56px;height:56px;opacity:1}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}.pd-tech ol{grid-auto-flow:row;margin-inline:0;padding-inline:0;overflow:visible}.rb-nav{display:flex}
-.plate{padding:var(--s-6)}.labs{grid-template-columns:repeat(3,minmax(0,1fr))}.labs.facts li{grid-template-columns:1fr;gap:var(--s-2)}.facts .ico{grid-row:auto;padding:0}.facts .ico svg{width:32px;height:32px}.labs li{grid-template-columns:1fr;gap:var(--s-2)}.labs :is(img,.mgu){grid-row:auto;margin-bottom:var(--s-2)}
+.plate{padding:var(--s-6)}.labs{grid-template-columns:repeat(3,minmax(0,1fr))}.facts li{grid-template-columns:1fr;gap:var(--s-2)}.facts .ico{grid-row:auto;padding:0}.facts .ico svg{width:32px;height:32px}.labs li{grid-template-columns:1fr;gap:var(--s-2)}.labs :is(img,.mgu){grid-row:auto;margin-bottom:var(--s-2)}
 .specs div{grid-template-columns:minmax(0,1fr) calc(75% - var(--g-gap)/4);gap:var(--g-gap)}
-.use{padding:var(--s-2)}.use-t{padding:var(--s-4) var(--s-4) var(--s-6)}.pd-use{grid-template-columns:repeat(4,minmax(0,1fr))}.pd .use figcaption{padding:var(--s-4)}
 .pd-tech{padding-block:64px}
 .rv-score{padding:var(--s-6)}
 }
 @media(min-width:768px) and (max-width:1199px){.d-b .pd-nav .btn{padding-inline:var(--s-2)}}
-@media(min-width:768px) and (max-width:999px){.plate:not(.use){padding:var(--s-4)}.pd-revs{grid-template-columns:repeat(3,minmax(0,1fr))}.rv-score{grid-column:1/-1;flex-direction:row;align-items:center}.d-b .rv-score b{margin:0 var(--s-3) 0 0;font-size:64px;line-height:64px}.pd-tech h3{font-size:20px;line-height:28px}.pd-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.buy h1{font-size:32px;line-height:40px}}
+@media(min-width:768px) and (max-width:999px){.plate{padding:var(--s-4)}.pd-revs{grid-template-columns:repeat(3,minmax(0,1fr))}.rv-score{grid-column:1/-1;flex-direction:row;align-items:center}.d-b .rv-score b{margin:0 var(--s-3) 0 0;font-size:64px;line-height:64px}.pd-tech h3{font-size:20px;line-height:28px}.pd-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.buy h1{font-size:32px;line-height:40px}}
 @media(min-width:1000px){
 .pd{--sec:64px}
 .buy-bar{display:none}.bt-act{display:grid;grid-template-columns:repeat(2,200px);gap:var(--s-2);padding-right:var(--s-2)}
