@@ -122,8 +122,8 @@ const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6||hdrFixed()&&hd
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
 /* Section_Nav_Component: меню разделов. Всё открыто, меню ведёт к разделу; от 768 px держится под плашкой с ценой до конца страницы и срастается с ней. Активный — тот, что сейчас под меню */
 const links=$$('a',nav),secs=links.map(a=>$(a.getAttribute('href')));let onSec=0;
-/* пока едем к разделу, шапка не возвращается: длинный переход идёт дольше секунды */
-addEventListener('scrollend',()=>{lock=0;});
+/* пока едем к разделу, шапка не возвращается: длинный переход идёт дольше секунды; первые 0,4 с окончания не считаем — это хвост прошлой прокрутки */
+addEventListener('scrollend',()=>{if(lock&&lock-performance.now()<3600){last=scrollY;lock=0;}});
 const toSec=s=>{lock=performance.now()+4000;if(!hdrFixed()){hdr.classList.add('hid');place();}/* сразу к высоте закреплённой полосы, иначе промах на разницу шапок */s.scrollIntoView({behavior:calm()});s.tabIndex=-1;s.focus({preventScroll:true});};
 const spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i;});if(k===onSec)return;links[onSec].removeAttribute('aria-current');links[onSec=k].setAttribute('aria-current','true');
  const a=links[k];nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:calm()});};
