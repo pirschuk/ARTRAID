@@ -40,11 +40,11 @@ const drawSizes=()=>{if(drawn!==med){drawn=med;sizes.innerHTML=SIZES.map((s,i)=>
  const c=$(`[value="${SIZES.indexOf(sz)}"]`,sizes);c.checked=true;const l=c.parentNode;sizes.scrollTo({left:l.offsetLeft-(sizes.clientWidth-l.offsetWidth)/2,behavior:calm()});};
 
 /* все размеры в одном масштабе: ширина рисунка = сантиметры (--w), размер в продаже выбран — подпись синяя */
-const cmp=$('#cmp');cmp.innerHTML=SIZES.map((s,i)=>`<li><button type="button" data-size="${i}" style="--w:${s.w}"><span><img src="img/${s.k}-cut.webp" alt="" loading="lazy"></span><span><b>${s.n} см</b>${s.cap}</span></button></li>`).join('');
+const cmp=$('#cmp');cmp.innerHTML=SIZES.map((s,i)=>`<li><button type="button" data-size="${i}" style="--w:${s.w}"><span><img src="img/${s.k}-cut.webp" alt="" loading="lazy"></span><b>${s.n} см</b></button></li>`).join('');
 /* нажатие выбирает размер: цена и вариант сразу видны в закреплённой плашке */
 cmp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sz=SIZES[b.dataset.size];fl=0;save();sync();});
 
-const rate=`<i data-icon="star"></i><b>${RATE.v}</b>`;$('#rate').innerHTML=rate+`<span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=rate+`<span>${RATE.n} отзывов о подушке</span>`;
+const rate=`<i data-icon="star"></i><b>${RATE.v}</b>`;$('#rate').innerHTML=rate+`<span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=`<b>${RATE.v}</b><span class="stars" role="img" aria-label="Оценка ${RATE.v} из 5">${'<i data-icon="star"></i>'.repeat(5)}</span><p>${RATE.n} отзывов о подушке</p>`;
 $('#docList').innerHTML=[[2,'Регистрационное удостоверение на медицинское изделие'],[5,'Патент на изобретение'],[1,'Исследование МГУ им. Ломоносова'],[6,'Выписка из Государственного реестра медицинских изделий'],[3,'Свидетельство на ноу-хау'],[4,'Свидетельство на товарный знак']].map(([i,t])=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('');
 /* вопросы и ответы — дословно с сайта */
 const faq=()=>(med?[
@@ -57,7 +57,7 @@ const faq=()=>(med?[
  ['Она сама нагревается?','Нет, внутри нет нагревателя. Подушка работает только с собственным теплом тела.'],
  ['Чем она отличается от ортопедической подушки?','Подушка мягко прилегает к телу и распределяет нагрузку. Кроме того, исследованы свойства её наполнителя: он рассеивает собственное инфракрасное излучение тела и возвращает часть его обратно.'],
  ['Это медицинское изделие?',sz.med?'Подушка этого размера есть и в варианте медицинского изделия. Специалист расскажет, какой вариант подойдёт вам.':'Бытовое изделие, не является медицинским изделием.']]
-).map(([q,a],i)=>`<details name="faq"${i?'':' open'}><summary>${q}<i data-icon="chevron-down"></i></summary><p>${a}</p></details>`).join('');
+);
 
 const sc=$('#sc'),th=$('#th');let shown='',ph=0;
 /* фото, их порядок и вид — как на сайте, файлы не менять */
@@ -100,17 +100,19 @@ function sync(){
  /* переход между версиями: только там, где пара подтверждена (то же изделие, та же цена) */
  const a=$('#med');a.hidden=!med&&!c.med;a.href='#'+sz.k+(med?'':'-med');a.classList.toggle('back',med);
  a.innerHTML=med?'<i data-icon="chevron-left"></i><span><b>Вернуться к обычной версии</b><span>Тот же размер и та же цена</span></span>':'<i data-icon="shield"></i><span><b>Есть медицинская версия</b><span>Для ухода и реабилитации, цена та же</span></span><i data-icon="chevron-right"></i>';hydrateIcons(a);
- const f=$('#faqList');f.innerHTML=faq();hydrateIcons(f);
  $$('button',cmp).forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);x.disabled=med&&!SIZES[k].med;});
  $('#useText').textContent=med?'Подушка для реабилитации и лечения с противопролежневым эффектом – зарегистрированное медицинское изделие для ухода и реабилитации.':sz.text;
- $('#useHow').textContent=med?'Расположите подушку под нужной частью тела и придайте ей удобную форму руками. Время и порядок применения – по инструкции и рекомендации специалиста.':'Положите подушку в нужное положение и придайте ей удобную форму. Для первого знакомства начните с короткого отдыха.';
- $('#useCare').textContent=med?'Модуль с наполнителем нельзя стирать, мочить, прокалывать и подвергать сильному механическому воздействию. Уход за чехлом – по инструкции.':'Модуль с наполнителем нельзя стирать и мочить. Чехол стирайте по маркировке на нём.';
+ const how=med?'Расположите подушку под нужной частью тела и придайте ей удобную форму руками. Время и порядок применения – по инструкции и рекомендации специалиста.':'Положите подушку в нужное положение и придайте ей удобную форму. Для первого знакомства начните с короткого отдыха.';
+ const care=med?'Модуль с наполнителем нельзя стирать, мочить, прокалывать и подвергать сильному механическому воздействию. Уход за чехлом – по инструкции.':'Модуль с наполнителем нельзя стирать и мочить. Чехол стирайте по маркировке на нём.';
+ /* две независимые колонки: открытый ответ сдвигает только свою */
+ const f=$('#faqList'),qs=[...faq(),['Как использовать?',how],['Как ухаживать?',care],['Что делать, если изделие затвердело?','Не стряхивайте изделие! Изделие во время транспортировки может затвердеть, стать «пластилиновым». Положите изделие на 40 минут на теплую поверхность и оно станет пригодным к использованию.']].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<i data-icon="chevron-down"></i></summary><p>${a}</p></details>`),mid=Math.ceil(qs.length/2);f.innerHTML=`<div>${qs.slice(0,mid).join('')}</div><div>${qs.slice(mid).join('')}</div>`;hydrateIcons(f);
  /* описание с сайта делится на две части: из чего сделана — в характеристиках, чем отличается — у цены */
  const cut=sz.about.indexOf('. ')+1;$('#aboutText').textContent=med?'':sz.about.slice(0,cut);$('#dif').textContent=med?'Подушка мягко прилегает к телу и распределяет нагрузку.':sz.about.slice(cut+1);
  $('#legal').textContent=med?'Медицинское изделие. Регистрационное удостоверение № РЗН 2024/24297 от 23.12.2024. Противопоказание – индивидуальная непереносимость компонентов изделия, возможны аллергические реакции. Перед применением ознакомьтесь с инструкцией и проконсультируйтесь со специалистом.':'Бытовое изделие, не является медицинским изделием. Не используйте при индивидуальной непереносимости материалов. Если у вас есть заболевание, перед применением проконсультируйтесь со специалистом.';
  const maker=['Производитель','ООО НПО «ТехПродЗдрав», Россия'],filler=['Наполнитель','Полые стеклянные микросферы и диоксид кремния (Ковелос®)'];
+ const wide=new Set(['Наполнитель',med?'Наименование':sz.fills?'':'Производитель']);/* ровно две строки по 4 колонки */
  $('#specList').innerHTML=(med?[['Наименование','Подушка для реабилитации и лечения с противопролежневым эффектом по ТУ 32.50.50-033-17968585-2022'],['Исполнение',(sz.k==='40160'?'Трёхмодульная, размер 160×40 см':'Одномодульная, размер '+sz.n+' см')],['Регистрационное удостоверение','№ РЗН 2024/24297 от 23.12.2024'],filler,['Комплект','Подушка и защитный чехол, инструкция по применению'],maker]
-  :[['Размер',sz.n+' см'+(sz.k==='5070'?' – подходит под стандартную наволочку':'')],...(sz.fills?[['Наполнение',sz.fills[fl].v]]:[]),filler,['Комплект','Подушка и съёмный чехол'],maker,['Срок службы','Не менее 5 лет'],['Гарантия','1 год']]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  :[['Размер',sz.n+' см'+(sz.k==='5070'?' – подходит под стандартную наволочку':'')],...(sz.fills?[['Наполнение',sz.fills[fl].v]]:[]),filler,['Комплект','Подушка и съёмный чехол'],maker,['Срок службы','Не менее 5 лет'],['Гарантия','1 год']]).map(([k,v])=>`<div${wide.has(k)?' class="w2"':''}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  gallery();drawCart();drawMini();place();}
 const save=()=>history.replaceState(null,'','#'+key());
 document.addEventListener('change',e=>{const n=e.target.name;if(n==='size'){sz=SIZES[e.target.value];fl=0;}else if(n==='fill')fl=+e.target.value;else return;save();sync();});
@@ -135,8 +137,6 @@ const spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBound
 /* адрес страницы хранит размер (#32), поэтому переходы к разделам его не меняют */
 document.addEventListener('click',e=>{const a=e.target.closest('.pd-nav a,.buy-rate');if(a){e.preventDefault();toSec($(a.getAttribute('href')));}});
 addEventListener('scroll',spy,{passive:true});
-/* «Как работает»: шаг открыт — показана его схема */
-const pics=$$('.te-pic img');$$('#how details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open)pics.forEach((p,k)=>p.classList.toggle('on',k===i));}));
 /* документ или видео поверх страницы */
 const dlg=$('#dlg'),box=$('div',dlg);
 document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]'),v=e.target.closest('[data-video]');if(!d&&!v)return;if(v&&window.NO_EMBED)return;/* просмотр на claude.ai не пускает чужое видео внутрь — открываем ссылкой */e.preventDefault();
