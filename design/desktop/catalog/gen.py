@@ -59,7 +59,7 @@ picked = '<div class="picked w" aria-live="polite"></div>'
 s = rep(s, ' <section class="cards"', f' {picked}\n <section class="cards"')
 s, n = re.subn(r'<!-- Footer.*?<footer class="ftr">.*?</footer>', lambda m: f'<footer class="ftr">\n{DFTR}\n</footer>', s, flags=re.S); assert n == 1, n
 s = s.replace('wght@400;500;700', 'wght@400;500;600;700')
-s = rep(s, '<script>const items=', "<script>" + CALL + "CARD_PLAIN=MED_TOGGLE=NO_ZONE=FILTERS_FIXED=true;ZONE_CATS={head:['head'],body:['neckback','pelvis','lumbar'],arms:['arms'],legs:['legs'],sleep:['sleep']};FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
+s = rep(s, '<script>const items=', "<script>" + CALL + "CARD_PLAIN=NO_QTY=MED_TOGGLE=NO_ZONE=FILTERS_FIXED=true;ZONE_CATS={head:['head'],body:['neckback','pelvis','lumbar'],arms:['arms'],legs:['legs'],sleep:['sleep']};FILTER_GROUPS.category.opts.shift();SORTS.splice(SORTS.findIndex(s=>s.name==='По рейтингу'),1);const items=")
 # пока готов один баннер — он же во всех местах карусели
 s = rep(s, "document.getElementById('promo').outerHTML=promoBannersHTML();initPromoBanners();", "PROMO_BANNERS.fill(PROMO_BANNERS[0]);")
 # весь каталог сайта — products.js (в мобилке демо-список)

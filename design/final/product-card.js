@@ -23,12 +23,13 @@ window.fmtPrice=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,'\u00a0')+'\u00a0�
 /* Кнопка «В корзину» и её состояния. qty 0 — красная кнопка; qty ≥ 1 — счётчик «− В корзине: N шт. +».
    Максимум 99 (плюс неактивен). Минус при 1 убирает товар — возвращается красная кнопка. */
 window.PC_MAX=99;
-window.pcBuyHTML=q=>q<1?'<button class="btn btn-primary accent" data-buy type="button"><i data-icon="cart"></i>В корзину</button>'
+/* NO_QTY=true (десктоп-страницы): количества нет, оно выбирается в корзине; после добавления — зелёная ссылка «В корзине» на CART_URL */
+window.pcBuyHTML=q=>q>0&&window.NO_QTY?`<a class="btn pc-in" href="${window.CART_URL||'#'}"><i data-icon="check"></i>В корзине</a>`:q<1?'<button class="btn btn-primary accent" data-buy type="button"><i data-icon="cart"></i>В корзину</button>'
  :`<div class="pc-step" role="group" aria-label="Количество в корзине"><button class="btn btn-secondary white ok" type="button" data-d="-1" aria-label="${q===1?'Убрать из корзины':'Убрать одну'}"><i data-icon="minus"></i></button><span class="pc-step-t" aria-live="polite"><span class="pc-step-l">В корзине: </span><b>${q}&nbsp;шт.</b></span><button class="btn btn-secondary white ok" type="button" data-d="1" aria-label="Добавить ещё"${q>=PC_MAX?' disabled':''}><i data-icon="plus"></i></button></div>`;
 window.pcSetQty=(card,q)=>{const a=card.querySelector('.pc-act'),was=+a.dataset.qty;a.dataset.qty=q;a.innerHTML=pcBuyHTML(q);hydrateIcons(a);
  if(was===0&&q>0)a.firstElementChild.classList.add('grow');
  const keep=q>0?(was>q?a.querySelector('[data-d="-1"]'):a.querySelector('[data-d="1"]:not(:disabled)')||a.querySelector('[data-d="-1"]')):a.querySelector('[data-buy]');
- if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
+ if(window.NO_QTY)a.firstElementChild.focus({preventScroll:true});else if(keep&&was>0&&q>0)keep.focus({preventScroll:true});
  card.dispatchEvent(new CustomEvent('cart-change',{bubbles:true,detail:{qty:q}}));};
 /* CARD_PLAIN=true — карточка без избранного (десктоп-каталог); на фото снизу рейтинг, у медицинских над ним через 8 зелёный тег */
 window.productCardHTML=p=>`<article class="pcard${p.med?' is-med':''}" data-c="Product_Card_Component" data-id="${p.id}">

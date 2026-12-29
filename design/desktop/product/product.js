@@ -60,11 +60,11 @@ sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidt
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
-/* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. Количество во всех местах одно */
+/* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. «В корзине» — во всех местах сразу */
 $('#buyBar').outerHTML=buyBarHTML(0,'Заказать звонок');
 const acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
 const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(qty[key()]||0);hydrateIcons(a);});
-acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=qty[key()]||0,d=b.dataset.d?+b.dataset.d:1;qty[key()]=Math.min(PC_MAX,Math.max(0,q+d));drawCart();(a.querySelector(`[data-d="${d}"]:not(:disabled)`)||a.querySelector('button')).focus({preventScroll:true});}));
+acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;qty[key()]=1;drawCart();a.querySelector('.btn').focus({preventScroll:true});}));
 const drawMini=()=>{const n=med?MED_NAME:NAME;mini.innerHTML=miniProductHTML({img:`img/${sz.k}-1.webp`,name:n,price:cur().price,note:sz.n+(!med&&sz.fills?', '+sz.fills[fl].n.split(' ')[0].toLowerCase():' см')}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться к выбору размера');};
 /* нажатие на мини-карточку — назад к выбору размера */
 mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));
