@@ -73,9 +73,8 @@ PRODUCTS.forEach(p=>{p.base=(window.GOODS||'')+'goods/';
  p.rating='5,0';}); /* рейтинг с npotpz.ru (27.12): в разметке всех 65 страниц товара одно и то же — 5 из 5, 96 отзывов; своих оценок у товаров на сайте нет */
 /* ПРИМЕР СКИДКИ, не настоящие цены: показываем, как выглядит карточка со скидкой (просьба 27.12). Перед запуском убрать или заменить ценами заказчика */
 Object.entries({800:1890,6884:8210,233:99700,207:15470,2910:7670}).forEach(([id,old])=>{PRODUCTS.find(p=>p.id==id).old=old;});
-/* варианты — от дешёвого к дорогому; from — цены вариантов разные, на карточке «от» */
-window.sortVariants=p=>{const F=f=>f&&f.sort((a,b)=>a[2]-b[2]);F(p.fills);p.sizes?.forEach(s=>F(s[2]));p.sizes?.sort((a,b)=>a[1]-b[1]);
- const pr=[...(p.fills||[]).map(f=>f[2]),...(p.sizes||[]).flatMap(s=>s[2]?s[2].map(f=>f[2]):[s[1]])];p.from=new Set(pr).size>1;};
+/* варианты — от дешёвого к дорогому */
+window.sortVariants=p=>{const F=f=>f&&f.sort((a,b)=>a[2]-b[2]);F(p.fills);p.sizes?.forEach(s=>F(s[2]));p.sizes?.sort((a,b)=>a[1]-b[1]);};
 window.MORE_STEP=2; /* телефон: «Показать ещё» добавляет вдвое больше — 8 карточек в один столбец, 16 в два */
 /* вторая версия товара или null */
 window.pairOf=p=>p.pair?PRODUCTS.find(x=>x.id===p.pair):null;

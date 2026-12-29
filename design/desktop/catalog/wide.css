@@ -319,4 +319,3 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 a[aria-label^="Корзина"]{position:relative}.cart-n{position:absolute;top:-8px;right:-8px;box-sizing:border-box;padding:0 6px;font-weight:600}
 @media(max-width:999px){.cart-n{top:-6px;right:-6px}}
 .vp:not(.kbd) .op{outline:none!important}
-.pc-from{font-weight:400;font-size:.75em;line-height:0}
