@@ -1,0 +1,27 @@
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url("/wp-content/uploads/fonts/Inter_Tight/woff2/InterTight-Regular.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url("/wp-content/uploads/fonts/Inter_Tight/woff2/InterTight-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:700;font-display:swap;src:url("/wp-content/uploads/fonts/Inter_Tight/woff2/InterTight-Bold.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:800;font-display:swap;src:url("/wp-content/uploads/fonts/Inter_Tight/woff2/InterTight-ExtraBold.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:900;font-display:swap;src:url("/wp-content/uploads/fonts/Inter_Tight/woff2/InterTight-Black.woff2") format("woff2")}
+.d-b .title .catalog-promo{margin-block:0;max-width:none}
+.d-b .pc-sl:focus-visible{outline:3px solid #234ac3;outline-offset:-3px}
+.d-b .cart-message{color:#962033;font-size:16px}
+.d-b .pc-act .btn{width:100%}
+.d-b .pc-act{margin-top:auto}
+.d-b .cards[aria-busy] .pc-act{opacity:.7;pointer-events:none}
+.d-b a[href="/cart/"]{position:relative}
+.d-b a[href="/cart/"][data-count]:not([data-count=""])::after{content:attr(data-count);background:#c72735;border-radius:14px;color:#fff;position:absolute;right:-4px;top:-6px;padding:2px 6px;font-size:13px;font-weight:700;line-height:16px}
+#max-contact{border:none;text-align:center;border-radius:24px;padding:24px;color:#21263b;width:min(380px,100% - 32px);margin:auto}
+#max-contact::backdrop{background:#121d4370}
+#max-contact strong{display:block;user-select:all;font-size:23px}
+#max-contact>*+*{margin-top:14px}
+#max-contact .btn{width:100%}
+@media(prefers-reduced-motion:reduce){.d-b *{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
+@media(min-width:768px){
+ .d-b .title .catalog-promo{padding-inline:16%;gap:12px;border-radius:32px}
+ .d-b .title .catalog-promo-item{border-radius:28px}
+ .d-b .title .catalog-promo:has(>.catalog-promo-item:only-child){max-width:860px;padding:0}
+}
+@media(min-width:768px) and (max-width:1279px) and (orientation:portrait){
+ .d-b .title .catalog-promo{padding-inline:24%}
+}

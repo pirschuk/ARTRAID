@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs');con
 (async()=>{const b=await chromium.launch();
 const run=async(w,h,f)=>{const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:w>1500?1.5:2,hasTouch:w<1000});p.setDefaultTimeout(8000);
  p.on('pageerror',e=>console.log('ОШИБКА',w,e.message));p.on('requestfailed',r=>r.url().startsWith('file')&&console.log('НЕТ ФАЙЛА',r.url()));
- await p.goto('file://'+R+'/index.html');await p.waitForTimeout(500);const s=(n,o={})=>p.screenshot({path:`${O}/${n}.jpg`,type:'jpeg',quality:82,...o});
+ await p.goto('file://'+R+'/prototype/index.html');await p.waitForTimeout(500);const s=(n,o={})=>p.screenshot({path:`${O}/${n}.jpg`,type:'jpeg',quality:82,...o});
  await f(p,s);console.log(w,'вбок:',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await p.close();};
 const full=async(p,s,n)=>{await p.evaluate(async()=>{document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))});await p.waitForTimeout(300);await s(n,{fullPage:true});};
 await Promise.all([

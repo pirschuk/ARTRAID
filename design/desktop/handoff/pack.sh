@@ -1,7 +1,7 @@
 #!/bin/bash
 # Архив каталога для разработчиков: bash design/desktop/handoff/pack.sh <папка> → <папка>/ARTRAID-catalog (снимки screens/ кладёт shots.js)
 set -e
-cd "$(dirname "$0")/.."; O="$1/ARTRAID-catalog"; rm -rf "$O"; mkdir -p "$O"/{css,js,photo,site}
+cd "$(dirname "$0")/.."; A="$1/ARTRAID-catalog"; O="$A/prototype"; rm -rf "$A"; mkdir -p "$O"/{css,js,photo,site}
 cp ../final/{tokens.css,components.css,grid.css} catalog/wide.css "$O/css/"
 for j in icons body-icons filters-state filter-cards view-switch quick-filters product-card promo-banners catalog popup sheet page-scroll; do cp "../final/$j.js" "$O/js/"; done
 cp catalog/{products,search-data,search,shell,variants,cart,wide}.js "$O/js/"
@@ -17,4 +17,5 @@ p.write_text(t)
 for f in [*o.glob('css/*'),*o.glob('js/*')]:
     s=f.read_text();s=re.sub(r'(решение|просьба) пользователя',r'\1',s).replace(' (решение 27.12, было 320 и 1280)','');s=re.sub(r' \(просьба[^)]*\)','',s);f.write_text(s)
 P
-cp handoff/README.md "$O/README.md"
+cp catalog/variants.js handoff/integration/js/variants.js # одно окно выбора для макета и сайта
+cp handoff/{README,CLAUDE,INTEGRATION,SPEC}.md "$A/"; cp -r handoff/{integration,tests} "$A/"
