@@ -42,8 +42,8 @@ const drawSizes=()=>{if(drawn!==med){drawn=med;sizes.innerHTML=SIZES.map((s,i)=>
 /* все размеры в одном масштабе: ширина рисунка = сантиметры (--w), размер в продаже выбран — подпись синяя */
 const cmp=$('#cmp');cmp.innerHTML=SIZES.map(s=>`<li style="--w:${s.w}"><span><img src="img/${s.k}-cut.webp" alt="" loading="lazy"></span><div><b>${s.n} см</b>${s.cap}</div></li>`).join('');
 
-const rate=`<i data-icon="star"></i><b>${RATE.v}</b>`;$('#rate').innerHTML=rate+`<span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=`<b>${RATE.v}</b><i data-icon="star"></i><span>${RATE.n} отзывов о подушке</span>`;
-$('#docList').innerHTML=[[1,'Исследование на физфаке МГУ'],[2,'Удостоверение на медицинскую версию'],[3,'Свидетельство на ноу-хау'],[4,'Свидетельство на товарный знак']].map(([i,t])=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('');
+const rate=`<i data-icon="star"></i><b>${RATE.v}</b>`;$('#rate').innerHTML=rate+`<span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=rate+`<span>${RATE.n} отзывов о подушке</span>`;
+$('#docList').innerHTML=[[2,'Регистрационное удостоверение на медицинское изделие'],[5,'Патент на изобретение'],[1,'Исследование МГУ им. Ломоносова'],[6,'Выписка из Государственного реестра медицинских изделий'],[3,'Свидетельство на ноу-хау'],[4,'Свидетельство на товарный знак']].map(([i,t])=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('');
 /* вопросы и ответы — дословно с сайта */
 const faq=()=>(med?[
  ['Это медицинское изделие?','Да. Это подушка для реабилитации и лечения с противопролежневым эффектом по ТУ 32.50.50-033-17968585-2022, регистрационное удостоверение № РЗН 2024/24297 от 23.12.2024.'],
@@ -105,7 +105,7 @@ function sync(){
  $('#legal').textContent=med?'Медицинское изделие. Регистрационное удостоверение № РЗН 2024/24297 от 23.12.2024. Противопоказание – индивидуальная непереносимость компонентов изделия, возможны аллергические реакции. Перед применением ознакомьтесь с инструкцией и проконсультируйтесь со специалистом.':'Бытовое изделие, не является медицинским изделием. Не используйте при индивидуальной непереносимости материалов. Если у вас есть заболевание, перед применением проконсультируйтесь со специалистом.';
  const maker=['Производитель','ООО НПО «ТехПродЗдрав», Россия'],filler=['Наполнитель','Полые стеклянные микросферы и диоксид кремния (Ковелос®)'];
  $('#specList').innerHTML=(med?[['Наименование','Подушка для реабилитации и лечения с противопролежневым эффектом по ТУ 32.50.50-033-17968585-2022'],['Исполнение',(sz.k==='40160'?'Трёхмодульная, размер 160×40 см':'Одномодульная, размер '+sz.n+' см')],['Регистрационное удостоверение','№ РЗН 2024/24297 от 23.12.2024'],filler,['Комплект','Подушка и защитный чехол, инструкция по применению'],maker]
-  :[['Размер',sz.n+' см'+(sz.k==='5070'?' – подходит под стандартную наволочку':'')],...(sz.fills?[['Наполнение',sz.fills[fl].v]]:[]),filler,['Комплект','Подушка и съёмный чехол'],maker,['Срок службы','Не менее 5 лет']]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  :[['Размер',sz.n+' см'+(sz.k==='5070'?' – подходит под стандартную наволочку':'')],...(sz.fills?[['Наполнение',sz.fills[fl].v]]:[]),filler,['Комплект','Подушка и съёмный чехол'],maker,['Срок службы','Не менее 5 лет'],['Гарантия','1 год']]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  gallery();drawCart();drawMini();place();}
 const save=()=>history.replaceState(null,'','#'+key());
 document.addEventListener('change',e=>{const n=e.target.name;if(n==='size'){sz=SIZES[e.target.value];fl=0;}else if(n==='fill')fl=+e.target.value;else return;save();sync();});
@@ -117,7 +117,7 @@ addEventListener('hashchange',()=>{if(hash())sync();});addEventListener('popstat
 const hdr=$('.hdr'),buy=$('#buy');let last=scrollY,tick=false,lock=0;
 /* фон как в каталоге: градиент уходит в белый по высоте первого блока */
 const hero=$('.pd-hero');
-function place(){const h=hdrH(),b=document.body.style,t=hero.getBoundingClientRect().top+scrollY;b.setProperty('--gs',Math.round(t)+'px');b.setProperty('--ph',Math.round(t+hero.offsetHeight)+'px');document.documentElement.style.setProperty('--hh',h+'px');document.documentElement.style.setProperty('--bt',topBar.offsetHeight+'px');quick();}
+function place(){const h=hdrH(),b=document.body.style,t=hero.getBoundingClientRect().top+scrollY;b.setProperty('--gs',Math.round(t)+'px');b.setProperty('--ph',Math.round(t+hero.offsetHeight)+'px');document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px');document.documentElement.style.setProperty('--hh',h+'px');document.documentElement.style.setProperty('--bt',topBar.offsetHeight+'px');quick();}
 const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6||hdrFixed()&&hdr.classList.contains('hid')){hdr.classList.toggle('hid',!hdrFixed()&&(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
 /* Section_Nav_Component: меню разделов. Всё открыто, меню ведёт к разделу; от 768 px держится под плашкой с ценой до конца страницы и срастается с ней. Активный — тот, что сейчас под меню */
@@ -131,8 +131,16 @@ addEventListener('scroll',spy,{passive:true});
 /* документ или видео поверх страницы */
 const dlg=$('#dlg'),box=$('div',dlg);
 document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]'),v=e.target.closest('[data-video]');if(!d&&!v)return;if(v&&window.NO_EMBED)return;/* просмотр на claude.ai не пускает чужое видео внутрь — открываем ссылкой */e.preventDefault();
- box.innerHTML=d?`<img src="img/doc-${d.dataset.doc}.webp" alt="${d.textContent}">`:`<iframe src="https://player.vimeo.com/video/${v.dataset.video}?autoplay=1" title="Видеообзор" allow="autoplay; fullscreen" allowfullscreen></iframe>`;dlg.showModal();});
+ box.innerHTML=d?`<img src="img/doc-${d.dataset.doc}.webp" alt="${d.textContent}">`:`<iframe src="https://player.vimeo.com/video/${v.dataset.video}?autoplay=1" title="Видеообзор" allow="autoplay; fullscreen" allowfullscreen></iframe>`;if(!dlg.open)dlg.showModal();});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('button'))dlg.close();});dlg.addEventListener('close',()=>box.innerHTML='');
+
+/* ленты (отзывы, документы): начинаются в колонке и уходят вправо до края экрана; стрелки — на компьютере */
+$$('.rb').forEach(r=>{const [p,n]=$$('.rb-nav button',r.closest('.pd-s')),st=()=>{const m=r.scrollWidth-r.clientWidth;p.parentNode.hidden=m<4;p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft>m-4;},go=d=>r.scrollBy({left:d*(r.children[1].offsetLeft-r.children[0].offsetLeft),behavior:calm()});
+ p.onclick=()=>go(-1);n.onclick=()=>go(1);r.addEventListener('scroll',st,{passive:true});new ResizeObserver(st).observe(r);});
+/* отзыв: 4 строки, дальше «…» и «Подробнее» — весь текст в окне */
+const revs=$$('.pd-rev'),clampRev=()=>revs.forEach(r=>{const p=$('p',r);$('.rv-more',r).hidden=p.scrollHeight<=p.clientHeight+2;});
+new ResizeObserver(clampRev).observe($('.pd-revs'));if(document.fonts)document.fonts.ready.then(clampRev);
+revs.forEach(r=>$('.rv-more',r).addEventListener('click',()=>{const a=$('a',r);box.innerHTML=`<div class="dlg-t"><h2>Отзыв</h2><p>${$('p',r).textContent}</p><span>${$('span',r).textContent}</span><a class="btn btn-primary" href="${a.href}" target="_blank" rel="noopener" data-video="${a.dataset.video}"><i data-icon="play"></i>Смотреть видео</a></div>`;hydrateIcons(box);dlg.showModal();}));
 
 const call=$('#call');call.innerHTML=callBlockHTML();call.firstElementChild.classList.add('strip');
 const more=$('#more');more.innerHTML=[2200,1479,6884,6878].map(id=>PRODUCTS.find(p=>p.id===id)).map(p=>productCardHTML(p)).join('');
