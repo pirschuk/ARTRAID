@@ -76,14 +76,10 @@ window.optionGroup=(box,o)=>{
  const draw=(items,sel)=>{const same=o.items&&o.items.map(x=>x.v)+''===items.map(x=>x.v)+'';o.items=items;o.sel=sel;
   if(!same){
    box.innerHTML=`<div class="og-h"><span id="${id}">${o.title}</span>${ask(o)?`<button class="btn btn-text m og-q" type="button">${o.table?'Таблица размеров':'Чем отличаются?'}</button>`:''}</div>`+
-    `<button class="og-s" type="button" aria-haspopup="dialog" aria-labelledby="${id} ${id}-v"><b id="${id}-v"></b><i data-icon="chevron-down"></i></button><div class="og-w"><div class="og-o">${items.map(x=>`<label class="op"><input type="radio" name="${o.name}" value="${x.v}"><b>${x.n}</b></label>`).join('')}</div>${['left','right'].map(d=>`<button class="og-a ${d}" type="button" tabindex="-1" aria-hidden="true" hidden><i data-icon="chevron-${d}"></i></button>`).join('')}</div>`;
-   hydrateIcons(box);const q=box.querySelector('.og-q');if(q)q.onclick=()=>open(o,q);const f=box.querySelector('.og-s');f.onclick=()=>open(o,f,true);
-   /* не поместились — строка листается вбок; мышью — стрелками у края */
-   const r=box.querySelector('.og-o'),[a,b]=box.querySelectorAll('.og-a'),st=()=>{const m=r.scrollWidth-r.clientWidth;a.hidden=r.scrollLeft<4;b.hidden=r.scrollLeft>m-4;};
-   r.onscroll=st;box.ro?.disconnect();(box.ro=new ResizeObserver(st)).observe(r);[a,b].forEach((x,i)=>x.onclick=()=>r.scrollBy({left:(i*2-1)*r.clientWidth*.7,behavior:'smooth'}));}
+    `<button class="og-s" type="button" aria-haspopup="dialog" aria-labelledby="${id} ${id}-v"><b id="${id}-v"></b><i data-icon="chevron-down"></i></button><div class="og-w"><div class="og-o">${items.map(x=>`<label class="op"><input type="radio" name="${o.name}" value="${x.v}"><b>${x.n}</b></label>`).join('')}</div></div>`;
+   hydrateIcons(box);const q=box.querySelector('.og-q');if(q)q.onclick=()=>open(o,q);const f=box.querySelector('.og-s');f.onclick=()=>open(o,f,true);}
   const cur=items.find(x=>x.v===sel),f=box.querySelector('.og-s');f.firstChild.textContent=cur?cur.n:o.ask;f.classList.toggle('none',!cur);
-  box.querySelectorAll('.op input').forEach(r=>r.checked=r.value===String(sel));
-  const r=box.querySelector('.og-o'),l=r.querySelector(':checked')?.parentNode;if(l)r.scrollTo({left:l.offsetLeft-(r.clientWidth-l.offsetWidth)/2,behavior:'smooth'});};
+  box.querySelectorAll('.op input').forEach(r=>r.checked=r.value===String(sel));};
  box.addEventListener('change',e=>{if(e.target.name===o.name){e.stopPropagation();o.pick(o.items.find(x=>String(x.v)===e.target.value).v);}});
  return draw;};
 }
