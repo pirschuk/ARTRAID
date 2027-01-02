@@ -59,9 +59,9 @@ const sc=$('#sc'),th=$('#th');let shown='',ph=0;
 const gallery=()=>{if(shown===sz.k)return;shown=sz.k;const n=sz.photos||6,src=i=>`img/${sz.k}-${i+1}.webp`;
  const alt=['Подушка '+sz.n+' см с микросферами','Не стряхивайте изделие','Размер '+sz.n+' см','Когда применяется','Принципы воздействия','Преимущества наружной ткани'];
  sc.innerHTML=Array.from({length:n},(_,i)=>`<img src="${src(i)}" alt="${alt[i]}" width="900" height="1200"${i?' loading="lazy"':''}>`).join('');sc.scrollLeft=0;
- th.innerHTML=n<2?'':Array.from({length:n},(_,i)=>`<button type="button" aria-label="Фото ${i+1}: ${alt[i]}"${i?'':' aria-current="true"'}><img src="${src(i)}" alt=""></button>`).join('');
+ th.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Фото ${i+1}: ${alt[i]}"${i?'':' aria-current="true"'}><img src="${src(i)}" alt=""></button>`).join('');
  $('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('');
- th.parentNode.classList.toggle('one',n<2);ph=0;};
+ $('.pg-main').classList.toggle('one',n<2);ph=0;};
 $('.pg-main').insertAdjacentHTML('beforeend','<button class="pc-nav l" type="button" aria-label="Предыдущее фото"><i data-icon="chevron-left"></i></button><button class="pc-nav r" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
 const [pl,pr]=$$('.pg-main .pc-nav');
 /* стрелки всегда обе, листают по кругу; видны при наведении (product.css) */

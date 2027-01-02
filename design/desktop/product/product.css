@@ -128,9 +128,9 @@ html{scroll-padding:80px 0 96px}
 .pd{--sec:64px}
 .buy-bar{display:none}.bt-act{display:grid;grid-template-columns:128px 40px;gap:var(--s-2)}.d-b .bt-act .btn{--bh:40px;--br:var(--r-l);--bg:var(--s-2);--bi:20px;--bf:600 var(--fs-s)/20px var(--font)}
 /* фото — колонки 1 и 2 сетки, покупка — 3 и 4 (от края поля карточки 8, между ними 20). Ширины: миниатюры (высота фото − 5 промежутков) / 6 × 3/4, 8, фото 3:4.
-   Одно фото (.one) — без миниатюр, на обе колонки, высота та же: при смене размера ничего не прыгает */
+   Одно фото — та же раскладка: одна миниатюра и место под остальные; стрелок нет (.one) */
 .pd-hero{display:grid;grid-template-columns:calc(50% - 10px) minmax(0,1fr);gap:0 var(--s-5)}
-.pd-gal{container-type:inline-size;display:grid;grid-template-columns:auto 1fr;gap:var(--s-2);align-items:start}.pg-main,.pg-th{--w:calc((100cqw - 3px)*6/7);--h:calc(var(--w)*4/3)}.pg-sc{height:var(--h);aspect-ratio:auto}.pg-dots{display:none}.pd-gal.one{grid-template-columns:1fr}.pd-gal.one .pg-th{display:none}
+.pd-gal{container-type:inline-size;display:grid;grid-template-columns:auto 1fr;gap:var(--s-2);align-items:start}.pg-main,.pg-th{--w:calc((100cqw - 3px)*6/7);--h:calc(var(--w)*4/3)}.pg-sc{height:var(--h);aspect-ratio:auto}.pg-dots{display:none}.pg-main.one .pc-nav{display:none}
 .pg-th{display:grid;grid-template-rows:repeat(6,1fr);box-sizing:border-box;width:calc((var(--h) - 40px)/8);height:var(--h);gap:var(--s-2)}.pg-th button{position:relative;min-height:0;padding:0;border:0;border-radius:var(--r-l);overflow:hidden;background:var(--pd-photo);cursor:pointer}.pg-th img{display:block;width:100%;height:100%}.pg-th [aria-current]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--c-primary)}body:not(.kbd) .pg-th button{outline:none}
 .buy{--bp:var(--s-1);box-sizing:border-box;height:100%;padding:var(--s-4) var(--s-4) var(--s-4) 0}.buy-med{margin-top:auto}
 
@@ -153,3 +153,4 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:1000px){.buy-btns{margin-bottom:var(--b-b)}}@media(min-width:768px) and (max-width:999px){.buy{padding-left:var(--s-6)}}
 /* большой экран: фото выше, воздуха между группами больше */
 @media(min-width:1200px) and (min-height:901px){.buy{--b-a:var(--s-6);--b-b:40px}}
+.pd .pg-dots i:only-child{visibility:visible}
