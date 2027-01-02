@@ -20,13 +20,6 @@ body:not(.kbd) .buy .op{outline:none!important}
 .pg-sc img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;scroll-snap-stop:always}
 .pg-th,.pg-main .pc-nav{display:none}.pg-dots{margin-block:var(--s-3) var(--s-1)}
 
-/* подсказка у слова «Наполнение» (Tooltip_Component) */
-#fillBox legend{position:relative;width:100%;display:flex;align-items:center;gap:var(--s-1)}
-.tip-b{position:relative;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--c-ink-3);cursor:help}.tip-b::after{content:"";position:absolute;inset:-8px}.tip-b:hover,.tip-on .tip-b{color:var(--c-primary)}
-.tip{position:absolute;z-index:5;left:0;bottom:calc(100% + var(--s-1));box-sizing:border-box;width:min(400px,100%);padding:var(--s-4);border-radius:var(--r-l);background:var(--c-ink);color:#fff;font:400 var(--fs-m)/24px var(--font);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;pointer-events:none}.tip p{margin-top:var(--s-2)}.tip b{font-weight:600}
-.tip::after{content:"";position:absolute;left:103px;top:100%;border:8px solid #0000;border-top-color:var(--c-ink);border-bottom:0}
-@media(hover:hover){#fillBox:has(.tip-b:hover) .tip{opacity:1;visibility:visible}}.kbd #fillBox:has(.tip-b:focus-visible) .tip,.tip-on .tip{opacity:1;visibility:visible}
-
 /* Section_Nav_Component: меню разделов на всю ширину */
 html{scroll-padding:80px 0 96px}
 .pd-nav{position:relative;display:flex;gap:var(--s-1);margin-top:var(--g-block);padding:var(--s-2);overflow:auto hidden;scrollbar-width:none;border-radius:var(--r-xl);background:var(--c-surface)}.pd-nav::-webkit-scrollbar{display:none}
@@ -155,3 +148,6 @@ html{scroll-padding:80px 0 96px}
 @media(prefers-reduced-motion:reduce){.buy-top,.pd-rev img{transition:none}.bt-nav{animation:none!important}}
 .dlg-t{display:grid;gap:var(--s-4);box-sizing:border-box;width:min(560px,100vw - 48px);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);font:400 var(--fs-l)/28px var(--font);color:var(--c-ink)}.dlg-t h2{margin:0;font:700 24px/32px var(--font)}.dlg-t p{margin:0}.dlg-t span:not(.ico){color:var(--c-ink-3);font-size:var(--fs-m)}
 @media(max-width:374px){.specs div{grid-template-columns:1fr;gap:0}}
+/* телефон: варианты наполнения — списком на всю ширину, название и пояснение в строку не сжимаем */
+@media(max-width:767px){.opts .op.ic{flex:1 0 100%}}
+@media(max-width:359px){.opts .op.ic{column-gap:var(--s-2)}}

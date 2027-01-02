@@ -4,7 +4,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 /* иконки Lucide 0.468.0 */
-Object.assign(ICONS,{help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+Object.assign(ICONS,{play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
 clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
  hand:'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
  droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
@@ -16,7 +16,7 @@ const RATE={v:'5,0',n:112};
 /* тексты дословно с карточек npotpz.ru (29.12), не переписывать: text — полное описание с сайта, на странице сейчас не показываем; use — коротко, как применять (наш текст по этому описанию), стоит под заголовком «Применение» */
 const SIZES=[
  {k:'32',n:'32×32',w:32,h:32,price:10590,med:976,use:'Подложите подушку под шею, поясницу или ноги. Она небольшая, её удобно брать в поездки.',text:'Компактная подушка Артрейд 32×32 см – для отдыха шеи, поясницы и ног и для поездок. Мягко подстраивается под тело, помогает расслабить мышцы шеи и спины и уменьшить боль при напряжении. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.',
-  fills:[{k:'',n:'Плотнее и выше',d:'Наполнение 2/3',v:'2/3',price:10590,med:976},{k:'-soft',n:'Мягче и ниже',d:'Наполнение 1/2',v:'1/2',price:7390}]},
+  fills:[{k:'',n:'Плотнее и выше',d:'Заполнена на 2/3',v:'2/3',q:2/3,price:10590,med:976},{k:'-soft',n:'Мягче и ниже',d:'Заполнена наполовину',v:'1/2',q:1/2,price:7390}]},
  {k:'4050',n:'40×50',w:50,h:40,price:21490,med:235,use:'Подложите подушку под голову и шею во время сна и отдыха или положите валиком под ноги.',text:'Подушка Артрейд 40×50 см – для сна и отдыха, когда к вечеру напряжены шея и плечи. Принимает форму головы и шеи, помогает расслабить мышцы и уменьшить боль при напряжении. Можно класть и валиком под ноги. Внутри – функциональный наполнитель с микросферами.'},
  {k:'6040',n:'60×40',w:60,h:40,price:23490,use:'Подложите подушку под голову, шею и плечи во время сна и отдыха.',text:'Подушка Артрейд 60×40 см – для сна и отдыха, когда к вечеру напряжены шея, плечи и спина. Принимает форму головы и плеч, помогает расслабить мышцы и уменьшить боль при напряжении в шее. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.'},
  {k:'5070',n:'50×70',w:70,h:50,price:29490,use:'Полноразмерная подушка для сна. Подложите её под голову, шею и плечи.',text:'Подушка Артрейд 50×70 см – полноразмерная подушка для сна. Принимает форму головы, шеи и плеч, помогает расслабить мышцы и уменьшить боль при напряжении в шее. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.'},
@@ -32,8 +32,8 @@ const hash=()=>{const m=location.hash.slice(1).match(/^(\d+)(-soft|-med)?$/),s=m
 hash();
 const cur=()=>sz.fills?sz.fills[fl]:sz,key=()=>sz.k+(med?'-med':sz.fills?sz.fills[fl].k:'');
 
-const opt=(name,v,on,t,d)=>`<label class="op"><input type="radio" name="${name}" value="${v}"${on?' checked':''}><b>${t}</b>${d?`<span>${d}</span>`:''}</label>`;
-$('#fillOpts').innerHTML=SIZES[0].fills.map((f,i)=>opt('fill',i,i===fl,f.n,f.d)).join('');
+const opt=(name,v,on,t,d,q)=>`<label class="op${q?' ic':''}">${q?fillIcon(q):''}<input type="radio" name="${name}" value="${v}"${on?' checked':''}><b>${t}</b>${d?`<span>${d}</span>`:''}</label>`;
+$('#fillOpts').innerHTML=SIZES[0].fills.map((f,i)=>opt('fill',i,i===fl,f.n,f.d,f.q)).join('');
 /* размеры — одна строка, листается вбок; у медицинской версии только те, что выпускаются */
 const sizes=$('#sizeOpts');let drawn=null;
 const drawSizes=()=>{if(drawn!==med){drawn=med;sizes.innerHTML=SIZES.map((s,i)=>med&&!s.med?'':opt('size',i,s===sz,s.n)).join('');}
@@ -147,9 +147,6 @@ const goods=(box,ids)=>{const k=ids.join();if(box.dataset.k===k)return;box.datas
 const SEEN_DEMO=[211,6875,1476,6877,201,217,1590,231];
 function drawSeen(){const now=med?sz.med:ID[sz.k],l=Viewed.list.filter(id=>id!==now);SEEN_DEMO.forEach(id=>{if(l.length<8&&!l.includes(id))l.push(id);});$('#seenBox').hidden=!l.length;goods(seen,l.slice(0,12));}
 goods(more,[2200,1479,6884,6878,197,6875,1438,1450,215,1590]);hydrateIcons(document);
-/* подсказка «Что такое наполнение»: мышь и клавиатура — наведение и фокус (CSS), палец — нажатие */
-{const b=$('#tipB'),f=$('#fillBox'),set=v=>f.classList.toggle('tip-on',v);b.addEventListener('click',()=>set(!f.classList.contains('tip-on')||matchMedia('(hover:hover)').matches));
- document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tipB,#tip'))set(false);});addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);b.blur();}});addEventListener('scroll',()=>set(false),{passive:true});b.addEventListener('pointerleave',()=>set(false));}
 if(!location.hash)save();sync();upd();
 if(document.fonts)document.fonts.ready.then(place);
 }
