@@ -118,7 +118,7 @@ html{scroll-padding:80px 0 96px}
 .rv-score{padding:var(--s-6)}
 .rb-goods .pcard{width:calc((var(--vw,100vw) - 2*var(--px) - 24px)/2.6)}
 }
-@media(min-width:768px) and (max-width:999px){.plate{padding:var(--s-4)}.pd-tech h3{font-size:20px;line-height:28px}.pd-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(min-width:768px) and (max-width:999px){.plate{padding:var(--s-4)}.pd-tech h3{font-size:20px;line-height:28px}}
 @media(min-width:1000px){
 .pd{--sec:96px}
 .buy-bar{display:none}.bt-act{display:grid;grid-template-columns:128px 40px;gap:var(--s-2)}.d-b .bt-act .btn{--bh:40px;--br:var(--r-s);--bg:var(--s-2);--bi:20px;--bf:600 var(--fs-s)/20px var(--font)}
@@ -143,7 +143,6 @@ html{scroll-padding:80px 0 96px}
 /* телефон: две кнопки наполнения — в одну строку */
 @media(max-width:767px){.buy .og-o .op{padding-inline:var(--s-3)}.buy .og-o .op b{font-size:var(--fs-m);line-height:24px}}
 @media(max-width:767px){.bb-p{min-width:0;overflow:hidden}.bb-s{display:block;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-@media(min-width:768px) and (max-width:999px){.buy{padding-left:var(--s-6)}}
 .pd .pg-dots i:only-child{visibility:visible}
 .pd .pg-main.one .pc-nav{display:none}
 /* Покупка — на белом, без подложек. Сверху название, рейтинг, цена, размер, комплект; кнопки и медицинская версия (на подложке) — у нижнего края карточки. Поле карточки 24.
@@ -172,9 +171,10 @@ html{scroll-padding:80px 0 96px}
 .pg-th{position:relative;--n:6;display:flex;gap:var(--s-2);overflow:auto hidden;scrollbar-width:none;border-radius:var(--r-s,8px)}.pg-th::-webkit-scrollbar{display:none}
 .pg-th button{position:relative;flex:none;width:calc((100% - (var(--n) - 1)*8px)/var(--n));aspect-ratio:3/4;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--pd-photo);cursor:pointer}.pg-th img{display:block;width:100%;height:100%;object-fit:contain}
 .pg-th [aria-current]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--c-primary)}
-/* покупка: заголовок и цена спокойнее, размеры с переносом, медицинская версия — у нижнего края, вровень с миниатюрами */
-.pd-hero{align-items:stretch}.pd-side{display:flex}.buy{flex:1;min-width:0}.buy h1{font-size:24px;line-height:32px}.buy-price b{font-size:32px;line-height:40px}.buy-price s{font-size:18px;line-height:24px}
-.buy .buy-med{margin-top:auto}
+/* первый экран — как на телефоне, в один столбец: фото во всю ширину (по два в ряд, листаются), ниже название, выбор и медицинская версия. Размер и комплект — рядом; одно фото — одна подложка на всю ширину */
+.pg-sc{aspect-ratio:auto;height:calc((var(--vw,100vw) - 2*var(--px) - 24px)/2*4/3);gap:var(--s-2)}.pg-sc img{width:calc((100% - 8px)/2);border-radius:var(--r-l)}.pg-main:not(.one) .pg-sc{background:none}.pg-sc img{background:var(--pd-photo)}.one .pg-sc img{width:100%}
+.pg-th button{width:57px}
+.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-3);padding:var(--s-4)}.buy>*{grid-column:1/-1}.buy:has(#fillBox:not([hidden])) :is(#sizeBox,#fillBox){grid-column:auto}.buy .og-e{display:none}
 /* градиент кончается вместе с карточкой товара: характеристики уже на белом */
 .glow{--rh:calc(var(--ph) + 40px);--bh2:calc(var(--ph) + 40px)}
 /* нижняя панель: товар и кнопки вместе — фото, название, цена, размер · «В корзину» · «Заказать звонок»; верхней плашки и меню разделов нет */

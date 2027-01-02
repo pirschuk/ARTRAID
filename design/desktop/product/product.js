@@ -54,16 +54,19 @@ const gallery=()=>{const k=it.ids?it.h+sz.k:it.h;if(shown===k&&sc.children.lengt
  sc.innerHTML=Array.from({length:n},(_,i)=>`<img src="${src(i)}" alt="${alt(i)}" width="900" height="1200"${i?' loading="lazy"':''}>`).join('');sc.scrollLeft=0;
  th.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Фото ${i+1}: ${alt(i)}"${i?'':' aria-current="true"'}><img src="${src(i)}" alt=""></button>`).join('');
  $('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('');
- $('.pg-main').classList.toggle('one',n<2);ph=0;};
+ $('.pg-main').classList.toggle('one',n<2);ph=0;requestAnimationFrame(marks);};
 /* фото подушки лежат по размерам, остальных товаров — в каталоге */
 const photo=i=>it.ids?`img/${sz.k}-${i}.webp`:`${it.p.base}${it.id}-${i}.webp`;
 $('.pg-main').insertAdjacentHTML('beforeend','<button class="pc-nav l" type="button" aria-label="Предыдущее фото"><i data-icon="chevron-left"></i></button><button class="pc-nav r" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
 const [pl,pr]=$$('.pg-main .pc-nav');
 /* стрелки всегда обе, листают по кругу; видны при наведении (product.css) */
-const go=i=>{const n=sc.children.length;sc.scrollTo({left:(i+n)%n*sc.clientWidth,behavior:i<0||i>=n?'auto':calm()});};
+/* планшет показывает по два фото: шаг — одно фото, последнее положение — два последних */
+const step=()=>sc.children[1]?sc.children[1].offsetLeft-sc.children[0].offsetLeft:sc.clientWidth,perView=()=>Math.max(1,Math.round(sc.clientWidth/step()));
+const go=(i,wrap=true)=>{const n=sc.children.length-perView()+1,w=wrap&&(i<0||i>=n);sc.scrollTo({left:(w?(i+n)%n:Math.min(i,n-1))*step(),behavior:w?'auto':calm()});};
+const marks=()=>{const k=perView();[...th.children].forEach((b,j)=>j>=ph&&j<ph+k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));};new ResizeObserver(marks).observe(sc);
 pl.onclick=()=>go(ph-1);pr.onclick=()=>go(ph+1);
-th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b));});
-sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const t=th.children[i];if(t)th.scrollTo({left:t.offsetLeft-(th.clientWidth-t.offsetWidth)/2,top:t.offsetTop-(th.clientHeight-t.offsetHeight)/2,behavior:calm()});},{passive:true});
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b),false);});
+sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/step());if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));marks();const t=th.children[i];if(t)th.scrollTo({left:t.offsetLeft-(th.clientWidth-t.offsetWidth)/2,top:t.offsetTop-(th.clientHeight-t.offsetHeight)/2,behavior:calm()});},{passive:true});
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
@@ -80,7 +83,7 @@ acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button'
 const note=()=>si<0?'Нужен размер':sz.n+it.unit,oldP=()=>!med&&it.p.old&&cur().price===it.p.price?it.p.old:0;
 const drawMini=()=>{const n=nm(),pr=cur().price;$('.bb-p b').textContent=fmtPrice(pr);$('.bb-p b').classList.toggle('sale',!!oldP());$('.bb-s').innerHTML=(oldP()?`<s>${fmtPrice(oldP())}</s> `:'')+`<span${si<0?' class="need"':''}>${note()}</span>`;$('.bb-n').textContent=n;$('.bb-p img').src=photo(1);$('.bb-p').setAttribute('aria-label',[n,fmtPrice(pr),note(),'вернуться к выбору'].filter(Boolean).join(', '));mini.innerHTML=miniProductHTML({img:photo(1),name:n,price:pr,old:oldP(),note:note()}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться наверх');};
 /* нажатие на мини-карточку — назад к выбору размера */
-const toBuy=()=>scrollTo({top:innerWidth<768?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()});
+const toBuy=()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()});
 mini.addEventListener('click',toBuy);$('.bb-p').addEventListener('click',toBuy);
 mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mini.click();}});
 /* купить можно всегда. Телефон и планшет — нижняя панель с товаром и кнопками. Компьютер: «В корзину» ушла под шапку — сверху плашка, сразу в одном виде: разделы слева, весь товар справа. Меню страницы в этот момент прячется — оно переехало в плашку */
