@@ -69,7 +69,7 @@ const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin 
 /* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. «В корзине» — во всех местах сразу */
 $('#buyBar').outerHTML=buyBarHTML(0,'<i data-icon="phone"></i><span>Заказать звонок</span>').replace('data-c="Buy_Bar_Component">','data-c="Buy_Bar_Component"><button class="bb-p" type="button"><img alt=""><span class="bb-n"></span><b></b><span class="bb-s"></span></button>');
 /* порядок кнопок везде один: сначала «В корзину», потом «Заказать звонок» */
-$('.buy-bar').append($('.buy-bar>.btn'));
+
 const bt=$('#btNav'),acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
 /* размер не выбран: компьютер — показываем, где выбрать; планшет и телефон — сразу открываем выбор */
 const sized=()=>{if(si>=0)return true;const b=$('#sizeBox');if(innerWidth<1000){$('.og-s',b).click();return false;}$('#sizeErr').textContent='Сначала выберите размер';const r=b.getBoundingClientRect();if(r.top<hdrH()+12||r.bottom>innerHeight-100)scrollTo({top:r.top+scrollY-hdrH()-40,behavior:calm()});$('input',b).focus({preventScroll:true});return false;};
