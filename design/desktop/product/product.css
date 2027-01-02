@@ -149,4 +149,4 @@ html{scroll-padding:80px 0 96px}
 @media(max-width:374px){.specs div{grid-template-columns:1fr;gap:0}}
 /* телефон: две кнопки наполнения — в одну строку */
 @media(max-width:767px){.buy .og-o:not(.sizes) .op{padding-inline:var(--s-3)}.buy .og-o:not(.sizes) .op b{font-size:var(--fs-m);line-height:24px}}
-@media(max-width:767px){.bb-p{min-width:0;overflow:hidden}.bb-p span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:767px){.bb-p{min-width:0;overflow:hidden}.bb-p span{display:block;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
