@@ -139,8 +139,6 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:1200px){
 .pd h2{font-size:40px;line-height:48px}.rv-score b{font-size:128px;line-height:112px}.rv-score .ico svg{width:32px;height:32px}
 }
-/* кнопки в одну строку, где обеим хватает места */
-@media(min-width:1200px){.buy .buy-btns{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px) and (max-height:900px){.buy{--b-a:var(--s-4);--b-b:var(--s-5)}}
 @media(max-width:767px){.buy h1{font-size:28px;line-height:36px}}
 @media(max-width:359px){.buy h1{font-size:24px;line-height:32px}.buy-top .mini-prod{gap:var(--s-3)}}
@@ -151,9 +149,20 @@ html{scroll-padding:80px 0 96px}
 @media(max-width:767px){.buy .og-o:not(.sizes) .op{padding-inline:var(--s-3)}.buy .og-o:not(.sizes) .op b{font-size:var(--fs-m);line-height:24px}}
 @media(max-width:767px){.bb-p{min-width:0;overflow:hidden}.bb-p span{display:block;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(min-width:1000px){.buy-btns{margin-bottom:var(--b-b)}}@media(min-width:768px) and (max-width:999px){.buy{padding-left:var(--s-6)}}
-/* большой экран: фото выше, воздуха между группами больше */
-@media(min-width:1200px) and (min-height:901px){.buy{--b-a:var(--s-6);--b-b:40px}}
 .pd .pg-dots i:only-child{visibility:visible}
 .pd .pg-main.one .pc-nav{display:none}
 /* значок — на строке заголовка (28), а не по центру всего текста */
 .buy-med>.ico:first-child{align-self:flex-start;margin-top:2px}
+/* Покупка — две зоны. Выбор (.buy-o): название, рейтинг, размер, наполнение, коротко о товаре. Покупка (.buy-p): карточка с ценой и кнопками (.buy-c), под ней медицинская версия.
+   До 1200 — один столбец, цена сразу под названием, без «коротко» */
+@media(max-width:1199px){.buy-o,.buy-p,.buy-c{display:contents}.buy-t{order:-2}.buy-price{order:-1}.buy-k,.buy-h{display:none}}
+/* от 1200: выбор — колонка 3, покупка — колонка 4 (поле карточки 8 с трёх сторон, между карточками 8, внутри 20; высота по содержимому) */
+@media(min-width:1200px){
+.buy{display:grid;grid-template-columns:calc((100% - 12px)/2) minmax(0,1fr);gap:0 var(--s-5);padding:0}
+.buy-o{min-width:0;padding-top:var(--s-4)}.buy h1{font-size:28px;line-height:36px;text-wrap:wrap}.buy-o #sizeBox{margin-top:var(--b-b)}.buy .sizes{flex-wrap:wrap;overflow:visible}
+.buy-k{margin-top:var(--b-b);padding-top:var(--b-b);border-top:1px solid var(--c-line)}.buy-k .specs{gap:var(--s-2);font:400 var(--fs-m)/24px var(--font)}.buy-k .specs div{grid-template-columns:112px 1fr;gap:var(--s-3)}.d-b .buy-k .btn{display:inline-flex;width:max-content;margin-top:var(--s-3);padding:0;--bh:24px;--bf:400 var(--fs-m)/24px var(--font)}.d-b .buy-k .btn:is(:hover,:active){background:none;color:var(--c-primary-press)}
+.buy-p{display:flex;flex-direction:column;gap:var(--s-2)}
+.buy-c{box-sizing:border-box;padding:var(--s-5);border-radius:var(--r-l);background:var(--c-canvas)}
+.buy .buy-c .buy-price{margin:0}.buy .buy-btns{margin-block:var(--s-5) 0}.buy .buy-h{margin:var(--s-3) 0 0;font:400 var(--fs-m)/24px var(--font);color:var(--c-ink-3);text-align:center;text-wrap:balance}
+.buy .buy-med{position:relative;display:block;margin:0;padding:var(--s-4) var(--s-5) var(--s-5)}.buy-med[hidden]{display:none!important}.buy-med b{margin-bottom:var(--s-1);padding:0 28px 0 32px;font-size:var(--fs-m);line-height:24px}.buy-med>.ico:first-child{position:absolute;left:var(--s-5);top:var(--s-4);margin:0}.buy-med>.ico:last-child:not(:first-child){position:absolute;right:var(--s-4);top:var(--s-4)}.buy-med.back b{padding-right:0}
+}
