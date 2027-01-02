@@ -4,7 +4,7 @@
 .pd{--pd-photo:#E4E9F7;--sec:40px;display:block;padding-bottom:var(--g-foot)}
 .pd h1,.pd h2{margin:0;text-wrap:balance}.pd :is(p,ol,ul,dl,dd,figure){margin:0;padding:0}.pd :is(ol,ul){list-style:none}
 .pd>.title{margin-bottom:var(--g-block)}
-.pd-s,.pd-tech,.pd-call,.pd-more{margin-top:var(--sec)!important}.pd-s,.pd-tech{outline:0;font:400 var(--fs-l)/28px var(--font)}
+.pd-s,.pd-tech,.pd-call,.pd-more{margin-top:var(--sec)!important}.pd-s,.pd-tech{outline:0;font:400 var(--fs-m)/24px var(--font)}
 .pd h2{font:700 32px/40px var(--font)}.pd-s>h2,.s-h{margin-bottom:var(--s-6)}.pd-s b{font-weight:600}
 .s-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4)}.d-b .s-h .btn{flex:none;margin-block:-4px}.d-b .s-h .btn:not(.only){width:auto}.d-b .s-h .btn:not(.only){padding-inline:var(--s-4) var(--s-3)}
 .g4{display:grid;gap:var(--s-6) var(--g-gap)}
@@ -24,19 +24,17 @@ html{scroll-padding:80px 0 96px}
 
 /* описание раздела под заголовком: у применения, испытаний, документов */
 .pd-s>:has(+.pd-d){margin-bottom:var(--s-2)}.pd .pd-d{max-width:662px;margin-bottom:var(--s-6);text-wrap:pretty}
-/* применение: 2×2 (каждая карточка — 2 колонки страницы), подложка, поле 8, кадр 16:9, заголовок и описание; телефон — лентой, как «Как работает» */
-.pd-tech ol{grid-auto-flow:column;grid-auto-columns:82%;margin-inline:calc(-1*var(--px));padding-inline:var(--px);overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--px);scrollbar-width:none}.pd-tech ol::-webkit-scrollbar{display:none}.pd-tech ol>*{scroll-snap-align:start}
 /* Facts_Component: иконка, заголовок, текст */
-.pd-s .facts{row-gap:var(--g-gap)}.facts li{display:grid;grid-template-columns:24px 1fr;align-content:start;gap:var(--s-1) var(--s-3)}.facts .ico{grid-row:1/3;padding-top:2px;color:var(--c-primary);line-height:0}.facts b{font-weight:600}.facts p{text-wrap:pretty}
+.pd-s .facts{row-gap:var(--g-gap)}.facts li{display:grid;align-content:start;gap:var(--s-2)}.facts .ico{color:var(--c-primary);line-height:0}.facts .ico svg{width:32px;height:32px}.facts b{font-weight:600}.facts p{text-wrap:pretty}
 /* испытания: два, каждое на 2 колонки */
 .labs{display:grid;gap:var(--g-gap)}.labs li{display:grid;grid-template-columns:64px 1fr;gap:var(--s-1) var(--s-4);align-content:start}.labs img{grid-row:1/3;width:64px;height:64px;border-radius:50%;object-fit:contain}/* в файлах сайта у логотипа поля и синяя галочка: показываем только сам знак */.labs img{clip-path:circle(33% at 47.7% 52%);transform:scale(1.5);transform-origin:47.7% 52%}
 
 /* Tech_Block_Component: «Как работает» — синяя полоса от края до края, как подвал (r40), внутри 4 шага 2×2, кадры горизонтальные 16:9. Тексты с сайта */
 .pd-tech{margin-inline:calc(-1*var(--px));padding:40px var(--px);border-radius:40px;background:var(--c-primary);color:#fff}
-.pd-tech img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-xl);background:var(--pd-photo)}.pd-tech h3{margin:var(--s-4) 0 var(--s-2);font:700 24px/32px var(--font);text-wrap:balance}.pd .pd-tech p{max-width:600px;text-wrap:pretty}
+.pd-tech img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-xl);background:var(--pd-photo)}.pd-tech h3{margin:var(--s-4) 0 var(--s-1);font:700 20px/28px var(--font);text-wrap:balance}.pd .pd-tech p{max-width:600px;text-wrap:pretty}
 
 /* лента: на компьютере начинается в колонке 2 и уходит вправо до края экрана */
-.rb-nav{display:none;gap:var(--s-2)}.rb-nav[hidden]{display:none!important}
+.rb-nav{display:flex;flex:none;gap:var(--s-2)}.rb-nav[hidden]{display:none!important}
 .rb{position:relative;display:flex;margin-inline:calc(-1*var(--px));padding-inline:var(--px);overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding-inline:var(--px);scrollbar-width:none}.rb::-webkit-scrollbar{display:none}.rb>*{flex:none;scroll-snap-align:start}
 
 /* отзывы: оценка и три отзыва — подложки одной высоты; у отзыва поле 8, как у карточки товара, кадр горизонтальный */
@@ -51,13 +49,13 @@ html{scroll-padding:80px 0 96px}
 .specs{display:grid;gap:var(--s-4) var(--g-gap)}.specs div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g-gap)}.specs dt{color:var(--c-ink-3)}.specs :is(dt,dd){overflow-wrap:anywhere}
 /* вопросы: каждый — своя подложка, как у отзывов, испытаний и доставки; стрелка в белом круге, у открытого — синем */
 .faq{display:grid;gap:var(--s-2)}.faq details{border-radius:var(--r-xl);background:var(--c-canvas)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-xl);font:600 20px/28px var(--font);cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:hover{color:var(--c-primary)}.faq summary:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-xl);font:600 var(--fs-l)/24px var(--font);cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:hover{color:var(--c-primary)}.faq summary:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 .faq summary .ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--c-surface);color:var(--c-primary);transition:rotate .2s,background .2s}.faq [open] .ico{rotate:180deg;background:var(--c-primary);color:#fff}.faq p{max-width:760px;padding:0 var(--s-4) var(--s-5)}.faq p a{color:var(--c-primary)}
 
 /* документы, доставка */
 .docs{gap:var(--g-gap)}
 .docs button{width:calc((100vw - 2*var(--px) - var(--g-gap))/2);display:flex;flex-direction:column;gap:var(--s-3);padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in}
-.docs button::before{content:none}.docs img{box-sizing:border-box;width:100%;aspect-ratio:210/297;object-fit:contain;border:1px solid var(--c-line);border-radius:var(--r-m);background:#fff}.docs span{font:400 var(--fs-l)/24px var(--font)}.docs button:hover span{color:var(--c-primary)}
+.docs button::before{content:none}.docs img{box-sizing:border-box;width:100%;aspect-ratio:210/297;object-fit:contain;border:1px solid var(--c-line);border-radius:var(--r-m);background:#fff}.docs span{font:400 var(--fs-m)/24px var(--font)}.docs button:hover span{color:var(--c-primary)}
 
 /* блок покупки */
 .buy{--bp:var(--s-2);display:flex;flex-direction:column;padding:var(--s-4) var(--s-2) var(--s-2)}
@@ -111,8 +109,8 @@ html{scroll-padding:80px 0 96px}
 .pd{--sec:64px}.buy{--bp:var(--s-4);padding:var(--s-4)}
 .d-b .buy-btns .btn{--bh:48px;--bf:600 var(--fs-l)/24px var(--font)}
 .pg-main .pc-nav{display:grid;width:56px;height:56px}.pg-main:hover .pc-nav{opacity:1}
-.faq summary{padding:var(--s-4) var(--s-5) var(--s-4) var(--s-6)}.faq p{padding:0 var(--s-6) var(--s-6)}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.pd-tech .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-tech .g4{row-gap:var(--s-10)}.pd-tech ol{grid-auto-flow:row;margin-inline:0;padding-inline:0;overflow:visible}.rb-nav{display:flex}
-.plate{padding:var(--s-6)}.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li{grid-template-columns:1fr;gap:var(--s-2)}.facts .ico{grid-row:auto;padding:0}.facts .ico svg{width:32px;height:32px}
+.faq summary{padding:var(--s-4) var(--s-5) var(--s-4) var(--s-6)}.faq p{padding:0 var(--s-6) var(--s-6)}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.pd-tech .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-tech .g4{row-gap:var(--s-10)}
+.plate{padding:var(--s-6)}.labs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .specs div{grid-template-columns:minmax(0,1fr) calc(75% - var(--g-gap)/4);gap:var(--g-gap)}
 .pd-tech{padding-block:64px}
 .rv-score{padding:var(--s-6)}
@@ -135,11 +133,10 @@ html{scroll-padding:80px 0 96px}
 .pd h2{font-size:40px;line-height:48px}.rv-score b{font-size:128px;line-height:112px;margin-bottom:var(--s-4)}.rv-score .stars .ico svg{width:32px;height:32px}
 }
 @media(min-width:1000px) and (max-height:900px){.buy{--b-a:var(--s-4);--b-b:var(--s-5)}}
-@media(max-width:767px){.buy h1{font-size:28px;line-height:36px}}
+@media(max-width:999px){.buy h1{font-size:24px;line-height:32px}}
 @media(max-width:359px){.buy h1{font-size:24px;line-height:32px}.buy-top .mini-prod{gap:var(--s-3)}}
 @media(prefers-reduced-motion:reduce){.buy-top,.pd-rev img{transition:none}.bt-nav{animation:none!important}}
-.dlg-t{display:grid;gap:var(--s-4);box-sizing:border-box;width:min(560px,100vw - 48px);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);font:400 var(--fs-l)/28px var(--font);color:var(--c-ink)}.dlg-t h2{margin:0;font:700 24px/32px var(--font)}.dlg-t p{margin:0}.dlg-t span:not(.ico){color:var(--c-ink-3);font-size:var(--fs-m)}
-@media(max-width:374px){.specs div{grid-template-columns:1fr;gap:0}}
+.dlg-t{display:grid;gap:var(--s-4);box-sizing:border-box;width:min(560px,100vw - 48px);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);font:400 var(--fs-m)/24px var(--font);color:var(--c-ink)}.dlg-t h2{margin:0;font:700 24px/32px var(--font)}.dlg-t p{margin:0}.dlg-t span:not(.ico){color:var(--c-ink-3);font-size:var(--fs-m)}
 /* телефон: две кнопки наполнения — в одну строку */
 @media(max-width:767px){.buy .og-o .op{padding-inline:var(--s-3)}.buy .og-o .op b{font-size:var(--fs-m);line-height:24px}}
 @media(max-width:767px){.bb-p{min-width:0;overflow:hidden}.bb-s{display:block;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -189,8 +186,7 @@ html{scroll-padding:80px 0 96px}
 .pd-vids>*{width:calc((100vw - 2*var(--px) - var(--g-gap))/2)}}
 /* планшет: размер и комплект в две колонки на всю карточку; одно поле и медицинская версия — на всю ширину */
 @media(min-width:768px) and (max-width:999px){.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-3)}.buy>*{grid-column:1/-1}.buy>:is(#sizeBox,#fillBox){margin-top:var(--b-a)}.buy:has(#fillBox:not([hidden]))>:is(#sizeBox,#fillBox){grid-column:auto;grid-row:3}.buy>.og-e{display:none}.buy>.buy-med{grid-row:4}.specs div{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:767px){.docs span{font-size:var(--fs-m)}}
-@media(max-width:767px){.pd-vids p{margin:var(--s-3) var(--s-1);font-size:var(--fs-m);line-height:24px}.pd-vids a .ico{width:48px;height:48px}}
+@media(max-width:767px){.pd-vids p{margin:var(--s-3) var(--s-1)}.pd-vids a .ico{width:48px;height:48px}}
 /* Планшет и телефон: цена только в нижней панели; кнопки панели 48, обе версии панели одних цветов */
 @media(max-width:999px){.buy .buy-price{display:none}.buy #sizeBox:not([hidden]),.buy #fillBox:not([hidden]){margin-top:var(--s-4)}.d-b .buy-bar .btn{--bh:48px;--br:var(--r-m);--bi:20px;--bg:var(--s-2);--bf:600 var(--fs-m)/24px var(--font)}.bb-s{color:var(--c-ink-3)}.bb-s s{margin-right:2px}}
 @media(max-width:374px){.buy-bar{gap:var(--s-1)}.buy-bar .pp-act{flex-basis:128px}.buy-bar .pp-act .ico{display:none}}
@@ -202,3 +198,10 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:1000px){.rv-score{padding-bottom:var(--s-2)}.d-b .rv-all{align-self:stretch;margin:auto calc(var(--s-2) - var(--s-6)) 0}}
 @media(min-width:768px) and (max-width:999px){.rv-score{grid-template-columns:auto 1fr auto}.d-b .rv-all{grid-area:1/3/3/4;padding-inline:var(--s-4) var(--s-3)}}
 @media(max-width:767px){.d-b .rv-all{grid-column:1/-1;margin-top:var(--s-3)}}
+/* Размеры текста: обычный 16/24 на всех экранах, заголовки разделов 24/32 телефон, 28/36 планшет */
+@media(max-width:999px){.pd h2{font-size:28px;line-height:36px}}
+@media(max-width:767px){.pd h2{font-size:24px;line-height:32px}.faq summary{font-size:var(--fs-m)}
+.d-b .pd-call .cbl-title{font-size:24px;line-height:32px}.pd-call .cbl-d{font-size:var(--fs-m);line-height:24px}
+/* телефон: применение, испытания, доставка — две колонки; «Как работает» — один столбец */
+.facts.g4,.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.plate{padding:var(--s-3)}.labs li{grid-template-columns:1fr;gap:var(--s-2)}.labs img{grid-row:auto}.plate :is(b,p){overflow-wrap:break-word}}
+@media(max-width:374px){.plate :is(b,p){hyphens:auto;hyphenate-limit-chars:13 6 5}}@media(max-width:340px){.specs{font-size:var(--fs-s)}}
