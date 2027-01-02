@@ -38,7 +38,7 @@ html{scroll-padding:80px 0 96px}
 .rb{position:relative;display:flex;margin-inline:calc(-1*var(--px));padding-inline:var(--px);overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding-inline:var(--px);scrollbar-width:none}.rb::-webkit-scrollbar{display:none}.rb>*{flex:none;scroll-snap-align:start}
 
 /* отзывы: оценка и три отзыва — подложки одной высоты; у отзыва поле 8, как у карточки товара, кадр горизонтальный */
-.rv-score{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3);box-sizing:border-box;padding:var(--s-5);border-radius:var(--r-xl);background:var(--c-canvas)}.rv-score b{font:800 96px/96px var(--font);letter-spacing:-.02em}.rv-score .stars{display:flex;color:var(--c-star);line-height:0}
+.rv-score{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--s-1) var(--s-4);box-sizing:border-box;padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-canvas)}.rv-score b{grid-row:1/3;font:800 56px/56px var(--font);letter-spacing:-.02em}.rv-score .stars{display:flex;align-self:end;color:var(--c-star);line-height:0}.rv-score p{align-self:start}
 .pd-rev{display:flex;flex-direction:column;box-sizing:border-box;padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-canvas)}
 .pd-rev a{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-l);overflow:hidden;background:var(--pd-photo)}
 .pd-rev img{width:100%;height:100%;object-fit:cover;transition:scale .3s}.pd-rev a:hover img{scale:1.03}
@@ -113,7 +113,6 @@ html{scroll-padding:80px 0 96px}
 .plate{padding:var(--s-6)}.labs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .specs div{grid-template-columns:minmax(0,1fr) calc(75% - var(--g-gap)/4);gap:var(--g-gap)}
 .pd-tech{padding-block:64px}
-.rv-score{padding:var(--s-6)}
 .rb-goods .pcard{width:calc((var(--vw,100vw) - 2*var(--px) - 24px)/2.6)}
 }
 @media(min-width:768px) and (max-width:999px){.plate{padding:var(--s-4)}.pd-tech h3{font-size:20px;line-height:28px}}
@@ -130,7 +129,7 @@ html{scroll-padding:80px 0 96px}
 .rb>*,.docs button,.rb-goods .pcard{width:calc((var(--vw,100vw) - 2*var(--px) - 60px)/4)}
 }
 @media(min-width:1200px){
-.pd h2{font-size:40px;line-height:48px}.rv-score b{font-size:128px;line-height:112px;margin-bottom:var(--s-4)}.rv-score .stars .ico svg{width:32px;height:32px}
+.pd h2{font-size:40px;line-height:48px}
 }
 @media(min-width:1000px) and (max-height:900px){.buy{--b-a:var(--s-4);--b-b:var(--s-5)}}
 @media(max-width:999px){.buy h1{font-size:24px;line-height:32px}}
@@ -179,11 +178,9 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:768px){.buy{--bp:var(--s-6)}}
 @media(min-width:1000px) and (max-width:1439px){.d-b .bt-nav .btn{padding-inline:var(--s-2)}}
 
-/* Отзывы: оценка и видео (не больше 4). Компьютер — оценка в 1-й колонке, три видео рядом, четвёртое прокруткой; планшет и телефон — оценка полосой на всю ширину, видео по два и прокрутка */
-.pd-revs{display:grid;gap:var(--g-gap)}.pd-vids{gap:var(--g-gap)}
-@media(min-width:1000px){.pd-revs{grid-template-columns:calc((100% - 60px)/4) minmax(0,1fr)}.pd-vids{margin:0;padding:0}.pd-vids>*{width:calc((100% - 40px)/3)}}
-@media(max-width:999px){.rv-score{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--s-1) var(--s-4);padding:var(--s-4)}.d-b .rv-score b{grid-row:1/3;margin:0;font-size:56px;line-height:56px}.rv-score .stars{align-self:end}.rv-score p{align-self:start}
-.pd-vids>*{width:calc((100vw - 2*var(--px) - var(--g-gap))/2)}}
+/* Отзывы: оценка полосой на всю ширину, под ней видео лентой: компьютер 4 в ряд, планшет и телефон 2, остальные прокруткой */
+.pd-revs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g-gap)}.pd-vids{gap:var(--g-gap)}
+@media(max-width:999px){.pd-vids>*{width:calc((100vw - 2*var(--px) - var(--g-gap))/2)}}
 /* планшет: размер и комплект в две колонки на всю карточку; одно поле и медицинская версия — на всю ширину */
 @media(min-width:768px) and (max-width:999px){.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-3)}.buy>*{grid-column:1/-1}.buy>:is(#sizeBox,#fillBox){margin-top:var(--b-a)}.buy:has(#fillBox:not([hidden]))>:is(#sizeBox,#fillBox){grid-column:auto;grid-row:3}.buy>.og-e{display:none}.buy>.buy-med{grid-row:4}.specs div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.pd-vids p{margin:var(--s-3) var(--s-1)}.pd-vids a .ico{width:48px;height:48px}}
@@ -193,15 +190,14 @@ html{scroll-padding:80px 0 96px}
 @media(max-width:767px){.bb-s s+.need{display:none}}
 @media(max-width:999px){.buy .buy-med{gap:var(--s-1);padding-inline:var(--s-3)}.buy-med a{white-space:nowrap}}
 @media(max-width:340px){.buy .buy-med{padding-inline:var(--s-2)}.buy-med a{font-size:var(--fs-s)}}
-/* «Все отзывы» — в блоке с рейтингом: главная кнопка блока (синяя); компьютер — внизу карточки, вровень с «Подробнее» у соседних карточек, планшет — справа, телефон — строкой ниже */
+/* «Все отзывы» — в блоке с рейтингом: главная кнопка блока (синяя); компьютер и планшет — справа в полосе, телефон — строкой ниже */
 .d-b .rv-all{width:auto;margin:0}.d-b .rv-all .ico{width:20px;height:20px;color:inherit}
-@media(min-width:1000px){.rv-score{padding-bottom:var(--s-2)}.d-b .rv-all{align-self:stretch;margin:auto calc(var(--s-2) - var(--s-6)) 0}}
-@media(min-width:768px) and (max-width:999px){.rv-score{grid-template-columns:auto 1fr auto}.d-b .rv-all{grid-area:1/3/3/4;padding-inline:var(--s-4) var(--s-3)}}
+@media(min-width:768px){.rv-score{grid-template-columns:auto 1fr auto}.d-b .rv-all{grid-area:1/3/3/4;padding-inline:var(--s-4) var(--s-3)}}
 @media(max-width:767px){.d-b .rv-all{grid-column:1/-1;margin-top:var(--s-3)}}
 /* Размеры текста: обычный 16/24 на всех экранах, заголовки разделов 24/32 телефон, 28/36 планшет */
 @media(max-width:999px){.pd h2{font-size:28px;line-height:36px}}
 @media(max-width:767px){.pd h2{font-size:24px;line-height:32px}.faq summary{font-size:var(--fs-m)}
 .d-b .pd-call .cbl-title{font-size:24px;line-height:32px}.pd-call .cbl-d{font-size:var(--fs-m);line-height:24px}
-/* телефон: применение, испытания, доставка — две колонки; «Как работает» — один столбец */
-.facts.g4,.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.plate{padding:var(--s-3)}.labs li{grid-template-columns:1fr;gap:var(--s-2)}.labs img{grid-row:auto}.plate :is(b,p){overflow-wrap:break-word}}
-@media(max-width:374px){.plate :is(b,p){hyphens:auto;hyphenate-limit-chars:13 6 5}}@media(max-width:340px){.specs{font-size:var(--fs-s)}}
+/* телефон: применение, испытания, доставка и «Как работает» — один столбец; иконка слева, заголовок и текст справа */
+.plate{padding:var(--s-4)}.facts li{grid-template-columns:24px 1fr;gap:var(--s-1) var(--s-3)}.facts .ico{grid-row:1/3}.facts .ico svg{width:24px;height:24px}.labs li{grid-template-columns:48px 1fr;gap:var(--s-1) var(--s-3)}.labs img{width:48px;height:48px}}
+@media(max-width:340px){.specs{font-size:var(--fs-s)}}
