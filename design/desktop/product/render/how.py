@@ -1,5 +1,5 @@
 """Четыре 3D-картинки блока «Как работает» (img/step-1…4.webp). Blender 5.1 (pip install bpy==5.1.2, Python 3.13), Cycles на процессоре.
-   Запуск: python how.py <папка> <сторона, px> <сэмплы> [номера сцен]. Дальше PNG → webp. Цвета — токены сайта, фон — как под фото товара (#E4E9F7)."""
+   Запуск: python how.py <папка> <ширина, px> <сэмплы> [номера сцен]. Дальше PNG → webp. Кадр горизонтальный 16:9. Цвета — токены сайта, фон — как под фото товара (#E4E9F7)."""
 import bpy, sys, math, random
 from mathutils import Vector
 out, size, samples = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
@@ -51,43 +51,43 @@ def area(loc, energy, sz, color='#FFFFFF', target=(0, 0, .4)):
     l = bpy.data.lights.new('a', 'AREA'); l.energy = energy; l.size = sz; l.color = rgb(color)[:3]; o = bpy.data.objects.new('a', l); o.location = loc
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.collection.objects.link(o)
 
-def stage(dist=9.6, target=(0, 0, .75)):
+def stage(dist=8.8, target=(0, 0, .75)):
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene
     s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = samples; s.cycles.use_denoising = True; s.cycles.max_bounces = 10; s.cycles.transparent_max_bounces = 12
-    s.render.resolution_x = s.render.resolution_y = size; s.view_settings.view_transform = 'Standard'; s.render.image_settings.file_format = 'PNG'
-    w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = rgb('#EEF2FF'); w.node_tree.nodes['Background'].inputs[1].default_value = .62
+    s.render.resolution_x = size; s.render.resolution_y = size * 9 // 16; s.view_settings.view_transform = 'Standard'; s.render.image_settings.file_format = 'PNG'
+    w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = rgb('#EEF2FF'); w.node_tree.nodes['Background'].inputs[1].default_value = .74
     # пол плавно уходит в стену, чтобы не было линии горизонта
     fm = mat('#DCE3F8', .9)
     surf(lambda u, v: ((v - .5) * 60, -14 + 26 * min(u / .6, 1) + (5 * math.sin(max(0, u - .6) / .4 * math.pi / 2)), 14 * (1 - math.cos(max(0, u - .6) / .4 * math.pi / 2))), 60, fm)
     area((-4, -5, 8), 520, 5); area((6, -2, 5), 180, 4, '#CFDBFF'); area((1, 6, 6), 260, 4, '#FFE4D2')
-    c = bpy.data.cameras.new('c'); c.lens = 70; o = bpy.data.objects.new('c', c); d = Vector((.52, -1, .62)).normalized() * dist; o.location = Vector(target) + d
+    c = bpy.data.cameras.new('c'); c.lens = 70; c.sensor_fit = 'VERTICAL'; c.sensor_height = 36; o = bpy.data.objects.new('c', c); d = Vector((.3, -1, .6)).normalized() * dist; o.location = Vector(target) + d
     o.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); bpy.context.collection.objects.link(o); s.camera = o
     random.seed(7); return s
 
 def one():  # тепло уходит вниз, микросферы возвращают его вверх
-    s = stage()
-    pillow((0, 0, .45), 3.5, 2.7, .95, mat(BLUE, .55, coat=.15))
+    s = stage(9.2, (0, 0, 1.25))
+    pillow((0, 0, .45), 5.6, 2.7, .95, mat(BLUE, .55, coat=.15))
     glass = mat('#FFFFFF', .02, trans=1, ior=1.3); white = mat('#F6F8FF', .18, coat=.6)
     pts = []
-    for _ in range(4000):
-        r = random.uniform(.09, .2); x, y = random.uniform(-1.25, 1.25), random.uniform(-.92, .92)
+    for _ in range(9000):
+        r = random.uniform(.09, .2); x, y = random.uniform(-2.2, 2.2), random.uniform(-.92, .92)
         if all((x - a) ** 2 + (y - b) ** 2 > (r + q) ** 2 for a, b, q in pts): pts.append((x, y, r))
-        if len(pts) > 74: break
+        if len(pts) > 128: break
     for i, (x, y, r) in enumerate(pts):
-        z = .45 + .475 * max(0, (1 - abs(x / 1.75) ** 3.2) * (1 - abs(y / 1.35) ** 3.2)) ** .5
+        z = .45 + .475 * max(0, (1 - abs(x / 2.8) ** 3.2) * (1 - abs(y / 1.35) ** 3.2)) ** .5
         ball((x, y, z + r * .72), r, glass if i % 3 else white, seg=32)
-    for x, m in ((-1, mat(ORANGE, .3, coat=.5, emit=.12)), (0, mat('#FF6F45', .3, coat=.5, emit=.12)), (1, mat(CORAL, .3, coat=.5, emit=.12))):
+    for x, m in ((-1.8, mat(ORANGE, .3, coat=.5, emit=.12)), (-.6, mat('#FF7E41', .3, coat=.5, emit=.12)), (.6, mat('#FF6A48', .3, coat=.5, emit=.12)), (1.8, mat(CORAL, .3, coat=.5, emit=.12))):
         R = .24; z0 = 1.62
         p = [(x - R, 0, 2.75 - i * (2.75 - z0) / 10) for i in range(11)] + [(x - R * math.cos(a), 0, z0 - R * math.sin(a)) for a in [math.pi * i / 24 for i in range(1, 24)]] + [(x + R, 0, z0 + i * .85 / 10) for i in range(11)]
         tube(p, .085, m); ball(p[0], .085, m); head((x + R, 0, z0 + 1.02), (0, 0, 1), .21, .4, m)
     return s
 def two():  # слои ткани прогреваются снизу, термометр
-    s = stage()
-    pillow((0, 0, .3), 3.5, 2.7, .62, mat(BLUE, .55, coat=.15))
-    x = -.35
+    s = stage(9, (0, 0, 1.1))
+    pillow((0, 0, .3), 5.6, 2.7, .62, mat(BLUE, .55, coat=.15))
+    x = -.45
     for z, h, c in ((.84, .46, '#E5383F'), (1.27, .36, '#F4695A'), (1.62, .3, '#FFA46B'), (1.88, .18, '#FFD9C2')):
-        box((x, 0, z), (2.1, 1.7, h), mat(c, .38, sss=.25, coat=.35), .08)
-    gx, gy = 1.12, -.55
+        box((x, 0, z), (3.5, 1.7, h), mat(c, .38, sss=.25, coat=.35), .08)
+    gx, gy = 1.85, -.55
     glass = mat('#FFFFFF', .03, trans=1, ior=1.12); red = mat(CORAL, .25, coat=.6, emit=.25); wh = mat('#FFFFFF', .3, coat=.4)
     tube([(gx, gy, .95 + i * 1.75 / 10) for i in range(11)], .2, glass); ball((gx, gy, 2.7), .2, glass); ball((gx, gy, .92), .36, glass)
     ball((gx, gy, .92), .28, red); tube([(gx, gy, .95 + i * 1.25 / 10) for i in range(11)], .09, red); ball((gx, gy, 2.2), .09, red)
@@ -95,7 +95,7 @@ def two():  # слои ткани прогреваются снизу, терм�
     return s
 def three():  # сосуд в разрезе и поток клеток крови
     s = stage(target=(0, 0, 1.15))
-    ax = lambda t: Vector((-1.75 + 3.5 * t, .22 * math.sin(t * 5), 1.15 + .2 * math.sin(t * 6.2)))
+    ax = lambda t: Vector((-3 + 6 * t, .22 * math.sin(t * 7), 1.15 + .2 * math.sin(t * 8)))
     def shell(R, a0, a1):
         def f(u, v):
             c = ax(u); a = a0 + (a1 - a0) * v; return (c.x, c.y + R * math.cos(a), c.z + R * math.sin(a))
@@ -116,12 +116,12 @@ def three():  # сосуд в разрезе и поток клеток кров
         for sg in (1, -1):
             o = surf(f(sg), 40, red); o.location = p; o.rotation_euler = rot
     ps = []
-    for _ in range(6000):
-        t, a, q, r = random.uniform(.05, .97), random.uniform(0, 6.28), random.uniform(0, .48), random.uniform(.25, .32)
+    for _ in range(12000):
+        t, a, q, r = random.uniform(.03, .97), random.uniform(0, 6.28), random.uniform(0, .48), random.uniform(.25, .32)
         c = ax(t); p = Vector((c.x, c.y + q * math.cos(a), c.z + q * math.sin(a)))
         if all((p - b).length > .47 for b in ps):
             ps.append(p); cell(p, r, (random.uniform(-.9, .9), random.uniform(.5, 1.5), random.uniform(-.6, .6)))
-        if len(ps) > 17: break
+        if len(ps) > 31: break
     return s
 def four():  # клетки ткани и круг обновления
     s = stage(target=(0, 0, 1.3))
@@ -129,12 +129,12 @@ def four():  # клетки ткани и круг обновления
     C = Vector((0, 0, 1.35)); L = [(0, 0, 0, .62, 1)]
     for i in range(6):
         a = i * math.pi / 3 + .3; L.append((.92 * math.cos(a), .92 * math.sin(a) * .8, .12 * (-1) ** i, .5 + .04 * (i % 2), 0))
-    L += [(.1, .1, .86, .46, 0), (-.05, -.1, -.86, .44, 0)]
+    L += [(.1, .1, .86, .46, 0), (-.05, -.1, -.86, .44, 0), (-1.72, .1, .3, .5, 0), (-1.62, -.1, -.5, .42, 0), (1.72, 0, -.25, .5, 0), (1.66, .1, .58, .42, 0)]
     for x, y, z, r, f in L:
         p = C + Vector((x, y, z)); ball(p, r, fresh if f else body, seg=64); ball(p + Vector((.05, -.05, .02)), r * .42, fcore if f else core)
-    m = mat(BLUE, .3, coat=.5); R = 1.95
-    n = Vector((.25, -.55, .8)).normalized(); e = n.orthogonal().normalized(); g = n.cross(e)
-    P = lambda a: C + (e * math.cos(a) + g * math.sin(a)) * R
+    m = mat(BLUE, .3, coat=.5); R = 1.75
+    n = Vector((.25, -.55, .8)).normalized(); e = Vector((1, 0, 0)); e = (e - n * e.dot(n)).normalized(); g = n.cross(e)
+    P = lambda a: C + e * math.cos(a) * 3 + g * math.sin(a) * R
     for k in (0, math.pi):
         a0, a1 = k + .25, k + math.pi - .42
         pts = [P(a0 + (a1 - a0) * i / 60) for i in range(61)]; tube(pts, .1, m); ball(pts[0], .1, m)
