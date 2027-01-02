@@ -41,8 +41,7 @@ function mount(){if(mounted===it)return;mounted=it;const t=it;
  $('#useBox').innerHTML=`<ul class="g4 facts">${t.uses.map(([h,x,g])=>`<li class="plate"><i data-icon="${g}"></i><b>${h}</b><p>${x}</p></li>`).join('')}</ul>`;
  const rated=t.rate!=null,n=t.rate?t.rate+' отзывов':'';
  if(show('#rate',rated))$('#rate').innerHTML=stars+`<b>${RATE}</b><span>${n||'Отзывы'}</span>`;
- if(show('#reviews',rated&&t.revs)){$('#revAll').href='https://npotpz.ru/reviews-cat/'+(t.revAll?t.revAll+'/':'');
-  $('#revBox').innerHTML=`<div class="rv-score"><b>${RATE}</b>${stars}<p>${n?n+' '+t.about:'Средняя оценка'}</p></div><div class="rb pd-vids">`+t.revs.slice(0,4).map(([v,x,g={}])=>`<article class="pd-rev"><a href="https://player.vimeo.com/video/${v}" target="_blank" rel="noopener" data-video="${v}" aria-label="Смотреть видео"><img src="${g.img||`img/rv-${v}.webp`}" alt="" loading="lazy"${g.pos?` style="object-position:${g.pos}"`:''}><i data-icon="play"></i></a><p>${x}</p><button class="btn btn-secondary m rv-more" type="button">Подробнее</button></article>`).join('')+'</div>';}
+ if(show('#reviews',rated&&t.revs)){  $('#revBox').innerHTML=`<div class="rv-score"><b>${RATE}</b>${stars}<p>${n?n+' '+t.about:'Средняя оценка'}</p><a class="btn btn-secondary m rv-all" href="https://npotpz.ru/reviews-cat/${t.revAll?t.revAll+'/':''}">Все отзывы<i data-icon="chevron-right"></i></a></div><div class="rb pd-vids">`+t.revs.slice(0,4).map(([v,x,g={}])=>`<article class="pd-rev"><a href="https://player.vimeo.com/video/${v}" target="_blank" rel="noopener" data-video="${v}" aria-label="Смотреть видео"><img src="${g.img||`img/rv-${v}.webp`}" alt="" loading="lazy"${g.pos?` style="object-position:${g.pos}"`:''}><i data-icon="play"></i></a><p>${x}</p><button class="btn btn-secondary m rv-more" type="button">Подробнее</button></article>`).join('')+'</div>';}
  $('#docList').innerHTML=t.docs.map(i=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${DOCS[i]}</span></button>`).join('');
  $$('a',bt).forEach(a=>a.hidden=$(a.getAttribute('href')).hidden);
  goods(more,t.more);hydrateIcons(document);const v=$('.pd-vids');if(v)ribbon(v);$('#docList').dispatchEvent(new Event('scroll'));}
@@ -54,19 +53,16 @@ const gallery=()=>{const k=it.ids?it.h+sz.k:it.h;if(shown===k&&sc.children.lengt
  sc.innerHTML=Array.from({length:n},(_,i)=>`<img src="${src(i)}" alt="${alt(i)}" width="900" height="1200"${i?' loading="lazy"':''}>`).join('');sc.scrollLeft=0;
  th.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Фото ${i+1}: ${alt(i)}"${i?'':' aria-current="true"'}><img src="${src(i)}" alt=""></button>`).join('');
  $('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('');
- $('.pg-main').classList.toggle('one',n<2);ph=0;requestAnimationFrame(marks);};
+ $('.pg-main').classList.toggle('one',n<2);ph=0;};
 /* фото подушки лежат по размерам, остальных товаров — в каталоге */
 const photo=i=>it.ids?`img/${sz.k}-${i}.webp`:`${it.p.base}${it.id}-${i}.webp`;
 $('.pg-main').insertAdjacentHTML('beforeend','<button class="pc-nav l" type="button" aria-label="Предыдущее фото"><i data-icon="chevron-left"></i></button><button class="pc-nav r" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
 const [pl,pr]=$$('.pg-main .pc-nav');
 /* стрелки всегда обе, листают по кругу; видны при наведении (product.css) */
-/* планшет показывает по два фото: шаг — одно фото, последнее положение — два последних */
-const step=()=>sc.children[1]?sc.children[1].offsetLeft-sc.children[0].offsetLeft:sc.clientWidth,perView=()=>Math.max(1,Math.round(sc.clientWidth/step()));
-const go=(i,wrap=true)=>{const n=sc.children.length-perView()+1,w=wrap&&(i<0||i>=n);sc.scrollTo({left:(w?(i+n)%n:Math.min(i,n-1))*step(),behavior:w?'auto':calm()});};
-const marks=()=>{const k=perView();[...th.children].forEach((b,j)=>j>=ph&&j<ph+k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));};new ResizeObserver(marks).observe(sc);
+const go=i=>{const n=sc.children.length;sc.scrollTo({left:(i+n)%n*sc.clientWidth,behavior:i<0||i>=n?'auto':calm()});};
 pl.onclick=()=>go(ph-1);pr.onclick=()=>go(ph+1);
-th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b),false);});
-sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/step());if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));marks();const t=th.children[i];if(t)th.scrollTo({left:t.offsetLeft-(th.clientWidth-t.offsetWidth)/2,top:t.offsetTop-(th.clientHeight-t.offsetHeight)/2,behavior:calm()});},{passive:true});
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b));});
+sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const t=th.children[i];if(t)th.scrollTo({left:t.offsetLeft-(th.clientWidth-t.offsetWidth)/2,top:t.offsetTop-(th.clientHeight-t.offsetHeight)/2,behavior:calm()});},{passive:true});
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */

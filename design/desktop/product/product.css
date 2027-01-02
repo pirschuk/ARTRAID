@@ -171,10 +171,8 @@ html{scroll-padding:80px 0 96px}
 .pg-th{position:relative;--n:6;display:flex;gap:var(--s-2);overflow:auto hidden;scrollbar-width:none;border-radius:var(--r-s,8px)}.pg-th::-webkit-scrollbar{display:none}
 .pg-th button{position:relative;flex:none;width:calc((100% - (var(--n) - 1)*8px)/var(--n));aspect-ratio:3/4;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--pd-photo);cursor:pointer}.pg-th img{display:block;width:100%;height:100%;object-fit:contain}
 .pg-th [aria-current]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--c-primary)}
-/* первый экран — как на телефоне, в один столбец: фото во всю ширину (по два в ряд, листаются), ниже название, выбор и медицинская версия. Размер и комплект — рядом; одно фото — одна подложка на всю ширину */
-.pg-sc{aspect-ratio:auto;height:calc((var(--vw,100vw) - 2*var(--px) - 24px)/2*4/3);gap:var(--s-2)}.pg-sc img{width:calc((100% - 8px)/2);border-radius:var(--r-l)}.pg-main:not(.one) .pg-sc{background:none}.pg-sc img{background:var(--pd-photo)}.one .pg-sc img{width:100%}
+/* первый экран — как на телефоне, в один столбец: одно фото во всю ширину, миниатюры, название, выбор, медицинская версия */
 .pg-th button{width:57px}
-.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-3);padding:var(--s-4)}.buy>*{grid-column:1/-1}.buy:has(#fillBox:not([hidden])) :is(#sizeBox,#fillBox){grid-column:auto}.buy .og-e{display:none}
 /* градиент кончается вместе с карточкой товара: характеристики уже на белом */
 .glow{--rh:calc(var(--ph) + 40px);--bh2:calc(var(--ph) + 40px)}
 /* нижняя панель: товар и кнопки вместе — фото, название, цена, размер · «В корзину» · «Заказать звонок»; верхней плашки и меню разделов нет */
@@ -190,7 +188,7 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:1000px) and (max-width:1439px){.d-b .bt-nav .btn{padding-inline:var(--s-2)}}
 
 /* Отзывы: оценка и видео (не больше 4). Компьютер — оценка в 1-й колонке, три видео рядом, четвёртое прокруткой; планшет и телефон — оценка полосой на всю ширину, видео по два и прокрутка */
-.s-a{display:flex;align-items:center;gap:var(--s-4)}.pd-revs{display:grid;gap:var(--g-gap)}.pd-vids{gap:var(--g-gap)}
+.pd-revs{display:grid;gap:var(--g-gap)}.pd-vids{gap:var(--g-gap)}
 @media(min-width:1000px){.pd-revs{grid-template-columns:calc((100% - 60px)/4) minmax(0,1fr)}.pd-vids{margin:0;padding:0}.pd-vids>*{width:calc((100% - 40px)/3)}}
 @media(max-width:999px){.rv-score{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--s-1) var(--s-4);padding:var(--s-4)}.d-b .rv-score b{grid-row:1/3;margin:0;font-size:56px;line-height:56px}.rv-score .stars{align-self:end}.rv-score p{align-self:start}
 .pd-vids>*{width:calc((100vw - 2*var(--px) - var(--g-gap))/2)}}
@@ -201,3 +199,8 @@ html{scroll-padding:80px 0 96px}
 @media(max-width:767px){.bb-s s+.need{display:none}}
 @media(max-width:999px){.buy .buy-med{gap:var(--s-1);padding-inline:var(--s-3)}.buy-med a{white-space:nowrap}}
 @media(max-width:340px){.buy .buy-med{padding-inline:var(--s-2)}.buy-med a{font-size:var(--fs-s)}}
+/* «Все отзывы» — в блоке с рейтингом: компьютер — вровень с «Подробнее» у соседних карточек, планшет — справа, телефон — строкой ниже */
+.d-b .rv-all{width:auto;margin:0}.d-b .rv-all .ico{width:20px;height:20px;color:inherit}
+@media(min-width:1000px){.rv-score{padding-bottom:var(--s-2)}.d-b .rv-all{align-self:stretch;margin:var(--s-1) calc(var(--s-2) - var(--s-6)) 0}}
+@media(min-width:768px) and (max-width:999px){.rv-score{grid-template-columns:auto 1fr auto}.d-b .rv-all{grid-area:1/3/3/4;padding-inline:var(--s-4) var(--s-3)}}
+@media(max-width:767px){.d-b .rv-all{grid-column:1/-1;margin-top:var(--s-3)}}
