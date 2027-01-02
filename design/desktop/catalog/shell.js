@@ -10,8 +10,8 @@ const SHORT={purpose:{varicose:'Варикоз и отёки',joints:'Суста
 const label=window.filterLabel=(k,id)=>SHORT[k]?.[id]||(k==='zone'?FILTER_CARDS:FILTER_GROUPS[k].opts).find(o=>o[0]===id)[1];
 /* ширина окна без полосы прокрутки: иначе на Windows рабочая область теряет 15 px */
 const root=document.documentElement,vw=()=>root.style.setProperty('--g-vw',root.clientWidth+'px');vw();new ResizeObserver(vw).observe(root);
-/* компьютер и ноутбук: шапка при прокрутке всегда на месте целиком; до 1000 px остаётся строка с номером */
-window.hdrFixed=()=>matchMedia('(min-width:1000px)').matches;
+/* от 768 px (планшет, ноутбук, компьютер) шапка при прокрутке всегда на месте целиком; на телефоне остаётся строка с номером */
+window.hdrFixed=()=>matchMedia('(min-width:768px)').matches;
 /* стрелки на фото: для мыши, видны при наведении; всегда обе, листают по кругу (с последнего — на первое) */
 window.photoArrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)return;const g=$('.pc-gal',c);
  $('.pc-photo',c).insertAdjacentHTML('beforeend','<button class="pc-nav l w" type="button" aria-label="Предыдущее фото"><i data-icon="chevron-left"></i></button><button class="pc-nav r w" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
@@ -42,7 +42,5 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('.pcard[data-id
  document.addEventListener('keydown',e=>{if(e.key==='Escape')openCat(false);});
  addEventListener('scroll',()=>{if(touch.matches)openCat(false);},{passive:true});
  matchMedia('(min-width:1000px)').addEventListener('change',()=>{openMenu(false);openCat(false);});}
-/* закреплённый номер: насколько сдвинуть номер и MAX, чтобы MAX встал к правому краю сетки */
-{const dh=$('.dh'),mx=$('.dh-max'),tx=()=>{const r=dh.offsetWidth-parseFloat(getComputedStyle(dh).paddingRight);dh.style.setProperty('--tx',r-mx.offsetLeft-mx.offsetWidth+'px');};tx();new ResizeObserver(tx).observe(dh);document.fonts?.ready.then(tx);}
 document.addEventListener('touchstart',()=>{},{passive:true}); /* iOS: без этого не видно нажатого вида кнопок */
 }
