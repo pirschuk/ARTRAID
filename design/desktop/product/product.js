@@ -39,7 +39,7 @@ const drawF=optionGroup($('#fillBox'),{name:'fill',title:'Комплект',help
 const drawOpts=()=>{drawS(SIZES.map((s,v)=>({v,n:s.n,price:s===sz&&!med?cur().price:s.price,med:s.med})).filter(x=>!med||x.med),SIZES.indexOf(sz));
  $('#fillBox').hidden=!sz.fills||med;if(sz.fills)drawF(sz.fills.map((f,v)=>({...f,v})),fl);};
 
-const rate=`<i data-icon="star"></i><b>${RATE.v}</b>`;$('#rate').innerHTML=rate+`<span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=`<b>${RATE.v}</b><span class="stars" role="img" aria-label="Оценка ${RATE.v} из 5">${'<i data-icon="star"></i>'.repeat(5)}</span><p>${RATE.n} отзывов о подушке</p>`;
+const stars=`<span class="stars" role="img" aria-label="Оценка ${RATE.v} из 5">${'<i data-icon="star"></i>'.repeat(5)}</span>`;$('#rate').innerHTML=stars+`<b>${RATE.v}</b><span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=`<b>${RATE.v}</b>${stars}<p>${RATE.n} отзывов о подушке</p>`;
 $('#docList').innerHTML=[[2,'Регистрационное удостоверение на медицинское изделие'],[5,'Патент на изобретение'],[1,'Исследование МГУ им. Ломоносова'],[6,'Выписка из Государственного реестра медицинских изделий'],[3,'Свидетельство на ноу-хау'],[4,'Свидетельство на товарный знак']].map(([i,t])=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('');
 /* вопросы и ответы — дословно с сайта */
 const faq=()=>(med?[
