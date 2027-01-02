@@ -54,7 +54,7 @@ function optFind(box){const ops=[...box.querySelectorAll('.op')],old=box.parentN
  f.oninput=run;f.onchange=e=>e.stopPropagation();run();}
 /* Option_Group_Component: выбор варианта на странице товара — одинаково для размера, наполнения, комплекта, чего угодно.
    items=[{v,n,text?,price?}]: n — короткое название (кнопка); text — 1–2 фразы «чем отличается и кому подойдёт», в панели; price — в панели.
-   Компьютер (от 1000 px) — все варианты кнопками в одной строке; не поместились — строка листается вбок. Планшет и телефон — поле-селект: нажатие открывает ту же панель, выбор одним нажатием (o.ask — её заголовок). Вариант один — выбора нет (скрывает страница). Ссылка «Чем отличаются?» есть, если хоть у одного варианта заполнен text. o.table=[подписи двух колонок] и val у вариантов — вместо неё «Таблица размеров» (обувь).
+   Компьютер (от 1000 px) — все варианты кнопками в одной строке; не поместились — строка листается вбок. Планшет и телефон — поле-селект: нажатие открывает ту же панель (o.ask — её заголовок). Вариант один — выбора нет (скрывает страница). Ссылка «Чем отличаются?» есть, если хоть у одного варианта заполнен text. o.table=[подписи двух колонок] и val у вариантов — вместо неё «Таблица размеров» (обувь).
    Панель Option_Panel_Component — то же окно, что у выбора в каталоге (.vp): телефон снизу, от 768 по центру. Выбор действует после «Выбрать». */
 {
 document.body.insertAdjacentHTML('beforeend',`<dialog class="vp og-p" data-c="Option_Panel_Component" aria-labelledby="ogT"><form class="vp-in" method="dialog">
@@ -62,15 +62,14 @@ document.body.insertAdjacentHTML('beforeend',`<dialog class="vp og-p" data-c="Op
  <div class="vp-body"><div class="vp-o"></div></div>
  <footer class="vp-foot"><button class="btn btn-primary" type="button" data-ok>Выбрать</button><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Помогите выбрать</button></footer></form></dialog>`);
 const d=document.querySelector('.og-p'),$=s=>d.querySelector(s);hydrateIcons(d);let act=null,from=null;
-const open=(o,btn,quick)=>{act=o;from=btn;d.classList.toggle('quick',!!quick);$('h2').textContent=quick?o.ask:o.help;d.querySelector('.og-f')?.remove();d.querySelector('.og-0')?.remove();
+const open=(o,btn,quick)=>{act=o;from=btn;$('h2').textContent=quick?o.ask:o.help;d.querySelector('.og-f')?.remove();d.querySelector('.og-0')?.remove();
  $('.vp-o').innerHTML=(o.table?`<div class="og-t">${o.table.map(c=>`<span>${c}</span>`).join('')}</div>`:'')+o.items.map(x=>`<label class="op row"><input type="radio" name="ogp" value="${x.v}"${x.v===o.sel?' checked':''}><b>${x.n}</b>${x.text?`<span>${x.text}</span>`:''}${o.table?`<span class="vp-op">${x.val}</span>`:x.price?`<span class="vp-op">${fmtPrice(x.price)}</span>`:''}</label>`).join('');
- optFind($('.vp-o'));d.showModal();document.documentElement.style.overflow='hidden';d.classList.remove('kbd');const c=$('input:checked');c?.focus({preventScroll:true});$('.vp-body').scrollTop=c?Math.max(0,c.parentNode.offsetTop-$('.vp-body').offsetTop-120):0;};
+ $('[data-ok]').disabled=!$('input:checked');optFind($('.vp-o'));d.showModal();document.documentElement.style.overflow='hidden';d.classList.remove('kbd');const c=$('input:checked');c?.focus({preventScroll:true});$('.vp-body').scrollTop=c?Math.max(0,c.parentNode.offsetTop-$('.vp-body').offsetTop-120):0;};
 d.addEventListener('keydown',e=>/^(Tab|Arrow|Home|End)/.test(e.key)&&d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
-d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.name==='ogp'){e.preventDefault();$('[data-ok]').click();}});d.addEventListener('submit',e=>e.preventDefault());d.addEventListener('change',e=>e.stopPropagation());
+d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.name==='ogp'){e.preventDefault();$('[data-ok]').click();}});d.addEventListener('submit',e=>e.preventDefault());d.addEventListener('change',e=>{e.stopPropagation();$('[data-ok]').disabled=false;});
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';from?.focus({preventScroll:true});});
 d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x],[data-callback]'))return d.close();
- const op=e.target.closest('.op'),on=op&&$('input:checked');
- if(e.target.closest('[data-ok]')||on&&on.parentNode===op&&d.classList.contains('quick')&&!d.classList.contains('kbd')){const v=$('input:checked')?.value;d.close();if(v!=null)act.pick(act.items.find(x=>String(x.v)===v).v);}});
+ if(e.target.closest('[data-ok]')){const v=$('input:checked')?.value;d.close();if(v!=null)act.pick(act.items.find(x=>String(x.v)===v).v);}});
 window.optionGroup=(box,o)=>{
  const id='og-'+o.name;box.classList.add('og');box.dataset.c='Option_Group_Component';box.setAttribute('aria-labelledby',id);
  const ask=o=>o.table||o.items.some(x=>x.text);

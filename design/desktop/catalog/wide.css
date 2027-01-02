@@ -323,10 +323,11 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .og-a{position:absolute;z-index:1;top:0;bottom:0;right:calc(-1*var(--bp,0px));display:grid;place-items:center end;width:80px;padding:0 var(--s-3) 0 0;border:0;background:linear-gradient(90deg,transparent,var(--c-surface) 60%);color:var(--c-primary);cursor:pointer}.og-a.left{right:auto;left:calc(-1*var(--bp,0px));place-items:center start;padding:0 0 0 var(--s-3);background:linear-gradient(-90deg,transparent,var(--c-surface) 60%)}.og-a[hidden]{display:none}@media(hover:none){.og-a{display:none}}
 .og-s{display:none;align-items:center;justify-content:space-between;gap:var(--s-3);box-sizing:border-box;width:100%;height:48px;padding:0 var(--s-3) 0 var(--s-4);border:0;border-radius:var(--r-m);background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-line);color:var(--c-ink);text-align:left;cursor:pointer}.og-s b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 var(--fs-m)/24px var(--font)}.og-s.none b{font-weight:400;color:var(--c-ink-3)}.og-s .ico{flex:none;line-height:0;color:var(--c-primary)}.og-s:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
 @media(max-width:999px){.og-s{display:flex}.og-w,.d-b .og-q{display:none}}
-.og-p.quick:not(.kbd) [data-ok]{display:none}.og-p.quick:not(.kbd) .vp-foot{grid-template-columns:1fr}
 .og-t{display:flex;justify-content:space-between;padding:0 var(--s-4);color:var(--c-ink-3);font:400 var(--fs-m)/24px var(--font)}.og-o .op{flex:none;align-items:center;min-height:48px;padding:0 var(--s-4)}
-.og-p .vp-foot{display:grid;gap:var(--s-2)}.og-p .vp-body{gap:var(--s-3)}.og-0{margin:0;font:400 var(--fs-m)/24px var(--font)}.op[hidden],.og-0[hidden]{display:none}.og-f{flex:none}
-@media(min-width:768px){.og-p{max-width:560px}.og-p .vp-foot{grid-template-columns:1fr 1fr}}
+.og-p .vp-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}.og-p .vp-body{gap:var(--s-3)}.og-0{margin:0;font:400 var(--fs-m)/24px var(--font)}.op[hidden],.og-0[hidden]{display:none}.og-f{flex:none}
+@media(min-width:768px){.og-p{max-width:560px}}
+/* телефон: «Выбрать» и «Помогите выбрать» в одну строку, одинаковые; без иконки, чтобы текст помещался */
+@media(max-width:767px){.og-p .vp-foot .ico{display:none}.d-b .og-p .vp-foot .btn{--bh:48px;--bf:600 var(--fs-m)/24px var(--font)}}@media(max-width:359px){.d-b .og-p .vp-foot .btn{--bf:600 var(--fs-s)/20px var(--font)}}
 /* число на корзине (cart.js) */
 a[aria-label^="Корзина"]{position:relative}.cart-n{position:absolute;top:-8px;right:-8px;box-sizing:border-box;padding:0 6px;font-weight:600}
 @media(max-width:999px){.cart-n{top:-6px;right:-6px}}
