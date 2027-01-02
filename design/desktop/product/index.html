@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Страница товара Артрейд, десктоп</title>
-<meta name="claude:search" content="Страница товара Артрейд «Подушка из микросфер»: выбор размера и наполнения, один прилипающий блок покупки, разделы о подушке. Выбор экрана: мониторы 32, 27, 24 дюйма, MacBook, iPad, iPhone 16, Samsung S25.">
+<meta name="claude:search" content="Страница товара Артрейд на девяти разных товарах: подушка, маска, повязка, пояс, матрас, тапки, жилет, чехол, лежанка для животных. Выбор экрана: мониторы 32, 27, 24 дюйма, MacBook, iPad, iPhone 16, Samsung S25.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
@@ -11,16 +11,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus
 .g{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.g button{flex:none;height:44px;padding:0 12px;border-radius:12px;font-weight:500;color:#B9BFCE}.g button:hover{color:#fff}
 .g [aria-pressed=true]{background:#3A3F4D;color:#fff}
 #st{flex:1;overflow:auto hidden;position:relative}iframe{border:0;background:#fff;transform-origin:0 0;position:absolute;top:0}
-@media(max-width:700px){.top{display:none}}
+@media(max-width:700px){.top{padding:0 8px}.top>:not(#pr){display:none}#pr{width:100%}}
 #in{font-size:14px;color:#B9BFCE;font-variant-numeric:tabular-nums}
 </style></head><body>
-<div class="top"><div class="g" id="dv" role="group" aria-label="Устройство"></div><div class="g" id="sc" role="group" aria-label="Масштаб"><button type="button" data-s="1">100 %</button><button type="button" data-s="0">Экран целиком</button></div><span id="in" aria-live="polite"></span></div>
+<div class="top"><div class="g" id="pr" role="group" aria-label="Товар"></div><div class="g" id="dv" role="group" aria-label="Устройство"></div><div class="g" id="sc" role="group" aria-label="Масштаб"><button type="button" data-s="1">100 %</button><button type="button" data-s="0">Экран целиком</button></div><span id="in" aria-live="polite"></span></div>
 <div id="st"><iframe id="f" title="Страница товара"></iframe></div>
 <script>
 {
 /* размеры экранов в точках CSS при обычном масштабе системы: 32″ — 4K при 125 %, 27″ — QHD, 24″ — Full HD */
 const DS=[['32″',3072,1728],['27″',2560,1440],['24″',1920,1080],['MacBook Pro 16',1728,1117],['MacBook Pro 14',1512,982],['MacBook Air 13',1470,956],['iPad',820,1180],['iPhone 16',393,852],['Samsung S25',360,780]],$=i=>document.getElementById(i),f=$('f'),st=$('st');
 let d=2,full=false;
+/* товары: адрес страницы (product/items.js) и короткое имя */
+const PS=[['32','Подушка'],['maska','Маска'],['povyazka','Повязка 9 в 1'],['poyas','Пояс'],['matras','Матрас'],['tapki','Тапки'],['zhilet','Жилет'],['chehol','Чехол'],['lezhanka','Лежанка']];let pr=PS.some(x=>x[0]===location.hash.slice(1))?location.hash.slice(1):'32';
+$('pr').innerHTML=PS.map(([k,n])=>`<button type="button" data-p="${k}">${n}</button>`).join('');
+/* новый адрес у кадра — новая загрузка: ?k, иначе сменится только #, и страница останется прокрученной */
+const open=()=>{f.src='product.html?'+pr+'#'+pr;document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pr));};
 $('dv').innerHTML=DS.map((x,i)=>`<button type="button" data-d="${i}">${x[0]}</button>`).join('');
 /* 100 % — размер как на самом устройстве, не поместилось по ширине — листаем вбок. «Экран целиком» — вся ширина и высота экрана, уменьшенные под окно */
 const fit=()=>{const W=st.clientWidth,H=st.clientHeight;
@@ -29,7 +34,7 @@ const fit=()=>{const W=st.clientWidth,H=st.clientHeight;
  f.style.cssText=`width:${w}px;height:${fh}px;transform:scale(${k});left:${Math.max(0,(W-w*k)/2)}px;top:${Math.max(0,(H-fh*k)/2)}px`;
  st.style.overflowX=full?'hidden':'auto';st.scrollLeft=full?0:(w-W)/2;$('in').textContent=`${w} × ${h}, ${Math.round(k*100)} %`;};
 const show=()=>{document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='0')===full));fit();};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-s]');if(!b)return;if(b.dataset.d)d=+b.dataset.d;else full=b.dataset.s==='0';show();});
-new ResizeObserver(fit).observe(st);f.src='product.html';show();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-s],[data-p]');if(!b)return;if(b.dataset.p){pr=b.dataset.p;return open();}if(b.dataset.d)d=+b.dataset.d;else full=b.dataset.s==='0';show();});
+new ResizeObserver(fit).observe(st);open();show();
 }
 </script></body></html>

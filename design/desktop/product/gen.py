@@ -13,7 +13,7 @@ F = '../../final/'
 js = "<script>GOODS='../catalog/'</script>" + ''.join(f'<script src="{x}"></script>' for x in [F + 'icons.js', F + 'body-icons.js', F + 'filters-state.js', F + 'product-card.js', '../catalog/products.js', '../catalog/cart.js', F + 'catalog.js', F + 'popup.js', F + 'mini-product.js', F + 'buy-bar.js'])
 (here / 'product.html').write_text(f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Подушка из микросфер Артрейд</title>
+<title>Изделие Артрейд</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{F}tokens.css"><link rel="stylesheet" href="{F}components.css"><link rel="stylesheet" href="{F}grid.css"><link rel="stylesheet" href="../catalog/wide.css"><link rel="stylesheet" href="product.css">
@@ -27,6 +27,6 @@ js = "<script>GOODS='../catalog/'</script>" + ''.join(f'<script src="{x}"></scri
 </div>
 {js}
 <script>CARD_PLAIN=true;NO_QTY=true;CATALOG_URL='../catalog/catalog.html';FILTER_GROUPS.category.opts.shift();{call}</script>
-<script src="../catalog/search-data.js"></script><script src="../catalog/search.js"></script><script src="../catalog/shell.js"></script><script src="../catalog/variants.js"></script><script src="product.js"></script>
+<script src="../catalog/search-data.js"></script><script src="../catalog/search.js"></script><script src="../catalog/shell.js"></script><script src="../catalog/variants.js"></script><script src="items.js"></script><script src="product.js"></script>
 </body></html>
 ''')

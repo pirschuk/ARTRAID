@@ -88,3 +88,5 @@ PRODUCTS.find(p=>p.id===6225).order=[4,1,2,3,5];
 PRODUCTS.forEach(sortVariants);
 /* семейство «Подушка из микросфер»: одна страница товара, размер и наполнение выбираются на ней */
 Object.entries({6883:'32-soft',978:'32-soft',6882:'4050',6879:'6040',6881:'5070',6914:'40160',976:'32-med',235:'4050-med',4149:'40160-med'}).forEach(([id,h])=>{PRODUCTS.find(p=>p.id==id).href='../product/product.html#'+h;});
+/* страницы других товаров (../product/items.js) */
+Object.entries({6875:'maska',199:'maska-med',6878:'povyazka',205:'povyazka-med',211:'poyas',231:'matras',2910:'tapki',1459:'zhilet',1488:'chehol',1586:'lezhanka'}).forEach(([id,h])=>{PRODUCTS.find(p=>p.id==id).href='../product/product.html#'+h;});
