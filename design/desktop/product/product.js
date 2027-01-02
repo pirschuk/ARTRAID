@@ -27,7 +27,7 @@ let sz=SIZES[0],fl=0,med=false;
 /* id обычной версии в каталоге: корзина общая (cart.js) */
 const ID={32:6883,4050:6882,6040:6879,5070:6881,40160:6914},cartKey=()=>med?sz.med+'||':ID[sz.k]+'||'+(sz.fills?sz.fills[fl].n:'');
 /* синяя рамка фокуса — только когда выбирают с клавиатуры */
-addEventListener('keydown',()=>document.body.classList.add('kbd'),true);addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),true);
+addEventListener('keydown',e=>/^(Tab|Arrow|Home|End)/.test(e.key)&&document.body.classList.add('kbd'),true);addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),true);
 const hash=()=>{const m=location.hash.slice(1).match(/^(\d+)(-soft|-med)?$/),s=m&&SIZES.find(x=>x.k===m[1]);if(!s)return false;sz=s;fl=m[2]==='-soft'&&s.fills?1:0;med=m[2]==='-med'&&!!s.med;return true;};
 hash();
 const cur=()=>sz.fills?sz.fills[fl]:sz,key=()=>sz.k+(med?'-med':sz.fills?sz.fills[fl].k:'');

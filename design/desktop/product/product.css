@@ -80,8 +80,8 @@ html{scroll-padding:80px 0 96px}
 .buy-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
 .buy .tag-med{padding:var(--s-1) var(--s-3) var(--s-1) var(--s-2)}
 .buy h1:focus{outline:0}
-.buy-med{display:flex;align-items:center;gap:var(--s-3);padding-top:var(--s-4);border-top:1px solid var(--c-line);color:var(--c-ink-3);font:400 var(--fs-m)/24px var(--font);text-wrap:pretty}.buy-med[hidden]{display:none}.buy-med>span{flex:1}.buy-med b{display:block;font-weight:600;color:var(--c-ink);transition:color .15s}.buy-med>.ico{flex:none;color:var(--c-ok);line-height:0}.buy-med:hover b{color:var(--c-ok)}.buy-med>.ico:last-child:not(:first-child){color:var(--c-ink-3)}
-.buy-med.back>.ico{color:var(--c-primary)}.buy-med.back:hover b{color:var(--c-primary)}
+.buy-med{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-ok-soft);color:var(--c-ink);font:400 var(--fs-m)/24px var(--font);text-wrap:pretty;transition:background .15s}.buy-med[hidden]{display:none}.buy-med>span{flex:1}.buy-med b{display:block;font:600 var(--fs-l)/28px var(--font)}.buy-med>.ico{flex:none;color:var(--c-ok);line-height:0}.buy-med:hover{background:var(--c-ok-press)}.buy-med.back{background:var(--c-canvas)}
+.buy-med.back>.ico{color:var(--c-primary)}.buy-med.back:hover{background:var(--c-primary-soft)}
 
 /* Buy_Top_Component: мини-карточка сверху при прокрутке. Телефон и планшет — фото, название, цена; компьютер — ещё и кнопки, на всю область 1344 */
 .buy-top{position:fixed;z-index:25;left:var(--px);right:var(--px);top:calc(var(--hh,0px) + var(--s-2));display:flex;align-items:center;box-sizing:border-box;height:56px;gap:var(--s-4);padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 8px 24px rgb(52 56 67/.12);transition:top .25s ease,translate .25s ease,visibility .25s}
@@ -127,11 +127,12 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:1000px){
 .pd{--sec:64px}
 .buy-bar{display:none}.bt-act{display:grid;grid-template-columns:128px 40px;gap:var(--s-2)}.d-b .bt-act .btn{--bh:40px;--br:var(--r-l);--bg:var(--s-2);--bi:20px;--bf:600 var(--fs-s)/20px var(--font)}
-/* фото 3:4 целиком: высота от экрана, миниатюры слева той же высоты */
-.pd-hero{--ph-h:clamp(608px,100vh - 260px,640px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--s-5)}
-.pd-gal{display:flex;gap:var(--s-2)}.pg-sc{width:calc(var(--ph-h)*.75);height:var(--ph-h);aspect-ratio:auto}.pg-dots{display:none}
-.pg-th{--th:calc((var(--ph-h) - 40px)/6);display:flex;flex-direction:column;gap:var(--s-2)}.pg-th:empty{display:none}.pg-th button{width:calc(var(--th)*.75);height:var(--th);padding:0;border:0;border-radius:var(--r-s);overflow:hidden;background:var(--pd-photo);cursor:pointer}.pg-th img{display:block;width:100%;height:100%}.pg-th [aria-current]{box-shadow:0 0 0 2px var(--c-primary)}
-.buy{--bp:var(--s-1);box-sizing:border-box;height:100%;padding:var(--s-4) var(--s-4) var(--s-4) var(--s-1)}.buy-med{margin-top:auto}
+/* фото — колонки 1 и 2 сетки, покупка — 3 и 4 (от края поля карточки 8, между ними 20). Ширины: миниатюры (высота фото − 5 промежутков) / 6 × 3/4, 8, фото 3:4.
+   Одно фото (.one) — без миниатюр, на обе колонки, высота та же: при смене размера ничего не прыгает */
+.pd-hero{display:grid;grid-template-columns:calc(50% - 10px) minmax(0,1fr);gap:0 var(--s-5)}
+.pd-gal{container-type:inline-size;display:grid;grid-template-columns:auto 1fr;gap:var(--s-2);align-items:start}.pg-main,.pg-th{--w:calc((100cqw - 3px)*6/7);--h:calc(var(--w)*4/3)}.pg-sc{height:var(--h);aspect-ratio:auto}.pg-dots{display:none}.pd-gal.one{grid-template-columns:1fr}.pd-gal.one .pg-th{display:none}
+.pg-th{display:grid;grid-template-rows:repeat(6,1fr);box-sizing:border-box;width:calc((var(--h) - 40px)/8);height:var(--h);gap:var(--s-2)}.pg-th button{position:relative;min-height:0;padding:0;border:0;border-radius:var(--r-l);overflow:hidden;background:var(--pd-photo);cursor:pointer}.pg-th img{display:block;width:100%;height:100%}.pg-th [aria-current]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--c-primary)}body:not(.kbd) .pg-th button{outline:none}
+.buy{--bp:var(--s-1);box-sizing:border-box;height:100%;padding:var(--s-4) var(--s-4) var(--s-4) 0}.buy-med{margin-top:auto}
 
 .rb>*,.docs button,.rb-goods .pcard{width:calc((var(--vw,100vw) - 2*var(--px) - 60px)/4)}
 }
@@ -150,3 +151,5 @@ html{scroll-padding:80px 0 96px}
 @media(max-width:767px){.buy .og-o:not(.sizes) .op{padding-inline:var(--s-3)}.buy .og-o:not(.sizes) .op b{font-size:var(--fs-m);line-height:24px}}
 @media(max-width:767px){.bb-p{min-width:0;overflow:hidden}.bb-p span{display:block;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(min-width:1000px){.buy-btns{margin-bottom:var(--b-b)}}@media(min-width:768px) and (max-width:999px){.buy{padding-left:var(--s-6)}}
+/* большой экран: фото выше, воздуха между группами больше */
+@media(min-width:1200px) and (min-height:901px){.buy{--b-a:var(--s-6);--b-b:40px}}

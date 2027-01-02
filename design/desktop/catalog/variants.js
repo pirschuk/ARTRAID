@@ -35,7 +35,7 @@ window.openVariants=(x,btn)=>{p=x;from=btn;si=cheap(p.sizes,1);fi=cheap(fills(),
  $('img').src=p.images?.[0]||p.base+p.id+'-1.webp';$('.vp-n').textContent=p.name;$('.vp-err').textContent='';draw();
  d.showModal();$('.vp-body').scrollTop=0;document.documentElement.style.overflow='hidden';d.classList.remove('kbd');($('input:checked')||$('input')).focus({preventScroll:true});};
 /* рамка фокуса — только при выборе с клавиатуры */
-d.addEventListener('keydown',()=>d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
+d.addEventListener('keydown',e=>/^(Tab|Arrow|Home|End)/.test(e.key)&&d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';(from.isConnected?from:document.querySelector(`.pcard[data-id="${p.id}"] .pc-act button`))?.focus({preventScroll:true});});
 d.addEventListener('submit',e=>e.preventDefault());
 d.addEventListener('change',e=>{const i=+e.target.value,n=e.target.name;if(n==='vs'){si=i;if(!fills()?.[fi])fi=cheap(fills(),2);}else fi=i;$('.vp-err').textContent='';draw();$(`[name=${n}][value="${i}"]`).focus({preventScroll:true});});
@@ -65,7 +65,7 @@ const d=document.querySelector('.og-p'),$=s=>d.querySelector(s);hydrateIcons(d);
 const open=(o,btn)=>{act=o;from=btn;$('h2').textContent=o.help;d.querySelector('.og-f')?.remove();d.querySelector('.og-0')?.remove();
  $('.vp-o').innerHTML=o.items.map(x=>`<label class="op row"><input type="radio" name="ogp" value="${x.v}"${x.v===o.sel?' checked':''}><b>${x.n}</b>${x.text?`<span>${x.text}</span>`:''}${x.price?`<span class="vp-op">${fmtPrice(x.price)}</span>`:''}</label>`).join('');
  optFind($('.vp-o'));d.showModal();document.documentElement.style.overflow='hidden';d.classList.remove('kbd');const c=$('input:checked');c?.focus({preventScroll:true});$('.vp-body').scrollTop=c?Math.max(0,c.parentNode.offsetTop-$('.vp-body').offsetTop-120):0;};
-d.addEventListener('keydown',()=>d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
+d.addEventListener('keydown',e=>/^(Tab|Arrow|Home|End)/.test(e.key)&&d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
 d.addEventListener('submit',e=>e.preventDefault());d.addEventListener('change',e=>e.stopPropagation());
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';from?.focus({preventScroll:true});});
 d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x],[data-callback]'))return d.close();
