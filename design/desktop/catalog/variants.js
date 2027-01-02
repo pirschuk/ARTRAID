@@ -33,9 +33,8 @@ const foot=()=>{const ok=ready(),flat=!fillsShown()&&p.sizes?.every(s=>s[1]===p.
 window.openVariants=(x,btn)=>{p=x;from=btn;si=cheap(p.sizes,1);fi=cheap(fills(),2);
  const F=p.fills||p.sizes?.some(s=>s[2]);$('h2').textContent='Выберите '+(p.sizes?F?'размер и комплект':'размер':'комплект');
  $('img').src=p.images?.[0]||p.base+p.id+'-1.webp';$('.vp-n').textContent=p.name;$('.vp-err').textContent='';draw();
- d.showModal();$('.vp-body').scrollTop=0;document.documentElement.style.overflow='hidden';d.classList.remove('kbd');($('input:checked')||$('input')).focus({preventScroll:true});};
+ d.showModal();$('.vp-body').scrollTop=0;document.documentElement.style.overflow='hidden';($('input:checked')||$('input')).focus({preventScroll:true});};
 /* рамка фокуса — только при выборе с клавиатуры */
-d.addEventListener('keydown',e=>/^(Tab|Arrow|Home|End)/.test(e.key)&&d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';(from.isConnected?from:document.querySelector(`.pcard[data-id="${p.id}"] .pc-act button`))?.focus({preventScroll:true});});
 d.addEventListener('submit',e=>e.preventDefault());
 d.addEventListener('change',e=>{const i=+e.target.value,n=e.target.name;if(n==='vs'){si=i;if(!fills()?.[fi])fi=cheap(fills(),2);}else fi=i;$('.vp-err').textContent='';draw();$(`[name=${n}][value="${i}"]`).focus({preventScroll:true});});
@@ -60,7 +59,7 @@ function optFind(box){const ops=[...box.querySelectorAll('.op')],old=box.parentN
 document.body.insertAdjacentHTML('beforeend',`<dialog class="vp og-p" data-c="Option_Panel_Component" aria-labelledby="ogT"><form class="vp-in" method="dialog">
  <header class="vp-head"><h2 id="ogT"></h2><button class="btn btn-text ink m only" type="button" data-x aria-label="Закрыть"><i data-icon="close"></i></button></header>
  <div class="vp-body"><div class="vp-o"></div></div>
- <footer class="vp-foot"><button class="btn btn-primary" type="button" data-ok>Выбрать</button><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Помогите выбрать</button></footer></form></dialog>`);
+ <footer class="vp-foot"><button class="btn btn-primary" type="button" data-ok>Выбрать</button></footer></form></dialog>`);
 const d=document.querySelector('.og-p'),$=s=>d.querySelector(s);hydrateIcons(d);let act=null,from=null;
 const open=(o,btn,quick)=>{act=o;from=btn;$('h2').textContent=quick?o.ask:o.help;d.querySelector('.og-f')?.remove();d.querySelector('.og-0')?.remove();
  $('.vp-o').innerHTML=(o.table?`<div class="og-t">${o.table.map(c=>`<span>${c}</span>`).join('')}</div>`:'')+o.items.map(x=>`<label class="op row"><input type="radio" name="ogp" value="${x.v}"${x.v===o.sel?' checked':''}><b>${x.n}</b>${x.text?`<span>${x.text}</span>`:''}${o.table?`<span class="vp-op">${x.val}</span>`:x.price?`<span class="vp-op">${fmtPrice(x.price)}</span>`:''}</label>`).join('');
@@ -68,7 +67,7 @@ const open=(o,btn,quick)=>{act=o;from=btn;$('h2').textContent=quick?o.ask:o.help
 d.addEventListener('keydown',e=>/^(Tab|Arrow|Home|End)/.test(e.key)&&d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
 d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.name==='ogp'){e.preventDefault();$('[data-ok]').click();}});d.addEventListener('submit',e=>e.preventDefault());d.addEventListener('change',e=>{e.stopPropagation();$('[data-ok]').disabled=false;});
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';from?.focus({preventScroll:true});});
-d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x],[data-callback]'))return d.close();
+d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))return d.close();
  if(e.target.closest('[data-ok]')){const v=$('input:checked')?.value;d.close();if(v!=null)act.pick(act.items.find(x=>String(x.v)===v).v);}});
 window.optionGroup=(box,o)=>{
  const id='og-'+o.name;box.classList.add('og');box.dataset.c='Option_Group_Component';box.setAttribute('aria-labelledby',id);

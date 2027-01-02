@@ -98,7 +98,7 @@ function sync(){mount();
  const faq=typeof M.faq==='function'?M.faq(sz):M.faq;
  const f=$('#faqList'),qs=[...faq,...(M.how?[['Как использовать?',M.how]]:[]),...(M.care?[['Как ухаживать?',M.care]]:[]),...(it.stiff?[['Что делать, если изделие затвердело?','Не стряхивайте изделие! Изделие во время транспортировки может затвердеть, стать «пластилиновым». Положите изделие на 40 минут на теплую поверхность и оно станет пригодным к использованию.']]:[])].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<i data-icon="chevron-down"></i></summary><p>${a}</p></details>`);f.innerHTML=qs.join('');hydrateIcons(f);
  const rows=M.rows(sz,sz.fills&&sz.fills[fl]);
- const sl=$('#specList');sl.innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+ const sl=$('#specList');sl.innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('').replace('противопролежневым','противо&shy;пролежневым');
  gallery();drawCart();drawMini();place();Viewed.add(pid());drawSeen();}
 /* Hint_Component: «?» и короткая подсказка. Мышь — наведение, палец и клавиатура — нажатие; закрывают повторное нажатие, нажатие мимо и Esc */
 const hintOff=()=>$$('.hint.on').forEach(h=>{h.classList.remove('on');$('button',h).setAttribute('aria-expanded','false');});

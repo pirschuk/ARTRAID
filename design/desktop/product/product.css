@@ -48,7 +48,7 @@ html{scroll-padding:80px 0 96px}
 .pd-rev p{display:-webkit-box;margin:var(--s-4) var(--s-2);-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.d-b .rv-more{width:100%;margin-top:auto}
 
 /* характеристики: подпись и значение в строку, одним шрифтом, без линий; одним списком: подпись в 1-й колонке страницы, значение со 2-й */
-.specs{display:grid;gap:var(--s-4) var(--g-gap)}.specs div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s-4)}.specs dt{color:var(--c-ink-3)}.specs :is(dt,dd){overflow-wrap:anywhere}
+.specs{display:grid;gap:var(--s-4) var(--g-gap)}.specs div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g-gap)}.specs dt{color:var(--c-ink-3)}.specs :is(dt,dd){overflow-wrap:anywhere}
 /* вопросы: каждый — своя подложка, как у отзывов, испытаний и доставки; стрелка в белом круге, у открытого — синем */
 .faq{display:grid;gap:var(--s-2)}.faq details{border-radius:var(--r-xl);background:var(--c-canvas)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-xl);font:600 20px/28px var(--font);cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:hover{color:var(--c-primary)}.faq summary:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
@@ -56,7 +56,7 @@ html{scroll-padding:80px 0 96px}
 
 /* документы, доставка */
 .docs{gap:var(--g-gap)}
-.docs button{width:min(240px,70%);display:flex;flex-direction:column;gap:var(--s-3);padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in}
+.docs button{width:calc((100vw - 2*var(--px) - var(--g-gap))/2);display:flex;flex-direction:column;gap:var(--s-3);padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in}
 .docs button::before{content:none}.docs img{box-sizing:border-box;width:100%;aspect-ratio:210/297;object-fit:contain;border:1px solid var(--c-line);border-radius:var(--r-m);background:#fff}.docs span{font:400 var(--fs-l)/24px var(--font)}.docs button:hover span{color:var(--c-primary)}
 
 /* блок покупки */
@@ -101,7 +101,7 @@ html{scroll-padding:80px 0 96px}
 @media(max-width:359px){.buy-bar .ico{display:none}.buy-bar>.btn .ico{display:block}}
 .pd-call.cards .call-block.strip{margin:0}@media(max-width:767px){.pd-call{grid-template-columns:minmax(0,1fr)!important}}
 /* ленты товаров: «С этим покупают», «Недавно смотрели» */
-.pd-more[hidden]{display:none}.rb-goods{gap:var(--g-gap)}.rb-goods .pcard{box-sizing:border-box;width:calc((100vw - 2*var(--px) - 8px)/2.15);padding:0}.rb-goods .pc-body{padding-inline:0}
+.pd-more[hidden]{display:none}.rb-goods{gap:var(--g-gap)}.rb-goods .pcard{box-sizing:border-box;width:calc((100vw - 2*var(--px) - var(--g-gap))/2);padding:0}.rb-goods .pc-body{padding-inline:0}
 .pd-dlg{box-sizing:border-box;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:var(--s-2);border:0;border-radius:var(--r-xl);background:var(--c-surface);overflow:visible}.pd-dlg::backdrop{background:rgb(0 0 0/.32)}
 .pd-dlg img{display:block;max-width:100%;height:auto;max-height:calc(100dvh - 48px);border-radius:var(--r-l)}.pd-dlg iframe{display:block;width:min(960px,calc(100vw - 48px));aspect-ratio:16/9;border:0;border-radius:var(--r-l);background:#000}
 .pd-dlg>.btn{position:absolute;z-index:1;top:var(--s-4);right:var(--s-4)}
@@ -187,8 +187,9 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:1000px){.pd-revs{grid-template-columns:calc((100% - 60px)/4) minmax(0,1fr)}.pd-vids{margin:0;padding:0}.pd-vids>*{width:calc((100% - 40px)/3)}}
 @media(max-width:999px){.rv-score{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--s-1) var(--s-4);padding:var(--s-4)}.d-b .rv-score b{grid-row:1/3;margin:0;font-size:56px;line-height:56px}.rv-score .stars{align-self:end}.rv-score p{align-self:start}
 .pd-vids>*{width:calc((100vw - 2*var(--px) - var(--g-gap))/2)}}
-/* планшет: размер и комплект в одну строку по 240, медицинская версия шириной с эту пару; на всю ширину карточки не растягиваем */
-@media(min-width:768px) and (max-width:999px){.buy{display:grid;grid-template-columns:240px 240px 1fr;column-gap:var(--s-3)}.buy>*{grid-column:1/-1}.buy>:is(#sizeBox,#fillBox){grid-column:auto;grid-row:3;margin-top:var(--b-a)}.buy>.og-e{display:none}.buy>.buy-med{grid-column:1/3;grid-row:4}}
+/* планшет: размер и комплект в две колонки на всю карточку; одно поле и медицинская версия — на всю ширину */
+@media(min-width:768px) and (max-width:999px){.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-3)}.buy>*{grid-column:1/-1}.buy>:is(#sizeBox,#fillBox){margin-top:var(--b-a)}.buy:has(#fillBox:not([hidden]))>:is(#sizeBox,#fillBox){grid-column:auto;grid-row:3}.buy>.og-e{display:none}.buy>.buy-med{grid-row:4}.specs div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.docs span{font-size:var(--fs-m)}}
 @media(max-width:767px){.pd-vids p{margin:var(--s-3) var(--s-1);font-size:var(--fs-m);line-height:24px}.pd-vids a .ico{width:48px;height:48px}}
 /* Планшет и телефон: цена только в нижней панели; кнопки панели 48, обе версии панели одних цветов */
 @media(max-width:999px){.buy .buy-price{display:none}.buy #sizeBox:not([hidden]),.buy #fillBox:not([hidden]){margin-top:var(--s-4)}.d-b .buy-bar .btn{--bh:48px;--br:var(--r-m);--bi:20px;--bg:var(--s-2);--bf:600 var(--fs-m)/24px var(--font)}.bb-s{color:var(--c-ink-3)}.bb-s s{margin-right:2px}}
