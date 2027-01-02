@@ -74,7 +74,7 @@ const [pl,pr]=$$('.pg-main .pc-nav');
 const go=i=>{const n=sc.children.length;sc.scrollTo({left:(i+n)%n*sc.clientWidth,behavior:i<0||i>=n?'auto':calm()});};
 pl.onclick=()=>go(ph-1);pr.onclick=()=>go(ph+1);
 th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b));});
-sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));},{passive:true});
+sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const t=th.children[i];if(th.scrollWidth>th.clientWidth&&t)th.scrollTo({left:t.offsetLeft-(th.clientWidth-t.offsetWidth)/2,behavior:calm()});},{passive:true});
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
