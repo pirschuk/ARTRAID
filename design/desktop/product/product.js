@@ -26,10 +26,11 @@ const cur=()=>sz.fills?sz.fills[fl]:sz,key=()=>addr(it,si,fl,med);
 
 /* размер и наполнение — Option_Group_Component (catalog/variants.js). У медицинской версии только те размеры, что выпускаются */
 const pick=f=>v=>{f(v);save();sync();};
-const oS={name:'size',title:'',help:'Выберите размер',row:true,pick:pick(v=>{setSize(v);fl=0;})};
+const oS={name:'size',title:'',help:'Выберите размер',ask:'Выберите размер',pick:pick(v=>{setSize(v);fl=0;})};
 const drawS=optionGroup($('#sizeBox'),oS);
-const drawF=optionGroup($('#fillBox'),{name:'fill',title:'Комплект',help:'Чем отличаются комплекты',pick:pick(v=>fl=v)});
-const drawOpts=()=>{drawS(it.sizes.map((s,v)=>({v,n:s.n,val:s.val,price:s.price,med:s.med})).filter(x=>!med||x.med),si);
+const drawF=optionGroup($('#fillBox'),{name:'fill',title:'Комплект',help:'Чем отличаются комплекты',ask:'Выберите комплект',pick:pick(v=>fl=v)});
+/* размер один — выбирать нечего, блока нет (сам размер есть в характеристиках) */
+const drawOpts=()=>{const L=it.sizes.map((s,v)=>({v,n:s.n,val:s.val,price:s.price,med:s.med})).filter(x=>!med||x.med);$('#sizeBox').hidden=L.length<2;drawS(L,si);
   $('#fillBox').hidden=!sz.fills||med;if(sz.fills)drawF(sz.fills.map((f,v)=>({...f,v})),fl);};
 
 const stars=`<span class="stars" role="img" aria-label="Оценка ${RATE} из 5">${'<i data-icon="star"></i>'.repeat(5)}</span>`,show=(s,on)=>{$(s).hidden=!on;return on;};
@@ -41,10 +42,10 @@ function mount(){if(mounted===it)return;mounted=it;const t=it;
  const rated=t.rate!=null,n=t.rate?t.rate+' отзывов':'';
  if(show('#rate',rated))$('#rate').innerHTML=stars+`<b>${RATE}</b><span>${n||'Отзывы'}</span>`;
  if(show('#reviews',rated&&t.revs)){$('#revAll').href='https://npotpz.ru/reviews-cat/'+(t.revAll?t.revAll+'/':'');
-  $('#revBox').innerHTML=`<div class="rv-score"><b>${RATE}</b>${stars}<p>${n?n+' '+t.about:'Средняя оценка'}</p></div>`+t.revs.map(([v,x,g={}])=>`<article class="pd-rev"><a href="https://player.vimeo.com/video/${v}" target="_blank" rel="noopener" data-video="${v}" aria-label="Смотреть видео"><img src="${g.img||`img/rv-${v}.webp`}" alt="" loading="lazy"${g.pos?` style="object-position:${g.pos}"`:''}><i data-icon="play"></i></a><p>${x}</p><button class="btn btn-secondary m rv-more" type="button">Подробнее</button></article>`).join('');}
+  $('#revBox').innerHTML=`<div class="rv-score"><b>${RATE}</b>${stars}<p>${n?n+' '+t.about:'Средняя оценка'}</p></div><div class="rb pd-vids">`+t.revs.slice(0,4).map(([v,x,g={}])=>`<article class="pd-rev"><a href="https://player.vimeo.com/video/${v}" target="_blank" rel="noopener" data-video="${v}" aria-label="Смотреть видео"><img src="${g.img||`img/rv-${v}.webp`}" alt="" loading="lazy"${g.pos?` style="object-position:${g.pos}"`:''}><i data-icon="play"></i></a><p>${x}</p><button class="btn btn-secondary m rv-more" type="button">Подробнее</button></article>`).join('')+'</div>';}
  $('#docList').innerHTML=t.docs.map(i=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${DOCS[i]}</span></button>`).join('');
  $$('a',bt).forEach(a=>a.hidden=$(a.getAttribute('href')).hidden);
- goods(more,t.more);hydrateIcons(document);}
+ goods(more,t.more);hydrateIcons(document);const v=$('.pd-vids');if(v)ribbon(v);$('#docList').dispatchEvent(new Event('scroll'));}
 
 const sc=$('#sc'),th=$('#th');let shown='',ph=0;
 /* фото, их порядок и вид — как на сайте, файлы не менять */
@@ -68,14 +69,16 @@ sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
 /* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. «В корзине» — во всех местах сразу */
 $('#buyBar').outerHTML=buyBarHTML(0,'<i data-icon="phone"></i><span>Заказать звонок</span>').replace('data-c="Buy_Bar_Component">','data-c="Buy_Bar_Component"><button class="bb-p" type="button"><img alt=""><span class="bb-n"></span><b></b><span class="bb-s"></span></button>');
+/* порядок кнопок везде один: сначала «В корзину», потом «Заказать звонок» */
+$('.buy-bar').append($('.buy-bar>.btn'));
 const bt=$('#btNav'),acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
-/* размер не выбран — показываем, где выбрать */
-const sized=()=>{if(si>=0)return true;const b=$('#sizeBox');$('#sizeErr').textContent='Сначала выберите размер';const r=b.getBoundingClientRect();if(r.top<hdrH()+12||r.bottom>innerHeight-100)scrollTo({top:r.top+scrollY-hdrH()-40,behavior:calm()});($('input',b)||$('.og-s',b)).focus({preventScroll:true});return false;};
+/* размер не выбран: компьютер — показываем, где выбрать; планшет и телефон — сразу открываем выбор */
+const sized=()=>{if(si>=0)return true;const b=$('#sizeBox');if(innerWidth<1000){$('.og-s',b).click();return false;}$('#sizeErr').textContent='Сначала выберите размер';const r=b.getBoundingClientRect();if(r.top<hdrH()+12||r.bottom>innerHeight-100)scrollTo({top:r.top+scrollY-hdrH()-40,behavior:calm()});$('input',b).focus({preventScroll:true});return false;};
 const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(Cart.has(cartKey())?1:0);hydrateIcons(a);});
 document.addEventListener('cart-change',drawCart);
 acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!sized())return;Cart.set(cartKey(),!Cart.has(cartKey()));a.querySelector('.btn').focus({preventScroll:true});}));
 const note=()=>si<0?'Нужен размер':sz.n+it.unit,oldP=()=>!med&&it.p.old&&cur().price===it.p.price?it.p.old:0;
-const drawMini=()=>{const n=nm(),pr=cur().price;$('.bb-p b').textContent=fmtPrice(pr);$('.bb-p b').classList.toggle('sale',!!oldP());$('.bb-s').textContent=note();$('.bb-n').textContent=n;$('.bb-p img').src=photo(1);$('.bb-p').setAttribute('aria-label',[n,fmtPrice(pr),note(),'вернуться к выбору'].filter(Boolean).join(', '));mini.innerHTML=miniProductHTML({img:photo(1),name:n,price:pr,old:oldP(),note:note()}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться наверх');};
+const drawMini=()=>{const n=nm(),pr=cur().price;$('.bb-p b').textContent=fmtPrice(pr);$('.bb-p b').classList.toggle('sale',!!oldP());$('.bb-s').innerHTML=(oldP()?`<s>${fmtPrice(oldP())}</s> `:'')+`<span${si<0?' class="need"':''}>${note()}</span>`;$('.bb-n').textContent=n;$('.bb-p img').src=photo(1);$('.bb-p').setAttribute('aria-label',[n,fmtPrice(pr),note(),'вернуться к выбору'].filter(Boolean).join(', '));mini.innerHTML=miniProductHTML({img:photo(1),name:n,price:pr,old:oldP(),note:note()}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться наверх');};
 /* нажатие на мини-карточку — назад к выбору размера */
 const toBuy=()=>scrollTo({top:innerWidth<768?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()});
 mini.addEventListener('click',toBuy);$('.bb-p').addEventListener('click',toBuy);
@@ -132,8 +135,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]'),v=e
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('button'))dlg.close();});dlg.addEventListener('close',()=>box.innerHTML='');
 
 /* ленты (документы, «С этим покупают», «Недавно смотрели»): начинаются по сетке и уходят вправо до края экрана; стрелки — от 768 px */
-const ribbons=()=>$$('.rb').forEach(r=>{const [p,n]=$$('.rb-nav button',r.closest('section')),st=()=>{if(!r.children.length)return;const m=r.scrollWidth-r.clientWidth;p.parentNode.hidden=r.lastElementChild.getBoundingClientRect().right-r.firstElementChild.getBoundingClientRect().left<=r.clientWidth-parseFloat(getComputedStyle(r).paddingRight)+4;p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft>m-4;},go=d=>r.scrollBy({left:d*(r.children[1].offsetLeft-r.children[0].offsetLeft),behavior:calm()});
- p.onclick=()=>go(-1);n.onclick=()=>go(1);r.addEventListener('scroll',st,{passive:true});new ResizeObserver(st).observe(r);});
+const ribbon=r=>{const [p,n]=$$('.rb-nav button',r.closest('section')),st=()=>{if(!r.children.length)return;const m=r.scrollWidth-r.clientWidth;p.parentNode.hidden=r.lastElementChild.getBoundingClientRect().right-r.firstElementChild.getBoundingClientRect().left<=r.clientWidth-parseFloat(getComputedStyle(r).paddingRight)+4;p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft>m-4;},go=d=>r.scrollBy({left:d*(r.children[1].offsetLeft-r.children[0].offsetLeft),behavior:calm()});
+ p.onclick=()=>go(-1);n.onclick=()=>go(1);r.addEventListener('scroll',st,{passive:true});new ResizeObserver(st).observe(r);},ribbons=()=>$$('.rb:not(.pd-vids)').forEach(ribbon);
 /* отзыв: 4 строки, «Подробнее» — весь текст в окне */
 $('#revBox').addEventListener('click',e=>{const b=e.target.closest('.rv-more');if(!b)return;const r=b.parentNode,a=$('a',r);box.innerHTML=`<div class="dlg-t"><h2>Отзыв</h2><p>${$('p',r).textContent}</p><a class="btn btn-primary" href="${a.href}" target="_blank" rel="noopener" data-video="${a.dataset.video}"><i data-icon="play"></i>Смотреть видео</a></div>`;hydrateIcons(box);dlg.showModal();});
 
