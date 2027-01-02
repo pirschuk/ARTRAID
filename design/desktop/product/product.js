@@ -4,7 +4,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 /* иконки Lucide 0.468.0 */
-Object.assign(ICONS,{play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+Object.assign(ICONS,{help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
 clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
  hand:'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
  droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
@@ -92,8 +92,8 @@ function sync(){
  $('#name').textContent=med?MED_NAME+(sz.k==='40160'?' трехмодульная':' одномодульная'):NAME;$('#medTag').hidden=!med;$('#crumb').textContent=med?MED_NAME:NAME;document.title=(med?MED_NAME:'Подушка из микросфер')+' Артрейд';
  $('#price').textContent=fmtPrice(c.price);drawOpts();
  /* переход между версиями: только там, где пара подтверждена (то же изделие, та же цена) */
- const a=$('#med');a.hidden=!med&&!c.med;a.href='#'+sz.k+(med?'':'-med');a.classList.toggle('back',med);
- a.innerHTML=med?'<i data-icon="chevron-left"></i><span><b>Вернуться к обычной версии</b><span>Для сна и отдыха дома. То же изделие, тот же размер и та же цена</span></span>':'<i data-icon="shield"></i><span><b>Есть медицинская версия</b><span>То же изделие по той же цене, но зарегистрировано как медицинское: с удостоверением Росздравнадзора и инструкцией по применению. Для реабилитации и ухода за больным</span></span><i data-icon="chevron-right"></i>';hydrateIcons(a);
+ const a=$('#med');$('#medRow').hidden=!med&&!c.med;$('#medHint').hidden=med;a.href='#'+sz.k+(med?'':'-med');a.classList.toggle('back',med);
+ a.innerHTML=med?'<i data-icon="chevron-left"></i>Вернуться к обычной версии':'<i data-icon="shield"></i>Есть медицинская версия';hydrateIcons(a);
  $('#useText').textContent=med?'Подложите подушку под нужную часть тела и придайте ей удобную форму руками. Микросферы внутри подстроятся под тело и распределят нагрузку. Время и порядок применения – по инструкции.':sz.use+' Микросферы внутри перетекают под весом тела, повторяют его форму и мягко держат. Ни батареек, ни проводов: подушка работает только с вашим собственным теплом.';
  const how=med?'Расположите подушку под нужной частью тела и придайте ей удобную форму руками. Время и порядок применения – по инструкции и рекомендации специалиста.':'Положите подушку в нужное положение и придайте ей удобную форму. Для первого знакомства начните с короткого отдыха.';
  const care=med?'Модуль с наполнителем нельзя стирать, мочить, прокалывать и подвергать сильному механическому воздействию. Уход за чехлом – по инструкции.':'Модуль с наполнителем нельзя стирать и мочить. Чехол стирайте по маркировке на нём.';
@@ -101,10 +101,12 @@ function sync(){
  const maker=['Производитель','ООО НПО «ТехПродЗдрав», Россия'],filler=['Наполнитель','Полые стеклянные микросферы и диоксид кремния (Ковелос®)'];
  const rows=med?[['Наименование','Подушка для реабилитации и лечения с противопролежневым эффектом по ТУ 32.50.50-033-17968585-2022'],['Исполнение',(sz.k==='40160'?'Трёхмодульная, размер 160×40 см':'Одномодульная, размер '+sz.n+' см')],['Регистрационное удостоверение','№ РЗН 2024/24297 от 23.12.2024'],filler,['Комплект','Подушка и защитный чехол, инструкция по применению'],maker,['Противопоказания','Индивидуальная непереносимость компонентов изделия']]
   :[['Размер',sz.n+' см'+(sz.k==='5070'?' – подходит под стандартную наволочку':'')],...(sz.fills?[['Наполнение',sz.fills[fl].v]]:[]),filler,['Комплект','Подушка и съёмный чехол'],maker,['Срок службы','Не менее 5 лет'],['Гарантия','1 год']];
- /* коротко под выбором — три строки из характеристик, полный список ниже */
- $('#keyList').innerHTML=rows.filter(([k])=>['Комплект','Срок службы','Гарантия','Регистрационное удостоверение'].includes(k)).map(([k,v])=>`<div><dt>${k.replace('Регистрационное у','У')}</dt><dd>${v}</dd></div>`).join('');
  const sl=$('#specList');sl.innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  gallery();drawCart();drawMini();place();Viewed.add(med?sz.med:ID[sz.k]);drawSeen();}
+/* Hint_Component: «?» и короткая подсказка. Мышь — наведение, палец и клавиатура — нажатие; закрывают повторное нажатие, нажатие мимо и Esc */
+const hintOff=()=>$$('.hint.on').forEach(h=>{h.classList.remove('on');$('button',h).setAttribute('aria-expanded','false');});
+document.addEventListener('click',e=>{const b=e.target.closest('.hint button'),h=b&&b.parentNode,was=h&&h.classList.contains('on');if(!b&&e.target.closest('.hint'))return;hintOff();if(h&&!was){h.classList.add('on');b.setAttribute('aria-expanded','true');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hintOff();});
 const save=()=>history.replaceState(null,'','#'+key());
 /* переход «обычная ↔ медицинская» — новая запись в истории, страница остаётся на месте */
 $('#med').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',e.currentTarget.getAttribute('href'));hash();sync();$('#name').tabIndex=-1;$('#name').focus({preventScroll:true});const y=buy.getBoundingClientRect().top;if(y<0)scrollBy({top:y-hdr.offsetHeight-12,behavior:calm()});});
@@ -124,7 +126,7 @@ addEventListener('scrollend',()=>{if(lock&&lock-performance.now()<3600){last=scr
 const toSec=s=>{lock=performance.now()+4000;if(!hdrFixed()){hdr.classList.add('hid');place();}/* сразу к высоте закреплённой полосы, иначе промах на разницу шапок */s.scrollIntoView({behavior:calm()});s.tabIndex=-1;s.focus({preventScroll:true});};
 const spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i;});if(k===onSec)return;[links,links2].forEach(l=>{l[onSec].removeAttribute('aria-current');l[k].setAttribute('aria-current','true');});onSec=k;center(nav);center(bt);};
 /* адрес страницы хранит размер (#32), поэтому переходы к разделам его не меняют */
-document.addEventListener('click',e=>{const a=e.target.closest('.pd-nav a,.bt-nav a,.buy-rate,.buy-k a');if(a){e.preventDefault();toSec($(a.getAttribute('href')));}});
+document.addEventListener('click',e=>{const a=e.target.closest('.pd-nav a,.bt-nav a,.buy-rate');if(a){e.preventDefault();toSec($(a.getAttribute('href')));}});
 addEventListener('scroll',spy,{passive:true});
 /* документ или видео поверх страницы */
 const dlg=$('#dlg'),box=$('div',dlg);
