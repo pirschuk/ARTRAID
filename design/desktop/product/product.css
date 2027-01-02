@@ -81,17 +81,17 @@ html{scroll-padding:80px 0 96px}
 .hint.on .hint-t,.hint button:focus-visible+.hint-t{visibility:visible;opacity:1}@media(hover:hover){.hint:hover .hint-t{visibility:visible;opacity:1}}
 
 /* Buy_Top_Component: мини-карточка сверху при прокрутке. Телефон и планшет — фото, название, цена; компьютер — ещё и кнопки, на всю область 1344 */
-.buy-top{position:fixed;z-index:25;left:var(--px);right:var(--px);top:calc(var(--hh,0px) + var(--s-2));display:flex;align-items:center;box-sizing:border-box;height:56px;gap:var(--s-4);padding:var(--s-2);border-radius:var(--r-l);background:var(--c-surface);box-shadow:0 8px 24px rgb(52 56 67/.12);transition:top .25s ease,translate .25s ease,visibility .25s}
+.buy-top{position:fixed;z-index:25;left:var(--px);right:var(--px);top:calc(var(--hh,0px) + var(--s-2));display:flex;align-items:center;box-sizing:border-box;height:56px;gap:var(--s-4);padding:var(--s-2);border-radius:calc(var(--r-m) + var(--s-2));background:var(--c-surface);box-shadow:0 8px 24px rgb(52 56 67/.12);transition:top .25s ease,translate .25s ease,visibility .25s}
 /* один уровень 56: слева разделы страницы, справа весь товар вместе — фото, цена, «В корзину», звонок. Вид один, без промежуточных */
 .bt-nav{display:flex;flex:1;min-width:0;gap:var(--s-1);overflow:auto hidden;scrollbar-width:none}.bt-nav::-webkit-scrollbar{display:none}
-.d-b .bt-nav .btn{--bh:40px;--br:var(--r-s);--bf:500 var(--fs-s)/20px var(--font);flex:none;width:auto;padding-inline:var(--s-3)}.d-b .bt-nav [aria-current]{background:var(--c-primary-soft);color:var(--c-primary)}
+.d-b .bt-nav .btn{--bh:40px;--br:var(--r-m);--bf:500 var(--fs-s)/20px var(--font);flex:none;width:auto;padding-inline:var(--s-3)}.d-b .bt-nav [aria-current]{background:var(--c-primary-soft);color:var(--c-primary)}
 #mini{flex:none}.buy-top .mini-prod{position:static;width:auto;max-width:none;gap:var(--s-2);padding:0;border-radius:var(--r-s);background:none;box-shadow:none;transition:none}
-.buy-top .mini-prod img{width:30px;height:40px;border-radius:var(--s-1)}.buy-top .mp-name{display:none}.buy-top :is(.mp-t,.mp-row,.mp-price,.mp-note){display:block}.buy-top .mp-price{font:700 var(--fs-m)/20px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}.buy-top .mp-note{font:400 12px/16px var(--font);color:var(--c-ink-3);white-space:nowrap}
+.buy-top .mini-prod img{width:30px;height:40px;border-radius:var(--r-s)}.buy-top .mp-name{display:none}.buy-top :is(.mp-t,.mp-row,.mp-price,.mp-note){display:block}.buy-top .mp-price{font:700 var(--fs-m)/20px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}.buy-top .mp-note{font:400 12px/16px var(--font);color:var(--c-ink-3);white-space:nowrap}
 @media(min-width:768px){html{scroll-padding-top:calc(var(--hh,80px) + var(--bt,56px) + 32px)}}
 .buy-top.off{translate:0 calc(-100% - var(--hh,0px) - 40px);visibility:hidden}
 .bt-act{display:none}
 .buy-bar{max-width:none;padding-inline:var(--px);}
-.buy-bar .pc-step{border-radius:var(--r-l)}.bt-act .pc-step{border-radius:var(--r-s)}.bt-act .pc-step-l{display:none}
+.buy-bar .pc-step{border-radius:var(--r-l)}.bt-act .pc-step{border-radius:var(--r-m)}.bt-act .pc-step-l{display:none}
 @media(max-width:999px){.buy-btns{display:none}.ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}}
 
 /* телефон: цена и вариант — в нижней панели, звонок — кнопкой-иконкой (номер всегда в шапке); верхней карточки нет, чтобы не съедать экран */
@@ -118,7 +118,7 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:768px) and (max-width:999px){.plate{padding:var(--s-4)}.pd-tech h3{font-size:20px;line-height:28px}}
 @media(min-width:1000px){
 .pd{--sec:96px}
-.buy-bar{display:none}.bt-act{display:grid;grid-template-columns:40px 128px;gap:var(--s-2)}.d-b .bt-act .btn{--bh:40px;--br:var(--r-s);--bg:var(--s-2);--bi:20px;--bf:600 var(--fs-s)/20px var(--font)}
+.buy-bar{display:none}.bt-act{display:grid;grid-template-columns:40px 128px;gap:var(--s-2)}.d-b .bt-act .btn{--bh:40px;--br:var(--r-m);--bg:var(--s-2);--bi:20px;--bf:600 var(--fs-s)/20px var(--font)}
 /* Первый экран: фото — своя карточка на колонках 1 и 2, покупка — на 3 и 4, той же высоты. Ширины: миниатюры (высота фото − 5 промежутков) / 6 × 3/4, 8, фото 3:4.
    Одно фото — та же раскладка: одна миниатюра и место под остальные; стрелок нет (.one) */
 .pd-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);padding:0;border-radius:0;background:none}.pd-gal,.buy{border-radius:var(--r-xl);background:var(--c-surface)}
@@ -185,7 +185,7 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:768px) and (max-width:999px){.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-3)}.buy>*{grid-column:1/-1}.buy>:is(#sizeBox,#fillBox){margin-top:var(--b-a)}.buy:has(#fillBox:not([hidden]))>:is(#sizeBox,#fillBox){grid-column:auto;grid-row:3}.buy>.og-e{display:none}.buy>.buy-med{grid-row:4}.specs div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.pd-vids p{margin:var(--s-3) var(--s-1)}.pd-vids a .ico{width:48px;height:48px}}
 /* Планшет и телефон: цена только в нижней панели; кнопки панели 48, обе версии панели одних цветов */
-@media(max-width:999px){.buy .buy-price{display:none}.buy #sizeBox:not([hidden]),.buy #fillBox:not([hidden]){margin-top:var(--s-4)}.d-b .buy-bar .btn{--bh:48px;--br:var(--r-m);--bi:20px;--bg:var(--s-2);--bf:600 var(--fs-m)/24px var(--font)}.bb-s{color:var(--c-ink-3)}.bb-s s{margin-right:2px}}
+@media(max-width:999px){.buy .buy-price{display:none}.buy #sizeBox:not([hidden]),.buy #fillBox:not([hidden]){margin-top:var(--s-4)}.d-b .buy-bar .btn{--bh:48px;--br:var(--r-l);--bi:20px;--bg:var(--s-2);--bf:600 var(--fs-m)/24px var(--font)}.bb-s{color:var(--c-ink-3)}.bb-s s{margin-right:2px}}
 @media(max-width:374px){.buy-bar{gap:var(--s-1)}.buy-bar .pp-act{flex-basis:128px}.buy-bar .pp-act .ico{display:none}}
 @media(max-width:767px){.bb-s s+.need{display:none}}
 @media(max-width:999px){.buy .buy-med{gap:var(--s-1);padding-inline:var(--s-3)}.buy-med a{white-space:nowrap}}
