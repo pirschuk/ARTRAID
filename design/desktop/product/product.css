@@ -160,4 +160,4 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:1000px) and (max-width:1199px){.buy .og-o .op{padding-inline:var(--s-3)}}
 @media(min-width:1000px) and (max-width:1365px){.buy h1{font-size:28px;line-height:36px}}
 @media(min-width:1366px){.buy{padding:40px}}
-@media(max-width:374px){.buy-med{padding-inline:var(--s-3)}.buy-med a{white-space:nowrap}.buy-med .go,.buy-med:not(.back) a .ico{display:none}}
+@media(max-width:374px){.buy-med{padding-inline:var(--s-2)}.buy-med a{gap:0}.buy-med a{white-space:nowrap}.buy-med .go,.buy-med:not(.back) a .ico{display:none}}
