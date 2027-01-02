@@ -77,10 +77,10 @@ html{scroll-padding:80px 0 96px}
 .buy-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
 .buy .tag-med{padding:var(--s-1) var(--s-3) var(--s-1) var(--s-2)}
 .buy h1:focus{outline:0}
-/* медицинская версия — плашка высотой с кнопку: щит, ссылка на всю плашку, «?» с подсказкой, стрелка */
-.buy-med{position:relative;display:flex;align-items:center;gap:var(--s-2);box-sizing:border-box;min-height:48px;padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-ok-soft);font:600 var(--fs-m)/24px var(--font);transition:background .15s}.buy-med[hidden]{display:none}.buy-med:hover{background:var(--c-ok-press)}
-.buy-med a{display:flex;align-items:center;gap:var(--s-2);color:var(--c-ink);text-decoration:none}.buy-med a::after{content:"";position:absolute;inset:0;border-radius:inherit}.buy-med .ico{flex:none;line-height:0;color:var(--c-ok)}.buy-med .go{margin-left:auto}
-.buy-med.back{background:var(--c-canvas)}.buy-med.back:hover{background:var(--c-primary-soft)}.buy-med.back .ico{color:var(--c-primary)}.buy-med.back .go{display:none}
+/* медицинская версия — белая плашка с контуром; зелёный только щит: ссылка на всю плашку, «?» с подсказкой, стрелка */
+.buy-med{position:relative;display:flex;align-items:center;gap:var(--s-2);box-sizing:border-box;min-height:48px;padding:10px 14px;border:2px solid var(--c-line);border-radius:var(--r-l);font:600 var(--fs-m)/24px var(--font);transition:border-color .15s}.buy-med[hidden]{display:none}.buy-med:hover{border-color:var(--c-primary)}
+.buy-med a{display:flex;align-items:center;gap:var(--s-2);color:var(--c-ink);text-decoration:none}.buy-med a::after{content:"";position:absolute;inset:-2px;border-radius:inherit}.buy-med .ico{flex:none;line-height:0;color:var(--c-ink-3)}.buy-med a .ico{color:var(--c-ok)}.buy-med .go{margin-left:auto}
+.buy-med.back a .ico{color:var(--c-ink-3)}.buy-med.back .go{display:none}.buy-med .hint .ico{color:inherit}
 /* Hint_Component: подсказка по ширине строки; на компьютере ниже строки, на телефоне и планшете выше (внизу экрана панель покупки) */
 .hint button{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin:-10px;padding:0;border:0;background:none;color:var(--c-ink-3);cursor:pointer}.hint[hidden]{display:none}.hint svg{width:20px;height:20px}.hint button:hover,.hint.on button{color:var(--c-primary)}
 .hint-t{font-weight:400;position:absolute;z-index:5;left:0;bottom:calc(100% + var(--s-2));box-sizing:border-box;width:min(100%,400px);padding:var(--s-3) var(--s-4);border-radius:var(--r-m);background:var(--c-ink);color:#fff;text-wrap:pretty;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
@@ -150,14 +150,10 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:768px) and (max-width:999px){.buy{padding-left:var(--s-6)}}
 .pd .pg-dots i:only-child{visibility:visible}
 .pd .pg-main.one .pc-nav{display:none}
-/* Покупка — две группы. Сверху «что»: название, размер, комплект, медицинская версия. Снизу «купить»: цена, «В корзину» и под ней «Заказать звонок» на светлой подложке.
-   Подложка отстоит от края карточки на 8, как фото, и стоит у нижнего края; на низких ноутбуках идёт сразу за выбором и дотягивается до низа, чтобы кнопка была видна без прокрутки.
+/* Покупка — один поток на белом, без подложек: название, рейтинг, цена · размер, комплект · «В корзину» и «Заказать звонок» · медицинская версия.
+   На высоких экранах между группами 40 (внутри выбора 24) и кнопки 56, на низких ноутбуках плотнее, чтобы «В корзину» была видна без прокрутки.
    Варианты — по ширине текста, не растягивать: их может быть много, не влезли — перенос */
-.buy-p{display:contents}.buy-t{order:-2}.buy-price{order:-1}
-@media(min-width:1000px){.buy{--in:16px}.buy #sizeBox{margin-top:var(--b-b)}.buy-med{margin-top:var(--b-b)}
-.buy-p{display:flex;flex-direction:column;flex:1 0 auto;margin:var(--b-b) calc(-1*var(--in)) calc(-1*var(--in));padding:var(--in);border-radius:var(--r-l);background:var(--c-canvas)}.buy .buy-p .buy-price{margin:0 0 var(--s-4)}.buy-p .buy-btns{margin:0}}
-@media(min-width:1366px){.buy{--in:32px}}
-@media(min-width:1000px) and (min-height:901px){.buy-p{flex:none;margin-top:auto}}
+@media(min-width:1366px) and (min-height:901px){.buy{--b-a:var(--s-6);--b-b:var(--s-10)}.buy .buy-med{margin-top:var(--b-a);min-height:56px}.d-b .buy-btns .btn{--bh:56px}}
 @media(min-width:1000px){.buy .sizes{flex-wrap:wrap;margin:0;padding:0;overflow:visible}}
 @media(min-width:1000px) and (max-width:1199px){.buy .og-o .op{padding-inline:var(--s-3)}}
 @media(min-width:1000px) and (max-width:1365px){.buy h1{font-size:28px;line-height:36px}}
