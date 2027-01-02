@@ -159,8 +159,7 @@ html{scroll-padding:80px 0 96px}
 .pd [hidden],.bt-nav [hidden]{display:none!important}
 .buy .buy-price{align-items:baseline;flex-wrap:wrap;gap:0 var(--s-3)}.buy-price .sale,.bb-p .sale{color:var(--c-accent-press)}.buy-price s{font:400 20px/28px var(--font);color:var(--c-ink-3);font-variant-numeric:tabular-nums}
 .og-e{margin:0;font:600 var(--fs-m)/24px var(--font);color:var(--c-accent-press)}.og-e:not(:empty){margin-top:var(--s-2)}
-.facts .bi svg{width:24px;height:24px}
-@media(min-width:768px){.facts .bi svg{width:32px;height:32px}#use .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){#use .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .buy-price .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* невысокий ноутбук, медицинской строки нет: кнопки сразу под выбором, иначе «В корзину» уходит за экран */
 @media(min-width:1000px) and (max-height:820px){.buy:has(.buy-med[hidden]) .buy-btns{margin-top:0}}

@@ -4,13 +4,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 /* иконки Lucide 0.468.0 */
-Object.assign(ICONS,{help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
-clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
- hand:'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
- droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
- wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
- truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
- undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>'});
 /* рейтинг — как на npotpz.ru 29.12: у всех товаров 5.0. Настоящие оценки даст заказчик — поменять здесь; число отзывов — в items.js */
 const RATE='5,0';
 /* состояние: товар, размер (−1 — ещё не выбран), комплект, версия. Медицинская версия — та же страница: меняются название, пометка, характеристики; «назад» в браузере возвращает обычную */
@@ -44,8 +37,7 @@ const stars=`<span class="stars" role="img" aria-label="Оценка ${RATE} и�
 let mounted=null;
 function mount(){if(mounted===it)return;mounted=it;const t=it;
  oS.title=t.sizeTitle;oS.table=t.feet?['Размер','Длина стопы, см']:null;oS.help=t.feet?'Таблица размеров':'Выберите размер';oS.items=null;shown='';
- const ic=x=>x.body?`<i class="ico bi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BODY_ICONS[x.body]}</svg></i>`:`<i data-icon="${x.icon}"></i>`;
- $('#useBox').innerHTML=`<ul class="g4 facts">${t.uses.map(([h,x,g])=>`<li class="plate">${ic(g)}<b>${h}</b><p>${x}</p></li>`).join('')}</ul>`;
+ $('#useBox').innerHTML=`<ul class="g4 facts">${t.uses.map(([h,x,g])=>`<li class="plate"><i data-icon="${g}"></i><b>${h}</b><p>${x}</p></li>`).join('')}</ul>`;
  const rated=t.rate!=null,n=t.rate?t.rate+' отзывов':'';
  if(show('#rate',rated))$('#rate').innerHTML=stars+`<b>${RATE}</b><span>${n||'Отзывы'}</span>`;
  if(show('#reviews',rated&&t.revs)){$('#revAll').href='https://npotpz.ru/reviews-cat/'+(t.revAll?t.revAll+'/':'');

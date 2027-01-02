@@ -25,6 +25,7 @@
 | `docs/research/research_notes/…/` | Заметки исследования: ассортимент, конкуренты, юридика, UX-практики |
 | `docs/research/competitors-ux/` | Путь к покупке у конкурентов: `index.html` + снимки web/mobbin |
 | `docs/tokens/colors.html` | Цвета текущего сайта: токены темы, где какой используется, доля, контраст |
+| `docs/icons.md` | **Иконки для разработчика**: один набор Lucide 0.468.0, наше имя → имя в Lucide, что не из набора. Все лежат в `design/final/icons.js`, в других файлах иконки не заводить; рисунки частей тела — только на плитках каталога |
 | `docs/done/` | Сданный блок «Фильтрация каталога» |
 | `.claude/skills/better-ui/` | Скилл проверки UI (jakubkrehel/skills), подхватывается в новых сессиях |
 | `.agents/skills/mobile-app-ui-design/` | Скилл мобильного UI (ceorkm), ссылка в `.claude/skills/`: сетка 8/4, радиусы |
