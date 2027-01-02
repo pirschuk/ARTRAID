@@ -1,7 +1,7 @@
 /* Variant_Picker_Component: выбор варианта по кнопке «В корзину» на карточке. Какое окно открыть, решают данные товара:
    · нет ни sizes, ни fills — окна нет, товар сразу в корзине (счётчик на карточке, product-card.js);
    · fills — «Выберите наполнение»; · sizes — «Выберите размер»; · sizes, у размера третьим полем свои fills — «Выберите размер и наполнение».
-   sizes=[[название, цена, fills?]], fills=[[название, пояснение, цена, доля наполнения 0…1 для рисунка — необязательно]].
+   sizes=[[название, цена, fills?]], fills=[[название, пояснение, цена]]; пояснение — одна короткая строка, можно пустую.
    Варианты — от дешёвого к дорогому, сразу выбран самый дешёвый. Если цена у всех одна (обувь, пояс), не выбрано ничего: иначе легко получить не свой размер. Добавляет в Cart (cart.js); убрать — вторым нажатием на кнопку карточки.
    Cart.set может вернуть Promise<boolean> (корзина на сервере): окно закрывается после ответа true, при false остаётся открытым с сообщением.
    Фото — p.images[0], если есть, иначе p.base+id. Телефон — снизу, от 768 px — по центру. */
@@ -20,13 +20,13 @@ const fillsShown=()=>fills()||(p.sizes&&si<0?p.sizes.find(s=>s[2])?.[2]:null);
 const ready=()=>(!p.sizes||si>=0)&&(!fills()||fi>=0);
 const key=()=>[p.id,p.sizes?.[si]?.[0]||'',fills()?.[fi]?.[0]||''].join('|');
 const price=()=>fills()?fills()[fi][2]:p.sizes[si][1];
-const op=(name,i,on,t,x,pr,v)=>`<label class="op${v?' ic':''}">${v?fillIcon(v):''}<input type="radio" name="${name}" value="${i}"${on?' checked':''}><b>${t}</b>${x?`<span>${x}</span>`:''}${pr?`<span class="vp-op">${fmtPrice(pr)}</span>`:''}</label>`;
+const op=(name,i,on,t,x,pr)=>`<label class="op${x?' row':''}"><input type="radio" name="${name}" value="${i}"${on?' checked':''}><b>${t}</b>${x?`<span>${x}</span>`:''}${pr?`<span class="vp-op">${fmtPrice(pr)}</span>`:''}</label>`;
 /* самый дешёвый — первый (sortVariants в products.js) */
 const cheap=(a,i)=>a&&a.some(x=>x[i]!==a[0][i])?0:-1;
 const draw=()=>{
  const S=p.sizes,F=fillsShown(),same=S&&S.every(s=>s[1]===S[0][1]),two=S&&F,g=[];
  if(S)g.push(`<fieldset><legend${two?'':' class="sr"'}>Размер</legend><div class="vp-o${same||two?' s':''}" style="--k:${S.length===4&&S[0][0].length<8?4:S.length%2||S.length>4?3:2}">${S.map((s,i)=>op('vs',i,i===si,nice(s[0]),'',same||two?0:s[1])).join('')}</div></fieldset>`);
- if(F)g.push(`<fieldset><legend${two?'':' class="sr"'}>Наполнение</legend><div class="vp-o">${F.map((f,i)=>op('vf',i,i===fi,esc(f[0]),esc(f[1]),two&&si<0?0:f[2],f[3])).join('')}</div></fieldset>`);
+ if(F)g.push(`<fieldset><legend${two?'':' class="sr"'}>Наполнение</legend><div class="vp-o">${F.map((f,i)=>op('vf',i,i===fi,esc(f[0]),esc(f[1]),two&&si<0?0:f[2])).join('')}</div></fieldset>`);
  $('.vp-g').innerHTML=g.join('');foot();};
 const foot=()=>{const ok=ready(),flat=!fillsShown()&&p.sizes?.every(s=>s[1]===p.price),pr=ok?price():flat?p.price:0,old=p.old&&pr===p.price?p.old:0;
  $('.vp-pr').innerHTML=pr?`<b${old?' class="sale"':''}>${fmtPrice(pr)}</b>${old?`<s><span class="sr">Старая цена </span>${fmtPrice(old)}</s>`:''}`:'';};

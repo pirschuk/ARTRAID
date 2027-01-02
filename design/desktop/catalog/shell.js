@@ -17,9 +17,6 @@ window.photoArrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)re
  $('.pc-photo',c).insertAdjacentHTML('beforeend','<button class="pc-nav l w" type="button" aria-label="Предыдущее фото"><i data-icon="chevron-left"></i></button><button class="pc-nav r w" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
  hydrateIcons($('.pc-photo',c));const[l,r]=$$('.pc-nav',c),go=d=>{const n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth)+d;g.scrollTo({left:(i+n)%n*g.clientWidth,behavior:i<0||i>=n?'auto':'smooth'});};
  l.onclick=()=>go(-1);r.onclick=()=>go(1);};
-/* рисунок варианта: подушка сбоку, высота и число микросфер — по наполнению (доля 0…1). Разница видна без текста, на телефоне так же */
-window.fillIcon=v=>{const hi=v>.6,rows=hi?[10,17,24]:[23];
- return`<svg class="op-i" viewBox="0 0 48 34" width="48" height="34" aria-hidden="true"><path d="${hi?'M4 5Q24 0 44 5Q40 17 44 29Q24 34 4 29Q8 17 4 5Z':'M4 17Q24 12 44 17Q41 23 44 29Q24 34 4 29Q7 23 4 17Z'}" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>${rows.map(y=>[14,24,34].map(x=>`<circle cx="${x}" cy="${y}" r="2.500" fill="currentColor" opacity=".4"/>`).join('')).join('')}</svg>`;};
 /* «Недавно смотрели»: id товаров, последний — первым; хранится в браузере. Запоминаем открытую страницу товара (product.js) и нажатие на карточку */
 window.Viewed={get list(){try{return(JSON.parse(localStorage.getItem('artraid-viewed'))||[]).filter(id=>PRODUCTS.some(p=>p.id===id));}catch(e){return[];}},
  add(id){if(!id)return;const l=[id,...this.list.filter(x=>x!==id)].slice(0,13);try{localStorage.setItem('artraid-viewed',JSON.stringify(l));}catch(e){}}};

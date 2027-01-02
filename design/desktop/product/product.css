@@ -148,6 +148,5 @@ html{scroll-padding:80px 0 96px}
 @media(prefers-reduced-motion:reduce){.buy-top,.pd-rev img{transition:none}.bt-nav{animation:none!important}}
 .dlg-t{display:grid;gap:var(--s-4);box-sizing:border-box;width:min(560px,100vw - 48px);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);font:400 var(--fs-l)/28px var(--font);color:var(--c-ink)}.dlg-t h2{margin:0;font:700 24px/32px var(--font)}.dlg-t p{margin:0}.dlg-t span:not(.ico){color:var(--c-ink-3);font-size:var(--fs-m)}
 @media(max-width:374px){.specs div{grid-template-columns:1fr;gap:0}}
-/* телефон: варианты наполнения — списком на всю ширину, название и пояснение в строку не сжимаем */
-@media(max-width:767px){.opts .op.ic{flex:1 0 100%}}
-@media(max-width:359px){.opts .op.ic{column-gap:var(--s-2)}}
+/* телефон: варианты с пояснением — списком на всю ширину, сколько бы их ни было */
+@media(max-width:767px){.opts .op{flex:1 0 100%}}
