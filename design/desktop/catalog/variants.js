@@ -1,6 +1,6 @@
 /* Variant_Picker_Component: выбор варианта по кнопке «В корзину» на карточке. Какое окно открыть, решают данные товара:
    · нет ни sizes, ни fills — окна нет, товар сразу в корзине (счётчик на карточке, product-card.js);
-   · fills — «Выберите наполнение»; · sizes — «Выберите размер»; · sizes, у размера третьим полем свои fills — «Выберите размер и наполнение».
+   · fills — «Выберите комплект»; · sizes — «Выберите размер»; · sizes, у размера третьим полем свои fills — «Выберите размер и комплект».
    sizes=[[название, цена, fills?]], fills=[[название, пояснение, цена]]; пояснение — чем отличается и кому подойдёт, 1–2 короткие фразы, можно пустое. Больше 10 вариантов — сверху поиск по ним.
    Варианты — от дешёвого к дорогому, сразу выбран самый дешёвый. Если цена у всех одна (обувь, пояс), не выбрано ничего: иначе легко получить не свой размер. Добавляет в Cart (cart.js); убрать — вторым нажатием на кнопку карточки.
    Cart.set может вернуть Promise<boolean> (корзина на сервере): окно закрывается после ответа true, при false остаётся открытым с сообщением.
@@ -26,12 +26,12 @@ const cheap=(a,i)=>a&&a.some(x=>x[i]!==a[0][i])?0:-1;
 const draw=()=>{
  const S=p.sizes,F=fillsShown(),same=S&&S.every(s=>s[1]===S[0][1]),two=S&&F,g=[];
  if(S)g.push(`<fieldset><legend${two?'':' class="sr"'}>Размер</legend><div class="vp-o${same||two?' s':''}" style="--k:${S.length===4&&S[0][0].length<8?4:S.length%2||S.length>4?3:2}">${S.map((s,i)=>op('vs',i,i===si,nice(s[0]),'',same||two?0:s[1])).join('')}</div></fieldset>`);
- if(F)g.push(`<fieldset><legend${two?'':' class="sr"'}>Наполнение</legend><div class="vp-o">${F.map((f,i)=>op('vf',i,i===fi,esc(f[0]),esc(f[1]),two&&si<0?0:f[2])).join('')}</div></fieldset>`);
+ if(F)g.push(`<fieldset><legend${two?'':' class="sr"'}>Комплект</legend><div class="vp-o">${F.map((f,i)=>op('vf',i,i===fi,esc(f[0]),esc(f[1]),two&&si<0?0:f[2])).join('')}</div></fieldset>`);
  $('.vp-g').innerHTML=g.join('');optFind($('.vp-g'));foot();};
 const foot=()=>{const ok=ready(),flat=!fillsShown()&&p.sizes?.every(s=>s[1]===p.price),pr=ok?price():flat?p.price:0,old=p.old&&pr===p.price?p.old:0;
  $('.vp-pr').innerHTML=pr?`<b${old?' class="sale"':''}>${fmtPrice(pr)}</b>${old?`<s><span class="sr">Старая цена </span>${fmtPrice(old)}</s>`:''}`:'';};
 window.openVariants=(x,btn)=>{p=x;from=btn;si=cheap(p.sizes,1);fi=cheap(fills(),2);
- const F=p.fills||p.sizes?.some(s=>s[2]);$('h2').textContent='Выберите '+(p.sizes?F?'размер и наполнение':'размер':'наполнение');
+ const F=p.fills||p.sizes?.some(s=>s[2]);$('h2').textContent='Выберите '+(p.sizes?F?'размер и комплект':'размер':'комплект');
  $('img').src=p.images?.[0]||p.base+p.id+'-1.webp';$('.vp-n').textContent=p.name;$('.vp-err').textContent='';draw();
  d.showModal();$('.vp-body').scrollTop=0;document.documentElement.style.overflow='hidden';d.classList.remove('kbd');($('input:checked')||$('input')).focus({preventScroll:true});};
 /* рамка фокуса — только при выборе с клавиатуры */
@@ -41,7 +41,7 @@ d.addEventListener('submit',e=>e.preventDefault());
 d.addEventListener('change',e=>{const i=+e.target.value,n=e.target.name;if(n==='vs'){si=i;if(!fills()?.[fi])fi=cheap(fills(),2);}else fi=i;$('.vp-err').textContent='';draw();$(`[name=${n}][value="${i}"]`).focus({preventScroll:true});});
 d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))return d.close();
  const b=e.target.closest('.vp-act button');if(!b)return;
- if(!ready()){const s=p.sizes&&si<0,f=fillsShown()&&fi<0;$('.vp-err').textContent='Сначала выберите '+(s?f?'размер и наполнение':'размер':'наполнение');$(`[name=${s?'vs':'vf'}]`).focus();return;}
+ if(!ready()){const s=p.sizes&&si<0,f=fillsShown()&&fi<0;$('.vp-err').textContent='Сначала выберите '+(s?f?'размер и комплект':'размер':'комплект');$(`[name=${s?'vs':'vf'}]`).focus();return;}
  const r=Cart.set(key(),true);if(!r?.then)return d.close();
  $('.vp-err').textContent='';b.disabled=true;r.then(ok=>{b.disabled=false;if(ok)d.close();else $('.vp-err').textContent='Не получилось добавить. Проверьте интернет и попробуйте ещё раз';});});
 }
