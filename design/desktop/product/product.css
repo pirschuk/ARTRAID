@@ -91,16 +91,15 @@ html{scroll-padding:80px 0 96px}
 .buy-med.back{background:var(--c-canvas)}.buy-med.back>.ico{color:var(--c-primary)}.buy-med.back:hover{background:var(--c-primary-soft)}
 
 /* Buy_Top_Component: мини-карточка сверху при прокрутке. Телефон и планшет — фото, название, цена; компьютер — ещё и кнопки, на всю область 1344 */
-.buy-top{position:fixed;z-index:25;left:var(--px);right:var(--px);top:calc(var(--hh,0px) + var(--s-2));display:flex;align-items:center;box-sizing:border-box;height:64px;gap:var(--s-5);padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 8px 24px rgb(52 56 67/.12);transition:top .25s ease,translate .25s ease,visibility .25s}
-/* один уровень, как у ДНС: фото и цена · разделы страницы · «В корзину» и звонок. Пока меню страницы на экране (нет .join), на месте разделов — название */
-.bt-nav{display:none;flex:1;min-width:0;gap:0;padding-inline:var(--s-2);overflow:auto hidden;scrollbar-width:none;mask:linear-gradient(90deg,#0000,#000 var(--s-2),#000 calc(100% - var(--s-2)),#0000)}.bt-nav::-webkit-scrollbar{display:none}
-.d-b .bt-nav .btn{--bh:48px;flex:none;width:auto;margin-inline:auto;padding-inline:var(--s-2)}.d-b .bt-nav [aria-current]{background:var(--c-primary-soft);color:var(--c-primary)}
-.join .bt-nav{display:flex;animation:btn-in .2s ease}@keyframes btn-in{from{opacity:0}}
-.buy-top.join{gap:var(--s-2)}.join #mini{flex:none}.join .mini-prod{gap:var(--s-2)}.join .mp-name{display:none}.buy-top.join .mini-prod .mp-t{display:block}.join .mp-row{display:block}.join .mp-note{display:block;font-size:var(--fs-s);line-height:20px}.buy-top.join .mp-price{display:block;font:700 20px/28px var(--font)}
-@media(min-width:768px){html{scroll-padding-top:calc(var(--hh,80px) + var(--bt,64px) + 32px)}}
+.buy-top{position:fixed;z-index:25;left:var(--px);right:var(--px);top:calc(var(--hh,0px) + var(--s-2));display:flex;align-items:center;box-sizing:border-box;height:56px;gap:var(--s-4);padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:0 8px 24px rgb(52 56 67/.12);transition:top .25s ease,translate .25s ease,visibility .25s}
+/* один уровень 56: слева разделы страницы, справа весь товар вместе — фото, цена, «В корзину», звонок. Вид один, без промежуточных */
+.bt-nav{display:flex;flex:1;min-width:0;gap:var(--s-1);overflow:auto hidden;scrollbar-width:none}.bt-nav::-webkit-scrollbar{display:none}
+.d-b .bt-nav .btn{--bh:40px;--br:var(--r-l);--bf:500 var(--fs-s)/20px var(--font);flex:none;width:auto;padding-inline:var(--s-3)}.d-b .bt-nav [aria-current]{background:var(--c-primary-soft);color:var(--c-primary)}
+#mini{flex:none}.buy-top .mini-prod{position:static;width:auto;max-width:none;gap:var(--s-2);padding:0;border-radius:var(--r-s);background:none;box-shadow:none;transition:none}
+.buy-top .mini-prod img{width:30px;height:40px;border-radius:var(--r-s)}.buy-top .mp-name{display:none}.buy-top :is(.mp-t,.mp-row,.mp-price,.mp-note){display:block}.buy-top .mp-price{font:700 var(--fs-m)/20px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}.buy-top .mp-note{font:400 12px/16px var(--font);color:var(--c-ink-3);white-space:nowrap}
+@media(min-width:768px){.pd-nav{transition:opacity .2s,visibility .2s}.pd-nav.up{opacity:0;visibility:hidden}}
+@media(min-width:768px){html{scroll-padding-top:calc(var(--hh,80px) + var(--bt,56px) + 32px)}}
 .buy-top.off{translate:0 calc(-100% - var(--hh,0px) - 40px);visibility:hidden}
-#mini{flex:1;min-width:0}.buy-top .mini-prod{position:static;max-width:none;padding:0;border-radius:var(--r-l);background:none;box-shadow:none;transition:none}
-.buy-top .mini-prod img{width:36px;height:48px;border-radius:var(--r-s)}.mp-t{flex:1}.mp-row{align-items:baseline}.mp-price{font-variant-numeric:tabular-nums;white-space:nowrap}.mp-note{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 var(--fs-m)/24px var(--font)}
 .bt-act{display:none}
 .buy-bar{max-width:none;padding-inline:var(--px);}
 .buy-bar .pc-step,.bt-act .pc-step{border-radius:var(--r-l)}.bt-act .pc-step-l{display:none}
@@ -134,8 +133,7 @@ html{scroll-padding:80px 0 96px}
 @media(min-width:768px) and (max-width:999px){.plate{padding:var(--s-4)}.pd-revs{grid-template-columns:repeat(3,minmax(0,1fr))}.rv-score{grid-column:1/-1;flex-direction:row;align-items:center}.d-b .rv-score b{margin:0 var(--s-3) 0 0;font-size:64px;line-height:64px}.pd-tech h3{font-size:20px;line-height:28px}.pd-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.buy h1{font-size:32px;line-height:40px}}
 @media(min-width:1000px){
 .pd{--sec:64px}
-.buy-bar{display:none}.bt-act{display:grid;grid-template-columns:152px 48px;gap:var(--s-2)}.d-b .bt-act .btn{--bh:48px;--bf:600 var(--fs-l)/24px var(--font)}
-.buy-top .mp-t{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 var(--s-5)}.buy-top .mp-row{display:contents}.buy-top .mp-name{grid-column:1}.buy-top .mp-note{grid-column:1;grid-row:2}.buy-top .mp-price{grid-column:2;grid-row:1/3;font:800 28px/32px var(--font)}
+.buy-bar{display:none}.bt-act{display:grid;grid-template-columns:128px 40px;gap:var(--s-2)}.d-b .bt-act .btn{--bh:40px;--br:var(--r-l);--bg:var(--s-2);--bi:20px;--bf:600 var(--fs-s)/20px var(--font)}
 /* фото 3:4 целиком: высота от экрана, миниатюры слева той же высоты */
 .pd-hero{--ph-h:clamp(608px,100vh - 260px,760px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--s-6)}
 .pd-gal{display:flex;gap:var(--s-2)}.pg-sc{width:calc(var(--ph-h)*.75);height:var(--ph-h);aspect-ratio:auto}.pg-dots{display:none}
@@ -157,5 +155,3 @@ html{scroll-padding:80px 0 96px}
 @media(prefers-reduced-motion:reduce){.buy-top,.pd-rev img{transition:none}.bt-nav{animation:none!important}}
 .dlg-t{display:grid;gap:var(--s-4);box-sizing:border-box;width:min(560px,100vw - 48px);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);font:400 var(--fs-l)/28px var(--font);color:var(--c-ink)}.dlg-t h2{margin:0;font:700 24px/32px var(--font)}.dlg-t p{margin:0}.dlg-t span:not(.ico){color:var(--c-ink-3);font-size:var(--fs-m)}
 @media(max-width:374px){.specs div{grid-template-columns:1fr;gap:0}}
-/* ноутбук 1366: все разделы меню видны без прокрутки */
-@media(min-width:1000px) and (max-width:1423px){.bt-act{grid-template-columns:112px 48px}.bt-act .pp-act .ico{display:none}}

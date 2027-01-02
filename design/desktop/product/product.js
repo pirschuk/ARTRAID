@@ -82,12 +82,10 @@ const drawMini=()=>{const n=med?MED_NAME:NAME;$('.bb-p b').textContent=fmtPrice(
 /* нажатие на мини-карточку — назад к выбору размера */
 mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));
 mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mini.click();}});
-/* купить можно всегда: цена ушла под шапку — сверху плашка с ценой (от 1000 px и с кнопками); на планшете и телефоне кнопки внизу экрана */
+/* купить можно всегда: «В корзину» ушла под шапку (планшет: цена) — сверху плашка, сразу в одном виде: разделы слева, весь товар справа. Меню страницы в этот момент прячется — оно переехало в плашку */
 const center=n=>{const a=$('[aria-current]',n);n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:calm()});};
-const quick=()=>{const h=hdrH();
- topBar.classList.toggle('off',$('.buy-price').getBoundingClientRect().bottom>h);
- /* меню страницы ушло под плашку — его разделы встают в неё на место названия, всё в один уровень */
- const r=nav.getBoundingClientRect(),st=r.top+r.height/2<=h+8+topBar.offsetHeight;if(st!==topBar.classList.contains('join')){topBar.classList.toggle('join',st);if(st)center(bt);}};
+const quick=()=>{const k=$('.buy-btns'),on=(k.offsetHeight?k.firstElementChild:$('.buy-price')).getBoundingClientRect().bottom<=hdrH();
+ if(on===!topBar.classList.contains('off'))return;topBar.classList.toggle('off',!on);nav.classList.toggle('up',on);if(on)center(bt);};
 
 function sync(){
  const c=cur();
