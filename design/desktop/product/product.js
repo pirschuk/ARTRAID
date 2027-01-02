@@ -74,7 +74,7 @@ sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
 /* быстрая покупка при прокрутке: сверху Buy_Top (на компьютере с кнопками); на планшете и телефоне Buy_Bar всегда внизу экрана. «В корзине» — во всех местах сразу */
 $('#buyBar').outerHTML=buyBarHTML(0,'<i data-icon="phone"></i><span>Заказать звонок</span>').replace('data-c="Buy_Bar_Component">','data-c="Buy_Bar_Component"><p class="bb-p" aria-live="polite"><b></b><span></span></p>');
-const nav=$('#nav'),bt=$('#btNav'),acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
+const bt=$('#btNav'),acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
 const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(Cart.has(cartKey())?1:0);hydrateIcons(a);});
 document.addEventListener('cart-change',drawCart);
 acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;Cart.set(cartKey(),!Cart.has(cartKey()));a.querySelector('.btn').focus({preventScroll:true});}));
@@ -85,7 +85,7 @@ mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 /* купить можно всегда: «В корзину» ушла под шапку (планшет: цена) — сверху плашка, сразу в одном виде: разделы слева, весь товар справа. Меню страницы в этот момент прячется — оно переехало в плашку */
 const center=n=>{const a=$('[aria-current]',n);n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:calm()});};
 const quick=()=>{const k=$('.buy-btns'),on=(k.offsetHeight?k.firstElementChild:$('.buy-price')).getBoundingClientRect().bottom<=hdrH();
- if(on===!topBar.classList.contains('off'))return;topBar.classList.toggle('off',!on);nav.classList.toggle('up',on);if(on)center(bt);};
+ if(on===!topBar.classList.contains('off'))return;topBar.classList.toggle('off',!on);if(on)center(bt);};
 
 function sync(){
  const c=cur();
@@ -120,13 +120,13 @@ function place(){const h=hdrH(),b=document.body.style,t=hero.getBoundingClientRe
 const upd=()=>{tick=false;const y=scrollY;if(Math.abs(y-last)>=6||hdrFixed()&&hdr.classList.contains('hid')){hdr.classList.toggle('hid',!hdrFixed()&&(y>last||performance.now()<lock)&&y>hdr.offsetHeight);last=y;place();}hdr.classList.toggle('lift',y>0);quick();};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(buy);
 /* Section_Nav_Component: меню разделов. Всё открыто, меню ведёт к разделу; от 768 px держится под плашкой с ценой до конца страницы и срастается с ней. Активный — тот, что сейчас под меню */
-bt.innerHTML=nav.innerHTML;const links=$$('a',nav),links2=$$('a',bt),secs=links.map(a=>$(a.getAttribute('href')));let onSec=0;
+const links=$$('a',bt),secs=links.map(a=>$(a.getAttribute('href')));let onSec=0;
 /* пока едем к разделу, шапка не возвращается: длинный переход идёт дольше секунды; первые 0,4 с окончания не считаем — это хвост прошлой прокрутки */
 addEventListener('scrollend',()=>{if(lock&&lock-performance.now()<3600){last=scrollY;lock=0;}});
 const toSec=s=>{lock=performance.now()+4000;if(!hdrFixed()){hdr.classList.add('hid');place();}/* сразу к высоте закреплённой полосы, иначе промах на разницу шапок */s.scrollIntoView({behavior:calm()});s.tabIndex=-1;s.focus({preventScroll:true});};
-const spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i;});if(k===onSec)return;[links,links2].forEach(l=>{l[onSec].removeAttribute('aria-current');l[k].setAttribute('aria-current','true');});onSec=k;center(nav);center(bt);};
+const spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i;});if(k===onSec)return;links[onSec].removeAttribute('aria-current');links[k].setAttribute('aria-current','true');onSec=k;center(bt);};
 /* адрес страницы хранит размер (#32), поэтому переходы к разделам его не меняют */
-document.addEventListener('click',e=>{const a=e.target.closest('.pd-nav a,.bt-nav a,.buy-rate');if(a){e.preventDefault();toSec($(a.getAttribute('href')));}});
+document.addEventListener('click',e=>{const a=e.target.closest('.bt-nav a,.buy-rate');if(a){e.preventDefault();toSec($(a.getAttribute('href')));}});
 addEventListener('scroll',spy,{passive:true});
 /* документ или видео поверх страницы */
 const dlg=$('#dlg'),box=$('div',dlg);
