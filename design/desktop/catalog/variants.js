@@ -54,7 +54,7 @@ function optFind(box){const ops=[...box.querySelectorAll('.op')],old=box.parentN
  f.oninput=run;f.onchange=e=>e.stopPropagation();run();}
 /* Option_Group_Component: выбор варианта на странице товара — одинаково для размера, наполнения, комплекта, чего угодно.
    items=[{v,n,text?,price?}]: n — короткое название (кнопка); text — 1–2 фразы «чем отличается и кому подойдёт», в панели; price — в панели.
-   До 6 вариантов — кнопки, больше — одно поле, открывает панель. Ссылка «Чем отличаются?» есть, если хоть у одного варианта заполнен text.
+   Все варианты всегда видны кнопками в одной строке; не поместились — строка листается вбок. Ссылка «Чем отличаются?» есть, если хоть у одного варианта заполнен text. o.table=[подписи двух колонок] и val у вариантов — вместо неё «Таблица размеров» (обувь).
    Панель Option_Panel_Component — то же окно, что у выбора в каталоге (.vp): телефон снизу, от 768 по центру. Выбор действует после «Выбрать». */
 {
 document.body.insertAdjacentHTML('beforeend',`<dialog class="vp og-p" data-c="Option_Panel_Component" aria-labelledby="ogT"><form class="vp-in" method="dialog">
@@ -63,7 +63,7 @@ document.body.insertAdjacentHTML('beforeend',`<dialog class="vp og-p" data-c="Op
  <footer class="vp-foot"><button class="btn btn-primary" type="button" data-ok>Выбрать</button><button class="btn btn-secondary" type="button" data-callback><i data-icon="phone"></i>Помогите выбрать</button></footer></form></dialog>`);
 const d=document.querySelector('.og-p'),$=s=>d.querySelector(s);hydrateIcons(d);let act=null,from=null;
 const open=(o,btn)=>{act=o;from=btn;$('h2').textContent=o.help;d.querySelector('.og-f')?.remove();d.querySelector('.og-0')?.remove();
- $('.vp-o').innerHTML=o.items.map(x=>`<label class="op row"><input type="radio" name="ogp" value="${x.v}"${x.v===o.sel?' checked':''}><b>${x.n}</b>${x.text?`<span>${x.text}</span>`:''}${x.price?`<span class="vp-op">${fmtPrice(x.price)}</span>`:''}</label>`).join('');
+ $('.vp-o').innerHTML=(o.table?`<div class="og-t">${o.table.map(c=>`<span>${c}</span>`).join('')}</div>`:'')+o.items.map(x=>`<label class="op row"><input type="radio" name="ogp" value="${x.v}"${x.v===o.sel?' checked':''}><b>${x.n}</b>${x.text?`<span>${x.text}</span>`:''}${o.table?`<span class="vp-op">${x.val}</span>`:x.price?`<span class="vp-op">${fmtPrice(x.price)}</span>`:''}</label>`).join('');
  optFind($('.vp-o'));d.showModal();document.documentElement.style.overflow='hidden';d.classList.remove('kbd');const c=$('input:checked');c?.focus({preventScroll:true});$('.vp-body').scrollTop=c?Math.max(0,c.parentNode.offsetTop-$('.vp-body').offsetTop-120):0;};
 d.addEventListener('keydown',e=>/^(Tab|Arrow|Home|End)/.test(e.key)&&d.classList.add('kbd'));d.addEventListener('pointerdown',()=>d.classList.remove('kbd'));
 d.addEventListener('submit',e=>e.preventDefault());d.addEventListener('change',e=>e.stopPropagation());
@@ -72,14 +72,17 @@ d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x],[data
  if(e.target.closest('[data-ok]')){const v=$('input:checked')?.value;d.close();if(v!=null)act.pick(act.items.find(x=>String(x.v)===v).v);}});
 window.optionGroup=(box,o)=>{
  const id='og-'+o.name;box.classList.add('og');box.dataset.c='Option_Group_Component';box.setAttribute('aria-labelledby',id);
- const draw=(items,sel)=>{const same=o.items&&o.items.map(x=>x.v)+''===items.map(x=>x.v)+'';o.items=items;o.sel=sel;const cur=items.find(x=>x.v===sel),field=items.length>6;
+ const ask=o=>o.table||o.items.some(x=>x.text);
+ const draw=(items,sel)=>{const same=o.items&&o.items.map(x=>x.v)+''===items.map(x=>x.v)+'';o.items=items;o.sel=sel;
   if(!same){
-   box.innerHTML=`<div class="og-h"><span id="${id}">${o.title}</span>${items.some(x=>x.text)?'<button class="btn btn-text m og-q" type="button">Чем отличаются?</button>':''}</div>`+
-    (field?`<button class="og-s" type="button" aria-haspopup="dialog"><b></b><i data-icon="chevron-down"></i></button>`:`<div class="og-o${o.row?' sizes':''}">${items.map(x=>`<label class="op"><input type="radio" name="${o.name}" value="${x.v}"><b>${x.n}</b></label>`).join('')}</div>`);
-   hydrateIcons(box);box.querySelectorAll('.og-q,.og-s').forEach(b=>b.onclick=()=>open(o,b));}
-  if(field){box.querySelector('.og-s b').textContent=cur?cur.n:'Выберите вариант';}
-  else{box.querySelectorAll('.op input').forEach(r=>r.checked=r.value===String(sel));
-   const r=box.querySelector('.sizes'),l=r?.querySelector(':checked')?.parentNode;if(l)r.scrollTo({left:l.offsetLeft-(r.clientWidth-l.offsetWidth)/2,behavior:'smooth'});}};
+   box.innerHTML=`<div class="og-h"><span id="${id}">${o.title}</span>${ask(o)?`<button class="btn btn-text m og-q" type="button">${o.table?'Таблица размеров':'Чем отличаются?'}</button>`:''}</div>`+
+    `<div class="og-w"><div class="og-o">${items.map(x=>`<label class="op"><input type="radio" name="${o.name}" value="${x.v}"><b>${x.n}</b></label>`).join('')}</div>${['left','right'].map(d=>`<button class="og-a ${d}" type="button" tabindex="-1" aria-hidden="true" hidden><i data-icon="chevron-${d}"></i></button>`).join('')}</div>`;
+   hydrateIcons(box);const q=box.querySelector('.og-q');if(q)q.onclick=()=>open(o,q);
+   /* не поместились — строка листается вбок; мышью — стрелками у края */
+   const r=box.querySelector('.og-o'),[a,b]=box.querySelectorAll('.og-a'),st=()=>{const m=r.scrollWidth-r.clientWidth;a.hidden=r.scrollLeft<4;b.hidden=r.scrollLeft>m-4;};
+   r.onscroll=st;box.ro?.disconnect();(box.ro=new ResizeObserver(st)).observe(r);[a,b].forEach((x,i)=>x.onclick=()=>r.scrollBy({left:(i*2-1)*r.clientWidth*.7,behavior:'smooth'}));}
+  box.querySelectorAll('.op input').forEach(r=>r.checked=r.value===String(sel));
+  const r=box.querySelector('.og-o'),l=r.querySelector(':checked')?.parentNode;if(l)r.scrollTo({left:l.offsetLeft-(r.clientWidth-l.offsetWidth)/2,behavior:'smooth'});};
  box.addEventListener('change',e=>{if(e.target.name===o.name){e.stopPropagation();o.pick(o.items.find(x=>String(x.v)===e.target.value).v);}});
  return draw;};
 }

@@ -1,5 +1,5 @@
 /* Страница товара: один движок на все товары. Данные — items.js (ITEMS), цены и размеры — каталог; товар, размер, комплект и версия стоят в адресе (#poyas-120x14, #32-soft, #maska-med).
-   Нет данных для блока — блок и его пункт в меню скрываются. */
+   Нет отзывов — блок отзывов и его пункт в меню скрываются; остальные блоки есть всегда. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -18,7 +18,6 @@ let it=ITEMS[0],si=0,fl=0,med=false,sz;
 /* цена у размеров одна — размер заранее не выбираем, иначе легко купить не свой; разная — сразу самый дешёвый */
 const start=t=>t.sizes.length>1&&t.sizes.every(s=>s.price===t.sizes[0].price)?-1:0;
 const setSize=i=>{si=i;sz=i<0?{...it.sizes[0],k:'',n:'',raw:''}:it.sizes[i];};
-const many=()=>it.sizes.length>1;
 const pid=()=>med?it.med.id||sz.med:it.ids?it.ids[sz.k]:it.id;
 const cartKey=()=>[pid(),med||it.ids?'':sz.raw,!med&&sz.fills?sz.fills[fl].n:''].join('|');
 const nm=()=>med?it.med.name:it.name;
@@ -37,24 +36,21 @@ const pick=f=>v=>{f(v);save();sync();};
 const oS={name:'size',title:'',help:'Выберите размер',row:true,pick:pick(v=>{setSize(v);fl=0;})};
 const drawS=optionGroup($('#sizeBox'),oS);
 const drawF=optionGroup($('#fillBox'),{name:'fill',title:'Комплект',help:'Чем отличаются комплекты',pick:pick(v=>fl=v)});
-const drawOpts=()=>{$('#sizeBox').hidden=!many();if(many())drawS(it.sizes.map((s,v)=>({v,n:s.n,price:v===si&&!med?cur().price:s.price,med:s.med})).filter(x=>!med||x.med),si);
- $('#fillBox').hidden=!sz.fills||med;if(sz.fills)drawF(sz.fills.map((f,v)=>({...f,v})),fl);};
+const drawOpts=()=>{drawS(it.sizes.map((s,v)=>({v,n:s.n,val:s.val,price:s.price,med:s.med})).filter(x=>!med||x.med),si);
+  $('#fillBox').hidden=!sz.fills||med;if(sz.fills)drawF(sz.fills.map((f,v)=>({...f,v})),fl);};
 
 const stars=`<span class="stars" role="img" aria-label="Оценка ${RATE} из 5">${'<i data-icon="star"></i>'.repeat(5)}</span>`,show=(s,on)=>{$(s).hidden=!on;return on;};
 /* всё, что зависит от товара, но не от размера; пустые блоки скрываются вместе с пунктом меню */
 let mounted=null;
 function mount(){if(mounted===it)return;mounted=it;const t=it;
- oS.title=t.sizeTitle||'Размер';oS.items=null;shown='';
+ oS.title=t.sizeTitle;oS.table=t.feet?['Размер','Длина стопы, см']:null;oS.help=t.feet?'Таблица размеров':'Выберите размер';oS.items=null;shown='';
  const ic=x=>x.body?`<i class="ico bi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BODY_ICONS[x.body]}</svg></i>`:`<i data-icon="${x.icon}"></i>`;
- if(show('#use',t.uses)){const im=t.uses[0][2].img;$('#useBox').innerHTML=im?`<div class="pd-use">${t.uses.map(([h,x,g])=>`<figure><img src="${g.img}" alt="" width="1600" height="900" loading="lazy"><figcaption><h3>${h}</h3><p>${x}</p></figcaption></figure>`).join('')}</div>`:`<ul class="g4 facts${t.uses.length===2?' two':''}">${t.uses.map(([h,x,g])=>`<li class="plate">${ic(g)}<b>${h}</b><p>${x}</p></li>`).join('')}</ul>`;}
+ $('#useBox').innerHTML=`<ul class="g4 facts">${t.uses.map(([h,x,g])=>`<li class="plate">${ic(g)}<b>${h}</b><p>${x}</p></li>`).join('')}</ul>`;
  const rated=t.rate!=null,n=t.rate?t.rate+' отзывов':'';
  if(show('#rate',rated))$('#rate').innerHTML=stars+`<b>${RATE}</b><span>${n||'Отзывы'}</span>`;
  if(show('#reviews',rated&&t.revs)){$('#revAll').href='https://npotpz.ru/reviews-cat/'+(t.revAll?t.revAll+'/':'');
-  $('#revBox').dataset.n=t.revs.length;
   $('#revBox').innerHTML=`<div class="rv-score"><b>${RATE}</b>${stars}<p>${n?n+' '+t.about:'Средняя оценка'}</p></div>`+t.revs.map(([v,x,g={}])=>`<article class="pd-rev"><a href="https://player.vimeo.com/video/${v}" target="_blank" rel="noopener" data-video="${v}" aria-label="Смотреть видео"><img src="${g.img||`img/rv-${v}.webp`}" alt="" loading="lazy"${g.pos?` style="object-position:${g.pos}"`:''}><i data-icon="play"></i></a><p>${x}</p><button class="btn btn-secondary m rv-more" type="button">Подробнее</button></article>`).join('');}
- show('#how',t.tech);
- if(show('#docs',t.docs)){const l=show('#labBox',t.labs);$('#docHead').classList.toggle('sub',!!l);$('#navDocs').textContent=l?'Испытания и документы':'Документы';
-  $('#docList').innerHTML=t.docs.map(i=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${DOCS[i]}</span></button>`).join('');}
+ $('#docList').innerHTML=t.docs.map(i=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${DOCS[i]}</span></button>`).join('');
  $$('a',bt).forEach(a=>a.hidden=$(a.getAttribute('href')).hidden);
  goods(more,t.more);hydrateIcons(document);}
 
@@ -74,7 +70,7 @@ const [pl,pr]=$$('.pg-main .pc-nav');
 const go=i=>{const n=sc.children.length;sc.scrollTo({left:(i+n)%n*sc.clientWidth,behavior:i<0||i>=n?'auto':calm()});};
 pl.onclick=()=>go(ph-1);pr.onclick=()=>go(ph+1);
 th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b));});
-sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const t=th.children[i];if(th.scrollWidth>th.clientWidth&&t)th.scrollTo({left:t.offsetLeft-(th.clientWidth-t.offsetWidth)/2,behavior:calm()});},{passive:true});
+sc.addEventListener('scroll',()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);if(i===ph)return;ph=i;[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...th.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const t=th.children[i];if(t)th.scrollTo({left:t.offsetLeft-(th.clientWidth-t.offsetWidth)/2,top:t.offsetTop-(th.clientHeight-t.offsetHeight)/2,behavior:calm()});},{passive:true});
 sc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(ph+d);}});
 
 const hdrH=()=>hdr.classList.contains('hid')?56:hdr.offsetHeight; /* 56 = --pin */
@@ -86,7 +82,7 @@ const sized=()=>{if(si>=0)return true;const b=$('#sizeBox');$('#sizeErr').textCo
 const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(Cart.has(cartKey())?1:0);hydrateIcons(a);});
 document.addEventListener('cart-change',drawCart);
 acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!sized())return;Cart.set(cartKey(),!Cart.has(cartKey()));a.querySelector('.btn').focus({preventScroll:true});}));
-const note=()=>si<0?'Нужен размер':many()?sz.n+it.unit:'',oldP=()=>!med&&it.p.old&&cur().price===it.p.price?it.p.old:0;
+const note=()=>si<0?'Нужен размер':sz.n+it.unit,oldP=()=>!med&&it.p.old&&cur().price===it.p.price?it.p.old:0;
 const drawMini=()=>{const n=nm(),pr=cur().price;$('.bb-p b').textContent=fmtPrice(pr);$('.bb-p b').classList.toggle('sale',!!oldP());$('.bb-s').textContent=note();$('.bb-n').textContent=n;$('.bb-p img').src=photo(1);$('.bb-p').setAttribute('aria-label',[n,fmtPrice(pr),note(),'вернуться к выбору'].filter(Boolean).join(', '));mini.innerHTML=miniProductHTML({img:photo(1),name:n,price:pr,old:oldP(),note:note()}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться наверх');};
 /* нажатие на мини-карточку — назад к выбору размера */
 const toBuy=()=>scrollTo({top:innerWidth<768?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()});

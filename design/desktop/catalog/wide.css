@@ -317,10 +317,11 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 @media(min-width:768px){.vp{inset:0;margin:auto;height:fit-content;border-radius:var(--r-xl);opacity:0;translate:0 20px}.vp[open]{opacity:1}@starting-style{.vp[open]{opacity:0;translate:0 20px}}
 .vp-head{padding:var(--s-5) var(--s-3) var(--s-2) var(--s-6)}.vp-body{padding:var(--s-1) var(--s-6) var(--s-5)}.vp-foot{padding:var(--s-4) var(--s-6) var(--s-6)}}
 @media(prefers-reduced-motion:reduce){.vp,.vp::backdrop{transition:none}}
-/* Option_Group_Component (variants.js): заголовок и «Чем отличаются?», кнопки или поле */
+/* Option_Group_Component (variants.js): заголовок и «Чем отличаются?» или «Таблица размеров», варианты строкой */
 .og-h{display:flex;min-height:36px;flex-wrap:wrap;align-items:center;gap:0 var(--s-3);margin-bottom:var(--s-1);font:600 var(--fs-l)/28px var(--font)}.d-b .og-q{width:auto;margin-block:-4px;padding:0}.d-b .og-q:is(:hover,:active){background:none;color:var(--c-primary-press)}
-.og-o:not(.sizes){display:flex;flex-wrap:wrap;gap:var(--s-2)}.og-o .op{flex:none;align-items:center;min-height:48px;padding:0 var(--s-4)}
-.og-s{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);width:100%;min-height:48px;padding:var(--s-2) var(--s-4);border:0;border-radius:var(--r-m);background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-primary);color:var(--c-primary);text-align:left;cursor:pointer}.og-s b{font:600 var(--fs-l)/24px var(--font)}.og-s .ico{flex:none;line-height:0}
+.og-w{position:relative}.og-o{position:relative;display:flex;gap:var(--s-2);margin:-4px calc(-1*var(--bp,0px));padding:4px var(--bp,0px);overflow:auto hidden;scrollbar-width:none;scroll-padding-inline:var(--bp,0px)}.og-o::-webkit-scrollbar{display:none}.og-o .op b{white-space:nowrap}
+.og-a{position:absolute;z-index:1;top:0;bottom:0;right:calc(-1*var(--bp,0px));display:grid;place-items:center end;width:80px;padding:0 var(--s-3) 0 0;border:0;background:linear-gradient(90deg,transparent,var(--c-surface) 60%);color:var(--c-primary);cursor:pointer}.og-a.left{right:auto;left:calc(-1*var(--bp,0px));place-items:center start;padding:0 0 0 var(--s-3);background:linear-gradient(-90deg,transparent,var(--c-surface) 60%)}.og-a[hidden]{display:none}@media(hover:none){.og-a{display:none}}
+.og-t{display:flex;justify-content:space-between;padding:0 var(--s-4);color:var(--c-ink-3);font:400 var(--fs-m)/24px var(--font)}.og-o .op{flex:none;align-items:center;min-height:48px;padding:0 var(--s-4)}
 .og-p .vp-foot{display:grid;gap:var(--s-2)}.og-p .vp-body{gap:var(--s-3)}.og-0{margin:0;font:400 var(--fs-m)/24px var(--font)}.op[hidden],.og-0[hidden]{display:none}.og-f{flex:none}
 @media(min-width:768px){.og-p{max-width:560px}.og-p .vp-foot{grid-template-columns:1fr 1fr}}
 /* число на корзине (cart.js) */
