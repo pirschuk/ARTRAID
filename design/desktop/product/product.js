@@ -78,7 +78,7 @@ const bt=$('#btNav'),acts=$$('.pp-act'),mini=$('#mini'),topBar=$('#buyTop');
 const drawCart=()=>acts.forEach(a=>{a.innerHTML=pcBuyHTML(Cart.has(cartKey())?1:0);hydrateIcons(a);});
 document.addEventListener('cart-change',drawCart);
 acts.forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;Cart.set(cartKey(),!Cart.has(cartKey()));a.querySelector('.btn').focus({preventScroll:true});}));
-const drawMini=()=>{const n=med?MED_NAME:NAME;$('.bb-p b').textContent=fmtPrice(cur().price);$('.bb-p span').textContent=sz.n+(!med&&sz.fills?', '+sz.fills[fl].n.split(' ')[0].toLowerCase():' см');mini.innerHTML=miniProductHTML({img:`img/${sz.k}-1.webp`,name:n,price:cur().price,note:sz.n+(!med&&sz.fills?', '+sz.fills[fl].n.split(' ')[0].toLowerCase():' см')}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться к выбору размера');};
+const drawMini=()=>{const n=med?MED_NAME:NAME;$('.bb-p b').textContent=fmtPrice(cur().price);$('.bb-p span').textContent=sz.n+' см';mini.innerHTML=miniProductHTML({img:`img/${sz.k}-1.webp`,name:n,price:cur().price,note:sz.n+' см'}).replace(' off"','"').replace(' aria-hidden="true"','').replace('Наверх, к фото',n+', вернуться к выбору размера');};
 /* нажатие на мини-карточку — назад к выбору размера */
 mini.addEventListener('click',()=>scrollTo({top:innerWidth<1000?buy.getBoundingClientRect().top+scrollY-hdr.offsetHeight-12:0,behavior:calm()}));
 mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mini.click();}});
