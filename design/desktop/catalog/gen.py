@@ -46,7 +46,7 @@ DFTR = f'''<div class="df">
 # блок звонка: заголовок и текст из макета, без плашек со временем
 CALL = """callBlockHTML=(f=>s=>f(s).replace(/(<h2[^>]*>).*?<\\/h2>/,'$1Нужна помощь в подборе?</h2><p class="cbl-d">Получите консультацию нашего специалиста. Он ответит на все ваши вопросы и расскажет, какое изделие лучше выбрать в вашем случае</p>').replace(/<div class="cbl-tags">.*?<\\/div>/,'').replace('data-callback>','data-callback><i data-icon="phone"></i>'))(callBlockHTML);"""
 s = src
-s = re.sub(r'<title>.*?</title>', '<title>Каталог ARTRAID</title>', s)
+s = re.sub(r'<title>.*?</title>', '<title>Каталог Артрейд</title>', s)
 s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)
 s = rep(s, '<body>', '<body class="d-b glow">')
 s = s.replace('"../catalog/', '"../../catalog/').replace("'../catalog/", "'../../catalog/")

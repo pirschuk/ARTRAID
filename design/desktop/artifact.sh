@@ -13,7 +13,7 @@ cp catalog/index.html "$C/index.html"
 P="$O/product"; mkdir -p "$P/goods"; CAT=https://claude.ai/artifact/P7JaUWddedu5Cts7Q6tfkV
 cp "$C"/{tokens.css,components.css,grid.css,icons.js,body-icons.js,filters-state.js,product-card.js,products.js,catalog.js,popup.js,mini-product.js,buy-bar.js,shell.js,search.js,search-data.js,variants.js,cart.js,wide.css,product.html,product.css,product.js} "$P/"
 cp -r "$C/img" "$P/"; mkdir "$P/site"; cp "$C"/site/{logo-artraid-full,logo-artraid-white,mark}.svg "$P/site/"
-cp "$C"/goods/{2200,1479,6884,6878}-[2-9].webp "$C"/goods/*-1.webp "$P/goods/" 2>/dev/null || true  # первые фото всех товаров — для поиска
+cp "$C"/goods/*.webp "$P/goods/"  # все фото: в ленте «Недавно смотрели» может оказаться любой товар
 sed -i "s|href=\"catalog.html[^\"]*\"|href=\"$CAT\" target=\"_blank\"|g;s|CATALOG_URL='catalog.html'|CATALOG_URL='$CAT'|" "$P/product.html"
 sed -i 's|<a href="${CAT?|<a${CAT?"":" target=_blank"} href="${CAT?|' "$P/shell.js"
 cp product/index.html "$P/index.html"

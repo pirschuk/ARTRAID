@@ -183,7 +183,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums}
 .pc-price{font:700 24px/28px var(--font)}.pc-old{font:400 var(--fs-m)/20px var(--font)}
 .pc-step{height:48px}.d-b .pc-step .btn:not(.m){--bh:40px}
 .pc-nav{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--c-ink);opacity:0;transition:opacity .2s,background .15s}
-.pc-nav.l{left:var(--s-3)}.pc-nav.r{right:var(--s-3)}.pc-nav:disabled{visibility:hidden}
+.pc-nav.l{left:var(--s-3)}.pc-nav.r{right:var(--s-3)}@media(hover:none){.pc-nav{display:none!important}}
 .pcard:hover .pc-nav,.pc-nav:focus-visible{opacity:1}.pc-nav:hover{background:var(--c-primary-soft)}
 .cat-empty .btn{max-width:280px}
 /* блок звонка: полоса 272 после 2-го ряда; если изделий мало — в свободных ячейках ряда */

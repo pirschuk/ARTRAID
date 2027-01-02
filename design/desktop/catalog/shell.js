@@ -12,12 +12,15 @@ const label=window.filterLabel=(k,id)=>SHORT[k]?.[id]||(k==='zone'?FILTER_CARDS:
 const root=document.documentElement,vw=()=>root.style.setProperty('--g-vw',root.clientWidth+'px');vw();new ResizeObserver(vw).observe(root);
 /* компьютер и ноутбук: шапка при прокрутке всегда на месте целиком; до 1000 px остаётся строка с номером */
 window.hdrFixed=()=>matchMedia('(min-width:1000px)').matches;
-/* стрелки на фото: для мыши */
+/* стрелки на фото: для мыши, видны при наведении; всегда обе, листают по кругу (с последнего — на первое) */
 window.photoArrows=c=>{if(c.querySelector('.pc-nav')||$$('.pc-sl',c).length<2)return;const g=$('.pc-gal',c);
- $('.pc-photo',c).insertAdjacentHTML('beforeend','<button class="pc-nav l w" type="button" aria-label="Предыдущее фото" disabled><i data-icon="chevron-left"></i></button><button class="pc-nav r w" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
- hydrateIcons($('.pc-photo',c));const[l,r]=$$('.pc-nav',c),go=d=>g.scrollTo({left:(Math.round(g.scrollLeft/g.clientWidth)+d)*g.clientWidth,behavior:'smooth'});
- l.onclick=()=>go(-1);r.onclick=()=>go(1);
- g.addEventListener('scroll',()=>{l.disabled=g.scrollLeft<8;r.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-8;},{passive:true});};
+ $('.pc-photo',c).insertAdjacentHTML('beforeend','<button class="pc-nav l w" type="button" aria-label="Предыдущее фото"><i data-icon="chevron-left"></i></button><button class="pc-nav r w" type="button" aria-label="Следующее фото"><i data-icon="chevron-right"></i></button>');
+ hydrateIcons($('.pc-photo',c));const[l,r]=$$('.pc-nav',c),go=d=>{const n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth)+d;g.scrollTo({left:(i+n)%n*g.clientWidth,behavior:i<0||i>=n?'auto':'smooth'});};
+ l.onclick=()=>go(-1);r.onclick=()=>go(1);};
+/* «Недавно смотрели»: id товаров, последний — первым; хранится в браузере. Запоминаем открытую страницу товара (product.js) и нажатие на карточку */
+window.Viewed={get list(){try{return(JSON.parse(localStorage.getItem('artraid-viewed'))||[]).filter(id=>PRODUCTS.some(p=>p.id===id));}catch(e){return[];}},
+ add(id){if(!id)return;const l=[id,...this.list.filter(x=>x!==id)].slice(0,13);try{localStorage.setItem('artraid-viewed',JSON.stringify(l));}catch(e){}}};
+document.addEventListener('click',e=>{const a=e.target.closest?.('.pcard[data-id] .pc-name');if(a)Viewed.add(+a.closest('.pcard').dataset.id);},true);
 /* шапка до 1000 px: «Каталог» открывается нажатием, бургер — меню на весь экран под шапкой */
 {const sub=$('.dh-sub'),cat=$('.dh-cat'),burger=$('.burger'),menu=$('.dm'),touch=matchMedia('(max-width:999px),(hover:none)');
  const openCat=v=>{sub.classList.toggle('open',v);cat.setAttribute('aria-expanded',v);};
