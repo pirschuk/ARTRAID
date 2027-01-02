@@ -71,7 +71,6 @@ html{scroll-padding:80px 0 96px}
 .buy-price{display:flex}.buy-price b{font:800 48px/56px var(--font);font-variant-numeric:tabular-nums}
 .buy fieldset{min-width:0;margin:0;padding:0;border:0}.buy legend{margin-bottom:var(--s-2);padding:0;font:600 var(--fs-l)/28px var(--font)}
 .buy .op{font-size:var(--fs-m);line-height:24px}.buy .op b{font-size:var(--fs-l);line-height:28px}
-.opts{display:flex;flex-wrap:wrap;gap:var(--s-2)}.opts .op{flex:none;padding-inline:var(--s-4)}
 .sizes{position:relative;display:flex;gap:var(--s-2);margin:-4px calc(-1*var(--bp));padding:4px var(--bp);overflow:auto hidden;scrollbar-width:none;scroll-padding-inline:var(--bp)}.sizes::-webkit-scrollbar{display:none}
 .sizes .op{flex:none;align-items:center;min-height:56px;padding:0 var(--s-4)}
 
@@ -142,11 +141,12 @@ html{scroll-padding:80px 0 96px}
 
 
 @media(min-width:1000px) and (max-width:1199px){.d-b .buy-btns .btn:not(.m){--bf:600 var(--fs-l)/24px var(--font)}.op{padding-inline:var(--s-2)}}
-@media(min-width:1000px) and (max-height:900px){.buy{gap:var(--s-3);padding-block:var(--s-2)}.buy h1{font-size:32px;line-height:40px}.buy-t{gap:var(--s-2)}.buy-price b{font-size:40px;line-height:48px}.sizes .op{min-height:48px}.opts .op{min-height:60px;padding-block:var(--s-1)}.d-b .buy-btns .btn{--bh:48px}.buy-med{padding-block:var(--s-2)}}
+@media(min-width:1000px) and (max-height:900px){.buy{gap:var(--s-3);padding-block:var(--s-2)}.buy h1{font-size:32px;line-height:40px}.buy-t{gap:var(--s-2)}.buy-price b{font-size:40px;line-height:48px}.sizes .op{min-height:48px}.og-o .op,.og-s{min-height:48px}.d-b .buy-btns .btn{--bh:48px}.buy-med{padding-block:var(--s-2)}}
 @media(max-width:392px){.buy h1{font-size:28px;line-height:36px}}
 @media(max-width:359px){.buy h1{font-size:24px;line-height:32px}.buy-top .mini-prod{gap:var(--s-3)}}
 @media(prefers-reduced-motion:reduce){.buy-top,.pd-rev img{transition:none}.bt-nav{animation:none!important}}
 .dlg-t{display:grid;gap:var(--s-4);box-sizing:border-box;width:min(560px,100vw - 48px);padding:var(--s-6);border-radius:var(--r-xl);background:var(--c-surface);font:400 var(--fs-l)/28px var(--font);color:var(--c-ink)}.dlg-t h2{margin:0;font:700 24px/32px var(--font)}.dlg-t p{margin:0}.dlg-t span:not(.ico){color:var(--c-ink-3);font-size:var(--fs-m)}
 @media(max-width:374px){.specs div{grid-template-columns:1fr;gap:0}}
-/* телефон: варианты с пояснением — списком на всю ширину, сколько бы их ни было */
-@media(max-width:767px){.opts .op{flex:1 0 100%}}
+/* телефон: две кнопки наполнения — в одну строку */
+@media(max-width:767px){.buy .og-o:not(.sizes) .op{padding-inline:var(--s-3)}.buy .og-o:not(.sizes) .op b{font-size:var(--fs-m);line-height:24px}}
+.bb-p{min-width:0}.bb-p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

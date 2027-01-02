@@ -16,7 +16,7 @@ const RATE={v:'5,0',n:112};
 /* тексты дословно с карточек npotpz.ru (29.12), не переписывать: text — полное описание с сайта, на странице сейчас не показываем; use — коротко, как применять (наш текст по этому описанию), стоит под заголовком «Применение» */
 const SIZES=[
  {k:'32',n:'32×32',w:32,h:32,price:10590,med:976,use:'Подложите подушку под шею, поясницу или ноги. Она небольшая, её удобно брать в поездки.',text:'Компактная подушка Артрейд 32×32 см – для отдыха шеи, поясницы и ног и для поездок. Мягко подстраивается под тело, помогает расслабить мышцы шеи и спины и уменьшить боль при напряжении. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.',
-  fills:[{k:'',n:'Плотнее и выше',d:'Заполнена на 2/3',v:'2/3',price:10590,med:976},{k:'-soft',n:'Мягче и ниже',d:'Заполнена наполовину',v:'1/2',price:7390}]},
+  fills:[{k:'',n:'Плотнее и выше',d:'Держит форму, голова лежит выше',text:'Заполнена на 2/3, держит форму. Подойдёт, если вы привыкли к\u00a0высокой подушке.',v:'2/3',price:10590,med:976},{k:'-soft',n:'Мягче и ниже',d:'Легко сминается, голова лежит ниже',text:'Заполнена наполовину, легко сминается. Подойдёт, если вы привыкли к\u00a0низкой подушке.',v:'1/2',price:7390}]},
  {k:'4050',n:'40×50',w:50,h:40,price:21490,med:235,use:'Подложите подушку под голову и шею во время сна и отдыха или положите валиком под ноги.',text:'Подушка Артрейд 40×50 см – для сна и отдыха, когда к вечеру напряжены шея и плечи. Принимает форму головы и шеи, помогает расслабить мышцы и уменьшить боль при напряжении. Можно класть и валиком под ноги. Внутри – функциональный наполнитель с микросферами.'},
  {k:'6040',n:'60×40',w:60,h:40,price:23490,use:'Подложите подушку под голову, шею и плечи во время сна и отдыха.',text:'Подушка Артрейд 60×40 см – для сна и отдыха, когда к вечеру напряжены шея, плечи и спина. Принимает форму головы и плеч, помогает расслабить мышцы и уменьшить боль при напряжении в шее. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.'},
  {k:'5070',n:'50×70',w:70,h:50,price:29490,use:'Полноразмерная подушка для сна. Подложите её под голову, шею и плечи.',text:'Подушка Артрейд 50×70 см – полноразмерная подушка для сна. Принимает форму головы, шеи и плеч, помогает расслабить мышцы и уменьшить боль при напряжении в шее. Внутри – функциональный наполнитель с микросферами, который использует собственное тепло тела.'},
@@ -32,12 +32,12 @@ const hash=()=>{const m=location.hash.slice(1).match(/^(\d+)(-soft|-med)?$/),s=m
 hash();
 const cur=()=>sz.fills?sz.fills[fl]:sz,key=()=>sz.k+(med?'-med':sz.fills?sz.fills[fl].k:'');
 
-const opt=(name,v,on,t,d)=>`<label class="op"><input type="radio" name="${name}" value="${v}"${on?' checked':''}><b>${t}</b>${d?`<span>${d}</span>`:''}</label>`;
-$('#fillOpts').innerHTML=SIZES[0].fills.map((f,i)=>opt('fill',i,i===fl,f.n,f.d)).join('');
-/* размеры — одна строка, листается вбок; у медицинской версии только те, что выпускаются */
-const sizes=$('#sizeOpts');let drawn=null;
-const drawSizes=()=>{if(drawn!==med){drawn=med;sizes.innerHTML=SIZES.map((s,i)=>med&&!s.med?'':opt('size',i,s===sz,s.n)).join('');}
- const c=$(`[value="${SIZES.indexOf(sz)}"]`,sizes);c.checked=true;const l=c.parentNode;sizes.scrollTo({left:l.offsetLeft-(sizes.clientWidth-l.offsetWidth)/2,behavior:calm()});};
+/* размер и наполнение — Option_Group_Component (catalog/variants.js). У медицинской версии только те размеры, что выпускаются */
+const pick=f=>v=>{f(v);save();sync();};
+const drawS=optionGroup($('#sizeBox'),{name:'size',title:'Размер, см',help:'Чем отличаются размеры',row:true,pick:pick(v=>{sz=SIZES[v];fl=0;})});
+const drawF=optionGroup($('#fillBox'),{name:'fill',title:'Наполнение',help:'Чем отличаются наполнения',pick:pick(v=>fl=v)});
+const drawOpts=()=>{drawS(SIZES.map((s,v)=>({v,n:s.n,text:s.use,price:s===sz&&!med?cur().price:s.price,med:s.med})).filter(x=>!med||x.med),SIZES.indexOf(sz));
+ $('#fillBox').hidden=!sz.fills||med;if(sz.fills)drawF(sz.fills.map((f,v)=>({...f,v})),fl);};
 
 const rate=`<i data-icon="star"></i><b>${RATE.v}</b>`;$('#rate').innerHTML=rate+`<span>${RATE.n} отзывов</span>`;$('#rvRate').innerHTML=`<b>${RATE.v}</b><span class="stars" role="img" aria-label="Оценка ${RATE.v} из 5">${'<i data-icon="star"></i>'.repeat(5)}</span><p>${RATE.n} отзывов о подушке</p>`;
 $('#docList').innerHTML=[[2,'Регистрационное удостоверение на медицинское изделие'],[5,'Патент на изобретение'],[1,'Исследование МГУ им. Ломоносова'],[6,'Выписка из Государственного реестра медицинских изделий'],[3,'Свидетельство на ноу-хау'],[4,'Свидетельство на товарный знак']].map(([i,t])=>`<button type="button" data-doc="${i}"><img src="img/doc-${i}.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('');
@@ -90,7 +90,7 @@ const quick=()=>{const k=$('.buy-btns'),on=(k.offsetHeight?k.firstElementChild:$
 function sync(){
  const c=cur();
  $('#name').textContent=med?MED_NAME+(sz.k==='40160'?' трехмодульная':' одномодульная'):NAME;$('#medTag').hidden=!med;$('#crumb').textContent=med?MED_NAME:NAME;document.title=(med?MED_NAME:'Подушка из микросфер')+' Артрейд';
- $('#price').textContent=fmtPrice(c.price);drawSizes();$$('[name=fill]').forEach((x,k)=>x.checked=k===fl);$('#fillBox').hidden=!sz.fills||med;
+ $('#price').textContent=fmtPrice(c.price);drawOpts();
  /* переход между версиями: только там, где пара подтверждена (то же изделие, та же цена) */
  const a=$('#med');a.hidden=!med&&!c.med;a.href='#'+sz.k+(med?'':'-med');a.classList.toggle('back',med);
  a.innerHTML=med?'<i data-icon="chevron-left"></i><span><b>Вернуться к обычной версии</b><span>Для сна и отдыха дома. То же изделие, тот же размер и та же цена</span></span>':'<i data-icon="shield"></i><span><b>Есть медицинская версия</b><span>То же изделие по той же цене, но зарегистрировано как медицинское: с удостоверением Росздравнадзора и инструкцией по применению. Для реабилитации и ухода за больным</span></span><i data-icon="chevron-right"></i>';hydrateIcons(a);
@@ -104,7 +104,6 @@ function sync(){
  const sl=$('#specList');sl.innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  gallery();drawCart();drawMini();place();Viewed.add(med?sz.med:ID[sz.k]);drawSeen();}
 const save=()=>history.replaceState(null,'','#'+key());
-document.addEventListener('change',e=>{const n=e.target.name;if(n==='size'){sz=SIZES[e.target.value];fl=0;}else if(n==='fill')fl=+e.target.value;else return;save();sync();});
 /* переход «обычная ↔ медицинская» — новая запись в истории, страница остаётся на месте */
 $('#med').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',e.currentTarget.getAttribute('href'));hash();sync();$('#name').tabIndex=-1;$('#name').focus({preventScroll:true});const y=buy.getBoundingClientRect().top;if(y<0)scrollBy({top:y-hdr.offsetHeight-12,behavior:calm()});});
 addEventListener('hashchange',()=>{if(hash())sync();});addEventListener('popstate',()=>{if(hash())sync();});
